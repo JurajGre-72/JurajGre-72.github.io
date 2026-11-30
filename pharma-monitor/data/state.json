@@ -5735,7 +5735,7 @@
  "slovlex_lp": {
   "materials": {
    "LP/2026/535": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "PRED_VYHLASENIM_V_ZBIERKE",
     "rel": 0,
     "tags": []
    },
