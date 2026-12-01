@@ -1,6 +1,168 @@
 {
  "items": [
   {
+   "id": "sukl_web:https://www.sukl.sk/isoprinosine-500-mg-tablety-88174-zrusenie-1.1.2027:d1176743fe",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Isoprinosine 500 mg tablety tbl 50x500 mg (blis. PVC/PVDC/Al) (88174) - Zrušenie 1.1.2027",
+   "url": "https://www.sukl.sk/isoprinosine-500-mg-tablety-88174-zrusenie-1.1.2027",
+   "date": "2026-12-01T23:12:09Z",
+   "detected": "2026-12-01T23:12:09Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply ended"
+   ],
+   "summary": "Added: 26.11.2026 13:27: Dôvod · zrušenie registrácie",
+   "explain": {
+    "about": "ŠÚKL supply notice for Isoprinosine 500 mg tablety tbl 50x500 mg (blis. PVC/PVDC/Al) (88174).",
+    "what_changed": "Notice updated – 26.11.2026 13:27: Dôvod · zrušenie registrácie",
+    "impact": "Supply ends: plan a replacement and run down the remaining stock.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Isoprinosine 500 mg tablety tbl 50x500 mg (blis. PVC/PVDC/Al) (88174).",
+     "what_changed": "Oznámenie aktualizované – 26.11.2026 13:27: Dôvod · zrušenie registrácie",
+     "impact": "Dodávky končia: pripravte náhradu a dopredajte zostávajúce zásoby."
+    }
+   },
+   "title_sk": "Isoprinosine 500 mg tablety tbl 50x500 mg (blis. PVC/PVDC/Al) (88174) - Zrušenie 1.1.2027",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Ukončenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov:c367d385a4",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Updated page: Registrácia humánnych liekov",
+   "url": "https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov",
+   "date": "2026-12-01T23:12:07Z",
+   "detected": "2026-12-01T23:12:07Z",
+   "category": "ŠÚKL notice",
+   "priority": "low",
+   "tags": [
+    "Medicines"
+   ],
+   "summary": "Informácie a pokyny pre žiadateľov a držiteľov rozhodnutia o registrácii, informácie o liekopise. · Rýchle odkazy · Registrácia liekov: Metodické pokyny · Registrácia liekov: Tlačivá a formuláre · Registrácia liekov: Externé tlačivá a dokumenty (EÚ)",
+   "explain": {
+    "about": "ŠÚKL web page “Registrácia humánnych liekov” (ŠÚKL notice).",
+    "what_changed": "The page was updated. It begins: Informácie a pokyny pre žiadateľov a držiteľov rozhodnutia o registrácii, informácie o liekopise. · Rýchle odkazy · Registrácia liekov: Metodické pokyny · Registrácia liekov: Tlačivá a formuláre · Registrácia liekov: Externé tlačivá a dokumenty (EÚ)",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Registrácia humánnych liekov“ (Oznam ŠÚKL).",
+     "what_changed": "Stránka bola aktualizovaná. Začína: Informácie a pokyny pre žiadateľov a držiteľov rozhodnutia o registrácii, informácie o liekopise. · Rýchle odkazy · Registrácia liekov: Metodické pokyny · Registrácia liekov: Tlačivá a formuláre · Registrácia liekov: Externé tlačivá a dokumenty (EÚ)",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Aktualizovaná stránka: Registrácia humánnych liekov",
+   "category_sk": "Oznam ŠÚKL",
+   "tags_sk": [
+    "Lieky"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/jardiance-25-mg-filmom-obalene-tablety-0681b-prve-uvedenie-30.11.2026:cd697fa56b",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Jardiance 25 mg filmom obalené tablety tbl flm 7x1x25 mg (blis.PVC/Al - perf.) (0681B) - Prvé uvedenie 30.11.2026",
+   "url": "https://www.sukl.sk/jardiance-25-mg-filmom-obalene-tablety-0681b-prve-uvedenie-30.11.2026",
+   "date": "2026-12-01T12:00:00Z",
+   "detected": "2026-12-01T23:12:05Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "First placed on the market",
+    "Waste & packaging"
+   ],
+   "summary": "Typ oznámenia: Prvé uvedenie · Platnosť od: 30.11.2026 · Dátum hlásenia: 1.12.2026 12:01 · Predpokladaný termín obnovenia: 31.1.2027 · Poznámka: test · Kód ŠÚKL: 0681B",
+   "explain": {
+    "about": "ŠÚKL supply notice for Jardiance 25 mg filmom obalené tablety tbl flm 7x1x25 mg (blis.PVC/Al - perf.) (0681B).",
+    "what_changed": "Type: First placed on the market · Valid from: 30.11.2026 · Reported: 1.12.2026 12:01 · Expected resumption: 31.1.2027 · Note: test · ŠÚKL code: 0681B",
+    "impact": "New product on the Slovak market: consider adding it to your range.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Jardiance 25 mg filmom obalené tablety tbl flm 7x1x25 mg (blis.PVC/Al - perf.) (0681B).",
+     "what_changed": "Typ oznámenia: Prvé uvedenie · Platnosť od: 30.11.2026 · Dátum hlásenia: 1.12.2026 12:01 · Predpokladaný termín obnovenia: 31.1.2027 · Poznámka: test · Kód ŠÚKL: 0681B",
+     "impact": "Nový liek na slovenskom trhu: zvážte jeho zaradenie do sortimentu."
+    }
+   },
+   "title_sk": "Jardiance 25 mg filmom obalené tablety tbl flm 7x1x25 mg (blis.PVC/Al - perf.) (0681B) - Prvé uvedenie 30.11.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prvé uvedenie na trh",
+    "Odpady a obaly"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/665:MPK",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/665 · Nariadenie vlády Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení a dopĺňa nariadenie vlády Slovenskej republiky č. 330/2018 Z. z., ktorým sa ustanovuje výška sadzieb poplatkov za uloženie odpadov a podrobnosti súvisiace s prerozdeľovaním príjmov z poplatkov za uloženie odpadov v znení neskorších predpisov",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/665",
+   "date": "2026-12-01T08:00:00Z",
+   "detected": "2026-12-01T23:11:55Z",
+   "category": "Draft law",
+   "priority": "low",
+   "tags": [
+    "Waste & packaging",
+    "Pripomienkové konanie"
+   ],
+   "summary": "Stage: Pripomienkové konanie (since 01.12.2026) · Comments can be submitted until 04.12.2026 · Submitted by: Ministerstvo životného prostredia Slovenskej republiky",
+   "deadline": "2026-12-04",
+   "explain": {
+    "about": "Draft in the Slov-Lex legislative process, submitted by Ministerstvo životného prostredia Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení a dopĺňa nariadenie vlády Slovenskej republiky č. 330/2018 Z. z., ktorým sa ustanovuje výška sadzieb poplatkov za uloženie odpadov a podrobnosti súvisiace s…",
+    "what_changed": "Stage: Pripomienkové konanie (since 01.12.2026) · Comments can be submitted until 04.12.2026",
+    "impact": "Comments are open until 04.12.2026: this is the stage where the draft can still be influenced.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo životného prostredia Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení a dopĺňa nariadenie vlády Slovenskej republiky č. 330/2018 Z. z., ktorým sa ustanovuje výška sadzieb poplatkov za uloženie odpadov a podrobnosti súvisiace s…",
+     "what_changed": "Štádium: Pripomienkové konanie (od 01.12.2026) · Pripomienky možno podať do 04.12.2026",
+     "impact": "Prebieha pripomienkové konanie (do 04.12.2026): v tejto fáze sa návrh ešte dá ovplyvniť."
+    }
+   },
+   "title_sk": "LP/2026/665 · Nariadenie vlády Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení a dopĺňa nariadenie vlády Slovenskej republiky č. 330/2018 Z. z., ktorým sa ustanovuje výška sadzieb poplatkov za uloženie odpadov a podrobnosti súvisiace s prerozdeľovaním príjmov z poplatkov za uloženie odpadov v znení neskorších predpisov",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Odpady a obaly",
+    "Pripomienkové konanie"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/652:PROCES_UKONCENY",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/652 · Informatívny materiál na rokovanie vlády SR: Informácia o aktuálnej situácii šírenia afrického moru ošípaných, realizácii opatrení na zabránenie šírenia a eradikáciu afrického moru ošípaných a stave znižovania denzity populácie diviaka",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/652",
+   "date": "2026-12-01T08:00:00Z",
+   "detected": "2026-12-01T23:11:57Z",
+   "category": "Draft law",
+   "priority": "low",
+   "tags": [
+    "Animal diseases",
+    "Proces ukončený"
+   ],
+   "summary": "Moved from stage “Rokovanie vlády SR” to “Proces ukončený” · Stage: Proces ukončený (since 01.12.2026) · Submitted by: Ministerstvo pôdohospodárstva a rozvoja vidieka Slovenskej republiky",
+   "explain": {
+    "about": "Draft in the Slov-Lex legislative process, submitted by Ministerstvo pôdohospodárstva a rozvoja vidieka Slovenskej republiky: Informácia o aktuálnej situácii šírenia afrického moru ošípaných, realizácii opatrení na zabránenie šírenia a eradikáciu afrického moru ošípaných a stave znižovania denzity populácie diviaka",
+    "what_changed": "Moved from stage “Rokovanie vlády SR” to “Proces ukončený” · Stage: Proces ukončený (since 01.12.2026)",
+    "impact": "The legislative process has ended: check whether it was published as law or stopped.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo pôdohospodárstva a rozvoja vidieka Slovenskej republiky: Informácia o aktuálnej situácii šírenia afrického moru ošípaných, realizácii opatrení na zabránenie šírenia a eradikáciu afrického moru ošípaných a stave znižovania denzity populácie diviaka",
+     "what_changed": "Presunuté zo štádia „Rokovanie vlády SR“ do štádia „Proces ukončený“ · Štádium: Proces ukončený (od 01.12.2026)",
+     "impact": "Legislatívny proces sa skončil: overte, či bol predpis vyhlásený, alebo zastavený."
+    }
+   },
+   "title_sk": "LP/2026/652 · Informatívny materiál na rokovanie vlády SR: Informácia o aktuálnej situácii šírenia afrického moru ošípaných, realizácii opatrení na zabránenie šírenia a eradikáciu afrického moru ošípaných a stave znižovania denzity populácie diviaka",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Choroby zvierat",
+    "Proces ukončený"
+   ]
+  },
+  {
    "id": "lp:LP/2026/661:MPK",
    "source": "slovlex_lp",
    "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
@@ -26836,101 +26998,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
+   "checked": "2026-12-01T23:11:00Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
+   "checked": "2026-12-01T23:11:00Z",
    "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
+   "checked": "2026-12-01T23:11:00Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
-   "new": 1,
+   "checked": "2026-12-01T23:11:00Z",
+   "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
+   "checked": "2026-12-01T23:11:00Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
+   "checked": "2026-12-01T23:11:00Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
-   "new": 3,
+   "checked": "2026-12-01T23:11:00Z",
+   "new": 2,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
+   "checked": "2026-12-01T23:11:00Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
+   "checked": "2026-12-01T23:11:00Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
+   "checked": "2026-12-01T23:11:00Z",
    "new": 0,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
+   "checked": "2026-12-01T23:11:00Z",
    "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
-   "new": 0,
+   "checked": "2026-12-01T23:11:00Z",
+   "new": 3,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
+   "checked": "2026-12-01T23:11:00Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-01T03:11:17Z",
+   "checked": "2026-12-01T23:11:00Z",
    "new": 0,
    "error": null
   }
  },
- "updated": "2026-12-01T03:11:17Z"
+ "updated": "2026-12-01T23:11:00Z"
 }
