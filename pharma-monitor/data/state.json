@@ -179,7 +179,8 @@
    "https://www.health.gov.sk/novinky/ezapisovanie-prinasa-vysledky-januar-dalsie-ambulancie-stacionare/": "2026-11-25T08:28:40Z",
    "https://www.health.gov.sk/novinky/test/": "2026-11-25T10:28:15Z",
    "https://www.health.gov.sk/novinky/sever-slovenska-vlastna-spickova-nemocnica-uroven-stvrta/": "2026-11-26T16:04:45Z",
-   "https://www.health.gov.sk/novinky/prechod-na-elektronicku-fakturaciu-sa-tyka-aj-poskytovatelov-zdravotnej-starostl/": "2026-11-27T00:04:50Z"
+   "https://www.health.gov.sk/novinky/prechod-na-elektronicku-fakturaciu-sa-tyka-aj-poskytovatelov-zdravotnej-starostl/": "2026-11-27T00:04:50Z",
+   "https://www.health.gov.sk/novinky/minister-sasko-zabezpecil-dalsich-50-tisic-vakcin-proti-chripke-z-rakuska/": "2026-12-01T03:11:51Z"
   },
   "feed": "https://www.health.gov.sk/rss/sk/novinky.xml"
  },
@@ -5729,7 +5730,8 @@
    "292/2026": "2026-11-27T00:04:09Z",
    "293/2026": "2026-11-27T00:04:11Z",
    "294/2026": "2026-11-27T00:04:14Z",
-   "295/2026": "2026-11-27T00:04:16Z"
+   "295/2026": "2026-11-27T00:04:16Z",
+   "296/2026": "2026-12-01T03:11:19Z"
   }
  },
  "slovlex_lp": {
@@ -6216,7 +6218,7 @@
     "stage_name": "Proces ukončený"
    },
    "LPEU/2026/674": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "SCHVALENIE_GESTORA",
     "rel": 0,
     "tags": []
    },
@@ -6608,7 +6610,7 @@
     "tags": []
    },
    "LPEU/2026/582": {
-    "stage": "VYHODNOTENIE_MPK_AKTY",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -6674,7 +6676,7 @@
     "tags": []
    },
    "LP/2026/272": {
-    "stage": "ROKOVANIE_POV",
+    "stage": "ROKOVANIE_NRSR",
     "rel": 0,
     "tags": []
    },
@@ -7284,7 +7286,7 @@
     "tags": []
    },
    "LPEU/2026/583": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK_AKTY",
     "rel": 0,
     "tags": []
    },
@@ -7934,7 +7936,7 @@
     "tags": []
    },
    "LP/2026/423": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
@@ -8957,12 +8959,12 @@
     "tags": []
    },
    "LP/2026/562": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
    "LP/2026/613": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -8976,7 +8978,7 @@
     "stage_name": "Vyhodnotenie pripomienkového konania"
    },
    "LP/2026/614": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9222,17 +9224,17 @@
     "tags": []
    },
    "LP/2026/632": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
    "LP/2026/631": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
    "LP/2026/630": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9290,7 +9292,7 @@
     "tags": []
    },
    "LP/2026/644": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9308,7 +9310,7 @@
     "tags": []
    },
    "LP/2026/645": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9383,7 +9385,7 @@
     "tags": []
    },
    "LP/2026/647": {
-    "stage": "ROKOVANIE_VLADA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -9465,7 +9467,7 @@
     "tags": []
    },
    "LPEU/2026/805": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": [
      "Animal diseases"
@@ -9534,6 +9536,61 @@
    },
    "LP/2026/198": {
     "stage": "SPRACOVANIE_PREDKLADATEL",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/661": {
+    "stage": "MPK",
+    "rel": 2,
+    "tags": [
+     "Ministry of Health",
+     "Healthcare providers"
+    ],
+    "stage_name": "Pripomienkové konanie"
+   },
+   "LP/2026/659": {
+    "stage": "MPK",
+    "rel": 3,
+    "tags": [
+     "Medical devices"
+    ],
+    "stage_name": "Pripomienkové konanie"
+   },
+   "LPEU/2026/813": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/660": {
+    "stage": "PROCES_UKONCENY",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/812": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/811": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/810": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/658": {
+    "stage": "MPK",
+    "rel": 2,
+    "tags": [
+     "Antimicrobials"
+    ],
+    "stage_name": "Pripomienkové konanie"
+   },
+   "LPEU/2026/809": {
+    "stage": "SCHVALENIE_GESTORA",
     "rel": 0,
     "tags": []
    }

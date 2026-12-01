@@ -1,6 +1,141 @@
 {
  "items": [
   {
+   "id": "lp:LP/2026/661:MPK",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/661 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa dopĺňa vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 553/2007 Z. z., ktorou sa ustanovujú podrobnosti o požiadavkách na prevádzku zdravotníckych zariadení z hľadiska ochrany zdravia v znení vyhlášky č. 192/2015 Z. z.",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/661",
+   "date": "2026-11-30T08:00:00Z",
+   "detected": "2026-12-01T03:11:44Z",
+   "category": "Draft law",
+   "priority": "medium",
+   "tags": [
+    "Ministry of Health",
+    "Healthcare providers",
+    "Pripomienkové konanie"
+   ],
+   "summary": "Stage: Pripomienkové konanie (since 30.11.2026) · Comments can be submitted until 08.12.2026 · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "deadline": "2026-12-08",
+   "explain": {
+    "about": "Draft decree in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa dopĺňa vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 553/2007 Z. z., ktorou sa ustanovujú podrobnosti o požiadavkách na prevádzku…",
+    "what_changed": "Stage: Pripomienkové konanie (since 30.11.2026) · Comments can be submitted until 08.12.2026",
+    "impact": "Comments are open until 08.12.2026: this is the stage where the draft can still be influenced.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh vyhlášky v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa dopĺňa vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 553/2007 Z. z., ktorou sa ustanovujú podrobnosti o požiadavkách na prevádzku…",
+     "what_changed": "Štádium: Pripomienkové konanie (od 30.11.2026) · Pripomienky možno podať do 08.12.2026",
+     "impact": "Prebieha pripomienkové konanie (do 08.12.2026): v tejto fáze sa návrh ešte dá ovplyvniť."
+    }
+   },
+   "title_sk": "LP/2026/661 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa dopĺňa vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 553/2007 Z. z., ktorou sa ustanovujú podrobnosti o požiadavkách na prevádzku zdravotníckych zariadení z hľadiska ochrany zdravia v znení vyhlášky č. 192/2015 Z. z.",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Ministerstvo zdravotníctva",
+    "Poskytovatelia zdravotnej starostlivosti",
+    "Pripomienkové konanie"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/659:MPK",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/659 · Zákon: Návrh zákona o regulácii zdravotníckych pomôcok a diagnostických zdravotníckych pomôcok in vitro a o zmene a doplnení niektorých zákonov",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/659",
+   "date": "2026-11-30T08:00:00Z",
+   "detected": "2026-12-01T03:11:44Z",
+   "category": "Draft law",
+   "priority": "high",
+   "tags": [
+    "Medical devices",
+    "Pripomienkové konanie"
+   ],
+   "summary": "Stage: Pripomienkové konanie (since 30.11.2026) · Comments can be submitted until 18.12.2026 · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "deadline": "2026-12-18",
+   "explain": {
+    "about": "Draft act in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Návrh zákona o regulácii zdravotníckych pomôcok a diagnostických zdravotníckych pomôcok in vitro a o zmene a doplnení niektorých zákonov",
+    "what_changed": "Stage: Pripomienkové konanie (since 30.11.2026) · Comments can be submitted until 18.12.2026",
+    "impact": "Comments are open until 18.12.2026: this is the stage where the draft can still be influenced.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh zákona v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Návrh zákona o regulácii zdravotníckych pomôcok a diagnostických zdravotníckych pomôcok in vitro a o zmene a doplnení niektorých zákonov",
+     "what_changed": "Štádium: Pripomienkové konanie (od 30.11.2026) · Pripomienky možno podať do 18.12.2026",
+     "impact": "Prebieha pripomienkové konanie (do 18.12.2026): v tejto fáze sa návrh ešte dá ovplyvniť."
+    }
+   },
+   "title_sk": "LP/2026/659 · Zákon: Návrh zákona o regulácii zdravotníckych pomôcok a diagnostických zdravotníckych pomôcok in vitro a o zmene a doplnení niektorých zákonov",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Zdravotnícke pomôcky",
+    "Pripomienkové konanie"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/658:MPK",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/658 · Nelegislatívny všeobecný materiál: Národný akčný plán boja proti antimikrobiálnej rezistencii v Slovenskej republike na obdobie rokov 2027-2030",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/658",
+   "date": "2026-11-30T08:00:00Z",
+   "detected": "2026-12-01T03:11:45Z",
+   "category": "Draft law",
+   "priority": "medium",
+   "tags": [
+    "Antimicrobials",
+    "Pripomienkové konanie"
+   ],
+   "summary": "Stage: Pripomienkové konanie (since 30.11.2026) · Comments can be submitted until 08.12.2026 · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "deadline": "2026-12-08",
+   "explain": {
+    "about": "Draft in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Národný akčný plán boja proti antimikrobiálnej rezistencii v Slovenskej republike na obdobie rokov 2027-2030",
+    "what_changed": "Stage: Pripomienkové konanie (since 30.11.2026) · Comments can be submitted until 08.12.2026",
+    "impact": "Comments are open until 08.12.2026: this is the stage where the draft can still be influenced.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Národný akčný plán boja proti antimikrobiálnej rezistencii v Slovenskej republike na obdobie rokov 2027-2030",
+     "what_changed": "Štádium: Pripomienkové konanie (od 30.11.2026) · Pripomienky možno podať do 08.12.2026",
+     "impact": "Prebieha pripomienkové konanie (do 08.12.2026): v tejto fáze sa návrh ešte dá ovplyvniť."
+    }
+   },
+   "title_sk": "LP/2026/658 · Nelegislatívny všeobecný materiál: Národný akčný plán boja proti antimikrobiálnej rezistencii v Slovenskej republike na obdobie rokov 2027-2030",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Antimikrobiká",
+    "Pripomienkové konanie"
+   ]
+  },
+  {
+   "id": "https://www.health.gov.sk/novinky/minister-sasko-zabezpecil-dalsich-50-tisic-vakcin-proti-chripke-z-rakuska/",
+   "source": "mzsr",
+   "source_name": "Ministerstvo zdravotníctva SR",
+   "title": "Minister Šaško zabezpečil ďalších 50-tisíc vakcín proti chrípke z Rakúska",
+   "url": "https://www.health.gov.sk/novinky/minister-sasko-zabezpecil-dalsich-50-tisic-vakcin-proti-chripke-z-rakuska/",
+   "date": "2026-11-29T23:00:00Z",
+   "detected": "2026-12-01T03:11:51Z",
+   "category": "Ministry of Health",
+   "priority": "medium",
+   "tags": [
+    "Vaccines"
+   ],
+   "summary": "Na Slovensko dorazilo 50-tisíc vakcín proti chrípke pre dospelých, ktoré Ministerstvo zdravotníctva SR zabezpečilo z Rakúska. Lekárne si ich môžu objednávať od pondelka 30. novembra. Je to dôležitá posila v čase, keď sa s oneskorenými dodávkami vakcín potýka celá Európa. Ďalšiu dodávku sa ministerstvu podarilo získať…",
+   "explain": {
+    "about": "News from the Ministry of Health (MZ SR): Minister Šaško zabezpečil ďalších 50-tisíc vakcín proti chrípke z Rakúska",
+    "what_changed": "Na Slovensko dorazilo 50-tisíc vakcín proti chrípke pre dospelých, ktoré Ministerstvo zdravotníctva SR zabezpečilo z Rakúska. Lekárne si ich môžu objednávať od pondelka 30. novembra. Je to dôležitá posila v čase, keď sa s oneskorenými dodávkami vakcín potýka celá Európa. Ďalšiu dodávku sa ministerstvu podarilo získať…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Novinka Ministerstva zdravotníctva SR: Minister Šaško zabezpečil ďalších 50-tisíc vakcín proti chrípke z Rakúska",
+     "what_changed": "Na Slovensko dorazilo 50-tisíc vakcín proti chrípke pre dospelých, ktoré Ministerstvo zdravotníctva SR zabezpečilo z Rakúska. Lekárne si ich môžu objednávať od pondelka 30. novembra. Je to dôležitá posila v čase, keď sa s oneskorenými dodávkami vakcín potýka celá Európa. Ďalšiu dodávku sa ministerstvu podarilo získať…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Minister Šaško zabezpečil ďalších 50-tisíc vakcín proti chrípke z Rakúska",
+   "category_sk": "Ministerstvo zdravotníctva",
+   "tags_sk": [
+    "Vakcíny"
+   ]
+  },
+  {
    "id": "https://www.ema.europa.eu/en/news/executive-director-speech-european-media-workshop-vaccines",
    "source": "ema",
    "source_name": "EMA · European Medicines Agency",
@@ -26701,101 +26836,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
+   "checked": "2026-12-01T03:11:17Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
+   "checked": "2026-12-01T03:11:17Z",
    "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
+   "checked": "2026-12-01T03:11:17Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
-   "new": 0,
+   "checked": "2026-12-01T03:11:17Z",
+   "new": 1,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
+   "checked": "2026-12-01T03:11:17Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
+   "checked": "2026-12-01T03:11:17Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
-   "new": 0,
+   "checked": "2026-12-01T03:11:17Z",
+   "new": 3,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
+   "checked": "2026-12-01T03:11:17Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
+   "checked": "2026-12-01T03:11:17Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
+   "checked": "2026-12-01T03:11:17Z",
    "new": 0,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
+   "checked": "2026-12-01T03:11:17Z",
    "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
-   "new": 7,
+   "checked": "2026-12-01T03:11:17Z",
+   "new": 0,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
+   "checked": "2026-12-01T03:11:17Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-11-27T20:04:30Z",
+   "checked": "2026-12-01T03:11:17Z",
    "new": 0,
    "error": null
   }
  },
- "updated": "2026-11-27T20:04:30Z"
+ "updated": "2026-12-01T03:11:17Z"
 }
