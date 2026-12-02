@@ -180,7 +180,9 @@
    "https://www.health.gov.sk/novinky/test/": "2026-11-25T10:28:15Z",
    "https://www.health.gov.sk/novinky/sever-slovenska-vlastna-spickova-nemocnica-uroven-stvrta/": "2026-11-26T16:04:45Z",
    "https://www.health.gov.sk/novinky/prechod-na-elektronicku-fakturaciu-sa-tyka-aj-poskytovatelov-zdravotnej-starostl/": "2026-11-27T00:04:50Z",
-   "https://www.health.gov.sk/novinky/minister-sasko-zabezpecil-dalsich-50-tisic-vakcin-proti-chripke-z-rakuska/": "2026-12-01T03:11:51Z"
+   "https://www.health.gov.sk/novinky/minister-sasko-zabezpecil-dalsich-50-tisic-vakcin-proti-chripke-z-rakuska/": "2026-12-01T03:11:51Z",
+   "https://www.health.gov.sk/novinky/medifutura-gala-minister-zdravotnictva-ocenil-vynimocnych-zdravotnikov/": "2026-12-02T22:03:31Z",
+   "https://www.health.gov.sk/novinky/minister-zdravotnictva-dnes-vecer-oceni-11-vynimocnych-zdravotnikov/": "2026-12-02T22:03:31Z"
   },
   "feed": "https://www.health.gov.sk/rss/sk/novinky.xml"
  },
@@ -5815,7 +5817,7 @@
     "tags": []
    },
    "LPEU/2026/634": {
-    "stage": "VYHODNOTENIE_MPK_AKTY",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -5835,7 +5837,7 @@
     "tags": []
    },
    "LP/2026/533": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "ROKOVANIE_VLADA",
     "rel": 0,
     "tags": []
    },
@@ -6099,7 +6101,7 @@
     "tags": []
    },
    "LP/2026/484": {
-    "stage": "PRED_VYHLASENIM_V_ZBIERKE",
+    "stage": "VYHLASENE_V_ZBIERKE",
     "rel": 0,
     "tags": []
    },
@@ -6226,7 +6228,7 @@
     "stage_name": "Proces ukončený"
    },
    "LPEU/2026/674": {
-    "stage": "SCHVALENIE_GESTORA",
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
     "rel": 0,
     "tags": []
    },
@@ -8648,7 +8650,7 @@
     "tags": []
    },
    "LP/2026/581": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
@@ -8683,7 +8685,7 @@
     ]
    },
    "LP/2026/590": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "ROKOVANIE_VLADA",
     "rel": 0,
     "tags": []
    },
@@ -8734,7 +8736,7 @@
     "stage_name": "Spracovanie predkladateľom"
    },
    "LP/2026/597": {
-    "stage": "PRED_VYHLASENIM_V_ZBIERKE",
+    "stage": "VYHLASENE_V_ZBIERKE",
     "rel": 0,
     "tags": []
    },
@@ -8744,7 +8746,7 @@
     "tags": []
    },
    "LP/2026/593": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "ROKOVANIE_POV",
     "rel": 0,
     "tags": []
    },
@@ -8827,7 +8829,7 @@
     "tags": []
    },
    "LPEU/2026/755": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -8837,7 +8839,7 @@
     "tags": []
    },
    "LP/2026/605": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
@@ -9252,7 +9254,7 @@
     "tags": []
    },
    "LP/2026/350": {
-    "stage": "ROKOVANIE_NRSR",
+    "stage": "VYHLASENE_V_ZBIERKE",
     "rel": 0,
     "tags": []
    },
@@ -9351,7 +9353,7 @@
     "tags": []
    },
    "LPEU/2026/787": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -9470,7 +9472,7 @@
     "tags": []
    },
    "LPEU/2026/804": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -9565,7 +9567,7 @@
     "stage_name": "Pripomienkové konanie"
    },
    "LPEU/2026/813": {
-    "stage": "SCHVALENIE_GESTORA",
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
     "rel": 0,
     "tags": []
    },
@@ -9575,17 +9577,17 @@
     "tags": []
    },
    "LPEU/2026/812": {
-    "stage": "SCHVALENIE_GESTORA",
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
     "rel": 0,
     "tags": []
    },
    "LPEU/2026/811": {
-    "stage": "SCHVALENIE_GESTORA",
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
     "rel": 0,
     "tags": []
    },
    "LPEU/2026/810": {
-    "stage": "SCHVALENIE_GESTORA",
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
     "rel": 0,
     "tags": []
    },
@@ -9598,7 +9600,7 @@
     "stage_name": "Pripomienkové konanie"
    },
    "LPEU/2026/809": {
-    "stage": "SCHVALENIE_GESTORA",
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
     "rel": 0,
     "tags": []
    },
@@ -9636,7 +9638,7 @@
     "tags": []
    },
    "LP/2026/664": {
-    "stage": "ROKOVANIE_VLADA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -9676,13 +9678,18 @@
     "tags": []
    },
    "LPEU/2026/814": {
-    "stage": "SCHVALENIE_GESTORA",
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
     "rel": 0,
     "tags": [
      "Animal diseases"
     ]
    },
    "LP/2026/662": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/671": {
     "stage": "MPK",
     "rel": 0,
     "tags": []
@@ -10464,7 +10471,16 @@
    "32026R2634": "2026-12-01T23:13:13Z",
    "32026R2651": "2026-12-01T23:13:13Z",
    "32026D2200": "2026-12-01T23:13:13Z",
-   "32026L2653": "2026-12-01T23:13:13Z"
+   "32026L2653": "2026-12-01T23:13:13Z",
+   "32026D2660": "2026-12-02T22:04:48Z",
+   "32026R2641": "2026-12-02T22:04:48Z",
+   "32026D2659": "2026-12-02T22:04:48Z",
+   "32026R2647": "2026-12-02T22:04:48Z",
+   "32026D2639": "2026-12-02T22:04:48Z",
+   "32026D2664": "2026-12-02T22:04:48Z",
+   "32026R2644": "2026-12-02T22:04:48Z",
+   "32026D0569": "2026-12-02T22:04:48Z",
+   "32026R2665": "2026-12-02T22:04:48Z"
   }
  },
  "kategorizacia": {
@@ -12448,7 +12464,7 @@
    "https://www.sukl.sk/pre-odbornikov-a-firmy/dostupnost-a-kvalita-liekov/kvalita-liekov/oznamy-o-stiahnuti-liekov/stiahnutie-lieku-ciprofloxacin-kabi-z-trhu": "2026-09-14",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/dostupnost-a-kvalita-liekov/kvalita-liekov/oznamy-o-stiahnuti-liekov/stiahnutie-lieku-chamomilla-teva-z-trhu": "2026-09-14",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/pre-media/tlacove-spravy/stretnutie-zastupcov-sukl-a-sool": "2026-09-14",
-   "https://www.sukl.sk/pre-odbornikov-a-firmy/bezpecnost-liekov/edukacne-materialy": "2026-11-20",
+   "https://www.sukl.sk/pre-odbornikov-a-firmy/bezpecnost-liekov/edukacne-materialy": "2026-12-02",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/bezpecnost-liekov/bezpecnost-liekov-archiv/oznamy-drzitelov-dhpc-archiv/esmya-ulipristalacetat-obmedzenie-pouzitia-dolezite-nove-varovania-upozornujuce-na-zavazne-poskodenie-pecene-a-odporucania-pre-sledovanie-pecenovych-funkcii": "2026-09-14",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/dostupnost-a-kvalita-liekov/kvalita-liekov/oznamy-o-stiahnuti-liekov/stiahnutie-lieku-zoledronat-stada-z-trhu": "2026-09-14",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/pre-media/tlacove-spravy/statny-ustav-pre-kontrolu-lieciv-s-novym-dizajnom-web-stranky": "2026-09-14",
@@ -13439,61 +13455,62 @@
    "https://www.sukl.sk/pre-odbornikov-a-firmy/lekarne-a-vydajne-zdravotnickych-pomocok/lekarenstvo/oznamovanie-umyslu-vykonavat-ockovanie-v-ramci-lekarenskej-starostlivosti": "2026-11-12",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/pre-media/tlacove-spravy/svetovy-tyzden-povedomia-o-amr-antimikrobialna-rezistencia-realne-ohrozuje-zivoty-ludi": "2026-11-18",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/osvetove-kampane/svetovy-tyzden-povedomia-o-antimikrobialnej-rezistencii": "2026-11-18",
-   "https://www.sukl.sk/boostrix-45368-obnovenie-23.10.2026": "2026-12-01",
+   "https://www.sukl.sk/boostrix-45368-obnovenie-23.10.2026": "2026-12-02",
    "https://www.sukl.sk/nimesil-59625-prerusenie-02.11.2026": "2026-11-24",
-   "https://www.sukl.sk/betahistine-medreg-16-mg-9837e-prve-uvedenie-28.10.2026": "2026-12-01",
-   "https://www.sukl.sk/pazopanib-sandoz-200-mg-9858e-prve-uvedenie-26.10.2026": "2026-12-01",
-   "https://www.sukl.sk/ibalgin-rapidcaps-400-mg-3833f-prve-uvedenie-29.10.2026": "2026-12-01",
-   "https://www.sukl.sk/tadalafil-mylan-20-mg-filmom-obalene-tablety-4037b-prve-uvedenie-23.10.2026": "2026-12-01",
-   "https://www.sukl.sk/pomalidomid-teva-2-mg-tvrde-kapsuly-8113e-prve-uvedenie-21.10.2026": "2026-12-01",
-   "https://www.sukl.sk/pomalidomid-teva-3-mg-tvrde-kapsuly-8125e-prve-uvedenie-21.10.2026": "2026-12-01",
-   "https://www.sukl.sk/beyonttra-356-mg-filmom-obalene-tablety-8993e-prve-uvedenie-22.10.2026": "2026-12-01",
-   "https://www.sukl.sk/opzelura-15-mg-g-krem-3574f-prve-uvedenie-15.10.2026": "2026-12-01",
-   "https://www.sukl.sk/sitagliptin-olpha-100-mg-filmom-obalene-tablety-2116f-prve-uvedenie-16.10.2026": "2026-12-01",
-   "https://www.sukl.sk/sitagliptin-olpha-100-mg-filmom-obalene-tablety-2119f-prve-uvedenie-16.10.2026": "2026-12-01",
-   "https://www.sukl.sk/dutasteride-tamsulosin-olpha-9547e-prve-uvedenie-16.10.2026": "2026-12-01",
+   "https://www.sukl.sk/betahistine-medreg-16-mg-9837e-prve-uvedenie-28.10.2026": "2026-12-02",
+   "https://www.sukl.sk/pazopanib-sandoz-200-mg-9858e-prve-uvedenie-26.10.2026": "2026-12-02",
+   "https://www.sukl.sk/ibalgin-rapidcaps-400-mg-3833f-prve-uvedenie-29.10.2026": "2026-12-02",
+   "https://www.sukl.sk/tadalafil-mylan-20-mg-filmom-obalene-tablety-4037b-prve-uvedenie-23.10.2026": "2026-12-02",
+   "https://www.sukl.sk/pomalidomid-teva-2-mg-tvrde-kapsuly-8113e-prve-uvedenie-21.10.2026": "2026-12-02",
+   "https://www.sukl.sk/pomalidomid-teva-3-mg-tvrde-kapsuly-8125e-prve-uvedenie-21.10.2026": "2026-12-02",
+   "https://www.sukl.sk/beyonttra-356-mg-filmom-obalene-tablety-8993e-prve-uvedenie-22.10.2026": "2026-12-02",
+   "https://www.sukl.sk/opzelura-15-mg-g-krem-3574f-prve-uvedenie-15.10.2026": "2026-12-02",
+   "https://www.sukl.sk/sitagliptin-olpha-100-mg-filmom-obalene-tablety-2116f-prve-uvedenie-16.10.2026": "2026-12-02",
+   "https://www.sukl.sk/sitagliptin-olpha-100-mg-filmom-obalene-tablety-2119f-prve-uvedenie-16.10.2026": "2026-12-02",
+   "https://www.sukl.sk/dutasteride-tamsulosin-olpha-9547e-prve-uvedenie-16.10.2026": "2026-12-02",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov/doplnujuce-informacie-a-oznamy/informacia-o-aktualizacii-qrd-prilohy-v": "2026-11-19",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/sekcia-inspekcie-ziadosti-o-vydanie-posudku-budu-spracovane-od-10.-januara-2027": "2026-11-20",
-   "https://www.sukl.sk/epclusa-200-mg-50-mg-filmom-obalene-tablety-5539d-zrusenie-31.12.2026": "2026-12-01",
+   "https://www.sukl.sk/epclusa-200-mg-50-mg-filmom-obalene-tablety-5539d-zrusenie-31.12.2026": "2026-12-02",
    "https://www.sukl.sk/lenzetto-153-mg-davka-5836b-prerusenie-23.11.2026": "2026-11-24",
-   "https://www.sukl.sk/akynzeo-300-mg-05-mg-tvrde-kapsuly-5231c-prerusenie": "2026-12-01",
-   "https://www.sukl.sk/novalgin-500-mg-24857-obnovenie-26.11.2026": "2026-12-01",
+   "https://www.sukl.sk/akynzeo-300-mg-05-mg-tvrde-kapsuly-5231c-prerusenie": "2026-12-02",
+   "https://www.sukl.sk/novalgin-500-mg-24857-obnovenie-26.11.2026": "2026-12-02",
    "https://www.sukl.sk/novalgin-500-mg-24857-prerusenie-02.11.2026": "2026-11-24",
    "https://www.sukl.sk/o-nas/databazy-a-servis/rss-1/oznam-k-odberu-rss-noviniek-kanal-sukl-funguje-zmena-nastala-v-aplikacii-outlook": "2026-11-25",
    "https://www.sukl.sk/suprax-26460-prerusenie-25.11.2026": "2026-11-25",
-   "https://www.sukl.sk/cuprior-150-mg-filmom-obalene-tablety-5544c-prerusenie-24.11.2026": "2026-12-01",
-   "https://www.sukl.sk/nimesil-59625-prerusenie-2.11.2026": "2026-12-01",
+   "https://www.sukl.sk/cuprior-150-mg-filmom-obalene-tablety-5544c-prerusenie-24.11.2026": "2026-12-02",
+   "https://www.sukl.sk/nimesil-59625-prerusenie-2.11.2026": "2026-12-02",
    "https://www.sukl.sk/novalgin-500-mg-24857-obnovenie-26.11.2026-1": "2026-11-30",
-   "https://www.sukl.sk/novalgin-500-mg-24857-prerusenie-2.11.2026": "2026-12-01",
-   "https://www.sukl.sk/suprax-400-mg-dispergovatelne-tablety-02354-prerusenie-27.11.2026": "2026-12-01",
+   "https://www.sukl.sk/novalgin-500-mg-24857-prerusenie-2.11.2026": "2026-12-02",
+   "https://www.sukl.sk/suprax-400-mg-dispergovatelne-tablety-02354-prerusenie-27.11.2026": "2026-12-02",
    "https://www.sukl.sk/clotrimazol-al-200-58654-obnovenie-24.11.2026": "2026-11-26",
-   "https://www.sukl.sk/gliclazide-mr-stada-2365b-zrusenie-24.11.2026": "2026-12-01",
+   "https://www.sukl.sk/gliclazide-mr-stada-2365b-zrusenie-24.11.2026": "2026-12-02",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/bezpecnost-liekov/pokyny/usmernenie-k-povolovaniu-ockovacich-kampani": "2026-11-26",
-   "https://www.sukl.sk/akynzeo-300-mg-05-mg-tvrde-kapsuly-5287b-obnovenie-30.11.2026": "2026-12-01",
-   "https://www.sukl.sk/isoprinosine-500-mg-tablety-88174-prerusenie-1.12.2026": "2026-12-01",
-   "https://www.sukl.sk/isoprinosine-500-mg-tablety-88174-obnovenie-21.12.2026": "2026-12-01",
-   "https://www.sukl.sk/isoprinosine-500-mg-tablety-88174-zrusenie-1.1.2027": "2026-12-01",
-   "https://www.sukl.sk/megesin-160-mg-34950-prerusenie-2.1.2026": "2026-12-01",
-   "https://www.sukl.sk/amoksiklav-625-mg-18614-prerusenie-26.11.2026": "2026-12-01",
-   "https://www.sukl.sk/airflusal-forspiro-50-mikrogramov-250-mikrogramov-1543b-prerusenie-26.11.2026": "2026-12-01",
-   "https://www.sukl.sk/apixaban-sandoz-25-mg-8891d-prve-uvedenie-25.11.2026": "2026-12-01",
-   "https://www.sukl.sk/pyzchiva-90-mg-injekcny-roztok-naplneny-v-injekcnej-striekacke-6118e-zrusenie-24.11.2026": "2026-12-01",
-   "https://www.sukl.sk/omnitrope-5-mg-15-ml-injekcny-roztok-4111b-prve-uvedenie-1.12.2026": "2026-12-01",
-   "https://www.sukl.sk/ivemend-150-mg-prasok-na-infuzny-roztok-07643-prerusenie-31.12.2026": "2026-12-01",
-   "https://www.sukl.sk/emend-125-mg-tvrde-kapsuly-emend-80-mg-tvrde-kapsuly-40852-zrusenie-31.12.2026": "2026-12-01",
-   "https://www.sukl.sk/edicin-1-g-prasok-na-infuzny-roztok-85599-prerusenie-26.11.2026": "2026-12-01",
-   "https://www.sukl.sk/herwenda-150-mg-prasok-na-koncentrat-na-infuzny-roztok-5046e-zrusenie-26.11.2026": "2026-12-01",
-   "https://www.sukl.sk/corbilta-50-mg-125-mg-200-mg-filmom-obalene-tablety-8250a-prerusenie-26.11.2026": "2026-12-01",
-   "https://www.sukl.sk/ivabradin-sandoz-75-mg-1695c-prerusenie-26.11.2026": "2026-12-01",
-   "https://www.sukl.sk/zessly-100-mg-prasok-na-pripravu-infuzneho-koncentratu-8171c-prerusenie-26.11.2026": "2026-12-01",
-   "https://www.sukl.sk/amlodipine-teva-5-mg-2296f-prve-uvedenie-31.10.2026": "2026-12-01",
-   "https://www.sukl.sk/vaxneuvance-injekcna-suspenzia-v-naplnenej-injekcnej-striekacke-9370d-prve-uvedenie-26.11.2026": "2026-12-01",
-   "https://www.sukl.sk/pneumovax-23-1011d-zrusenie-30.11.2026": "2026-12-01",
-   "https://www.sukl.sk/astmasan-10-mg-filmom-obalene-tablety-82220-zrusenie-2.5.2027": "2026-12-01",
-   "https://www.sukl.sk/pomalidomide-sandoz-4-mg-7847e-prerusenie-27.11.2026": "2026-12-01",
-   "https://www.sukl.sk/sanval-10-mg-14610-prerusenie-1.12.2026": "2026-12-01",
-   "https://www.sukl.sk/jubbonti-60-mg-injekcny-roztok-naplneny-v-injekcnej-striekacke-6452e-prve-uvedenie-25.11.2026": "2026-12-01",
-   "https://www.sukl.sk/jardiance-25-mg-filmom-obalene-tablety-0681b-prve-uvedenie-30.11.2026": "2026-12-01"
+   "https://www.sukl.sk/akynzeo-300-mg-05-mg-tvrde-kapsuly-5287b-obnovenie-30.11.2026": "2026-12-02",
+   "https://www.sukl.sk/isoprinosine-500-mg-tablety-88174-prerusenie-1.12.2026": "2026-12-02",
+   "https://www.sukl.sk/isoprinosine-500-mg-tablety-88174-obnovenie-21.12.2026": "2026-12-02",
+   "https://www.sukl.sk/isoprinosine-500-mg-tablety-88174-zrusenie-1.1.2027": "2026-12-02",
+   "https://www.sukl.sk/megesin-160-mg-34950-prerusenie-2.1.2026": "2026-12-02",
+   "https://www.sukl.sk/amoksiklav-625-mg-18614-prerusenie-26.11.2026": "2026-12-02",
+   "https://www.sukl.sk/airflusal-forspiro-50-mikrogramov-250-mikrogramov-1543b-prerusenie-26.11.2026": "2026-12-02",
+   "https://www.sukl.sk/apixaban-sandoz-25-mg-8891d-prve-uvedenie-25.11.2026": "2026-12-02",
+   "https://www.sukl.sk/pyzchiva-90-mg-injekcny-roztok-naplneny-v-injekcnej-striekacke-6118e-zrusenie-24.11.2026": "2026-12-02",
+   "https://www.sukl.sk/omnitrope-5-mg-15-ml-injekcny-roztok-4111b-prve-uvedenie-1.12.2026": "2026-12-02",
+   "https://www.sukl.sk/ivemend-150-mg-prasok-na-infuzny-roztok-07643-prerusenie-31.12.2026": "2026-12-02",
+   "https://www.sukl.sk/emend-125-mg-tvrde-kapsuly-emend-80-mg-tvrde-kapsuly-40852-zrusenie-31.12.2026": "2026-12-02",
+   "https://www.sukl.sk/edicin-1-g-prasok-na-infuzny-roztok-85599-prerusenie-26.11.2026": "2026-12-02",
+   "https://www.sukl.sk/herwenda-150-mg-prasok-na-koncentrat-na-infuzny-roztok-5046e-zrusenie-26.11.2026": "2026-12-02",
+   "https://www.sukl.sk/corbilta-50-mg-125-mg-200-mg-filmom-obalene-tablety-8250a-prerusenie-26.11.2026": "2026-12-02",
+   "https://www.sukl.sk/ivabradin-sandoz-75-mg-1695c-prerusenie-26.11.2026": "2026-12-02",
+   "https://www.sukl.sk/zessly-100-mg-prasok-na-pripravu-infuzneho-koncentratu-8171c-prerusenie-26.11.2026": "2026-12-02",
+   "https://www.sukl.sk/amlodipine-teva-5-mg-2296f-prve-uvedenie-31.10.2026": "2026-12-02",
+   "https://www.sukl.sk/vaxneuvance-injekcna-suspenzia-v-naplnenej-injekcnej-striekacke-9370d-prve-uvedenie-26.11.2026": "2026-12-02",
+   "https://www.sukl.sk/pneumovax-23-1011d-zrusenie-30.11.2026": "2026-12-02",
+   "https://www.sukl.sk/astmasan-10-mg-filmom-obalene-tablety-82220-zrusenie-2.5.2027": "2026-12-02",
+   "https://www.sukl.sk/pomalidomide-sandoz-4-mg-7847e-prerusenie-27.11.2026": "2026-12-02",
+   "https://www.sukl.sk/sanval-10-mg-14610-prerusenie-1.12.2026": "2026-12-02",
+   "https://www.sukl.sk/jubbonti-60-mg-injekcny-roztok-naplneny-v-injekcnej-striekacke-6452e-prve-uvedenie-25.11.2026": "2026-12-02",
+   "https://www.sukl.sk/jardiance-25-mg-filmom-obalene-tablety-0681b-prve-uvedenie-30.11.2026": "2026-12-02",
+   "https://www.sukl.sk/atomoxetine-actavis-40-mg-8606b-prerusenie-16.12.2026": "2026-12-02"
   },
   "lines": {
    "https://www.sukl.sk/boostrix-45368-obnovenie-23.10.2026": [
@@ -17580,6 +17597,35 @@
     "334549ef47",
     "654c9571dd",
     "f0243fada2"
+   ],
+   "https://www.sukl.sk/atomoxetine-actavis-40-mg-8606b-prerusenie-16.12.2026": [
+    "05f6467624",
+    "0268a1cd4e",
+    "6ce5fd8e3f",
+    "7f50894d63",
+    "a0bf53612e",
+    "d8d50bd2c7",
+    "d0ac37de6d",
+    "80fc7478b4",
+    "734e80a13a",
+    "76916e3921",
+    "3aa7c9fbe3",
+    "589b7d5f2a",
+    "8fbc2cfc31",
+    "b746e46218",
+    "13938db64e",
+    "23f79a817e",
+    "6d56f0fe4a",
+    "5aca7934ee",
+    "94c0888167",
+    "14002f6032",
+    "ce11e020ae",
+    "f70beb6b71",
+    "63fcdc666f",
+    "f5fdfdd595",
+    "eebe5eb01f",
+    "9086056fcf",
+    "7d8aafae12"
    ]
   },
   "failed": {}

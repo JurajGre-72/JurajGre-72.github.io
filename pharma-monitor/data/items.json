@@ -1,6 +1,39 @@
 {
  "items": [
   {
+   "id": "sukl_web:https://www.sukl.sk/atomoxetine-actavis-40-mg-8606b-prerusenie-16.12.2026:86697b7e68",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Atomoxetine Actavis 40 mg cps dur 28x40 mg (obal HDPE) (8606B) - Prerušenie 16.12.2026",
+   "url": "https://www.sukl.sk/atomoxetine-actavis-40-mg-8606b-prerusenie-16.12.2026",
+   "date": "2026-12-02T12:00:00Z",
+   "detected": "2026-12-02T22:03:29Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption",
+    "Waste & packaging"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 16.12.2026 · Dátum hlásenia: 2.12.2026 13:27 · Predpokladaný termín obnovenia: 13.2.2027 · Kód ŠÚKL: 8606B",
+   "explain": {
+    "about": "ŠÚKL supply notice for Atomoxetine Actavis 40 mg cps dur 28x40 mg (obal HDPE) (8606B).",
+    "what_changed": "Type: Interruption · Valid from: 16.12.2026 · Reported: 2.12.2026 13:27 · Expected resumption: 13.2.2027 · ŠÚKL code: 8606B",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Atomoxetine Actavis 40 mg cps dur 28x40 mg (obal HDPE) (8606B).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 16.12.2026 · Dátum hlásenia: 2.12.2026 13:27 · Predpokladaný termín obnovenia: 13.2.2027 · Kód ŠÚKL: 8606B",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "Atomoxetine Actavis 40 mg cps dur 28x40 mg (obal HDPE) (8606B) - Prerušenie 16.12.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok",
+    "Odpady a obaly"
+   ]
+  },
+  {
    "id": "sukl_web:https://www.sukl.sk/isoprinosine-500-mg-tablety-88174-zrusenie-1.1.2027:d1176743fe",
    "source": "sukl_web",
    "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
@@ -26930,169 +26963,107 @@
    "tags_sk": [
     "Veterinárne lieky"
    ]
-  },
-  {
-   "id": "uskvbl:media:8805",
-   "source": "uskvbl",
-   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
-   "title": "Document published: foresto 125 056g obojok",
-   "url": "https://www.uskvbl.sk/wp-content/uploads/2024/12/foresto_125_056g_obojok.docx",
-   "date": "2024-12-02T10:21:06Z",
-   "detected": "2024-12-02T10:21:06Z",
-   "category": "Veterinary (ÚŠKVBL)",
-   "priority": "medium",
-   "tags": [
-    "Veterinary medicines"
-   ],
-   "summary": "DOCX file uploaded to www.uskvbl.sk",
-   "explain": {
-    "about": "ÚŠKVBL (veterinary institute): document “foresto 125 056g obojok”.",
-    "what_changed": "A DOCX file was published on the website.",
-    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
-    "auto": true,
-    "sk": {
-     "about": "ÚŠKVBL (veterinárny ústav): dokument „foresto 125 056g obojok“.",
-     "what_changed": "Na webe bol zverejnený súbor DOCX.",
-     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
-    }
-   },
-   "title_sk": "Zverejnený dokument: foresto 125 056g obojok",
-   "category_sk": "Veterina (ÚŠKVBL)",
-   "tags_sk": [
-    "Veterinárne lieky"
-   ]
-  },
-  {
-   "id": "uskvbl:media:8803",
-   "source": "uskvbl",
-   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
-   "title": "Document published: foresto 45 203g obojok",
-   "url": "https://www.uskvbl.sk/wp-content/uploads/2024/12/foresto_45_203g_obojok.docx",
-   "date": "2024-12-02T10:20:10Z",
-   "detected": "2024-12-02T10:20:10Z",
-   "category": "Veterinary (ÚŠKVBL)",
-   "priority": "medium",
-   "tags": [
-    "Veterinary medicines"
-   ],
-   "summary": "DOCX file uploaded to www.uskvbl.sk",
-   "explain": {
-    "about": "ÚŠKVBL (veterinary institute): document “foresto 45 203g obojok”.",
-    "what_changed": "A DOCX file was published on the website.",
-    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
-    "auto": true,
-    "sk": {
-     "about": "ÚŠKVBL (veterinárny ústav): dokument „foresto 45 203g obojok“.",
-     "what_changed": "Na webe bol zverejnený súbor DOCX.",
-     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
-    }
-   },
-   "title_sk": "Zverejnený dokument: foresto 45 203g obojok",
-   "category_sk": "Veterina (ÚŠKVBL)",
-   "tags_sk": [
-    "Veterinárne lieky"
-   ]
   }
  ],
  "sources": {
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
-   "new": 2,
+   "checked": "2026-12-02T22:03:02Z",
+   "new": 0,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
-   "new": 3,
+   "checked": "2026-12-02T22:03:02Z",
+   "new": 1,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-01T23:11:00Z",
+   "checked": "2026-12-02T22:03:02Z",
    "new": 0,
    "error": null
   }
  },
- "updated": "2026-12-01T23:11:00Z"
+ "updated": "2026-12-02T22:03:02Z"
 }
