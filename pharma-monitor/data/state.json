@@ -5741,7 +5741,9 @@
    "301/2026": "2026-12-01T23:11:13Z",
    "302/2026": "2026-12-01T23:11:16Z",
    "303/2026": "2026-12-01T23:11:18Z",
-   "304/2026": "2026-12-01T23:11:21Z"
+   "304/2026": "2026-12-01T23:11:21Z",
+   "305/2026": "2026-12-04T01:29:23Z",
+   "306/2026": "2026-12-04T01:29:25Z"
   }
  },
  "slovlex_lp": {
@@ -5752,7 +5754,7 @@
     "tags": []
    },
    "LP/2026/532": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
@@ -5983,12 +5985,12 @@
     "tags": []
    },
    "LP/2026/530": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "ROKOVANIE_POV",
     "rel": 0,
     "tags": []
    },
    "LP/2026/529": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "ROKOVANIE_POV",
     "rel": 0,
     "tags": []
    },
@@ -6180,7 +6182,7 @@
     "tags": []
    },
    "LP/2026/479": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "PRED_VYHLASENIM_V_ZBIERKE",
     "rel": 0,
     "tags": []
    },
@@ -6258,7 +6260,7 @@
     "tags": []
    },
    "LP/2026/518": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -6718,7 +6720,7 @@
     ]
    },
    "LP/2026/494": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "VYHLASENE_V_ZBIERKE",
     "rel": 0,
     "tags": []
    },
@@ -8397,7 +8399,7 @@
     "tags": []
    },
    "LPEU/2026/724": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -8650,7 +8652,7 @@
     "tags": []
    },
    "LP/2026/581": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "ROKOVANIE_POV",
     "rel": 0,
     "tags": []
    },
@@ -8839,7 +8841,7 @@
     "tags": []
    },
    "LP/2026/605": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "ROKOVANIE_POV",
     "rel": 0,
     "tags": []
    },
@@ -8888,7 +8890,7 @@
     "stage_name": "Proces ukončený"
    },
    "LP/2026/608": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
@@ -9087,7 +9089,7 @@
     "tags": []
    },
    "LP/2026/622": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9224,12 +9226,12 @@
     "tags": []
    },
    "LP/2026/634": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
    "LP/2026/633": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
@@ -9315,7 +9317,7 @@
     "stage_name": "Pripomienkové konanie"
    },
    "LP/2026/642": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
@@ -9512,7 +9514,7 @@
     "tags": []
    },
    "LP/2026/653": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9577,7 +9579,7 @@
     "tags": []
    },
    "LPEU/2026/812": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -9653,22 +9655,22 @@
     "tags": []
    },
    "LPEU/2026/818": {
-    "stage": "SCHVALENIE_GESTORA",
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
     "rel": 0,
     "tags": []
    },
    "LPEU/2026/817": {
-    "stage": "SCHVALENIE_GESTORA",
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
     "rel": 0,
     "tags": []
    },
    "LPEU/2026/816": {
-    "stage": "SCHVALENIE_GESTORA",
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
     "rel": 0,
     "tags": []
    },
    "LPEU/2026/815": {
-    "stage": "SCHVALENIE_GESTORA",
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
     "rel": 0,
     "tags": []
    },
@@ -9678,7 +9680,7 @@
     "tags": []
    },
    "LPEU/2026/814": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": [
      "Animal diseases"
@@ -9690,6 +9692,67 @@
     "tags": []
    },
    "LP/2026/671": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/676": {
+    "stage": "MPK",
+    "rel": 3,
+    "tags": [
+     "Medicines",
+     "Medical devices",
+     "Reimbursement / categorisation",
+     "Dietetic foods",
+     "Ministry of Health",
+     "Health insurance"
+    ],
+    "stage_name": "Pripomienkové konanie"
+   },
+   "LPEU/2026/822": {
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/821": {
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/675": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/674": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/364": {
+    "stage": "VYHLASENE_V_ZBIERKE",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/365": {
+    "stage": "PRED_VYHLASENIM_V_ZBIERKE",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/820": {
+    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/5": {
+    "stage": "PROCES_UKONCENY",
+    "rel": 1,
+    "tags": [
+     "Healthcare providers"
+    ],
+    "stage_name": "Proces ukončený"
+   },
+   "LP/2026/673": {
     "stage": "MPK",
     "rel": 0,
     "tags": []
@@ -10480,7 +10543,12 @@
    "32026D2664": "2026-12-02T22:04:48Z",
    "32026R2644": "2026-12-02T22:04:48Z",
    "32026D0569": "2026-12-02T22:04:48Z",
-   "32026R2665": "2026-12-02T22:04:48Z"
+   "32026R2665": "2026-12-02T22:04:48Z",
+   "32026D2678": "2026-12-04T01:33:36Z",
+   "32026R2648": "2026-12-04T01:33:36Z",
+   "32026D2667": "2026-12-04T01:33:36Z",
+   "32026D2686": "2026-12-04T01:33:36Z",
+   "32026L2649": "2026-12-04T01:33:36Z"
   }
  },
  "kategorizacia": {
@@ -11422,7 +11490,8 @@
    "https://www.ema.europa.eu/en/news/eu-recommendations-2026-2027-seasonal-flu-vaccine-composition": "2026-11-17T14:10:25Z",
    "https://www.ema.europa.eu/en/news/meeting-highlights-pharmacovigilance-risk-assessment-committee-prac-23-26-november-2026": "2026-11-27T12:05:37Z",
    "https://www.ema.europa.eu/en/news/use-glp-1-medicines-shifts-towards-obesity-treatment-europe-new-study-shows": "2026-11-27T12:05:37Z",
-   "https://www.ema.europa.eu/en/news/executive-director-speech-european-media-workshop-vaccines": "2026-11-27T16:05:41Z"
+   "https://www.ema.europa.eu/en/news/executive-director-speech-european-media-workshop-vaccines": "2026-11-27T16:05:41Z",
+   "https://www.ema.europa.eu/en/news/ema-welcomes-publication-new-eu-pharmaceutical-legislation": "2026-12-04T01:33:37Z"
   }
  },
  "svps": {
@@ -11450,7 +11519,8 @@
    "https://svps.sk/?p=17298": "2026-11-11T09:17:20Z",
    "https://svps.sk/?p=17305": "2026-11-17T11:27:06Z",
    "https://svps.sk/?p=17349": "2026-11-25T07:28:12Z",
-   "https://svps.sk/?p=17358": "2026-11-26T20:05:02Z"
+   "https://svps.sk/?p=17358": "2026-11-26T20:05:02Z",
+   "https://svps.sk/?p=17265": "2026-12-04T01:33:38Z"
   }
  },
  "sukl_web": {
@@ -11961,7 +12031,7 @@
    "https://www.sukl.sk/pre-odbornikov-a-firmy/vyroba-distribucia-a-transfuziologia/posobnost-a-legislativa/legislativa/zakon-c.-362-2011-z.z.-o-liekoch-a-zdravotnickych-pomockach-a-o-zmene-a-doplneni-niektorych-zakonov": "2026-09-14",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/vyroba-distribucia-a-transfuziologia/posobnost-a-legislativa/legislativa/zakon-c.-331-2005-z.-z.-o-organoch-statnej-spravy-vo-veciach-drogovych-prekurzorov-v-zneni-neskorsich-predpisov": "2026-09-14",
    "https://www.sukl.sk/lieky-a-pomocky/oznamy-o-stiahnuti-liekov/uvolnenie-na-trh-herbadent-sol-gin-1x25ml": "2026-09-14",
-   "https://www.sukl.sk/o-nas/databazy-a-servis/ine-zoznamy/zoznam-subjektov-vykonavajucich-internetovy-vydaj": "2026-11-19",
+   "https://www.sukl.sk/o-nas/databazy-a-servis/ine-zoznamy/zoznam-subjektov-vykonavajucich-internetovy-vydaj": "2026-12-03",
    "https://www.sukl.sk/lieky-a-pomocky/oznamy-o-stiahnuti-liekov/stiahnutie-z-trhu-equoral-100mg-cps-50x100mg": "2026-09-14",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/dostupnost-a-kvalita-liekov/archiv/archiv-oznamy-o-stiahnuti-liekov/stiahnutie-z-trhu-technescan-mag-3-plv-inj-1x5-fl": "2026-09-14",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/zdravotnicke-pomocky/aktualne-informacie/oznamy-a-informacie-o-nehodach-zp/oznam-pre-pacientov-s-asr-implantatmi": "2026-09-14",
@@ -13408,7 +13478,7 @@
    "https://www.sukl.sk/pre-odbornikov-a-firmy/dostupnost-a-kvalita-liekov/kvalita-liekov/oznamy-o-stiahnuti-liekov/stiahnutie-lieku-tyverb-250-mg-ztrhu": "2026-09-14",
    "https://www.sukl.sk/o-nas/verejne-obstaravanie/dodavatelske-faktury-a-objednavky": "2026-09-14",
    "https://www.sukl.sk/o-nas/spatna-vazba": "2026-09-11",
-   "https://www.sukl.sk/pre-odbornikov-a-firmy/zdravotnicke-pomocky/fsn": "2026-11-23",
+   "https://www.sukl.sk/pre-odbornikov-a-firmy/zdravotnicke-pomocky/fsn": "2026-12-03",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/pre-media/tlacove-spravy/svetovy-den-bezpecnosti-pacientov-slovenske-dominanty-sa-rozsvietia-na-oranzovo": "2026-09-16",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/osvetove-kampane/svetovy-den-bezpecnosti-pacientov": "2026-09-28",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov/liekopis/europsky-liekopis/postup-pri-podavani-ziadosti-o-reviziu-monografie-alebo-vseobecneho-clanku-europskeho-liekopisu": "2026-10-02",
@@ -18849,6 +18919,10 @@
     "356b89a638",
     "1940053d1a",
     "726f50b20a",
+    "fdef32b157",
+    "0a65dc86be",
+    "6464116f1f",
+    "726f50b20a",
     "de67976021",
     "433bc2137a",
     "6464116f1f",
@@ -18859,10 +18933,6 @@
     "726f50b20a",
     "f464aa9330",
     "3ff0336c90",
-    "6464116f1f",
-    "726f50b20a",
-    "b7c4ed6711",
-    "45446aa4c8",
     "6464116f1f",
     "2941c5ce61",
     "687c82861c",
@@ -18939,6 +19009,10 @@
     "285ee967a5",
     "1940053d1a",
     "726f50b20a",
+    "fdef32b157",
+    "0a65dc86be",
+    "6464116f1f",
+    "726f50b20a",
     "de67976021",
     "433bc2137a",
     "6464116f1f",
@@ -18949,10 +19023,6 @@
     "726f50b20a",
     "f464aa9330",
     "3ff0336c90",
-    "6464116f1f",
-    "726f50b20a",
-    "b7c4ed6711",
-    "45446aa4c8",
     "6464116f1f",
     "2941c5ce61",
     "687c82861c",

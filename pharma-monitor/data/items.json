@@ -1,6 +1,211 @@
 {
  "items": [
   {
+   "id": "sdp:https://health.ec.europa.eu/medicinal-products/falsified-medicines_en:090fb2b030",
+   "source": "sdp",
+   "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
+   "title": "Changed: EU – Falsified medicines and safety features (FMD)",
+   "url": "https://health.ec.europa.eu/medicinal-products/falsified-medicines_en",
+   "date": "2026-12-04T01:30:04Z",
+   "detected": "2026-12-04T01:30:04Z",
+   "category": "SDP / GDP",
+   "priority": "high",
+   "tags": [
+    "Wholesale distribution"
+   ],
+   "summary": "Added: News announcement: 3 December 2026 · Landmark rules for medicines in Europe to enter into force | Removed: 2 lines",
+   "explain": {
+    "about": "Official good-distribution-practice (SDP/GDP) reference page: EU – Falsified medicines and safety features (FMD).",
+    "what_changed": "Added: News announcement: 3 December 2026 · Landmark rules for medicines in Europe to enter into force | Removed: 2 lines",
+    "impact": "Check whether your SDP procedures (SOPs, training, quality system) need updating.",
+    "auto": true,
+    "sk": {
+     "about": "Oficiálna referenčná stránka správnej distribučnej praxe (SDP/GDP): EU – Falsified medicines and safety features (FMD).",
+     "what_changed": "Pridané: News announcement: 3 December 2026 · Landmark rules for medicines in Europe to enter into force | Odstránené riadky: 2",
+     "impact": "Skontrolujte, či treba aktualizovať vaše postupy SDP (SOP, školenia, systém kvality)."
+    }
+   },
+   "title_sk": "Zmena: EU – Falsified medicines and safety features (FMD)",
+   "category_sk": "SDP / GDP",
+   "tags_sk": [
+    "Veľkodistribúcia"
+   ]
+  },
+  {
+   "id": "sdp:https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en:d51f8e5ae8",
+   "source": "sdp",
+   "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
+   "title": "Changed: EU – EudraLex Volume 4 (GMP/GDP guidelines)",
+   "url": "https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en",
+   "date": "2026-12-04T01:30:03Z",
+   "detected": "2026-12-04T01:30:03Z",
+   "category": "SDP / GDP",
+   "priority": "high",
+   "tags": [
+    "Wholesale distribution",
+    "Veterinary care"
+   ],
+   "summary": "Added: News announcement: 3 December 2026 · Landmark rules for medicines in Europe to enter into force | Removed: 2 lines",
+   "explain": {
+    "about": "Official good-distribution-practice (SDP/GDP) reference page: EU – EudraLex Volume 4 (GMP/GDP guidelines).",
+    "what_changed": "Added: News announcement: 3 December 2026 · Landmark rules for medicines in Europe to enter into force | Removed: 2 lines",
+    "impact": "Check whether your SDP procedures (SOPs, training, quality system) need updating.",
+    "auto": true,
+    "sk": {
+     "about": "Oficiálna referenčná stránka správnej distribučnej praxe (SDP/GDP): EU – EudraLex Volume 4 (GMP/GDP guidelines).",
+     "what_changed": "Pridané: News announcement: 3 December 2026 · Landmark rules for medicines in Europe to enter into force | Odstránené riadky: 2",
+     "impact": "Skontrolujte, či treba aktualizovať vaše postupy SDP (SOP, školenia, systém kvality)."
+    }
+   },
+   "title_sk": "Zmena: EU – EudraLex Volume 4 (GMP/GDP guidelines)",
+   "category_sk": "SDP / GDP",
+   "tags_sk": [
+    "Veľkodistribúcia",
+    "Veterinárna starostlivosť"
+   ]
+  },
+  {
+   "id": "https://svps.sk/?p=17265",
+   "source": "svps",
+   "source_name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
+   "title": "Správa z úradnej kontroly za mesiac október 2026",
+   "url": "https://svps.sk/sprava-z-uradnej-kontroly-za-mesiac-oktober-2026/",
+   "date": "2026-12-03T13:29:47Z",
+   "detected": "2026-12-04T01:33:38Z",
+   "category": "ŠVPS notice",
+   "priority": "medium",
+   "tags": [
+    "Veterinary care"
+   ],
+   "summary": "V období od 1.10. do 31.10. 2026 vykonali inšpektori regionálnych veterinárnych a potravinových správ 3 362 úradných kontrol potravín rastlinného a živočíšneho pôvodu. Úradná kontrola bola vykonaná u 1 197 právnych subjektov a 1 833 prevádzok. Nedostatky boli zistené pri 196 kontrolách (Tabuľka č.1). Z uvedeného…",
+   "explain": {
+    "about": "State Veterinary and Food Administration (ŠVPS SR): Správa z úradnej kontroly za mesiac október 2026",
+    "what_changed": "V období od 1.10. do 31.10. 2026 vykonali inšpektori regionálnych veterinárnych a potravinových správ 3 362 úradných kontrol potravín rastlinného a živočíšneho pôvodu. Úradná kontrola bola vykonaná u 1 197 právnych subjektov a 1 833 prevádzok. Nedostatky boli zistené pri 196 kontrolách (Tabuľka č.1). Z uvedeného…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Štátna veterinárna a potravinová správa (ŠVPS SR): Správa z úradnej kontroly za mesiac október 2026",
+     "what_changed": "V období od 1.10. do 31.10. 2026 vykonali inšpektori regionálnych veterinárnych a potravinových správ 3 362 úradných kontrol potravín rastlinného a živočíšneho pôvodu. Úradná kontrola bola vykonaná u 1 197 právnych subjektov a 1 833 prevádzok. Nedostatky boli zistené pri 196 kontrolách (Tabuľka č.1). Z uvedeného…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Správa z úradnej kontroly za mesiac október 2026",
+   "category_sk": "Oznam ŠVPS",
+   "tags_sk": [
+    "Veterinárna starostlivosť"
+   ]
+  },
+  {
+   "id": "https://www.ema.europa.eu/en/news/ema-welcomes-publication-new-eu-pharmaceutical-legislation",
+   "source": "ema",
+   "source_name": "EMA · European Medicines Agency",
+   "title": "EMA welcomes publication of new EU pharmaceutical legislation",
+   "url": "https://www.ema.europa.eu/en/news/ema-welcomes-publication-new-eu-pharmaceutical-legislation",
+   "date": "2026-12-03T10:45:00Z",
+   "detected": "2026-12-04T01:33:37Z",
+   "category": "EU agency (EMA)",
+   "priority": "high",
+   "tags": [
+    "Medicines",
+    "Medicines (general)"
+   ],
+   "summary": "EMA welcomes the publication of the new European Union (EU) pharmaceutical legislation (NPL), concluding the legislative process of what is the most significant reform of the…, Today marks the beginning of an exciting new chapter for medicines regulation in Europe. The legislation provides a more agile and…",
+   "explain": {
+    "about": "European Medicines Agency (EMA) news: EMA welcomes publication of new EU pharmaceutical legislation",
+    "what_changed": "EMA welcomes the publication of the new European Union (EU) pharmaceutical legislation (NPL), concluding the legislative process of what is the most significant reform of the…, Today marks the beginning of an exciting new chapter for medicines regulation in Europe. The legislation provides a more agile and…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Novinka Európskej agentúry pre lieky (EMA): EMA welcomes publication of new EU pharmaceutical legislation",
+     "what_changed": "EMA welcomes the publication of the new European Union (EU) pharmaceutical legislation (NPL), concluding the legislative process of what is the most significant reform of the…, Today marks the beginning of an exciting new chapter for medicines regulation in Europe. The legislation provides a more agile and…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "EMA welcomes publication of new EU pharmaceutical legislation",
+   "category_sk": "Agentúra EÚ (EMA)",
+   "tags_sk": [
+    "Lieky",
+    "Lieky (všeobecne)"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/676:MPK",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/676 · Vyhláška: Vyhláška Ministerstva zdravotníctva Slovenskej republiky, ktorou sa ustanovuje, kedy prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrady liekov, dietetických potravín a zdravotníckych pomôcok a spôsob posudzovania, či prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrad liekov, dietetických potravín a zdravotníckych pomôcok, ak nebol vydaný osobitný predpis",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/676",
+   "date": "2026-12-03T08:00:00Z",
+   "detected": "2026-12-04T01:29:51Z",
+   "category": "Draft law",
+   "priority": "high",
+   "tags": [
+    "Medicines",
+    "Medical devices",
+    "Reimbursement / categorisation",
+    "Dietetic foods",
+    "Ministry of Health",
+    "Health insurance",
+    "Pripomienkové konanie"
+   ],
+   "summary": "Stage: Pripomienkové konanie (since 03.12.2026) · Comments can be submitted until 11.12.2026 · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "deadline": "2026-12-11",
+   "explain": {
+    "about": "Draft decree in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Vyhláška Ministerstva zdravotníctva Slovenskej republiky, ktorou sa ustanovuje, kedy prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrady liekov, dietetických potravín a zdravotníckych pomôcok a…",
+    "what_changed": "Stage: Pripomienkové konanie (since 03.12.2026) · Comments can be submitted until 11.12.2026",
+    "impact": "Comments are open until 11.12.2026: this is the stage where the draft can still be influenced.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh vyhlášky v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Vyhláška Ministerstva zdravotníctva Slovenskej republiky, ktorou sa ustanovuje, kedy prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrady liekov, dietetických potravín a zdravotníckych pomôcok a…",
+     "what_changed": "Štádium: Pripomienkové konanie (od 03.12.2026) · Pripomienky možno podať do 11.12.2026",
+     "impact": "Prebieha pripomienkové konanie (do 11.12.2026): v tejto fáze sa návrh ešte dá ovplyvniť."
+    }
+   },
+   "title_sk": "LP/2026/676 · Vyhláška: Vyhláška Ministerstva zdravotníctva Slovenskej republiky, ktorou sa ustanovuje, kedy prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrady liekov, dietetických potravín a zdravotníckych pomôcok a spôsob posudzovania, či prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrad liekov, dietetických potravín a zdravotníckych pomôcok, ak nebol vydaný osobitný predpis",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Lieky",
+    "Zdravotnícke pomôcky",
+    "Úhrady / kategorizácia",
+    "Dietetické potraviny",
+    "Ministerstvo zdravotníctva",
+    "Zdravotné poistenie",
+    "Pripomienkové konanie"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/5:PROCES_UKONCENY",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/5 · Nariadenie vlády Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 640/2008 Z. z. o verejnej minimálnej sieti poskytovateľov zdravotnej starostlivosti v znení neskorších predpisov",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/5",
+   "date": "2026-12-03T08:00:00Z",
+   "detected": "2026-12-04T01:29:52Z",
+   "category": "Draft law",
+   "priority": "low",
+   "tags": [
+    "Healthcare providers",
+    "Proces ukončený"
+   ],
+   "summary": "Stage: Proces ukončený (since 03.12.2026) · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "explain": {
+    "about": "Draft in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 640/2008 Z. z. o verejnej minimálnej sieti poskytovateľov zdravotnej starostlivosti v znení neskorších predpisov",
+    "what_changed": "Stage: Proces ukončený (since 03.12.2026)",
+    "impact": "The legislative process has ended: check whether it was published as law or stopped.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 640/2008 Z. z. o verejnej minimálnej sieti poskytovateľov zdravotnej starostlivosti v znení neskorších predpisov",
+     "what_changed": "Štádium: Proces ukončený (od 03.12.2026)",
+     "impact": "Legislatívny proces sa skončil: overte, či bol predpis vyhlásený, alebo zastavený."
+    }
+   },
+   "title_sk": "LP/2026/5 · Nariadenie vlády Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 640/2008 Z. z. o verejnej minimálnej sieti poskytovateľov zdravotnej starostlivosti v znení neskorších predpisov",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Poskytovatelia zdravotnej starostlivosti",
+    "Proces ukončený"
+   ]
+  },
+  {
    "id": "sukl_web:https://www.sukl.sk/atomoxetine-actavis-40-mg-8606b-prerusenie-16.12.2026:86697b7e68",
    "source": "sukl_web",
    "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
@@ -1842,6 +2047,72 @@
    "tags_sk": [
     "Verejné obstarávanie",
     "Zápis doplneného predbežného stanoviska k návrhu aktu EÚ"
+   ]
+  },
+  {
+   "id": "eu:32026R2648",
+   "source": "eurlex",
+   "source_name": "EUR-Lex · Úradný vestník EÚ",
+   "title": "Nariadenie Európskeho parlamentu a Rady (EÚ) 2026/2648 z 25. novembra 2026, ktorým sa stanovujú postupy Únie pri povoľovaní liekov na humánne použitie a vykonávaní dozoru nad nimi a určujú pravidlá platné pre Európsku agentúru pre lieky a ktorým sa menia nariadenia (ES) č. 1394/2007 a (EÚ) č. 536/2014 a zrušujú nariadenia (ES) č. 141/2000, (ES) č. 726/2004 a (ES) č. 1901/2006 (Text s významom pre EHP)",
+   "url": "https://eur-lex.europa.eu/legal-content/SK/TXT/?uri=CELEX:32026R2648",
+   "date": "2026-11-25T08:00:00Z",
+   "detected": "2026-12-04T01:33:36Z",
+   "category": "EU legislation",
+   "priority": "high",
+   "tags": [
+    "Medicines",
+    "Medicines (general)"
+   ],
+   "summary": "Regulation (EU) 2026/2648 of the European Parliament and of the Council of 25 November 2026 laying down Union procedures for the authorisation and supervision of medicinal products for human use and establishing rules governing the European Medicines Agency, amending Regulations (EC) No 1394/2007 and (EU) No 536/2014…",
+   "doc_type": "REG",
+   "explain": {
+    "about": "EU legal act in the Official Journal of the EU: Nariadenie Európskeho parlamentu a Rady (EÚ) 2026/2648 z 25. novembra 2026, ktorým sa stanovujú postupy Únie pri povoľovaní liekov na humánne použitie a vykonávaní dozoru nad nimi a určujú pravidlá…",
+    "what_changed": "Regulation (EU) 2026/2648 of the European Parliament and of the Council of 25 November 2026 laying down Union procedures for the authorisation and supervision of medicinal products for human use and establishing rules governing the European Medicines Agency, amending Regulations (EC) No 1394/2007 and (EU) No 536/2014…",
+    "impact": "EU law: check whether Slovak rules or your procedures will have to follow.",
+    "auto": true,
+    "sk": {
+     "about": "Právny akt EÚ v Úradnom vestníku EÚ: Nariadenie Európskeho parlamentu a Rady (EÚ) 2026/2648 z 25. novembra 2026, ktorým sa stanovujú postupy Únie pri povoľovaní liekov na humánne použitie a vykonávaní dozoru nad nimi a určujú pravidlá…",
+     "what_changed": "Regulation (EU) 2026/2648 of the European Parliament and of the Council of 25 November 2026 laying down Union procedures for the authorisation and supervision of medicinal products for human use and establishing rules governing the European Medicines Agency, amending Regulations (EC) No 1394/2007 and (EU) No 536/2014…",
+     "impact": "Právo EÚ: skontrolujte, či sa mu budú musieť prispôsobiť slovenské predpisy alebo vaše postupy."
+    }
+   },
+   "title_sk": "Nariadenie Európskeho parlamentu a Rady (EÚ) 2026/2648 z 25. novembra 2026, ktorým sa stanovujú postupy Únie pri povoľovaní liekov na humánne použitie a vykonávaní dozoru nad nimi a určujú pravidlá platné pre Európsku agentúru pre lieky a ktorým sa menia nariadenia (ES) č. 1394/2007 a (EÚ) č. 536/2014 a zrušujú nariadenia (ES) č. 141/2000, (ES) č. 726/2004 a (ES) č. 1901/2006 (Text s významom pre EHP)",
+   "category_sk": "Legislatíva EÚ",
+   "tags_sk": [
+    "Lieky",
+    "Lieky (všeobecne)"
+   ]
+  },
+  {
+   "id": "eu:32026L2649",
+   "source": "eurlex",
+   "source_name": "EUR-Lex · Úradný vestník EÚ",
+   "title": "Smernica Európskeho parlamentu a Rady (EÚ) 2026/2649 z 25. novembra 2026 o kódexe Únie o liekoch na humánne použitie a o zrušení smerníc 2001/83/ES a 2009/35/ES (Text s významom pre EHP)",
+   "url": "https://eur-lex.europa.eu/legal-content/SK/TXT/?uri=CELEX:32026L2649",
+   "date": "2026-11-25T08:00:00Z",
+   "detected": "2026-12-04T01:33:36Z",
+   "category": "EU legislation",
+   "priority": "high",
+   "tags": [
+    "Medicines"
+   ],
+   "summary": "Directive (EU) 2026/2649 of the European Parliament and of the Council of 25 November 2026 on the Union code relating to medicinal products for human use, and repealing Directives 2001/83/EC and 2009/35/EC (Text with EEA relevance)",
+   "doc_type": "DIR",
+   "explain": {
+    "about": "EU legal act in the Official Journal of the EU: Smernica Európskeho parlamentu a Rady (EÚ) 2026/2649 z 25. novembra 2026 o kódexe Únie o liekoch na humánne použitie a o zrušení smerníc 2001/83/ES a 2009/35/ES (Text s významom pre EHP)",
+    "what_changed": "Directive (EU) 2026/2649 of the European Parliament and of the Council of 25 November 2026 on the Union code relating to medicinal products for human use, and repealing Directives 2001/83/EC and 2009/35/EC (Text with EEA relevance)",
+    "impact": "EU law: check whether Slovak rules or your procedures will have to follow.",
+    "auto": true,
+    "sk": {
+     "about": "Právny akt EÚ v Úradnom vestníku EÚ: Smernica Európskeho parlamentu a Rady (EÚ) 2026/2649 z 25. novembra 2026 o kódexe Únie o liekoch na humánne použitie a o zrušení smerníc 2001/83/ES a 2009/35/ES (Text s významom pre EHP)",
+     "what_changed": "Directive (EU) 2026/2649 of the European Parliament and of the Council of 25 November 2026 on the Union code relating to medicinal products for human use, and repealing Directives 2001/83/EC and 2009/35/EC (Text with EEA relevance)",
+     "impact": "Právo EÚ: skontrolujte, či sa mu budú musieť prispôsobiť slovenské predpisy alebo vaše postupy."
+    }
+   },
+   "title_sk": "Smernica Európskeho parlamentu a Rady (EÚ) 2026/2649 z 25. novembra 2026 o kódexe Únie o liekoch na humánne použitie a o zrušení smerníc 2001/83/ES a 2009/35/ES (Text s významom pre EHP)",
+   "category_sk": "Legislatíva EÚ",
+   "tags_sk": [
+    "Lieky"
    ]
   },
   {
@@ -26969,101 +27240,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
+   "checked": "2026-12-04T01:29:22Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
+   "checked": "2026-12-04T01:29:22Z",
    "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
+   "checked": "2026-12-04T01:29:22Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
+   "checked": "2026-12-04T01:29:22Z",
    "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
+   "checked": "2026-12-04T01:29:22Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
+   "checked": "2026-12-04T01:29:22Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
-   "new": 0,
+   "checked": "2026-12-04T01:29:22Z",
+   "new": 2,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
-   "new": 0,
+   "checked": "2026-12-04T01:29:22Z",
+   "new": 2,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
+   "checked": "2026-12-04T01:29:22Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
-   "new": 0,
+   "checked": "2026-12-04T01:29:22Z",
+   "new": 1,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
-   "new": 0,
+   "checked": "2026-12-04T01:29:22Z",
+   "new": 1,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
-   "new": 1,
+   "checked": "2026-12-04T01:29:22Z",
+   "new": 0,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
+   "checked": "2026-12-04T01:29:22Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-02T22:03:02Z",
-   "new": 0,
+   "checked": "2026-12-04T01:29:22Z",
+   "new": 2,
    "error": null
   }
  },
- "updated": "2026-12-02T22:03:02Z"
+ "updated": "2026-12-04T01:29:22Z"
 }
