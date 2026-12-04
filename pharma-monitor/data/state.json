@@ -8240,7 +8240,7 @@
     "stage_name": "Vyhodnotenie pripomienkového konania"
    },
    "LP/2026/551": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
@@ -8730,12 +8730,12 @@
     "tags": []
    },
    "LP/2026/595": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "PROCES_UKONCENY",
     "rel": 2,
     "tags": [
      "Health insurance"
     ],
-    "stage_name": "Spracovanie predkladateľom"
+    "stage_name": "Proces ukončený"
    },
    "LP/2026/597": {
     "stage": "VYHLASENE_V_ZBIERKE",
@@ -9127,7 +9127,7 @@
     "tags": []
    },
    "LP/2026/628": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9612,12 +9612,12 @@
     "tags": []
    },
    "LP/2026/665": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 1,
     "tags": [
      "Waste & packaging"
     ],
-    "stage_name": "Pripomienkové konanie"
+    "stage_name": "Vyhodnotenie pripomienkového konania"
    },
    "LP/2026/668": {
     "stage": "MPK",
@@ -9764,6 +9764,11 @@
    },
    "LP/2026/677": {
     "stage": "ROKOVANIE_VLADA",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/680": {
+    "stage": "MPK",
     "rel": 0,
     "tags": []
    }
@@ -10558,7 +10563,15 @@
    "32026R2648": "2026-12-04T01:33:36Z",
    "32026D2667": "2026-12-04T01:33:36Z",
    "32026D2686": "2026-12-04T01:33:36Z",
-   "32026L2649": "2026-12-04T01:33:36Z"
+   "32026L2649": "2026-12-04T01:33:36Z",
+   "32026M12628": "2026-12-04T23:33:42Z",
+   "32026M12603": "2026-12-04T23:33:42Z",
+   "32026M12645": "2026-12-04T23:33:42Z",
+   "32026M12686": "2026-12-04T23:33:42Z",
+   "32026M12324": "2026-12-04T23:33:42Z",
+   "32026M12684": "2026-12-04T23:33:42Z",
+   "32026M12568": "2026-12-04T23:33:42Z",
+   "32026M12572": "2026-12-04T23:33:42Z"
   }
  },
  "kategorizacia": {

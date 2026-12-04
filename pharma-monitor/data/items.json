@@ -1,6 +1,39 @@
 {
  "items": [
   {
+   "id": "lp:LP/2026/665:VYHODNOTENIE_MPK",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/665 · Nariadenie vlády Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení a dopĺňa nariadenie vlády Slovenskej republiky č. 330/2018 Z. z., ktorým sa ustanovuje výška sadzieb poplatkov za uloženie odpadov a podrobnosti súvisiace s prerozdeľovaním príjmov z poplatkov za uloženie odpadov v znení neskorších predpisov",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/665",
+   "date": "2026-12-05T08:00:00Z",
+   "detected": "2026-12-04T23:32:44Z",
+   "category": "Draft law",
+   "priority": "low",
+   "tags": [
+    "Waste & packaging",
+    "Vyhodnotenie pripomienkového konania"
+   ],
+   "summary": "Moved from stage “Pripomienkové konanie” to “Vyhodnotenie pripomienkového konania” · Stage: Vyhodnotenie pripomienkového konania (since 05.12.2026) · Submitted by: Ministerstvo životného prostredia Slovenskej republiky",
+   "explain": {
+    "about": "Draft in the Slov-Lex legislative process, submitted by Ministerstvo životného prostredia Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení a dopĺňa nariadenie vlády Slovenskej republiky č. 330/2018 Z. z., ktorým sa ustanovuje výška sadzieb poplatkov za uloženie odpadov a podrobnosti súvisiace s…",
+    "what_changed": "Moved from stage “Pripomienkové konanie” to “Vyhodnotenie pripomienkového konania” · Stage: Vyhodnotenie pripomienkového konania (since 05.12.2026)",
+    "impact": "A draft, not yet law: watch how it develops; no action needed now.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo životného prostredia Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení a dopĺňa nariadenie vlády Slovenskej republiky č. 330/2018 Z. z., ktorým sa ustanovuje výška sadzieb poplatkov za uloženie odpadov a podrobnosti súvisiace s…",
+     "what_changed": "Presunuté zo štádia „Pripomienkové konanie“ do štádia „Vyhodnotenie pripomienkového konania“ · Štádium: Vyhodnotenie pripomienkového konania (od 05.12.2026)",
+     "impact": "Návrh, zatiaľ neplatí: sledujte jeho vývoj; teraz netreba nič robiť."
+    }
+   },
+   "title_sk": "LP/2026/665 · Nariadenie vlády Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení a dopĺňa nariadenie vlády Slovenskej republiky č. 330/2018 Z. z., ktorým sa ustanovuje výška sadzieb poplatkov za uloženie odpadov a podrobnosti súvisiace s prerozdeľovaním príjmov z poplatkov za uloženie odpadov v znení neskorších predpisov",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Odpady a obaly",
+    "Vyhodnotenie pripomienkového konania"
+   ]
+  },
+  {
    "id": "sukl_web:https://www.sukl.sk/atomoxetine-actavis-40-mg-8606b-2:411c0e05bf",
    "source": "sukl_web",
    "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
@@ -1298,6 +1331,39 @@
    "category_sk": "Oznam ŠVPS",
    "tags_sk": [
     "Veterinárna starostlivosť"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/595:PROCES_UKONCENY",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/595 · Informatívny materiál na rokovanie vlády SR: Zmena stanov obchodnej spoločnosti DÔVERA zdravotná poisťovňa, a. s.",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/595",
+   "date": "2026-12-04T08:00:00Z",
+   "detected": "2026-12-04T23:32:45Z",
+   "category": "Draft law",
+   "priority": "medium",
+   "tags": [
+    "Health insurance",
+    "Proces ukončený"
+   ],
+   "summary": "Moved from stage “Spracovanie predkladateľom” to “Proces ukončený” · Stage: Proces ukončený (since 04.12.2026) · Submitted by: DÔVERA zdravotná poisťovňa, a. s.",
+   "explain": {
+    "about": "Draft in the Slov-Lex legislative process, submitted by DÔVERA zdravotná poisťovňa, a. s.: Zmena stanov obchodnej spoločnosti DÔVERA zdravotná poisťovňa, a. s.",
+    "what_changed": "Moved from stage “Spracovanie predkladateľom” to “Proces ukončený” · Stage: Proces ukončený (since 04.12.2026)",
+    "impact": "The legislative process has ended: check whether it was published as law or stopped.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh v legislatívnom procese Slov-Lex, predkladateľ: DÔVERA zdravotná poisťovňa, a. s.: Zmena stanov obchodnej spoločnosti DÔVERA zdravotná poisťovňa, a. s.",
+     "what_changed": "Presunuté zo štádia „Spracovanie predkladateľom“ do štádia „Proces ukončený“ · Štádium: Proces ukončený (od 04.12.2026)",
+     "impact": "Legislatívny proces sa skončil: overte, či bol predpis vyhlásený, alebo zastavený."
+    }
+   },
+   "title_sk": "LP/2026/595 · Informatívny materiál na rokovanie vlády SR: Zmena stanov obchodnej spoločnosti DÔVERA zdravotná poisťovňa, a. s.",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Zdravotné poistenie",
+    "Proces ukončený"
    ]
   },
   {
@@ -28573,102 +28639,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
+   "checked": "2026-12-04T23:32:04Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
+   "checked": "2026-12-04T23:32:04Z",
    "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
+   "checked": "2026-12-04T23:32:04Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
+   "checked": "2026-12-04T23:32:04Z",
    "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
+   "checked": "2026-12-04T23:32:04Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
+   "checked": "2026-12-04T23:32:04Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
-   "new": 1,
+   "checked": "2026-12-04T23:32:04Z",
+   "new": 2,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
-   "ok": false,
-   "checked": "2026-12-04T13:57:12Z",
+   "ok": true,
+   "checked": "2026-12-04T23:32:04Z",
    "new": 0,
-   "error": "Command '['curl', '-H', 'Accept: application/sparql-results+json', '-H', 'Accept-Language: sk,en;q=0.8', '-H', 'User-Agent: Mozilla/5.0 (compatible; PharmacopolaRegMonitor/1.0;…",
-   "last_ok": "2026-12-04T01:29:22Z"
+   "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
+   "checked": "2026-12-04T23:32:04Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
-   "new": 1,
+   "checked": "2026-12-04T23:32:04Z",
+   "new": 0,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
-   "new": 2,
+   "checked": "2026-12-04T23:32:04Z",
+   "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
-   "new": 43,
+   "checked": "2026-12-04T23:32:04Z",
+   "new": 0,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
+   "checked": "2026-12-04T23:32:04Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-04T13:57:12Z",
+   "checked": "2026-12-04T23:32:04Z",
    "new": 0,
    "error": null
   }
  },
- "updated": "2026-12-04T13:57:12Z"
+ "updated": "2026-12-04T23:32:04Z"
 }
