@@ -28474,293 +28474,107 @@
    "tags_sk": [
     "Veterinárne lieky"
    ]
-  },
-  {
-   "id": "uskvbl:media:8815",
-   "source": "uskvbl",
-   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
-   "title": "Document published: prehlad objednavok 05 2023",
-   "url": "https://www.uskvbl.sk/wp-content/uploads/2024/12/prehlad_objednavok_05_2023.html",
-   "date": "2024-12-05T13:47:26Z",
-   "detected": "2024-12-05T13:47:26Z",
-   "category": "Veterinary (ÚŠKVBL)",
-   "priority": "medium",
-   "tags": [
-    "Veterinary medicines"
-   ],
-   "summary": "HTML file uploaded to www.uskvbl.sk",
-   "explain": {
-    "about": "ÚŠKVBL (veterinary institute): document “prehlad objednavok 05 2023”.",
-    "what_changed": "A HTML file was published on the website.",
-    "impact": "The institute's own administration (orders, invoices): no action needed.",
-    "auto": true,
-    "sk": {
-     "about": "ÚŠKVBL (veterinárny ústav): dokument „prehlad objednavok 05 2023“.",
-     "what_changed": "Na webe bol zverejnený súbor HTML.",
-     "impact": "Vlastná administratíva ústavu (objednávky, faktúry): netreba nič robiť."
-    }
-   },
-   "title_sk": "Zverejnený dokument: prehlad objednavok 05 2023",
-   "category_sk": "Veterina (ÚŠKVBL)",
-   "tags_sk": [
-    "Veterinárne lieky"
-   ]
-  },
-  {
-   "id": "uskvbl:media:8814",
-   "source": "uskvbl",
-   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
-   "title": "Document published: prehlad objednavok 04 2023",
-   "url": "https://www.uskvbl.sk/wp-content/uploads/2024/12/prehlad_objednavok_04_2023.html",
-   "date": "2024-12-05T13:47:25Z",
-   "detected": "2024-12-05T13:47:25Z",
-   "category": "Veterinary (ÚŠKVBL)",
-   "priority": "medium",
-   "tags": [
-    "Veterinary medicines"
-   ],
-   "summary": "HTML file uploaded to www.uskvbl.sk",
-   "explain": {
-    "about": "ÚŠKVBL (veterinary institute): document “prehlad objednavok 04 2023”.",
-    "what_changed": "A HTML file was published on the website.",
-    "impact": "The institute's own administration (orders, invoices): no action needed.",
-    "auto": true,
-    "sk": {
-     "about": "ÚŠKVBL (veterinárny ústav): dokument „prehlad objednavok 04 2023“.",
-     "what_changed": "Na webe bol zverejnený súbor HTML.",
-     "impact": "Vlastná administratíva ústavu (objednávky, faktúry): netreba nič robiť."
-    }
-   },
-   "title_sk": "Zverejnený dokument: prehlad objednavok 04 2023",
-   "category_sk": "Veterina (ÚŠKVBL)",
-   "tags_sk": [
-    "Veterinárne lieky"
-   ]
-  },
-  {
-   "id": "uskvbl:media:8813",
-   "source": "uskvbl",
-   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
-   "title": "Document published: prehlad objednavok 03 2023",
-   "url": "https://www.uskvbl.sk/wp-content/uploads/2024/12/prehlad_objednavok_03_2023.html",
-   "date": "2024-12-05T13:47:24Z",
-   "detected": "2024-12-05T13:47:24Z",
-   "category": "Veterinary (ÚŠKVBL)",
-   "priority": "medium",
-   "tags": [
-    "Veterinary medicines"
-   ],
-   "summary": "HTML file uploaded to www.uskvbl.sk",
-   "explain": {
-    "about": "ÚŠKVBL (veterinary institute): document “prehlad objednavok 03 2023”.",
-    "what_changed": "A HTML file was published on the website.",
-    "impact": "The institute's own administration (orders, invoices): no action needed.",
-    "auto": true,
-    "sk": {
-     "about": "ÚŠKVBL (veterinárny ústav): dokument „prehlad objednavok 03 2023“.",
-     "what_changed": "Na webe bol zverejnený súbor HTML.",
-     "impact": "Vlastná administratíva ústavu (objednávky, faktúry): netreba nič robiť."
-    }
-   },
-   "title_sk": "Zverejnený dokument: prehlad objednavok 03 2023",
-   "category_sk": "Veterina (ÚŠKVBL)",
-   "tags_sk": [
-    "Veterinárne lieky"
-   ]
-  },
-  {
-   "id": "uskvbl:media:8812",
-   "source": "uskvbl",
-   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
-   "title": "Document published: prehlad objednavok 02 2023",
-   "url": "https://www.uskvbl.sk/wp-content/uploads/2024/12/prehlad_objednavok_02_2023.html",
-   "date": "2024-12-05T13:47:23Z",
-   "detected": "2024-12-05T13:47:23Z",
-   "category": "Veterinary (ÚŠKVBL)",
-   "priority": "medium",
-   "tags": [
-    "Veterinary medicines"
-   ],
-   "summary": "HTML file uploaded to www.uskvbl.sk",
-   "explain": {
-    "about": "ÚŠKVBL (veterinary institute): document “prehlad objednavok 02 2023”.",
-    "what_changed": "A HTML file was published on the website.",
-    "impact": "The institute's own administration (orders, invoices): no action needed.",
-    "auto": true,
-    "sk": {
-     "about": "ÚŠKVBL (veterinárny ústav): dokument „prehlad objednavok 02 2023“.",
-     "what_changed": "Na webe bol zverejnený súbor HTML.",
-     "impact": "Vlastná administratíva ústavu (objednávky, faktúry): netreba nič robiť."
-    }
-   },
-   "title_sk": "Zverejnený dokument: prehlad objednavok 02 2023",
-   "category_sk": "Veterina (ÚŠKVBL)",
-   "tags_sk": [
-    "Veterinárne lieky"
-   ]
-  },
-  {
-   "id": "uskvbl:media:8811",
-   "source": "uskvbl",
-   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
-   "title": "Document published: prehlad objednavok 12 2023",
-   "url": "https://www.uskvbl.sk/wp-content/uploads/2024/12/prehlad_objednavok_12_2023.html",
-   "date": "2024-12-05T13:47:22Z",
-   "detected": "2024-12-05T13:47:22Z",
-   "category": "Veterinary (ÚŠKVBL)",
-   "priority": "medium",
-   "tags": [
-    "Veterinary medicines"
-   ],
-   "summary": "HTML file uploaded to www.uskvbl.sk",
-   "explain": {
-    "about": "ÚŠKVBL (veterinary institute): document “prehlad objednavok 12 2023”.",
-    "what_changed": "A HTML file was published on the website.",
-    "impact": "The institute's own administration (orders, invoices): no action needed.",
-    "auto": true,
-    "sk": {
-     "about": "ÚŠKVBL (veterinárny ústav): dokument „prehlad objednavok 12 2023“.",
-     "what_changed": "Na webe bol zverejnený súbor HTML.",
-     "impact": "Vlastná administratíva ústavu (objednávky, faktúry): netreba nič robiť."
-    }
-   },
-   "title_sk": "Zverejnený dokument: prehlad objednavok 12 2023",
-   "category_sk": "Veterina (ÚŠKVBL)",
-   "tags_sk": [
-    "Veterinárne lieky"
-   ]
-  },
-  {
-   "id": "uskvbl:media:8808",
-   "source": "uskvbl",
-   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
-   "title": "Document published: prehlad faktur 01 2024",
-   "url": "https://www.uskvbl.sk/wp-content/uploads/2024/12/prehlad_faktur_01_2024.html",
-   "date": "2024-12-05T13:41:43Z",
-   "detected": "2024-12-05T13:41:43Z",
-   "category": "Veterinary (ÚŠKVBL)",
-   "priority": "medium",
-   "tags": [
-    "Veterinary medicines"
-   ],
-   "summary": "HTML file uploaded to www.uskvbl.sk",
-   "explain": {
-    "about": "ÚŠKVBL (veterinary institute): document “prehlad faktur 01 2024”.",
-    "what_changed": "A HTML file was published on the website.",
-    "impact": "The institute's own administration (orders, invoices): no action needed.",
-    "auto": true,
-    "sk": {
-     "about": "ÚŠKVBL (veterinárny ústav): dokument „prehlad faktur 01 2024“.",
-     "what_changed": "Na webe bol zverejnený súbor HTML.",
-     "impact": "Vlastná administratíva ústavu (objednávky, faktúry): netreba nič robiť."
-    }
-   },
-   "title_sk": "Zverejnený dokument: prehlad faktur 01 2024",
-   "category_sk": "Veterina (ÚŠKVBL)",
-   "tags_sk": [
-    "Veterinárne lieky"
-   ]
   }
  ],
  "sources": {
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
-   "new": 1,
+   "checked": "2026-12-05T17:29:56Z",
+   "new": 0,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-05T08:27:03Z",
+   "checked": "2026-12-05T17:29:56Z",
    "new": 0,
    "error": null
   }
  },
- "updated": "2026-12-05T08:27:03Z"
+ "updated": "2026-12-05T17:29:56Z"
 }
