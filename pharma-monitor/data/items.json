@@ -1,6 +1,130 @@
 {
  "items": [
   {
+   "id": "sukl_web:https://www.sukl.sk/terbinafin-teva-250-mg-35830-prerusenie-2.11.2026:fa17d9252a",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Terbinafin Teva 250 mg tbl 7x250 mg (blis.PVC/PVDC/Al) (35830) - Prerušenie 2.11.2026",
+   "url": "https://www.sukl.sk/terbinafin-teva-250-mg-35830-prerusenie-2.11.2026",
+   "date": "2026-12-08T12:00:00Z",
+   "detected": "2026-12-08T15:57:10Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 2.11.2026 · Dátum hlásenia: 8.12.2026 10:15 · Predpokladaný termín obnovenia: 14.12.2026 · Kód ŠÚKL: 35830",
+   "explain": {
+    "about": "ŠÚKL supply notice for Terbinafin Teva 250 mg tbl 7x250 mg (blis.PVC/PVDC/Al) (35830).",
+    "what_changed": "Type: Interruption · Valid from: 2.11.2026 · Reported: 8.12.2026 10:15 · Expected resumption: 14.12.2026 · ŠÚKL code: 35830",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Terbinafin Teva 250 mg tbl 7x250 mg (blis.PVC/PVDC/Al) (35830).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 2.11.2026 · Dátum hlásenia: 8.12.2026 10:15 · Predpokladaný termín obnovenia: 14.12.2026 · Kód ŠÚKL: 35830",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "Terbinafin Teva 250 mg tbl 7x250 mg (blis.PVC/PVDC/Al) (35830) - Prerušenie 2.11.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/paralen-500-03837-prerusenie-18.12.2026:ce27c5cbc7",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "PARALEN 500 tbl 10x500 mg (blis.Al/PVC) (03837) - Prerušenie 18.12.2026",
+   "url": "https://www.sukl.sk/paralen-500-03837-prerusenie-18.12.2026",
+   "date": "2026-12-08T12:00:00Z",
+   "detected": "2026-12-08T15:57:08Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 18.12.2026 · Dátum hlásenia: 8.12.2026 12:15 · Predpokladaný termín obnovenia: 6.1.2027 · Kód ŠÚKL: 03837",
+   "explain": {
+    "about": "ŠÚKL supply notice for PARALEN 500 tbl 10x500 mg (blis.Al/PVC) (03837).",
+    "what_changed": "Type: Interruption · Valid from: 18.12.2026 · Reported: 8.12.2026 12:15 · Expected resumption: 6.1.2027 · ŠÚKL code: 03837",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku PARALEN 500 tbl 10x500 mg (blis.Al/PVC) (03837).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 18.12.2026 · Dátum hlásenia: 8.12.2026 12:15 · Predpokladaný termín obnovenia: 6.1.2027 · Kód ŠÚKL: 03837",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "PARALEN 500 tbl 10x500 mg (blis.Al/PVC) (03837) - Prerušenie 18.12.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/paralen-100-mg-capiky-27613-prerusenie-10.12.2026:71bba2bc88",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "PARALEN 100 mg čapíky sup 5x100 mg (strip Al) (27613) - Prerušenie 10.12.2026",
+   "url": "https://www.sukl.sk/paralen-100-mg-capiky-27613-prerusenie-10.12.2026",
+   "date": "2026-12-08T12:00:00Z",
+   "detected": "2026-12-08T15:57:09Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 10.12.2026 · Dátum hlásenia: 8.12.2026 12:17 · Predpokladaný termín obnovenia: 14.12.2026 · Kód ŠÚKL: 27613",
+   "explain": {
+    "about": "ŠÚKL supply notice for PARALEN 100 mg čapíky sup 5x100 mg (strip Al) (27613).",
+    "what_changed": "Type: Interruption · Valid from: 10.12.2026 · Reported: 8.12.2026 12:17 · Expected resumption: 14.12.2026 · ŠÚKL code: 27613",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku PARALEN 100 mg čapíky sup 5x100 mg (strip Al) (27613).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 10.12.2026 · Dátum hlásenia: 8.12.2026 12:17 · Predpokladaný termín obnovenia: 14.12.2026 · Kód ŠÚKL: 27613",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "PARALEN 100 mg čapíky sup 5x100 mg (strip Al) (27613) - Prerušenie 10.12.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/kamiren-xl-4-mg-97798-zrusenie-21.12.2026:743532af34",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "KAMIREN XL 4 mg tbl mod 90x4 mg (97798) - Zrušenie 21.12.2026",
+   "url": "https://www.sukl.sk/kamiren-xl-4-mg-97798-zrusenie-21.12.2026",
+   "date": "2026-12-08T12:00:00Z",
+   "detected": "2026-12-08T15:57:11Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply ended"
+   ],
+   "summary": "Typ oznámenia: Zrušenie · Platnosť od: 21.12.2026 · Dátum hlásenia: 8.12.2026 10:15 · Kód ŠÚKL: 97798",
+   "explain": {
+    "about": "ŠÚKL supply notice for KAMIREN XL 4 mg tbl mod 90x4 mg (97798).",
+    "what_changed": "Type: End of supply · Valid from: 21.12.2026 · Reported: 8.12.2026 10:15 · ŠÚKL code: 97798",
+    "impact": "Supply ends: plan a replacement and run down the remaining stock.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku KAMIREN XL 4 mg tbl mod 90x4 mg (97798).",
+     "what_changed": "Typ oznámenia: Zrušenie · Platnosť od: 21.12.2026 · Dátum hlásenia: 8.12.2026 10:15 · Kód ŠÚKL: 97798",
+     "impact": "Dodávky končia: pripravte náhradu a dopredajte zostávajúce zásoby."
+    }
+   },
+   "title_sk": "KAMIREN XL 4 mg tbl mod 90x4 mg (97798) - Zrušenie 21.12.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Ukončenie dodávok"
+   ]
+  },
+  {
    "id": "slovlex:307/2026",
    "source": "slovlex",
    "source_name": "Slov-Lex · Zbierka zákonov SR",
@@ -34,6 +158,74 @@
    "category_sk": "Legislatíva",
    "tags_sk": [
     "Dane"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/619:SPRACOVANIE_PREDKLADATEL",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/619 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva  Slovenskej republiky, ktorou sa ustanovuje minimálny počet lôžok na účely poskytovania ošetrovateľskej starostlivosti v zariadeniach sociálnej pomoci uhrádzanej z verejného zdravotného poistenia pre rok 2027",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/619",
+   "date": "2026-12-08T08:00:00Z",
+   "detected": "2026-12-08T15:56:59Z",
+   "category": "Draft law",
+   "priority": "medium",
+   "tags": [
+    "Ministry of Health",
+    "Health insurance",
+    "Spracovanie predkladateľom"
+   ],
+   "summary": "Moved from stage “Vyhodnotenie pripomienkového konania” to “Spracovanie predkladateľom” · Stage: Spracovanie predkladateľom (since 08.12.2026) · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "explain": {
+    "about": "Draft decree in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa ustanovuje minimálny počet lôžok na účely poskytovania ošetrovateľskej starostlivosti v zariadeniach sociálnej pomoci uhrádzanej z verejného…",
+    "what_changed": "Moved from stage “Vyhodnotenie pripomienkového konania” to “Spracovanie predkladateľom” · Stage: Spracovanie predkladateľom (since 08.12.2026)",
+    "impact": "A draft, not yet law: watch how it develops; no action needed now.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh vyhlášky v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa ustanovuje minimálny počet lôžok na účely poskytovania ošetrovateľskej starostlivosti v zariadeniach sociálnej pomoci uhrádzanej z verejného…",
+     "what_changed": "Presunuté zo štádia „Vyhodnotenie pripomienkového konania“ do štádia „Spracovanie predkladateľom“ · Štádium: Spracovanie predkladateľom (od 08.12.2026)",
+     "impact": "Návrh, zatiaľ neplatí: sledujte jeho vývoj; teraz netreba nič robiť."
+    }
+   },
+   "title_sk": "LP/2026/619 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva  Slovenskej republiky, ktorou sa ustanovuje minimálny počet lôžok na účely poskytovania ošetrovateľskej starostlivosti v zariadeniach sociálnej pomoci uhrádzanej z verejného zdravotného poistenia pre rok 2027",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Ministerstvo zdravotníctva",
+    "Zdravotné poistenie",
+    "Spracovanie predkladateľom"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/549:VYHLASENE_V_ZBIERKE",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/549 · Nariadenie vlády Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 668/2004 Z. z. o rozdeľovaní výnosu dane z príjmov územnej samospráve v znení neskorších predpisov",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/549",
+   "date": "2026-12-08T08:00:00Z",
+   "detected": "2026-12-08T15:57:00Z",
+   "category": "Draft law",
+   "priority": "low",
+   "tags": [
+    "Taxes",
+    "Vyhlásené v Zbierke zákonov SR"
+   ],
+   "summary": "Moved from stage “Pred vyhlásením v Zbierke zákonov SR” to “Vyhlásené v Zbierke zákonov SR” · Stage: Vyhlásené v Zbierke zákonov SR (since 08.12.2026) · Submitted by: Ministerstvo financií Slovenskej republiky · Main act amended: 668/2004 Z. z.",
+   "explain": {
+    "about": "Draft in the Slov-Lex legislative process, submitted by Ministerstvo financií Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 668/2004 Z. z. o rozdeľovaní výnosu dane z príjmov územnej samospráve v znení neskorších predpisov",
+    "what_changed": "Moved from stage “Pred vyhlásením v Zbierke zákonov SR” to “Vyhlásené v Zbierke zákonov SR” · Stage: Vyhlásené v Zbierke zákonov SR (since 08.12.2026)",
+    "impact": "It has been published in the Collection of Laws and is now law: check what changes and from when.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo financií Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 668/2004 Z. z. o rozdeľovaní výnosu dane z príjmov územnej samospráve v znení neskorších predpisov",
+     "what_changed": "Presunuté zo štádia „Pred vyhlásením v Zbierke zákonov SR“ do štádia „Vyhlásené v Zbierke zákonov SR“ · Štádium: Vyhlásené v Zbierke zákonov SR (od 08.12.2026)",
+     "impact": "Bol vyhlásený v Zbierke zákonov a už platí: skontrolujte, čo sa mení a odkedy."
+    }
+   },
+   "title_sk": "LP/2026/549 · Nariadenie vlády Slovenskej republiky: Návrh nariadenia vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 668/2004 Z. z. o rozdeľovaní výnosu dane z príjmov územnej samospráve v znení neskorších predpisov",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Dane",
+    "Vyhlásené v Zbierke zákonov SR"
    ]
   },
   {
@@ -96,6 +288,37 @@
    "category_sk": "Oznam ŠÚKL",
    "tags_sk": [
     "Lieky"
+   ]
+  },
+  {
+   "id": "https://www.health.gov.sk/novinky/urad-verejneho-zdravotnictva-sr-spustil-celonarodny-skrining/",
+   "source": "mzsr",
+   "source_name": "Ministerstvo zdravotníctva SR",
+   "title": "Úrad verejného zdravotníctva SR spustil celonárodný skríning",
+   "url": "https://www.health.gov.sk/novinky/urad-verejneho-zdravotnictva-sr-spustil-celonarodny-skrining/",
+   "date": "2026-12-07T23:00:00Z",
+   "detected": "2026-12-08T15:57:11Z",
+   "category": "Ministry of Health",
+   "priority": "low",
+   "tags": [
+    "Health insurance"
+   ],
+   "summary": "Vybraných účastníkov oslovujú od septembra zdravotné poisťovne.",
+   "explain": {
+    "about": "News from the Ministry of Health (MZ SR): Úrad verejného zdravotníctva SR spustil celonárodný skríning",
+    "what_changed": "Vybraných účastníkov oslovujú od septembra zdravotné poisťovne.",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Novinka Ministerstva zdravotníctva SR: Úrad verejného zdravotníctva SR spustil celonárodný skríning",
+     "what_changed": "Vybraných účastníkov oslovujú od septembra zdravotné poisťovne.",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Úrad verejného zdravotníctva SR spustil celonárodný skríning",
+   "category_sk": "Ministerstvo zdravotníctva",
+   "tags_sk": [
+    "Zdravotné poistenie"
    ]
   },
   {
@@ -28673,101 +28896,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
-   "new": 1,
+   "checked": "2026-12-08T15:56:17Z",
+   "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
-   "new": 1,
+   "checked": "2026-12-08T15:56:17Z",
+   "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
+   "checked": "2026-12-08T15:56:17Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
-   "new": 0,
+   "checked": "2026-12-08T15:56:17Z",
+   "new": 1,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
+   "checked": "2026-12-08T15:56:17Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
+   "checked": "2026-12-08T15:56:17Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
-   "new": 1,
+   "checked": "2026-12-08T15:56:17Z",
+   "new": 2,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
+   "checked": "2026-12-08T15:56:17Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
+   "checked": "2026-12-08T15:56:17Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
-   "new": 1,
+   "checked": "2026-12-08T15:56:17Z",
+   "new": 0,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
+   "checked": "2026-12-08T15:56:17Z",
    "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
-   "new": 2,
+   "checked": "2026-12-08T15:56:17Z",
+   "new": 4,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
+   "checked": "2026-12-08T15:56:17Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-08T02:35:14Z",
+   "checked": "2026-12-08T15:56:17Z",
    "new": 0,
    "error": null
   }
  },
- "updated": "2026-12-08T02:35:14Z"
+ "updated": "2026-12-08T15:56:17Z"
 }
