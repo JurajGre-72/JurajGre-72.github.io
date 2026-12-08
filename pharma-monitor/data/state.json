@@ -87,7 +87,8 @@
    "https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov/doplnujuce-informacie-a-oznamy/informacia-o-aktualizacii-qrd-prilohy-v": "2026-11-19T22:10:21Z",
    "https://www.sukl.sk/o-nas/databazy-a-servis/rss-1/oznam-k-odberu-rss-noviniek-kanal-sukl-funguje-zmena-nastala-v-aplikacii-outlook": "2026-11-24T15:35:21Z",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/sekcia-inspekcie-ziadosti-o-vydanie-posudku-budu-spracovane-od-10.-januara-2027": "2026-11-24T15:35:21Z",
-   "https://www.sukl.sk/pre-odbornikov-a-firmy/bezpecnost-liekov/pokyny/usmernenie-k-povolovaniu-ockovacich-kampani": "2026-11-26T12:04:22Z"
+   "https://www.sukl.sk/pre-odbornikov-a-firmy/bezpecnost-liekov/pokyny/usmernenie-k-povolovaniu-ockovacich-kampani": "2026-11-26T12:04:22Z",
+   "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/novy-sadzobnik-vykonov-a-sluzieb-sukl": "2026-12-08T02:36:31Z"
   }
  },
  "sukl_recall": {
@@ -5743,7 +5744,9 @@
    "303/2026": "2026-12-01T23:11:18Z",
    "304/2026": "2026-12-01T23:11:21Z",
    "305/2026": "2026-12-04T01:29:23Z",
-   "306/2026": "2026-12-04T01:29:25Z"
+   "306/2026": "2026-12-04T01:29:25Z",
+   "307/2026": "2026-12-08T02:35:21Z",
+   "308/2026": "2026-12-08T02:35:45Z"
   }
  },
  "slovlex_lp": {
@@ -5911,7 +5914,7 @@
     ]
    },
    "LP/2026/531": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
@@ -6512,7 +6515,7 @@
     "tags": []
    },
    "LPEU/2026/654": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK_AKTY",
     "rel": 0,
     "tags": []
    },
@@ -7143,7 +7146,7 @@
     "tags": []
    },
    "LP/2026/475": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
@@ -7315,7 +7318,7 @@
     "tags": []
    },
    "LPEU/2026/580": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "MPK",
     "rel": 0,
     "tags": []
    },
@@ -9030,7 +9033,7 @@
     "tags": []
    },
    "LPEU/2026/765": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -9454,7 +9457,7 @@
     "tags": []
    },
    "LPEU/2026/803": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -9532,7 +9535,7 @@
     "tags": []
    },
    "LP/2026/656": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9542,7 +9545,7 @@
     "tags": []
    },
    "LP/2026/657": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9771,6 +9774,49 @@
     "stage": "MPK",
     "rel": 0,
     "tags": []
+   },
+   "LP/2026/683": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/682": {
+    "stage": "ROKOVANIE_VLADA",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/672": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/681": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/826": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/825": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/824": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/823": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 3,
+    "tags": [
+     "Medicines"
+    ],
+    "stage_name": "Schválenie gestora"
    }
   }
  },
@@ -10571,7 +10617,25 @@
    "32026M12324": "2026-12-04T23:33:42Z",
    "32026M12684": "2026-12-04T23:33:42Z",
    "32026M12568": "2026-12-04T23:33:42Z",
-   "32026M12572": "2026-12-04T23:33:42Z"
+   "32026M12572": "2026-12-04T23:33:42Z",
+   "32026D06409": "2026-12-08T02:37:26Z",
+   "32026M12648": "2026-12-08T02:37:26Z",
+   "32026D2689": "2026-12-08T02:37:26Z",
+   "32026R2656": "2026-12-08T02:37:26Z",
+   "32026D2679": "2026-12-08T02:37:26Z",
+   "32018R0858R(10)": "2026-12-08T02:37:26Z",
+   "32026D2691": "2026-12-08T02:37:26Z",
+   "32026R2657": "2026-12-08T02:37:26Z",
+   "32026D2693": "2026-12-08T02:37:26Z",
+   "32026D2681": "2026-12-08T02:37:26Z",
+   "32026D2003R(01)": "2026-12-08T02:37:26Z",
+   "32026D2687": "2026-12-08T02:37:26Z",
+   "32026D2705": "2026-12-08T02:37:26Z",
+   "32026D2674": "2026-12-08T02:37:26Z",
+   "32026D2690": "2026-12-08T02:37:26Z",
+   "32026D2673": "2026-12-08T02:37:26Z",
+   "32026D2700": "2026-12-08T02:37:26Z",
+   "32026R2650": "2026-12-08T02:37:26Z"
   }
  },
  "kategorizacia": {
@@ -11515,7 +11579,8 @@
    "https://www.ema.europa.eu/en/news/use-glp-1-medicines-shifts-towards-obesity-treatment-europe-new-study-shows": "2026-11-27T12:05:37Z",
    "https://www.ema.europa.eu/en/news/executive-director-speech-european-media-workshop-vaccines": "2026-11-27T16:05:41Z",
    "https://www.ema.europa.eu/en/news/ema-welcomes-publication-new-eu-pharmaceutical-legislation": "2026-12-04T01:33:37Z",
-   "https://www.ema.europa.eu/en/news/ema-recommends-first-veterinary-therapeutic-vaccine-eu-wide-authorisation": "2026-12-04T14:07:31Z"
+   "https://www.ema.europa.eu/en/news/ema-recommends-first-veterinary-therapeutic-vaccine-eu-wide-authorisation": "2026-12-04T14:07:31Z",
+   "https://www.ema.europa.eu/en/news/new-report-provides-first-eu-level-analysis-antimicrobial-use-animal-species": "2026-12-08T02:37:26Z"
   }
  },
  "svps": {
@@ -13395,7 +13460,7 @@
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/uzitocne-informacie/likvidacia-liekoveho-odpadu": "2026-10-08",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/lekarne-a-vydajne-zdravotnickych-pomocok": "2026-11-20",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/vyroba-distribucia-a-transfuziologia": "2026-11-20",
-   "https://www.sukl.sk/pre-odbornikov-a-firmy/sadzobnik-a-poplatky": "2026-10-12",
+   "https://www.sukl.sk/pre-odbornikov-a-firmy/sadzobnik-a-poplatky": "2026-12-07",
    "https://www.sukl.sk/sekcia-nova/rubrika-vzor/podrubrika/pod-podrubrika-test": "2026-10-13",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/sluzby-pre-verejnost/hlasenie-podozrenia-na-nedostatok-v-kvalite-lieku": "2026-10-08",
    "https://www.sukl.sk/o-nas/spolupraca": "2026-09-11",
@@ -13421,7 +13486,7 @@
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/obmedzeny-pristup-na-www.sukl.sk-zo-zahranicia": "2026-09-14",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/bezpecnost-liekov/oznamy-drzitelov-dhpc/ontozry-cenobamat-nove-poziadavky-na-monitorovanie-funkcie-pecene-vzhladom-na-hlasenia-zavazneho-poskodenia-pecene": "2026-09-14",
    "https://www.sukl.sk/o-nas/podujatia-a-udalosti/konferencia-sarap-2026-pozvanka-modul-1": "2026-09-14",
-   "https://www.sukl.sk/pre-odbornikov-a-firmy/sadzobnik-a-poplatky/sadzobniky": "2026-09-17",
+   "https://www.sukl.sk/pre-odbornikov-a-firmy/sadzobnik-a-poplatky/sadzobniky": "2026-12-07",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/zdravotnicke-pomocky/postupy-od-28.maja-2026-povinne-pouzivanie-eudamed": "2026-09-14",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/zdravotnicke-pomocky/postupy-pri-podavani-ziadosti/registracia-distributora-zdravotnickych-pomocok-a-in-vitro-zdravotnickych-pomocok/ziadost-o-registraciu-distributora": "2026-11-03",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/zdravotnicke-pomocky/klinicke-skusanie-zp-a-studie-vykonu-ivd-zp": "2026-09-14",
@@ -13504,7 +13569,7 @@
    "https://www.sukl.sk/pre-odbornikov-a-firmy/dostupnost-a-kvalita-liekov/kvalita-liekov/oznamy-o-stiahnuti-liekov/stiahnutie-lieku-tyverb-250-mg-ztrhu": "2026-09-14",
    "https://www.sukl.sk/o-nas/verejne-obstaravanie/dodavatelske-faktury-a-objednavky": "2026-09-14",
    "https://www.sukl.sk/o-nas/spatna-vazba": "2026-09-11",
-   "https://www.sukl.sk/pre-odbornikov-a-firmy/zdravotnicke-pomocky/fsn": "2026-12-03",
+   "https://www.sukl.sk/pre-odbornikov-a-firmy/zdravotnicke-pomocky/fsn": "2026-12-07",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/pre-media/tlacove-spravy/svetovy-den-bezpecnosti-pacientov-slovenske-dominanty-sa-rozsvietia-na-oranzovo": "2026-09-16",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/osvetove-kampane/svetovy-den-bezpecnosti-pacientov": "2026-09-28",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov/liekopis/europsky-liekopis/postup-pri-podavani-ziadosti-o-reviziu-monografie-alebo-vseobecneho-clanku-europskeho-liekopisu": "2026-10-02",
@@ -13568,7 +13633,7 @@
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/sekcia-inspekcie-ziadosti-o-vydanie-posudku-budu-spracovane-od-10.-januara-2027": "2026-11-20",
    "https://www.sukl.sk/epclusa-200-mg-50-mg-filmom-obalene-tablety-5539d-zrusenie-31.12.2026": "2026-12-06",
    "https://www.sukl.sk/lenzetto-153-mg-davka-5836b-prerusenie-23.11.2026": "2026-11-24",
-   "https://www.sukl.sk/akynzeo-300-mg-05-mg-tvrde-kapsuly-5231c-prerusenie": "2026-12-06",
+   "https://www.sukl.sk/akynzeo-300-mg-05-mg-tvrde-kapsuly-5231c-prerusenie": "2026-12-07",
    "https://www.sukl.sk/novalgin-500-mg-24857-obnovenie-26.11.2026": "2026-12-06",
    "https://www.sukl.sk/novalgin-500-mg-24857-prerusenie-02.11.2026": "2026-11-24",
    "https://www.sukl.sk/o-nas/databazy-a-servis/rss-1/oznam-k-odberu-rss-noviniek-kanal-sukl-funguje-zmena-nastala-v-aplikacii-outlook": "2026-11-25",
@@ -13650,7 +13715,8 @@
    "https://www.sukl.sk/jubbonti-60-mg-injekcny-roztok-naplneny-v-injekcnej-striekacke-6452e-2": "2026-12-07",
    "https://www.sukl.sk/atomoxetine-actavis-40-mg-8606b-2": "2026-12-07",
    "https://www.sukl.sk/asarum-europaeum-72609-prerusenie-23.11.2026": "2026-12-06",
-   "https://www.sukl.sk/asarum-europaeum-72609-2": "2026-12-07"
+   "https://www.sukl.sk/asarum-europaeum-72609-2": "2026-12-07",
+   "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/novy-sadzobnik-vykonov-a-sluzieb-sukl": "2026-12-07"
   },
   "lines": {
    "https://www.sukl.sk/boostrix-45368-obnovenie-23.10.2026": [
@@ -18978,6 +19044,37 @@
     "ebd25a99f7",
     "9086056fcf",
     "7d8aafae12"
+   ],
+   "https://www.sukl.sk/pre-odbornikov-a-firmy/sadzobnik-a-poplatky": [
+    "ce9b07caa4",
+    "456c8b448a",
+    "ce75e7e778",
+    "718ae0ba3c",
+    "8a08a47923",
+    "630f9cd9f3",
+    "6b1032d94b",
+    "45e48347c6",
+    "4831cd2fb4",
+    "0346ea9192",
+    "62128f42a7",
+    "9540f9d065",
+    "803f4dcb00",
+    "90eb83598f",
+    "7ab4cc643b",
+    "72272ae265"
+   ],
+   "https://www.sukl.sk/pre-odbornikov-a-firmy/sadzobnik-a-poplatky/sadzobniky": [
+    "6b1032d94b",
+    "45e48347c6",
+    "ce75e7e778",
+    "718ae0ba3c",
+    "40e287ac60",
+    "29519352ba",
+    "b4b2127280",
+    "51725d37f6",
+    "eacd9ce9af",
+    "5f80afa7e4",
+    "8fc26e1a85"
    ]
   },
   "failed": {}

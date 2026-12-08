@@ -1,6 +1,199 @@
 {
  "items": [
   {
+   "id": "slovlex:307/2026",
+   "source": "slovlex",
+   "source_name": "Slov-Lex · Zbierka zákonov SR",
+   "title": "307/2026 Z. z. – Nariadenie vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 668/2004 Z. z. o rozdeľovaní výnosu dane z príjmov územnej samospráve v znení neskorších predpisov",
+   "url": "https://static.slov-lex.sk/static/SK/ZZ/2026/307/",
+   "date": "2026-12-08T08:00:00Z",
+   "detected": "2026-12-08T02:35:44Z",
+   "category": "Legislation",
+   "priority": "low",
+   "tags": [
+    "Taxes"
+   ],
+   "summary": "Effective from: 01.01.2027",
+   "doc_type": "Nariadenie",
+   "effective": [
+    "2027-01-01"
+   ],
+   "pdf": "https://static.slov-lex.sk/static/pdf/SK/ZZ/2026/307/ZZ_2026_307.pdf",
+   "explain": {
+    "about": "New act in the Collection of Laws (Zbierka zákonov): 307/2026 Z. z. – Nariadenie vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 668/2004 Z. z. o rozdeľovaní výnosu dane z príjmov územnej samospráve v znení…",
+    "what_changed": "In force from 01.01.2027.",
+    "impact": "New legislation: check whether it concerns your business.",
+    "auto": true,
+    "sk": {
+     "about": "Nový predpis v Zbierke zákonov: 307/2026 Z. z. – Nariadenie vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 668/2004 Z. z. o rozdeľovaní výnosu dane z príjmov územnej samospráve v znení…",
+     "what_changed": "Účinné od 01.01.2027.",
+     "impact": "Nový predpis: skontrolujte, či sa týka vašej činnosti."
+    }
+   },
+   "title_sk": "307/2026 Z. z. – Nariadenie vlády Slovenskej republiky, ktorým sa mení nariadenie vlády Slovenskej republiky č. 668/2004 Z. z. o rozdeľovaní výnosu dane z príjmov územnej samospráve v znení neskorších predpisov",
+   "category_sk": "Legislatíva",
+   "tags_sk": [
+    "Dane"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/pre-odbornikov-a-firmy/sadzobnik-a-poplatky/sadzobniky:7f6fb16804",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Updated page: Sadzobníky",
+   "url": "https://www.sukl.sk/pre-odbornikov-a-firmy/sadzobnik-a-poplatky/sadzobniky",
+   "date": "2026-12-08T02:36:38Z",
+   "detected": "2026-12-08T02:36:38Z",
+   "category": "ŠÚKL notice",
+   "priority": "medium",
+   "tags": [
+    "Medicines"
+   ],
+   "summary": "Aktuálne sazobníky poplatkov, výkonov a služieb. · Štátny ústav pre kontrolu liečiv informuje poplatníkov, že od 1. januára 2027 nadobúda účinnosť nový Sadzobník výkonov a služieb ŠÚKL. · Žiadosti doručené do 31. decembra 2026 sa riadia doteraz platným sadzobníkom. Od 1. januára 2027 sa bude pri vyberaní poplatkov…",
+   "explain": {
+    "about": "ŠÚKL web page “Sadzobníky” (ŠÚKL notice).",
+    "what_changed": "The page was updated. It begins: Aktuálne sazobníky poplatkov, výkonov a služieb. · Štátny ústav pre kontrolu liečiv informuje poplatníkov, že od 1. januára 2027 nadobúda účinnosť nový Sadzobník výkonov a služieb ŠÚKL. · Žiadosti doručené do 31. decembra 2026 sa riadia doteraz platným…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Sadzobníky“ (Oznam ŠÚKL).",
+     "what_changed": "Stránka bola aktualizovaná. Začína: Aktuálne sazobníky poplatkov, výkonov a služieb. · Štátny ústav pre kontrolu liečiv informuje poplatníkov, že od 1. januára 2027 nadobúda účinnosť nový Sadzobník výkonov a služieb ŠÚKL. · Žiadosti doručené do 31. decembra 2026 sa riadia doteraz platným…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Aktualizovaná stránka: Sadzobníky",
+   "category_sk": "Oznam ŠÚKL",
+   "tags_sk": [
+    "Lieky"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/pre-odbornikov-a-firmy/sadzobnik-a-poplatky:f3ed3dfb08",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Updated page: Sadzobník a poplatky",
+   "url": "https://www.sukl.sk/pre-odbornikov-a-firmy/sadzobnik-a-poplatky",
+   "date": "2026-12-08T02:36:36Z",
+   "detected": "2026-12-08T02:36:36Z",
+   "category": "ŠÚKL notice",
+   "priority": "medium",
+   "tags": [
+    "Medicines"
+   ],
+   "summary": "Aktuálne sadzobníky, informácie o bankovom spojení a platbách cez systém eKolok · Štátny ústav pre kontrolu liečiv informuje poplatníkov, že od 1. januára 2027 nadobúda účinnosť nový Sadzobník výkonov a služieb ŠÚKL. · Žiadosti doručené do 31. decembra 2026 sa riadia doteraz platným sadzobníkom. Od 1. januára 2027 sa…",
+   "explain": {
+    "about": "ŠÚKL web page “Sadzobník a poplatky” (ŠÚKL notice).",
+    "what_changed": "The page was updated. It begins: Aktuálne sadzobníky, informácie o bankovom spojení a platbách cez systém eKolok · Štátny ústav pre kontrolu liečiv informuje poplatníkov, že od 1. januára 2027 nadobúda účinnosť nový Sadzobník výkonov a služieb ŠÚKL. · Žiadosti doručené do 31. decembra 2026…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Sadzobník a poplatky“ (Oznam ŠÚKL).",
+     "what_changed": "Stránka bola aktualizovaná. Začína: Aktuálne sadzobníky, informácie o bankovom spojení a platbách cez systém eKolok · Štátny ústav pre kontrolu liečiv informuje poplatníkov, že od 1. januára 2027 nadobúda účinnosť nový Sadzobník výkonov a služieb ŠÚKL. · Žiadosti doručené do 31. decembra 2026…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Aktualizovaná stránka: Sadzobník a poplatky",
+   "category_sk": "Oznam ŠÚKL",
+   "tags_sk": [
+    "Lieky"
+   ]
+  },
+  {
+   "id": "https://www.ema.europa.eu/en/news/new-report-provides-first-eu-level-analysis-antimicrobial-use-animal-species",
+   "source": "ema",
+   "source_name": "EMA · European Medicines Agency",
+   "title": "New report provides first EU-level analysis of antimicrobial use by animal species",
+   "url": "https://www.ema.europa.eu/en/news/new-report-provides-first-eu-level-analysis-antimicrobial-use-animal-species",
+   "date": "2026-12-07T21:10:28Z",
+   "detected": "2026-12-08T02:37:26Z",
+   "category": "EU agency (EMA)",
+   "priority": "medium",
+   "tags": [
+    "Medicines (general)",
+    "Veterinary medicines",
+    "Antimicrobials"
+   ],
+   "summary": "The European Medicines Agency (EMA) has published the third European Sales and Use of Antimicrobials for Veterinary Medicine (ESUAvet) report with data covering 2025. For the…, The third ESUAvet report strengthens EU surveillance through the first aggregated analyses of antimicrobial use in cattle, pigs, chickens and…",
+   "explain": {
+    "about": "European Medicines Agency (EMA) news: New report provides first EU-level analysis of antimicrobial use by animal species",
+    "what_changed": "The European Medicines Agency (EMA) has published the third European Sales and Use of Antimicrobials for Veterinary Medicine (ESUAvet) report with data covering 2025. For the…, The third ESUAvet report strengthens EU surveillance through the first aggregated analyses of antimicrobial use in cattle, pigs, chickens and…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Novinka Európskej agentúry pre lieky (EMA): New report provides first EU-level analysis of antimicrobial use by animal species",
+     "what_changed": "The European Medicines Agency (EMA) has published the third European Sales and Use of Antimicrobials for Veterinary Medicine (ESUAvet) report with data covering 2025. For the…, The third ESUAvet report strengthens EU surveillance through the first aggregated analyses of antimicrobial use in cattle, pigs, chickens and…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "New report provides first EU-level analysis of antimicrobial use by animal species",
+   "category_sk": "Agentúra EÚ (EMA)",
+   "tags_sk": [
+    "Lieky (všeobecne)",
+    "Veterinárne lieky",
+    "Antimikrobiká"
+   ]
+  },
+  {
+   "id": "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/novy-sadzobnik-vykonov-a-sluzieb-sukl",
+   "source": "sukl",
+   "source_name": "ŠÚKL · Aktuality",
+   "title": "Nový sadzobník výkonov a služieb ŠÚKL",
+   "url": "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/novy-sadzobnik-vykonov-a-sluzieb-sukl",
+   "date": "2026-12-07T11:29:20Z",
+   "detected": "2026-12-08T02:36:31Z",
+   "category": "ŠÚKL notice",
+   "priority": "medium",
+   "tags": [],
+   "summary": "Od 1. januára 2027 nadobúda účinnosť nový sadzobník výkonov a služieb.",
+   "explain": {
+    "about": "ŠÚKL announcement (ŠÚKL notice): Nový sadzobník výkonov a služieb ŠÚKL",
+    "what_changed": "Od 1. januára 2027 nadobúda účinnosť nový sadzobník výkonov a služieb.",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Oznam ŠÚKL (Oznam ŠÚKL): Nový sadzobník výkonov a služieb ŠÚKL",
+     "what_changed": "Od 1. januára 2027 nadobúda účinnosť nový sadzobník výkonov a služieb.",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nový sadzobník výkonov a služieb ŠÚKL",
+   "category_sk": "Oznam ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "lp:LPEU/2026/823:SCHVALENIE_GESTORA",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LPEU/2026/823 · Akt EÚ: C(2026)9060 VYKONÁVACIE ROZHODNUTIE KOMISIE ktoré sa týka povolení na uvedenie na trh pre humánne lieky s obsahom účinnej látky „kyselina alendrónová / cholekalciferol, kyselina alendrónová / vápnik / cholekalciferol“ v zmysle článku 107e smernice Európskeho parlamentu a Rady 2001/83/ES",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LPEU/2026/823",
+   "date": "2026-12-07T08:00:00Z",
+   "detected": "2026-12-08T02:36:27Z",
+   "category": "Draft law",
+   "priority": "high",
+   "tags": [
+    "Medicines",
+    "Schválenie gestora"
+   ],
+   "summary": "Stage: Schválenie gestora (since 07.12.2026)",
+   "explain": {
+    "about": "EU act handled by a Slovak ministry in the Slov-Lex legislative process: C(2026)9060 VYKONÁVACIE ROZHODNUTIE KOMISIE ktoré sa týka povolení na uvedenie na trh pre humánne lieky s obsahom účinnej látky „kyselina alendrónová / cholekalciferol, kyselina alendrónová / vápnik / cholekalciferol“…",
+    "what_changed": "Stage: Schválenie gestora (since 07.12.2026)",
+    "impact": "Slovakia's position on a proposed EU act: it may change EU rules later; no action needed now.",
+    "auto": true,
+    "sk": {
+     "about": "Akt EÚ v gescii slovenského ministerstva v legislatívnom procese Slov-Lex: C(2026)9060 VYKONÁVACIE ROZHODNUTIE KOMISIE ktoré sa týka povolení na uvedenie na trh pre humánne lieky s obsahom účinnej látky „kyselina alendrónová / cholekalciferol, kyselina alendrónová / vápnik / cholekalciferol“…",
+     "what_changed": "Štádium: Schválenie gestora (od 07.12.2026)",
+     "impact": "Stanovisko Slovenska k návrhu aktu EÚ: neskôr môže zmeniť pravidlá EÚ; zatiaľ netreba nič robiť."
+    }
+   },
+   "title_sk": "LPEU/2026/823 · Akt EÚ: C(2026)9060 VYKONÁVACIE ROZHODNUTIE KOMISIE ktoré sa týka povolení na uvedenie na trh pre humánne lieky s obsahom účinnej látky „kyselina alendrónová / cholekalciferol, kyselina alendrónová / vápnik / cholekalciferol“ v zmysle článku 107e smernice Európskeho parlamentu a Rady 2001/83/ES",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Lieky",
+    "Schválenie gestora"
+   ]
+  },
+  {
    "id": "sukl_web:https://www.sukl.sk/asarum-europaeum-72609-2:777fb9767e",
    "source": "sukl_web",
    "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
@@ -28480,101 +28673,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
-   "new": 0,
+   "checked": "2026-12-08T02:35:14Z",
+   "new": 1,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
-   "new": 0,
+   "checked": "2026-12-08T02:35:14Z",
+   "new": 1,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
+   "checked": "2026-12-08T02:35:14Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
+   "checked": "2026-12-08T02:35:14Z",
    "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
+   "checked": "2026-12-08T02:35:14Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
+   "checked": "2026-12-08T02:35:14Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
-   "new": 0,
+   "checked": "2026-12-08T02:35:14Z",
+   "new": 1,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
+   "checked": "2026-12-08T02:35:14Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
+   "checked": "2026-12-08T02:35:14Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
-   "new": 0,
+   "checked": "2026-12-08T02:35:14Z",
+   "new": 1,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
+   "checked": "2026-12-08T02:35:14Z",
    "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
-   "new": 0,
+   "checked": "2026-12-08T02:35:14Z",
+   "new": 2,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
+   "checked": "2026-12-08T02:35:14Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-07T08:57:06Z",
+   "checked": "2026-12-08T02:35:14Z",
    "new": 0,
    "error": null
   }
  },
- "updated": "2026-12-07T08:57:06Z"
+ "updated": "2026-12-08T02:35:14Z"
 }
