@@ -298,6 +298,21 @@
   .away-list li { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; font-size: 13px; font-weight: 600; line-height: 1.35; }
   .card h4 { margin: 0 0 8px; font-size: 14px; color: var(--heading); }
   .card .small { font-size: 12px; margin: -6px 0 14px; }
+  .icon-btn.off { opacity: .45; }
+  .vol { width: 120px; accent-color: #00A78F; }
+  .missions {
+    border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin: 4px 0 14px;
+    background: linear-gradient(160deg, var(--surface), var(--surface-2)); box-shadow: 0 3px 0 var(--line);
+  }
+  .missions h3 { margin: 0 0 2px; font-size: 15px; color: var(--heading); }
+  .missions .sub { color: var(--muted); font-size: 12px; font-weight: 600; margin: 0 0 10px; }
+  .mis { margin-bottom: 10px; }
+  .mis:last-child { margin-bottom: 0; }
+  .mis-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; }
+  .mis-top span:last-child { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mis.done .mis-top span:first-child { text-decoration: line-through; color: var(--muted); }
+  .mis .prog { margin-top: 4px; }
+  .mis.done .prog i { background: linear-gradient(90deg, #FFD15C, var(--gold-fill)); }
   .card .note { font-size: 13px; color: var(--accent); font-weight: 700; margin: -6px 0 14px; }
   .toast.ach { background: linear-gradient(180deg, #FFD15C, var(--gold-fill)); color: #3A2A00; box-shadow: 0 4px 0 var(--gold-edge), 0 8px 20px rgba(0,0,0,.25); }
 </style>
@@ -308,6 +323,8 @@
     <div class="bar-row">
       <img class="logo" src="../pharma-monitor/assets/pharmacopola-logo-white.svg" alt="PHARMACOPOLA" width="134" height="22">
       <div class="bar-btns">
+        <button class="icon-btn" id="sndBtn" aria-label="Sounds">🔊</button>
+        <button class="icon-btn" id="musBtn" aria-label="Music">🎵</button>
         <button class="icon-btn" id="langBtn" aria-label="Language">SK</button>
         <button class="icon-btn menu" id="statsBtn" aria-label="Menu">☰</button>
       </div>
@@ -407,6 +424,15 @@ const TXT = {
     awayBuy: n => `🛒 You can now afford ${n} new purchases`,
     awayDaily: '🎁 Your daily bonus is waiting',
     awayQuiet: '😴 Quiet time: nothing special happened.',
+    sounds: 'Sounds', music: 'Music', volume: 'Volume',
+    needsUp: n => ` · first buy ${n}`, needsEarn: x => ` · unlocks at ${x} earned this run`, modToast: n => `🏗️ Hall modernized: ${n}`,
+    trophy: '🏆 trophy in the hall', rewardWord: 'Reward',
+    missionsT: "Today's tasks", missionsSub: 'New tasks every day. Finish all 3 for income ×2 for 10 min.',
+    mTaps: n => `Pack ${n} orders by hand`, mUrgent: n => `Catch ${n} urgent orders`,
+    mInsp: n => `Pass ${n} ${n == 1 ? 'inspection' : 'inspections'}`, mLv: n => `Buy ${n} product levels`,
+    mUp: n => `Buy ${n} ${n == 1 ? 'upgrade' : 'upgrades'}`, mEarn: x => `Earn ${x}`,
+    missionDone: (n, r) => `✅ Task done: ${n} (+${r})`, missionAll: '🎯 All tasks done: income ×2 for 10 min',
+    modMission: '🎯 Tasks: ×2', reward: 'reward',
     saved: s => `💾 Saved automatically ${s} ago`,
   },
   sk: {
@@ -462,6 +488,15 @@ const TXT = {
     awayBuy: n => `🛒 Teraz si môžeš kúpiť ${n} nových vecí`,
     awayDaily: '🎁 Čaká ťa denná odmena',
     awayQuiet: '😴 Pokojný čas: nič zvláštne sa nestalo.',
+    sounds: 'Zvuky', music: 'Hudba', volume: 'Hlasitosť',
+    needsUp: n => ` · najprv kúp: ${n}`, needsEarn: x => ` · odomkne sa pri ${x} zarobených v tomto behu`, modToast: n => `🏗️ Hala zmodernizovaná: ${n}`,
+    trophy: '🏆 trofej v hale', rewardWord: 'Odmena',
+    missionsT: 'Dnešné úlohy', missionsSub: 'Nové úlohy každý deň. Splň všetky 3 a získaš príjem ×2 na 10 min.',
+    mTaps: n => `Ručne zabaľ ${n} objednávok`, mUrgent: n => `Chyť ${n} urgentné objednávky`,
+    mInsp: n => `Prejdi ${n} ${n == 1 ? 'inšpekciou' : 'inšpekciami'}`, mLv: n => `Kúp ${n} úrovní produktov`,
+    mUp: n => `Kúp ${n} ${n == 1 ? 'vylepšenie' : 'vylepšenia'}`, mEarn: x => `Zarob ${x}`,
+    missionDone: (n, r) => `✅ Úloha splnená: ${n} (+${r})`, missionAll: '🎯 Všetky úlohy splnené: príjem ×2 na 10 min',
+    modMission: '🎯 Úlohy: ×2', reward: 'odmena',
     saved: s => `💾 Automaticky uložené pred ${s}`,
   },
 };
@@ -487,22 +522,27 @@ const UPGRADES = [
   { id: 'scan',   icon: '📟', cost: 60,     fx: { tap: 2 },           n: { en: 'Barcode scanner', sk: 'Čítačka čiarových kódov' }, d: { en: 'Taps ×2', sk: 'Ťuknutia ×2' } },
   { id: 'pick1',  icon: '🧑‍🔧', cost: 400,    fx: { auto: 1 },          n: { en: 'Hire a picker', sk: 'Prijať skladníka' }, d: { en: 'Packs 1 order / sec', sk: 'Zabalí 1 objednávku / s' } },
   { id: 'shelf',  icon: '🗄️', cost: 1200,   req: ['otc', 10],  fx: { prod: ['otc', 3] },  n: { en: 'OTC shelving', sk: 'Regály na voľnopredajné lieky' }, d: { en: 'OTC ×3', sk: 'Voľnopredajné ×3' } },
+  { id: 'mod1', icon: '🎨', cost: 2500, reqEarned: 5000, mod: 1, fx: { all: 1.2 }, n: { en: 'Hall makeover: paint & logo', sk: 'Modernizácia: farby a logo' }, d: { en: 'Everything ×1.2 · new hall look', sk: 'Všetko ×1,2 · nový vzhľad haly' } },
   { id: 'gloves', icon: '🧤', cost: 5000,   fx: { tap: 3 },           n: { en: 'Ergonomic gloves', sk: 'Ergonomické rukavice' }, d: { en: 'Taps ×3', sk: 'Ťuknutia ×3' } },
   { id: 'vetfr',  icon: '🧊', cost: 9000,   req: ['vet', 10],  fx: { prod: ['vet', 3] },  n: { en: 'Vet fridge', sk: 'Veterinárna chladnička' }, d: { en: 'Veterinary ×3', sk: 'Veterinárne ×3' } },
   { id: 'van',    icon: '🚐', cost: 30000,  fx: { all: 1.5 },         n: { en: 'Delivery van fleet', sk: 'Flotila dodávok' }, d: { en: 'Everything ×1.5', sk: 'Všetko ×1,5' } },
   { id: 'phone',  icon: '☎️', cost: 60000,  fx: { urgent: 2 },        n: { en: 'Pharmacy hotline', sk: 'Linka pre lekárne' }, d: { en: 'Urgent orders 2× more often', sk: 'Urgentné objednávky 2× častejšie' } },
   { id: 'line',   icon: '🏭', cost: 100000, fx: { tapPct: 0.02 },     n: { en: 'Express packing line', sk: 'Expresná baliaca linka' }, d: { en: 'Each tap +2% of €/sec', sk: 'Každé ťuknutie +2 % z €/s' } },
   { id: 'suppm',  icon: '📣', cost: 120000, req: ['supp', 10], fx: { prod: ['supp', 3] }, n: { en: 'Supplement marketing', sk: 'Marketing doplnkov' }, d: { en: 'Supplements ×3', sk: 'Doplnky ×3' } },
+  { id: 'mod2', icon: '💡', cost: 250000, reqEarned: 500000, after: 'mod1', mod: 2, fx: { all: 1.3 }, n: { en: 'LED lights & epoxy floor', sk: 'LED svetlá a epoxidová podlaha' }, d: { en: 'Everything ×1.3 · new hall look', sk: 'Všetko ×1,3 · nový vzhľad haly' } },
   { id: 'pick2',  icon: '👥', cost: 400000, fx: { auto: 4 },          n: { en: 'Picker team', sk: 'Tím skladníkov' }, d: { en: '+4 orders / sec', sk: '+4 objednávky / s' } },
   { id: 'gdp',    icon: '📜', cost: 1e6,    fx: { all: 2 },           n: { en: 'GDP certification', sk: 'Certifikát SDP' }, d: { en: 'Everything ×2', sk: 'Všetko ×2' } },
   { id: 'dermb',  icon: '💄', cost: 1.5e6,  req: ['derm', 10], fx: { prod: ['derm', 3] }, n: { en: 'Beauty-chain contract', sk: 'Zmluva s drogériami' }, d: { en: 'Dermocosmetics ×3', sk: 'Dermokozmetika ×3' } },
   { id: 'rxlic',  icon: '🏛️', cost: 2e7,    req: ['rx', 10],   fx: { prod: ['rx', 3] },   n: { en: 'ŠÚKL wholesale licence', sk: 'Povolenie ŠÚKL na veľkodistribúciu' }, d: { en: 'Rx ×3', sk: 'Lieky na predpis ×3' } },
   { id: 'erp',    icon: '🖥️', cost: 2.5e7,  fx: { all: 2 },           n: { en: 'ERP system', sk: 'ERP systém' }, d: { en: 'Everything ×2', sk: 'Všetko ×2' } },
+  { id: 'mod3', icon: '🪟', cost: 2.5e7, reqEarned: 5e7, after: 'mod2', mod: 3, fx: { all: 1.3 }, n: { en: 'Windows & air conditioning', sk: 'Okná a klimatizácia' }, d: { en: 'Everything ×1.3 · new hall look', sk: 'Všetko ×1,3 · nový vzhľad haly' } },
   { id: 'line2',  icon: '🤖', cost: 5e7,    fx: { tapPct: 0.05 },     n: { en: 'Robot picking', sk: 'Robotické vychystávanie' }, d: { en: 'Each tap +5% of €/sec', sk: 'Každé ťuknutie +5 % z €/s' } },
   { id: 'coldt',  icon: '🚚', cost: 2.5e8,  req: ['cold', 10], fx: { prod: ['cold', 3] }, n: { en: 'Refrigerated trucks', sk: 'Chladiarenské kamióny' }, d: { en: 'Cold-chain ×3', sk: 'Chladový reťazec ×3' } },
+  { id: 'mod4', icon: '📺', cost: 2.5e9, reqEarned: 5e9, after: 'mod3', mod: 4, fx: { all: 1.4 }, n: { en: 'Smart screens & plants', sk: 'Smart obrazovky a zeleň' }, d: { en: 'Everything ×1.4 · new hall look', sk: 'Všetko ×1,4 · nový vzhľad haly' } },
   { id: 'net',    icon: '🤝', cost: 1e9,    fx: { all: 3 },           n: { en: 'Pharmacy network deal', sk: 'Zmluva so sieťou lekární' }, d: { en: 'Everything ×3', sk: 'Všetko ×3' } },
   { id: 'devce',  icon: '✅', cost: 3e9,    req: ['dev', 10],  fx: { prod: ['dev', 3] },  n: { en: 'CE/MDR expert team', sk: 'Tím pre CE/MDR' }, d: { en: 'Medical devices ×3', sk: 'Zdravotnícke pomôcky ×3' } },
   { id: 'feedv',  icon: '🚜', cost: 5e10,   req: ['feed', 10], fx: { prod: ['feed', 3] }, n: { en: 'Farm vet partnership', sk: 'Partnerstvo s farmármi' }, d: { en: 'Farm animal health ×3', sk: 'Hospodárske zvieratá ×3' } },
+  { id: 'mod5', icon: '🚁', cost: 2.5e11, reqEarned: 5e11, after: 'mod4', mod: 5, fx: { all: 1.5 }, n: { en: 'Glass office & drones', sk: 'Presklená kancelária a drony' }, d: { en: 'Everything ×1.5 · new hall look', sk: 'Všetko ×1,5 · nový vzhľad haly' } },
   { id: 'auto',   icon: '🏗️', cost: 2e11,   fx: { all: 4 },           n: { en: 'Automated warehouse', sk: 'Automatizovaný sklad' }, d: { en: 'Everything ×4', sk: 'Všetko ×4' } },
 ];
 
@@ -530,29 +570,29 @@ const ACHIEVEMENTS = [
   { id: 'tap1k',  icon: '💪', ok: () => S.taps >= 1000,    n: { en: 'Packing pro', sk: 'Baliaci profík' }, d: { en: 'Pack 1,000 orders by hand', sk: 'Ručne zabaľ 1 000 objednávok' } },
   { id: 'tap10k', icon: '🦾', ok: () => S.taps >= 10000,   n: { en: 'Iron thumb', sk: 'Železný palec' }, d: { en: 'Pack 10,000 orders by hand', sk: 'Ručne zabaľ 10 000 objednávok' } },
   { id: 'e1k',    icon: '💶', ok: () => S.earned >= 1e3,   n: { en: 'First thousand', sk: 'Prvá tisícka' }, d: { en: 'Company value €1K', sk: 'Hodnota firmy 1K €' } },
-  { id: 'e1m',    icon: '💰', ok: () => S.earned >= 1e6,   n: { en: 'Millionaire', sk: 'Milionár' }, d: { en: 'Company value €1M', sk: 'Hodnota firmy 1M €' } },
-  { id: 'e1b',    icon: '🏦', ok: () => S.earned >= 1e9,   n: { en: 'Billionaire', sk: 'Miliardár' }, d: { en: 'Company value €1B', sk: 'Hodnota firmy 1B €' } },
+  { id: 'e1m',    icon: '💰', ok: () => S.earned >= 1e6,   n: { en: 'Millionaire', sk: 'Milionár' }, d: { en: 'Company value €1M', sk: 'Hodnota firmy 1M €' }, gift: { en: '💰 coin tower in the hall', sk: '💰 veža z mincí v hale' } },
+  { id: 'e1b',    icon: '🏦', ok: () => S.earned >= 1e9,   n: { en: 'Billionaire', sk: 'Miliardár' }, d: { en: 'Company value €1B', sk: 'Hodnota firmy 1B €' }, gift: { en: '✨ golden logo statue', sk: '✨ zlatá socha loga' } },
   { id: 'e1t',    icon: '🏰', ok: () => S.earned >= 1e12,  n: { en: 'Pharma giant', sk: 'Farmaceutický gigant' }, d: { en: 'Company value €1T', sk: 'Hodnota firmy 1T €' } },
   { id: 'e1qa',   icon: '👑', ok: () => S.earned >= 1e15,  n: { en: 'Market leader', sk: 'Líder trhu' }, d: { en: 'Company value €1Qa', sk: 'Hodnota firmy 1Qa €' } },
   { id: 'ips1k',  icon: '⏱️', ok: () => incomePerSec() >= 1e3, n: { en: '€1K per second', sk: '1K € za sekundu' }, d: { en: 'Reach €1K/s income', sk: 'Dosiahni príjem 1K €/s' } },
   { id: 'ips1m',  icon: '🚀', ok: () => incomePerSec() >= 1e6, n: { en: '€1M per second', sk: '1M € za sekundu' }, d: { en: 'Reach €1M/s income', sk: 'Dosiahni príjem 1M €/s' } },
-  { id: 'allp',   icon: '🧺', ok: () => PRODUCTS.every(p => S.lv[p.id] > 0), n: { en: 'Full portfolio', sk: 'Plné portfólio' }, d: { en: 'Own every product line', sk: 'Maj všetky produktové rady' } },
+  { id: 'allp',   icon: '🧺', ok: () => PRODUCTS.every(p => S.lv[p.id] > 0), n: { en: 'Full portfolio', sk: 'Plné portfólio' }, d: { en: 'Own every product line', sk: 'Maj všetky produktové rady' }, gift: { en: '🧺 product showcase', sk: '🧺 vitrína produktov' } },
   { id: 'lv100',  icon: '💯', ok: () => PRODUCTS.some(p => S.lv[p.id] >= 100), n: { en: 'Century', sk: 'Stovka' }, d: { en: 'Any product at Lv 100', sk: 'Ľubovoľný produkt na úr. 100' } },
   { id: 'lv250',  icon: '📚', ok: () => PRODUCTS.some(p => S.lv[p.id] >= 250), n: { en: 'Fully stocked', sk: 'Plné sklady' }, d: { en: 'Any product at Lv 250', sk: 'Ľubovoľný produkt na úr. 250' } },
   { id: 'up5',    icon: '🔧', ok: () => Object.keys(S.up).length >= 5, n: { en: 'Modernizing', sk: 'Modernizácia' }, d: { en: 'Buy 5 upgrades', sk: 'Kúp 5 vylepšení' } },
   { id: 'upall',  icon: '⭐', ok: () => UPGRADES.every(u => S.up[u.id]), n: { en: 'State of the art', sk: 'Špička v obore' }, d: { en: 'Buy every upgrade', sk: 'Kúp všetky vylepšenia' } },
   { id: 'reg1',   icon: '📍', ok: () => S.reg.tt, n: { en: 'First branch', sk: 'Prvá pobočka' }, d: { en: 'Open Trnava', sk: 'Otvor Trnavu' } },
-  { id: 'regsk',  icon: '🇸🇰', ok: () => S.reg.ke, n: { en: 'All of Slovakia', sk: 'Celé Slovensko' }, d: { en: 'Reach Košice', sk: 'Dostaň sa do Košíc' } },
+  { id: 'regsk',  icon: '🇸🇰', ok: () => S.reg.ke, n: { en: 'All of Slovakia', sk: 'Celé Slovensko' }, d: { en: 'Reach Košice', sk: 'Dostaň sa do Košíc' }, gift: { en: '🇸🇰 big Slovak banner', sk: '🇸🇰 veľká slovenská zástava' } },
   { id: 'regcz',  icon: '🌍', ok: () => S.reg.cz, n: { en: 'Going abroad', sk: 'Za hranice' }, d: { en: 'Open Czechia', sk: 'Otvor Česko' } },
   { id: 'regall', icon: '🇪🇺', ok: () => REGIONS.every(r => S.reg[r.id]), n: { en: 'Central Europe', sk: 'Stredná Európa' }, d: { en: 'Open every region', sk: 'Otvor všetky regióny' } },
   { id: 'urg1',   icon: '🚨', ok: () => S.urgentHit >= 1,  n: { en: 'On call', sk: 'V pohotovosti' }, d: { en: 'Catch an urgent order', sk: 'Chyť urgentnú objednávku' } },
-  { id: 'urg25',  icon: '🦸', ok: () => S.urgentHit >= 25, n: { en: 'Emergency hero', sk: 'Hrdina pohotovosti' }, d: { en: 'Catch 25 urgent orders', sk: 'Chyť 25 urgentných objednávok' } },
-  { id: 'pr1',    icon: '💼', ok: () => S.prestiges >= 1,  n: { en: 'First exit', sk: 'Prvý exit' }, d: { en: 'Sell the company once', sk: 'Raz predaj firmu' } },
+  { id: 'urg25',  icon: '🦸', ok: () => S.urgentHit >= 25, n: { en: 'Emergency hero', sk: 'Hrdina pohotovosti' }, d: { en: 'Catch 25 urgent orders', sk: 'Chyť 25 urgentných objednávok' }, gift: { en: '🚑 ambulance at the dock', sk: '🚑 sanitka pri rampe' } },
+  { id: 'pr1',    icon: '💼', ok: () => S.prestiges >= 1,  n: { en: 'First exit', sk: 'Prvý exit' }, d: { en: 'Sell the company once', sk: 'Raz predaj firmu' }, gift: { en: '🚘 investor limousine', sk: '🚘 limuzína investora' } },
   { id: 'daily1', icon: '📅', ok: () => S.daily.streak >= 1, n: { en: 'Good morning', sk: 'Dobré ráno' }, d: { en: 'Claim a daily bonus', sk: 'Vyber dennú odmenu' } },
   { id: 'daily7', icon: '🗓️', ok: () => S.daily.best >= 7,  n: { en: 'Full week', sk: 'Celý týždeň' }, d: { en: 'Reach a 7-day streak', sk: 'Dosiahni 7-dňovú sériu' } },
-  { id: 'insp1',  icon: '🏅', ok: () => S.insp.pass >= 1,   n: { en: 'Clean record', sk: 'Čistý štít' }, d: { en: 'Pass an inspection', sk: 'Prejdi inšpekciou' } },
+  { id: 'insp1',  icon: '🏅', ok: () => S.insp.pass >= 1,   n: { en: 'Clean record', sk: 'Čistý štít' }, d: { en: 'Pass an inspection', sk: 'Prejdi inšpekciou' }, gift: { en: '📜 inspection certificate on the wall', sk: '📜 certifikát z inšpekcie na stene' } },
   { id: 'insp10', icon: '🎖️', ok: () => S.insp.pass >= 10,  n: { en: "Inspectors' favourite", sk: 'Miláčik inšpektorov' }, d: { en: 'Pass 10 inspections', sk: 'Prejdi 10 inšpekciami' } },
-  { id: 'tender', icon: '📈', ok: () => S.insp.tender >= 1, n: { en: 'Tender winner', sk: 'Víťaz tendra' }, d: { en: 'Win a pharmacy tender', sk: 'Vyhraj tender siete lekární' } },
+  { id: 'tender', icon: '📈', ok: () => S.insp.tender >= 1, n: { en: 'Tender winner', sk: 'Víťaz tendra' }, d: { en: 'Win a pharmacy tender', sk: 'Vyhraj tender siete lekární' }, gift: { en: '🏆 big tender cup', sk: '🏆 veľký pohár za tender' } },
   { id: 'pr5',    icon: '🎩', ok: () => S.prestiges >= 5,  n: { en: 'Serial founder', sk: 'Sériový zakladateľ' }, d: { en: 'Sell the company 5 times', sk: 'Predaj firmu 5-krát' } },
 ];
 
@@ -596,6 +636,7 @@ function fresh(lang) {
   return Object.assign(freshRun(), {
     earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
     daily: { last: '', streak: 0, best: 0 }, insp: { pass: 0, fail: 0, tender: 0 }, mods: [],
+    stat: { lv: 0, up: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
     lang: lang || ((navigator.language || '').toLowerCase().startsWith('sk') ? 'sk' : 'en'),
     started: Date.now(), last: Date.now(),
   });
@@ -610,6 +651,8 @@ try {
     if (d.runEarned == null) S.runEarned = d.earned || 0;
     S.daily = Object.assign({ last: '', streak: 0, best: 0 }, d.daily || {});
     S.insp = Object.assign({ pass: 0, fail: 0, tender: 0 }, d.insp || {});
+    S.stat = Object.assign({ lv: 0, up: 0 }, d.stat || {});
+    S.snd = Object.assign({ sound: true, music: false, vol: 0.7 }, d.snd || {});
     if (!Array.isArray(S.mods)) S.mods = [];
   }
 } catch (e) { /* storage unavailable: play without saving */ }
@@ -684,7 +727,9 @@ function maxAfford(p) {
   return Math.max(0, Math.floor(Math.log(S.cash * (GROWTH - 1) / first + 1) / Math.log(GROWTH)));
 }
 function productUnlocked(i) { return i === 0 || S.lv[PRODUCTS[i - 1].id] > 0 || S.lv[PRODUCTS[i].id] > 0; }
-function upgradeReady(u) { return !u.req || S.lv[u.req[0]] >= u.req[1]; }
+function upgradeReady(u) {
+  return (!u.req || S.lv[u.req[0]] >= u.req[1]) && (!u.after || S.up[u.after]) && (!u.reqEarned || S.runEarned >= u.reqEarned);
+}
 
 // prestige: total shares come from all-time company value
 function sharesTotal() { return Math.floor(Math.sqrt(S.earned / 1e6)); }
@@ -764,6 +809,7 @@ function makeWorld(host) {
     return m;
   }
 
+  const CARD_COLOR = 0xC89B62;
   // ---------- ground, floor, walls ----------
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshLambertMaterial({ color: 0xD3E0E6 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.31; ground.receiveShadow = true;
@@ -779,11 +825,11 @@ function makeWorld(host) {
   box(20, 0.25, 0.3, 0xF2B92E, 0, 0.12, 6.9, scene, { noCast: true });
 
   const WALL = 0x003A5B;
-  box(20, 5.2, 0.35, WALL, 0, 2.6, -8.1);
-  box(0.35, 5.2, 15.3, WALL, -10.1, 2.6, -0.5);
+  const wallMat = new THREE.MeshLambertMaterial({ color: WALL });
+  box(20, 5.2, 0.35, wallMat, 0, 2.6, -8.1);
+  box(0.35, 5.2, 15.3, wallMat, -10.1, 2.6, -0.5);
   // wall trim stripe
-  box(20, 0.25, 0.4, 0x00A78F, 0, 0.6, -8.05, scene, { noCast: true });
-  box(0.4, 0.25, 15.3, 0x00A78F, -10.05, 0.6, -0.5, scene, { noCast: true });
+  const trims = [box(20, 0.25, 0.4, 0x00A78F, 0, 0.6, -8.05, scene, { noCast: true }), box(0.4, 0.25, 15.3, 0x00A78F, -10.05, 0.6, -0.5, scene, { noCast: true })];
   // roof beams (light, no shadow so the floor stays bright)
 
   // logo sign on back wall
@@ -1057,13 +1103,157 @@ function makeWorld(host) {
   scene.add(props.phone);
   for (const k in props) props[k].visible = false;
 
+  // ---------- hall modernization (tiers 0-5) ----------
+  const basic = c => new THREE.MeshBasicMaterial({ color: c });
+  const tierGroups = {};
+  function tierGroup(n) { const g = new THREE.Group(); g.visible = false; scene.add(g); (tierGroups[n] = tierGroups[n] || []).push(g); return g; }
+  // tier 2: LED strips + floor glow line
+  const led = tierGroup(2);
+  box(19.6, 0.1, 0.1, basic(0xE8FFFB), 0, 5.0, -7.85, led, { noCast: true });
+  box(0.1, 0.1, 15, basic(0xE8FFFB), -9.85, 5.0, -0.5, led, { noCast: true });
+  box(19.6, 0.05, 0.06, basic(0x3FD3B9), 0, 0.05, -7.88, led, { noCast: true });
+  box(0.06, 0.05, 15, basic(0x3FD3B9), -9.88, 0.05, -0.5, led, { noCast: true });
+  // tier 3: windows + air conditioning
+  const win = tierGroup(3);
+  function windowAt(x, z, ry) {
+    const g = new THREE.Group(); g.position.set(x, 4.35, z); g.rotation.y = ry; win.add(g);
+    box(1.7, 0.95, 0.06, 0xF4F7F9, 0, 0, 0, g, { noCast: true });
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.75), basic(0xBFE6F5)); pane.position.z = 0.04; g.add(pane);
+    box(0.05, 0.75, 0.08, 0xF4F7F9, 0, 0, 0.02, g, { noCast: true });
+  }
+  for (const z of [-6.2, -3.1, 0, 3.1]) windowAt(-9.88, z, Math.PI / 2);
+  for (const x of [5.2, 7.8]) windowAt(x, -7.88, 0);
+  for (const x of [-8.2]) { box(1.3, 0.42, 0.3, 0xF4F7F9, x, 4.3, -7.75, win); box(1.1, 0.04, 0.02, 0x9FB3BF, x, 4.18, -7.59, win, { noCast: true }); }
+  // tier 4: wall screen + plants
+  const smart = tierGroup(4);
+  box(2.7, 1.6, 0.08, 0x1B2A33, -7.6, 2.6, -7.86, smart, { noCast: true });
+  const chart = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.4), new THREE.MeshBasicMaterial({ map: canvasTex(250, 140, (g, w, h) => {
+    g.fillStyle = '#0B2433'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#3FD3B9'; g.lineWidth = 5; g.beginPath(); g.moveTo(10, h - 20);
+    [30, 45, 40, 70, 65, 95, 110].forEach((v, i) => g.lineTo(10 + (i + 1) * 32, h - 20 - v)); g.stroke();
+    g.fillStyle = '#F2B92E'; g.font = 'bold 22px Manrope, sans-serif'; g.fillText('KPI ▲', 14, 30);
+  }) }));
+  chart.position.set(-7.6, 2.6, -7.8); smart.add(chart);
+  function plant(x, z) {
+    cyl(0.32, 0.5, 0xE6EDF0, x, 0.25, z, smart, 12);
+    const leaves = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 0), mat(0x3FA34D));
+    leaves.position.set(x, 0.95, z); leaves.castShadow = true; smart.add(leaves);
+  }
+  plant(-9.2, -7.3); plant(9.3, -7.3); plant(-9.2, 5.8);
+  // tier 5: glass office + drones
+  const office = tierGroup(5);
+  const glass = new THREE.MeshLambertMaterial({ color: 0xBFE6F5, transparent: true, opacity: 0.35 });
+  box(2.6, 2.4, 0.06, glass, 8.5, 1.2, -5.6, office, { noCast: true });
+  box(0.06, 2.4, 2.3, glass, 7.2, 1.2, -6.75, office, { noCast: true });
+  box(2.6, 0.08, 2.4, 0x003A5B, 8.5, 2.44, -6.75, office);
+  box(1.2, 0.08, 0.6, 0xF4F7F9, 8.6, 0.8, -6.9, office);
+  box(0.5, 0.35, 0.05, 0x1B2A33, 8.6, 1.05, -7.05, office);
+  const drones = [];
+  for (let i = 0; i < 3; i++) {
+    const d = new THREE.Group();
+    box(0.5, 0.12, 0.5, 0x1B2A33, 0, 0, 0, d);
+    for (const [dx, dz] of [[-0.35, -0.35], [0.35, -0.35], [-0.35, 0.35], [0.35, 0.35]]) cyl(0.16, 0.03, 0x3FD3B9, dx, 0.08, dz, d, 10);
+    box(0.3, 0.25, 0.3, CARD_COLOR, 0, -0.22, 0, d);
+    d.userData.phase = i * 2.1;
+    office.add(d); drones.push(d);
+  }
+
+  // ---------- trophy cabinet: one trophy per achievement ----------
+  const CAB_Z0 = -0.2, CAB_Z1 = 3.6;
+  box(0.08, 3.1, CAB_Z1 - CAB_Z0 + 0.2, 0x5C3B22, -9.88, 1.6, (CAB_Z0 + CAB_Z1) / 2);
+  for (const y of [0.05, 0.75, 1.45, 2.15, 2.85]) box(0.5, 0.06, CAB_Z1 - CAB_Z0 + 0.2, 0x7A5233, -9.62, y, (CAB_Z0 + CAB_Z1) / 2);
+  for (const z of [CAB_Z0 - 0.1, CAB_Z1 + 0.1]) box(0.5, 2.9, 0.06, 0x7A5233, -9.62, 1.45, z);
+  const CUP = { tap: 0xCD7F32, e1: 0xE6B422, ips: 0xE6B422, all: 0xC0C7CE, lv1: 0xC0C7CE, lv2: 0xC0C7CE, up: 0x00A78F, reg: 0x2F6FDE, urg: 0xE8463A, pr: 0x8E5BD6, dai: 0x3FA34D, ins: 0x003A5B, ten: 0x003A5B };
+  const trophies = ACHIEVEMENTS.map((a, i) => {
+    const key = Object.keys(CUP).find(k => a.id.startsWith(k)) || 'all';
+    const c = CUP[key];
+    const g = new THREE.Group();
+    box(0.18, 0.06, 0.18, 0x1B2A33, 0, 0.03, 0, g);
+    cyl(0.025, 0.12, c, 0, 0.12, 0, g, 6);
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.05, 0.17, 10), mat(c));
+    cup.position.y = 0.26; cup.castShadow = true; g.add(cup);
+    const shelf = Math.floor(i / 8), slot = i % 8;
+    g.position.set(-9.55, [0.08, 0.78, 1.48, 2.18][shelf], CAB_Z0 + 0.25 + slot * ((CAB_Z1 - CAB_Z0 - 0.5) / 7));
+    g.visible = false; scene.add(g);
+    return g;
+  });
+
+  // ---------- special items for big achievements ----------
+  const specials = {};
+  const special = id => { const g = new THREE.Group(); g.visible = false; scene.add(g); specials[id] = g; return g; };
+  { // coin tower
+    const g = special('e1m'); g.position.set(8.8, 0, -1);
+    for (let i = 0; i < 9; i++) { const c = cyl(0.42, 0.12, 0xE6B422, Math.sin(i) * 0.04, 0.06 + i * 0.13, Math.cos(i) * 0.04, g, 16); }
+  }
+  { // golden logo statue (the cross)
+    const g = special('e1b'); g.position.set(8.7, 0, 2.0);
+    box(1.1, 0.5, 1.1, 0xF4F7F9, 0, 0.25, 0, g);
+    const gold = new THREE.MeshPhongMaterial({ color: 0xE6B422, shininess: 80 });
+    box(0.36, 1.5, 0.36, gold, 0, 1.3, 0, g); box(1.1, 0.36, 0.36, gold, 0, 1.4, 0, g);
+  }
+  { // product showcase
+    const g = special('allp'); g.position.set(8.7, 0, -3.7);
+    box(1.6, 0.8, 0.9, 0xF4F7F9, 0, 0.4, 0, g);
+    PRODUCTS.forEach((pr, k) => box(0.3, 0.3, 0.3, pr.color, -0.55 + (k % 4) * 0.37, 0.95, -0.18 + Math.floor(k / 4) * 0.38, g));
+    box(1.6, 0.6, 0.9, new THREE.MeshLambertMaterial({ color: 0xBFE6F5, transparent: true, opacity: 0.3 }), 0, 1.1, 0, g, { noCast: true });
+  }
+  { // Slovak banner on back wall
+    const g = special('regsk');
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.7), new THREE.MeshLambertMaterial({ map: flagTex('sk') }));
+    m.position.set(6.5, 2.4, -7.85); g.add(m);
+    box(2.8, 0.08, 0.1, 0xC9A227, 6.5, 3.3, -7.85, g, { noCast: true });
+  }
+  { // ambulance at the dock
+    const g = special('urg25'); g.position.set(6.6, 0, 5.55);
+    box(2.5, 1.3, 1.25, 0xF4F7F9, -0.2, 0.95, 0, g);
+    box(0.85, 1.0, 1.2, 0xF4F7F9, 1.45, 0.8, 0, g);
+    box(0.05, 0.45, 1.05, 0x1B2A33, 1.88, 1.0, 0, g, { noCast: true });
+    box(2.52, 0.22, 1.27, 0xE8463A, -0.2, 0.8, 0, g, { noCast: true });
+    box(0.7, 0.18, 0.3, basic(0x2F6FDE), 1.2, 1.38, 0, g, { noCast: true });
+    box(0.28, 0.08, 1.28, 0xE8463A, -0.2, 1.3, 0, g, { noCast: true });
+    for (const wx of [-0.95, 1.2]) for (const wz of [-0.62, 0.62]) { const w = cyl(0.3, 0.22, 0x1B1F23, wx, 0.3, wz, g, 14); w.rotation.x = Math.PI / 2; }
+  }
+  { // inspection certificate on left wall
+    const g = special('insp1');
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.9), new THREE.MeshLambertMaterial({ map: canvasTex(240, 180, (c, w, h) => {
+      c.fillStyle = '#00A78F'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.fillRect(10, 10, w - 20, h - 20);
+      c.fillStyle = '#00A78F'; c.font = 'bold 70px sans-serif'; c.textAlign = 'center'; c.fillText('✓', w / 2, 100);
+      c.fillStyle = '#003A5B'; c.font = 'bold 22px Manrope, sans-serif'; c.fillText('INSPECTION OK', w / 2, 145);
+    }) }));
+    m.position.set(-9.88, 2.9, -6.4); m.rotation.y = Math.PI / 2; g.add(m);
+  }
+  { // big tender cup
+    const g = special('tender'); g.position.set(4.3, 0, 5.6);
+    box(0.8, 0.5, 0.8, 0x003A5B, 0, 0.25, 0, g);
+    const gold = new THREE.MeshPhongMaterial({ color: 0xE6B422, shininess: 90 });
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.4, 10), gold); st.position.y = 0.7; g.add(st);
+    const cp = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.15, 0.6, 14), gold); cp.position.y = 1.2; cp.castShadow = true; g.add(cp);
+  }
+  { // investor limousine
+    const g = special('pr1'); g.position.set(1.3, 0, 5.55);
+    box(3.3, 0.55, 1.25, 0x111418, 0, 0.55, 0, g);
+    box(1.8, 0.45, 1.1, 0x111418, -0.2, 1.0, 0, g);
+    box(1.82, 0.3, 1.12, 0x2B3A44, -0.2, 1.02, 0, g, { noCast: true });
+    for (const wx of [-1.1, 1.1]) for (const wz of [-0.6, 0.6]) { const w = cyl(0.28, 0.2, 0x0A0A0A, wx, 0.28, wz, g, 14); w.rotation.x = Math.PI / 2; }
+  }
+
+  let tier = -1, darkMode = false;
+  function paintHall() {
+    const t0 = tier <= 0;
+    wallMat.color.setHex(t0 ? 0x77848C : 0x003A5B);
+    for (const tr of trims) tr.visible = !t0;
+    const fc = tier <= 0 ? [0xD4D6D3, 0x2A3237] : tier === 1 ? [0xE6EDF0, 0x183A4C] : [0xEFF8F6, 0x14404A];
+    floorSlab.material = tier >= 2 ? new THREE.MeshPhongMaterial({ color: fc[darkMode ? 1 : 0], shininess: 70, specular: 0x334444 }) : mat(fc[darkMode ? 1 : 0]);
+    for (const n in tierGroups) for (const g of tierGroups[n]) g.visible = tier >= +n;
+  }
+
   // ---------- theme ----------
   function applyTheme() {
     const dark = document.documentElement.dataset.theme === 'dark' ||
       (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
     scene.background = new THREE.Color(dark ? 0x061722 : 0xEAF0F3);
     ground.material.color.setHex(dark ? 0x0B2433 : 0xD3E0E6);
-    floorSlab.material = mat(dark ? 0x183A4C : 0xE6EDF0);
+    darkMode = dark; paintHall();
     hemi.intensity = dark ? 0.42 : 0.75;
     sun.intensity = dark ? 0.32 : 0.7;
     for (const l of lamps) l.intensity = dark ? 0.9 : 0.15;
@@ -1111,6 +1301,10 @@ function makeWorld(host) {
     REGIONS.forEach((r, i) => { flags[i].visible = !!S.reg[r.id]; });
     for (const k in props) props[k].visible = !!S.up[k];
     truck.visible = !!S.up.coldt;
+    const tierNow = [1, 2, 3, 4, 5].filter(i => S.up['mod' + i]).length;
+    if (tierNow !== tier) { tier = tierNow; paintHall(); }
+    ACHIEVEMENTS.forEach((a, i) => { trophies[i].visible = !!S.ach[a.id]; });
+    for (const id in specials) specials[id].visible = !!S.ach[id];
   }
 
   // ---------- animation ----------
@@ -1198,6 +1392,11 @@ function makeWorld(host) {
     }
 
     moveInspector(dt);
+    if (tier >= 5) drones.forEach(d => {
+      const a = t * 0.5 + d.userData.phase;
+      d.position.set(-0.5 + Math.cos(a) * 6.5, 5.7 + Math.sin(t * 2 + d.userData.phase) * 0.25, -1 + Math.sin(a) * 4);
+      d.rotation.y = -a;
+    });
 
     // flags wave
     flags.forEach((f, i) => { if (f.visible) f.userData.cloth.rotation.y = Math.sin(t * 2.4 + i) * 0.25; });
@@ -1242,6 +1441,184 @@ function makeWorld(host) {
 
   update();
   return { update, tick, tap, sendVan, reset, visitor, addParcel: () => addParcel(false), applyTheme };
+}
+
+// =====================================================================
+// Sound: everything is synthesized with Web Audio (no audio files)
+// =====================================================================
+const Sound = (() => {
+  let ctx = null, master, sfx, mus, comp;
+  const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+  const hz = semis => 440 * Math.pow(2, (semis - 9) / 12); // 0 = C4 ... relative to A4
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { return null; }
+      comp = ctx.createDynamicsCompressor();
+      comp.connect(ctx.destination);
+      master = ctx.createGain(); master.connect(comp);
+      sfx = ctx.createGain(); sfx.connect(master);
+      mus = ctx.createGain(); mus.connect(master);
+      setVolume();
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function setVolume() {
+    if (!ctx) return;
+    master.gain.value = S.snd.vol;
+    sfx.gain.value = S.snd.sound ? 0.55 : 0;
+    mus.gain.value = S.snd.music ? 0.32 : 0;
+  }
+  function tone(freq, dur, opt) {
+    if (!S.snd.sound || !ensure()) return;
+    opt = opt || {};
+    const t0 = ctx.currentTime + (opt.at || 0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = opt.type || 'sine';
+    o.frequency.setValueAtTime(freq, t0);
+    if (opt.to) o.frequency.exponentialRampToValueAtTime(opt.to, t0 + dur);
+    const v = opt.vol == null ? 0.25 : opt.vol;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(v, t0 + (opt.attack || 0.008));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(opt.dest || sfx);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function noise(dur, opt) {
+    if (!ensure()) return;
+    opt = opt || {};
+    const t0 = ctx.currentTime + (opt.at || 0);
+    const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const f = ctx.createBiquadFilter(); f.type = opt.filter || 'highpass'; f.frequency.value = opt.freq || 6000;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(opt.vol || 0.05, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(opt.dest || sfx);
+    src.start(t0);
+  }
+  const chord = (notes, dur, opt) => notes.forEach((n, i) => tone(hz(n), dur, Object.assign({ at: (opt && opt.spread || 0) * i }, opt)));
+
+  // tap: rising pentatonic combo while you tap fast
+  let combo = 0, lastTap = 0;
+  const fx = {
+    tap() {
+      const now = performance.now();
+      combo = now - lastTap < 450 ? Math.min(PENTA.length - 1, combo + 1) : 0;
+      lastTap = now;
+      tone(hz(PENTA[combo] + 12), 0.12, { type: 'triangle', vol: 0.18 });
+      noise(0.03, { vol: 0.03, freq: 3000 });
+    },
+    buy() { tone(hz(19), 0.09, { type: 'square', vol: 0.06 }); tone(hz(24), 0.16, { type: 'square', vol: 0.06, at: 0.07 }); },
+    milestone() { chord([12, 16, 19, 24], 0.35, { type: 'triangle', vol: 0.12, spread: 0.06 }); },
+    upgrade() { [7, 12, 16, 19, 24].forEach((n, i) => tone(hz(n + 12), 0.18, { type: 'triangle', vol: 0.12, at: i * 0.05 })); },
+    region() { tone(hz(-5), 0.22, { type: 'sawtooth', vol: 0.06 }); tone(hz(-1), 0.3, { type: 'sawtooth', vol: 0.06, at: 0.2 }); chord([12, 16, 19], 0.5, { type: 'triangle', vol: 0.1, at: 0.45 }); },
+    achievement() { [12, 16, 19].forEach((n, i) => tone(hz(n + 12), 0.14, { type: 'square', vol: 0.06, at: i * 0.09 })); chord([24, 28, 31, 36], 0.6, { type: 'triangle', vol: 0.1, at: 0.27 }); },
+    alert() { tone(hz(28), 0.12, { type: 'square', vol: 0.06 }); tone(hz(31), 0.12, { type: 'square', vol: 0.06, at: 0.14 }); },
+    catch() { tone(hz(24), 0.08, { type: 'square', vol: 0.06 }); tone(hz(31), 0.2, { type: 'square', vol: 0.06, at: 0.06 }); noise(0.15, { vol: 0.04, at: 0.06 }); },
+    doorbell() { tone(hz(16), 0.5, { vol: 0.2 }); tone(hz(12), 0.7, { vol: 0.2, at: 0.35 }); },
+    success() { chord([12, 16, 19, 24], 0.5, { type: 'triangle', vol: 0.12, spread: 0.08 }); },
+    fail() { tone(hz(-5), 0.45, { type: 'sawtooth', vol: 0.06, to: hz(-12) }); tone(hz(-8), 0.5, { type: 'sawtooth', vol: 0.05, at: 0.05, to: hz(-15) }); },
+    gift() { [0, 4, 7, 12, 16, 19, 24].forEach((n, i) => tone(hz(n + 12), 0.2, { type: 'triangle', vol: 0.11, at: i * 0.06 })); noise(0.4, { vol: 0.03, at: 0.3 }); },
+    fanfare() { [[0, 0], [7, 0.15], [12, 0.3]].forEach(([n, at]) => tone(hz(n + 12), 0.18, { type: 'sawtooth', vol: 0.05, at })); chord([0, 4, 7, 12, 16], 1.2, { type: 'triangle', vol: 0.1, at: 0.45 }); },
+    coin() { tone(hz(31), 0.06, { type: 'square', vol: 0.05 }); tone(hz(36), 0.25, { type: 'square', vol: 0.05, at: 0.06 }); },
+    click() { tone(hz(24), 0.04, { type: 'triangle', vol: 0.08 }); },
+  };
+
+  // ---------- music: calm lo-fi loop ----------
+  const BPM = 78, BEAT = 60 / BPM;
+  const PROG = [[-3, [0, 3, 7, 10]], [-7, [0, 4, 7, 11]], [0, [0, 4, 7, 11]], [-5, [0, 4, 7, 10]]]; // Am7 Fmaj7 Cmaj7 G7 (roots relative to C4)
+  let timer = null, nextBeat = 0, beat = 0, lpf = null;
+  function musicNote(freq, at, dur, vol, type, dest) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol, at + Math.min(0.3, dur / 3));
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    o.connect(g); g.connect(dest);
+    o.start(at); o.stop(at + dur + 0.05);
+  }
+  function schedule() {
+    while (nextBeat < ctx.currentTime + 0.4) {
+      const bar = Math.floor(beat / 4) % PROG.length, inBar = beat % 4;
+      const [root, ivs] = PROG[bar];
+      const at = nextBeat;
+      if (inBar === 0) ivs.forEach(iv => musicNote(hz(root + iv), at, BEAT * 4.1, 0.05, 'triangle', lpf));
+      if (inBar === 0 || inBar === 2) musicNote(hz(root - 12), at, BEAT * 1.6, 0.16, 'sine', mus);
+      // soft hats on off-beats
+      noise(0.05, { at: at + BEAT / 2 - ctx.currentTime, vol: 0.012, freq: 8000, dest: mus });
+      // sparse melody from the chord
+      for (const half of [0, 0.5]) if (Math.random() < 0.32) {
+        const n = root + 12 + ivs[Math.floor(Math.random() * ivs.length)] + (Math.random() < 0.3 ? 12 : 0);
+        musicNote(hz(n), at + half * BEAT, BEAT * 1.2, 0.045, 'sine', mus);
+      }
+      nextBeat += BEAT; beat++;
+    }
+  }
+  function startMusic() {
+    if (timer || !S.snd.music || document.hidden || !ensure()) return;
+    if (!lpf) { lpf = ctx.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 1400; lpf.connect(mus); }
+    nextBeat = ctx.currentTime + 0.1;
+    timer = setInterval(schedule, 120);
+  }
+  function stopMusic() { clearInterval(timer); timer = null; }
+
+  let unlocked = false;
+  function unlock() { if (unlocked) return; unlocked = true; ensure(); startMusic(); }
+  document.addEventListener('pointerdown', unlock, { capture: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { stopMusic(); if (ctx) ctx.suspend().catch(() => {}); }
+    else if (unlocked) { ensure(); startMusic(); }
+  });
+
+  function play(name) { if (S.snd.sound && unlocked) try { fx[name](); } catch (e) {} }
+  function refresh() { setVolume(); if (S.snd.music && unlocked) startMusic(); else stopMusic(); }
+  return { play, refresh, unlock };
+})();
+
+// =====================================================================
+// Daily tasks (missions)
+// =====================================================================
+const MISSION_TYPES = {
+  taps:   { key: 'mTaps',   val: () => S.taps,      goal: () => 50 * (3 + Math.floor(Math.random() * 6)) },
+  urgent: { key: 'mUrgent', val: () => S.urgentHit, goal: () => 2 + Math.floor(Math.random() * 3) },
+  insp:   { key: 'mInsp',   val: () => S.insp.pass, goal: () => 1 + Math.floor(Math.random() * 2), ok: () => S.runEarned >= 2000 },
+  lv:     { key: 'mLv',     val: () => S.stat.lv,   goal: () => 10 * (2 + Math.floor(Math.random() * 5)) },
+  up:     { key: 'mUp',     val: () => S.stat.up,   goal: () => 1 + Math.floor(Math.random() * 2), ok: () => UPGRADES.filter(u => !S.up[u.id]).length >= 2 },
+  earn:   { key: 'mEarn',   val: () => S.earned,    goal: () => Math.max(5000, incomePerSec() * 900), money: true },
+};
+function ensureMissions() {
+  const k = todayKey();
+  if (S.missions && S.missions.day === k) return;
+  const types = Object.keys(MISSION_TYPES).filter(id => !MISSION_TYPES[id].ok || MISSION_TYPES[id].ok());
+  const pick = [];
+  while (pick.length < 3 && types.length) pick.push(types.splice(Math.floor(Math.random() * types.length), 1)[0]);
+  const reward = Math.max(incomePerSec() * 300, 300 * metaMult());
+  S.missions = { day: k, all: false, list: pick.map(type => ({ type, goal: MISSION_TYPES[type].goal(), start: MISSION_TYPES[type].val(), done: false, reward })) };
+}
+function missionProgress(m) { return Math.max(0, Math.min(m.goal, MISSION_TYPES[m.type].val() - m.start)); }
+function missionText(m) { const d = MISSION_TYPES[m.type]; return T()[d.key](d.money ? eur(m.goal) : fmt(m.goal)); }
+function checkMissions() {
+  ensureMissions();
+  let changed = false;
+  for (const m of S.missions.list) if (!m.done && missionProgress(m) >= m.goal) {
+    m.done = true; changed = true;
+    earn(m.reward);
+    toast(T().missionDone(missionText(m), eur(m.reward)), true);
+    Sound.play('success');
+    newAch = true;
+  }
+  if (!S.missions.all && S.missions.list.length && S.missions.list.every(m => m.done)) {
+    S.missions.all = true;
+    addMod('mission', 2, 600, 'modMission', 'good');
+    toast(T().missionAll, true);
+    Sound.play('fanfare');
+  }
+  return changed;
 }
 
 // =====================================================================
@@ -1300,6 +1677,12 @@ function buildList() {
     list.appendChild(h);
   } else if (tab === 'awards') {
     newAch = false;
+    ensureMissions();
+    const mc = document.createElement('div');
+    mc.className = 'missions';
+    mc.innerHTML = `<h3>🎯 ${T().missionsT}</h3><div class="sub">${T().missionsSub}</div>` +
+      S.missions.list.map((m, i) => `<div class="mis" id="mis${i}"><div class="mis-top"><span></span><span></span></div><div class="prog"><i></i></div></div>`).join('');
+    list.appendChild(mc);
     ACHIEVEMENTS.forEach(a => {
       const el = row(a.icon);
       el.prog.parentElement.remove();
@@ -1374,7 +1757,12 @@ function render() {
       el.root.classList.toggle('done', owned);
       el.root.classList.toggle('locked', !owned && !ready);
       setText(el.name, N(u.n));
-      const need = u.req && !ready ? t.needs(N(PRODUCTS.find(p => p.id === u.req[0]).n), u.req[1]) : '';
+      let need = '';
+      if (!ready && !owned) {
+        if (u.req && S.lv[u.req[0]] < u.req[1]) need = t.needs(N(PRODUCTS.find(p => p.id === u.req[0]).n), u.req[1]);
+        else if (u.after && !S.up[u.after]) need = t.needsUp(N(UPGRADES.find(x => x.id === u.after).n));
+        else if (u.reqEarned) need = t.needsEarn(eur(u.reqEarned));
+      }
       setText(el.meta, N(u.d) + need);
       setHTML(el.btn, owned ? t.owned : eur(u.cost));
       el.btn.disabled = owned || !ready || S.cash < u.cost;
@@ -1392,13 +1780,23 @@ function render() {
     }
   } else if (tab === 'awards') {
     setText($('panelSub'), t.achSub(achCount(), ACHIEVEMENTS.length, Math.round(achCount() * ACH_BONUS * 100)));
+    if (S.missions) S.missions.list.forEach((m, i) => {
+      const el = $('mis' + i);
+      if (!el) return;
+      const pr = missionProgress(m), money = MISSION_TYPES[m.type].money;
+      el.classList.toggle('done', m.done);
+      const sp = el.querySelectorAll('.mis-top span');
+      setText(sp[0], missionText(m));
+      setText(sp[1], m.done ? '✅' : (money ? eur(pr) : fmt(pr)) + ' / ' + (money ? eur(m.goal) : fmt(m.goal)) + ' · ' + t.reward + ' ' + eur(m.reward));
+      el.querySelector('.prog i').style.width = (pr / m.goal * 100).toFixed(1) + '%';
+    });
     for (const id in rows) {
       const { a } = rows[id].data, el = rows[id];
       const got = !!S.ach[a.id];
       el.root.classList.toggle('got', got);
       el.root.classList.toggle('locked', !got);
       setText(el.name, N(a.n));
-      setText(el.meta, N(a.d) + ' · +' + Math.round(ACH_BONUS * 100) + (S.lang === 'sk' ? ' %' : '%'));
+      setText(el.meta, N(a.d) + ' · ' + t.rewardWord + ': +' + Math.round(ACH_BONUS * 100) + (S.lang === 'sk' ? ' %' : '%') + ', ' + (a.gift ? N(a.gift) : t.trophy));
       setText(el.btn, got ? '✅' : '🔒');
     }
   } else if (tab === 'investors') {
@@ -1439,20 +1837,23 @@ function buyProduct(p) {
   const c = costFor(p, n);
   if (S.cash < c) return;
   const before = S.lv[p.id];
-  S.cash -= c; S.lv[p.id] += n;
+  S.cash -= c; S.lv[p.id] += n; S.stat.lv += n;
+  Sound.play('buy');
   const nm = nextMilestone(before);
-  if (nm && S.lv[p.id] >= nm) toast(T().milestone(N(p.n), prevMilestone(S.lv[p.id])));
+  if (nm && S.lv[p.id] >= nm) { toast(T().milestone(N(p.n), prevMilestone(S.lv[p.id]))); Sound.play('milestone'); }
   afterChange();
 }
 function buyUpgrade(u) {
   if (S.up[u.id] || !upgradeReady(u) || S.cash < u.cost) return;
-  S.cash -= u.cost; S.up[u.id] = true;
-  toast(`${u.icon} ${N(u.n)}: ${N(u.d)}`);
+  S.cash -= u.cost; S.up[u.id] = true; S.stat.up++;
+  if (u.mod) { toast(T().modToast(N(u.n))); Sound.play('fanfare'); if (world) world.tap(); }
+  else { toast(`${u.icon} ${N(u.n)}: ${N(u.d)}`); Sound.play('upgrade'); }
   afterChange();
 }
 function buyRegion(r, i) {
   if (S.reg[r.id] || !S.reg[REGIONS[i - 1].id] || S.cash < r.cost) return;
   S.cash -= r.cost; S.reg[r.id] = true;
+  Sound.play('region');
   toast(`${FLAG_EMOJI[r.flag]} ${T().nowIn(N(r.n))}`);
   afterChange();
   if (world) world.sendVan();
@@ -1479,6 +1880,7 @@ function prestige() {
   save();
   tab = 'products'; selectTab();
   toast(T().sold(fmt(n)));
+  Sound.play('fanfare');
 }
 
 function checkAchievements() {
@@ -1487,6 +1889,7 @@ function checkAchievements() {
       S.ach[a.id] = Date.now();
       newAch = true;
       toast(T().achToast(N(a.n)), true);
+      Sound.play('achievement');
     }
   }
 }
@@ -1498,6 +1901,7 @@ const floor = $('floor');
 function doTap(x, y) {
   const v = tapValue();
   earn(v); S.taps++;
+  Sound.play('tap');
   popText('+' + eur(v), x, y);
   if (world) world.tap();
   try { navigator.vibrate && navigator.vibrate(6); } catch (e) {}
@@ -1537,6 +1941,7 @@ function spawnUrgent() {
   urgentEl.className = 'urgent';
   urgentEl.innerHTML = '<span>🚨</span>' + T().urgent;
   floor.appendChild(urgentEl);
+  Sound.play('alert');
   const w = floor.clientWidth, h = floor.clientHeight;
   const cw = urgentEl.offsetWidth, ch = urgentEl.offsetHeight;
   const left = Math.random() < 0.5 ? 8 + Math.random() * 12 : w - cw - 8 - Math.random() * 12;
@@ -1549,6 +1954,7 @@ function spawnUrgent() {
     for (let i = 0; i < URGENT_KINDS.length; i++) { roll -= URGENT_KINDS[i].w; if (roll < 0) { idx = i; break; } }
     const res = URGENT_KINDS[idx].run();
     S.urgentHit++;
+    Sound.play('catch');
     toast(`🚨 ${T().urgentNames[idx]}: ${res}`);
     removeUrgent();
     if (world) world.sendVan();
@@ -1584,7 +1990,7 @@ function frame(t) {
   if (Date.now() > nextUrgent) spawnUrgent();
   if (Date.now() > nextEvent && !eventEl && !modalOpen() && S.runEarned >= 2000) spawnEvent();
   if (world) world.tick(dt, ips, !!buff);
-  if (t - lastAch > 1000) { checkAchievements(); lastAch = t; }
+  if (t - lastAch > 1000) { checkAchievements(); checkMissions(); lastAch = t; }
   if (t - lastRender > 100) { render(); if (world) world.update(); lastRender = t; }
   if (Date.now() - lastSave > 5000) { save(); lastSave = Date.now(); }
   requestAnimationFrame(frame);
@@ -1653,6 +2059,9 @@ $('statsBtn').addEventListener('click', () => {
       <dt>${t.nextDaily}</dt><dd>${S.daily.last === todayKey() ? t.tomorrow : '✅'}</dd>
       <dt>${t.playing}</dt><dd>${dur((Date.now() - S.started) / 1000)}</dd>
     </dl>
+    <div class="lang-row"><span>${t.sounds}</span><div class="seg"><button data-snd="1" class="${S.snd.sound ? 'on' : ''}">🔊</button><button data-snd="0" class="${S.snd.sound ? '' : 'on'}">🔇</button></div></div>
+    <div class="lang-row"><span>${t.music}</span><div class="seg"><button data-mus="1" class="${S.snd.music ? 'on' : ''}">🎵</button><button data-mus="0" class="${S.snd.music ? '' : 'on'}">🔇</button></div></div>
+    <div class="lang-row"><span>${t.volume}</span><input class="vol" id="volIn" type="range" min="0" max="1" step="0.05" value="${S.snd.vol}"></div>
     <p class="small">${t.saved(dur((Date.now() - lastSave) / 1000))}</p>
     <div class="lang-row"><span>${t.language}</span>
       <div class="seg"><button data-l="sk" class="${S.lang === 'sk' ? 'on' : ''}">Slovenčina</button><button data-l="en" class="${S.lang === 'en' ? 'on' : ''}">English</button></div>
@@ -1660,6 +2069,11 @@ $('statsBtn').addEventListener('click', () => {
     <div class="btns"><button class="ghost" id="resetBtn">${t.reset}</button><button id="closeBtn">${t.close}</button></div>`, () => {
     $('closeBtn').onclick = closeModal;
     $('modalCard').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { setLang(b.dataset.l); closeModal(); });
+    const segOn = (sel, el) => $('modalCard').querySelectorAll(sel).forEach(x => x.classList.toggle('on', x === el));
+    $('modalCard').querySelectorAll('[data-snd]').forEach(b => b.onclick = () => { S.snd.sound = b.dataset.snd === '1'; segOn('[data-snd]', b); applySound(); Sound.play('click'); });
+    $('modalCard').querySelectorAll('[data-mus]').forEach(b => b.onclick = () => { S.snd.music = b.dataset.mus === '1'; segOn('[data-mus]', b); applySound(); });
+    $('volIn').oninput = e => { S.snd.vol = +e.target.value; applySound(); };
+    $('volIn').onchange = () => Sound.play('click');
     $('resetBtn').onclick = () => {
       if (!confirm(t.resetQ)) return;
       S = fresh(S.lang); endBuff(); removeUrgent(); endEvent(); save(); closeModal();
@@ -1671,6 +2085,15 @@ $('statsBtn').addEventListener('click', () => {
 
 function setLang(l) { S.lang = l; save(); applyLang(); }
 $('langBtn').addEventListener('click', () => setLang(S.lang === 'sk' ? 'en' : 'sk'));
+function applySound() {
+  $('sndBtn').classList.toggle('off', !S.snd.sound);
+  $('sndBtn').textContent = S.snd.sound ? '🔊' : '🔇';
+  $('musBtn').classList.toggle('off', !S.snd.music);
+  Sound.refresh();
+  save();
+}
+$('sndBtn').addEventListener('click', () => { S.snd.sound = !S.snd.sound; applySound(); Sound.play('click'); });
+$('musBtn').addEventListener('click', () => { S.snd.music = !S.snd.music; Sound.unlock(); applySound(); });
 
 // =====================================================================
 // Wiring
@@ -1762,7 +2185,7 @@ function offlineCheck() {
     <h4>${t.awayHappened}</h4>
     <ul class="away-list">${groupLines(lines).map(l => `<li>${l}</li>`).join('')}</ul>
     <p class="small">${t.awayRate}</p>
-    <div class="btns"><button id="closeBtn">${t.collect}</button></div>`, () => { $('closeBtn').onclick = closeModal; });
+    <div class="btns"><button id="closeBtn">${t.collect}</button></div>`, () => { $('closeBtn').onclick = () => { Sound.play('coin'); closeModal(); }; });
   if (world) world.update();
   save();
   render();
@@ -1793,6 +2216,7 @@ function dailyCheck() {
     $('claimBtn').onclick = () => {
       if (S.daily.last === todayKey()) { closeModal(); return; }
       earn(reward);
+      Sound.play('gift');
       S.daily = { last: todayKey(), streak, best: Math.max(S.daily.best, streak) };
       if (day === 7) addMod('daily', 2, 600, 'modBoost', 'good');
       if (world) world.sendVan();
@@ -1834,8 +2258,8 @@ function spawnEvent(forceId) {
     const cost = base * 40, chance = 0.6;
     a = [t.evBid, eur(cost) + ' · ' + t.evBidSub(Math.round(chance * 100)), S.cash < cost, () => {
       S.cash -= cost;
-      if (Math.random() < chance) { const r = base * 150; earn(r); S.insp.tender++; toast(t.evWin(eur(r))); if (world) world.sendVan(); }
-      else toast(t.evLose);
+      if (Math.random() < chance) { const r = base * 150; earn(r); S.insp.tender++; toast(t.evWin(eur(r))); Sound.play('success'); if (world) world.sendVan(); }
+      else { toast(t.evLose); Sound.play('fail'); }
     }];
     b = [t.evSkip, '', false, () => toast(t.evSkipDone)];
   }
@@ -1849,6 +2273,7 @@ function spawnEvent(forceId) {
     <div class="ev-timer"><i></i></div>`;
   floor.appendChild(eventEl);
   if (world) world.visitor(ev.kind === 'insp');
+  Sound.play(ev.kind === 'insp' ? 'doorbell' : 'alert');
   const choose = (opt, auto) => {
     if (!eventEl) return;
     if (auto) toast(t.evAuto + opt[0]);
@@ -1873,6 +2298,7 @@ function inspPass(ev, reward) {
   S.insp.pass++;
   if (reward) earn(reward);
   addMod('insp', 1.5, 120, 'modPass', 'good');
+  Sound.play('success');
   toast(T().evPass(N(ev.n), reward ? eur(reward) : ''));
 }
 function inspFail(ev, base) {
@@ -1880,6 +2306,7 @@ function inspFail(ev, base) {
   const fine = Math.min(S.cash * 0.15, base * 120);
   S.cash -= fine;
   addMod('insp', 0.5, 60, 'modFail', 'bad');
+  Sound.play('fail');
   toast(T().evFail(N(ev.n), eur(fine)));
 }
 
@@ -1888,8 +2315,10 @@ try { world = makeWorld(floor); } catch (e) { console.error(e); world = null; }
 if (!world) $('app').classList.add('flat');
 
 applyLang();
+applySound();
 offlineCheck();
 dailyCheck();
+ensureMissions();
 checkAchievements();
 newAch = false;
 scheduleUrgent();
