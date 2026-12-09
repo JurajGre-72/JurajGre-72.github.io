@@ -91,7 +91,7 @@
 
   /* 3D warehouse */
   .floor {
-    position: relative; flex: 0 0 auto; height: 40dvh; min-height: 240px;
+    position: relative; flex: 0 0 auto; height: 34dvh; min-height: 210px;
     overflow: hidden; margin-top: -8px; cursor: pointer;
   }
   .floor canvas { display: block; width: 100%; height: 100%; }
@@ -174,7 +174,7 @@
     display: flex; align-items: center; justify-content: center; font-size: 23px;
   }
   .info { flex: 1 1 auto; min-width: 0; }
-  .name { font-weight: 800; font-size: 14px; color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .name { font-weight: 800; font-size: 14px; color: var(--heading); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; }
   .name .lvl { color: var(--muted); font-weight: 700; font-size: 12px; margin-left: 4px; }
   .meta { color: var(--muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .prog { height: 6px; background: var(--off); border-radius: 99px; margin-top: 5px; overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
@@ -1063,7 +1063,7 @@ const EVENTS = [
   { id: 'rival',  icon: '🥊', kind: 'rival', when: () => S.runEarned >= 20000,
     n: { en: 'Price attack: {R}', sk: 'Cenový útok: {R}' },
     d: { en: '{R} offers your customers lower prices. Match them?', sk: '{R} ponúka tvojim zákazníkom nižšie ceny. Vyrovnáš ich?' } },
-  { id: 'takeover', icon: '🦈', kind: 'takeover', when: () => S.runEarned >= 1e5 && marketShare() < 0.3,
+  { id: 'takeover', icon: '🦈', kind: 'takeover', when: () => S.runEarned >= 1e5 && marketShare() < (rivalStyle() === 'aggressive' ? 0.3 : 0.2),
     n: { en: 'Takeover bid: {R}', sk: 'Ponuka na prevzatie: {R}' },
     d: { en: '{R} is much bigger than you and wants to buy your company. If you sell, you get only half of the investor shares.', sk: '{R} je oveľa väčší a chce kúpiť tvoju firmu. Ak predáš, dostaneš len polovicu investorských akcií.' } },
   { id: 'short',  icon: '📉', kind: 'shortage', when: () => S.runEarned >= 3000 && PRODUCTS.filter(p => S.lv[p.id] > 0).length >= 2,
@@ -1230,7 +1230,7 @@ function autoTaps() {
   let a = 0; for (const u of UPGRADES) if (S.up[u.id] && u.fx.auto) a += u.fx.auto;
   const f = (wfx().auto || 1) * (isNight() ? 0.7 : 1) * (1 + 0.1 * mgrN('fast')) * (energy() < 40 ? 0.8 : 1) * (S.layout === 'abc' ? 1.25 : 1); // fewer pickers at night, when sick or tired
   if (staffOff()) return 0; // pickers on strike or on vacation
-  return a ? Math.max(1, Math.round(a * f)) : 0;
+  return a ? Math.max(1, Math.round(a * f * 10) / 10) : 0;
 }
 function urgentRate() { let r = (1 + 0.1 * mgrN('fast')) * (S.layout === 'fast' ? 1.15 : 1); for (const u of UPGRADES) if (S.up[u.id] && u.fx.urgent) r *= u.fx.urgent; return r; }
 
@@ -1809,7 +1809,7 @@ function makeWorld(host) {
       const n = boxCount(lv);
       if (n !== r.shown) { r.boxes.forEach((b, k) => { b.visible = k < n; }); r.shown = n; }
     });
-    const np = Math.min(10, autoTaps() + (autoTaps() ? 0 : 0));
+    const np = Math.min(10, Math.round(autoTaps()));
     while (pickers.length < np) addPicker();
     while (pickers.length > np) scene.remove(pickers.pop());
     const regionsOwned = REGIONS.filter(r => S.reg[r.id]).length;
@@ -2293,7 +2293,7 @@ function spawnExpiry() {
     endExpiry(); afterChange();
   }, 15000);
 }
-function endExpiry() { clearTimeout(expTimer); if (expEl) expEl.remove(); expEl = null; nextExp = Date.now() + (150 + Math.random() * 120) * 1000 * (S.up.fefo ? 1.6 : 1); }
+function endExpiry() { clearTimeout(expTimer); if (expEl) expEl.remove(); expEl = null; nextExp = Date.now() + (150 + Math.random() * 120) * 1000 * (S.up.fefo ? 2.5 : 1); }
 
 function deliver(pin) {
   if (vanBusy) return;
@@ -3017,10 +3017,10 @@ function megaTick(now) {
 // hospital tenders: win money now, then you must deliver (grow a line) within 10 minutes
 function dutyTick(now) {
   const d = S.duty; if (!d || now < d.until) return;
-  const p = PRODUCTS.find(x => x.id === d.pid); S.duty = null;
+  const p = PRODUCTS.find(x => x.id === d.pid); S.duty = null; S.mods = S.mods.filter(x => x.id !== 'duty');
   if (S.lv[d.pid] >= d.need) { earn(d.bonus); repAdd(3); S.stat.htWon = (S.stat.htWon || 0) + 1; toast(T().dutyOk(N(p.n), eur(d.bonus)), true); Sound.play('success'); }
   else {
-    const fine = d.bonus * 1.6, pay = Math.min(S.cash, fine);
+    const fine = d.bonus * 2.5, pay = Math.min(S.cash, fine); // more than the prize: a broken promise costs money
     S.cash -= pay; if (fine > pay) S.debt = (S.debt || 0) + fine - pay;
     repAdd(-8); toast(T().dutyFail(N(p.n), eur(fine)), true); Sound.play('fail');
   }
@@ -3358,7 +3358,7 @@ function render() {
   setText($('cash'), eur(S.cash));
   setText($('ips'), eur(ips));
   const tv = tapValue(), a = autoTaps();
-  setText($('tapInfo'), eur(tv) + ' ' + t.perTap + (a ? ` · ${a} ${t.pickers}` : ''));
+  setText($('tapInfo'), eur(tv) + ' ' + t.perTap + (a ? ` · ${Math.round(a)} ${t.pickers}` : ''));
   setText($('packSub'), '+' + eur(tv));
   setText($('hdrInfo'), (S.iron ? '⚔️ ' : '') + `⭐ ${stars()} · 💪 ${Math.round(energy())}` + (S.debt > 0 ? ` · 🏦 −${eur(S.debt)}` : ''));
 
@@ -3602,7 +3602,7 @@ function render() {
   const amb = [se.icon + ' ' + N(se.n)];
   if (isNight()) amb.push('🌙 ' + t.nightChip.split(':')[0]);
   if (we) amb.push(`${we.icon} ${N(we.n)} · ${Math.ceil((S.wev.until - now) / 3600e3)} h`);
-  const ms = S.mods.map(x => {
+  const ms = S.mods.slice().sort((a, b) => (b.kind === 'warn') - (a.kind === 'warn')).map(x => {
     const sec = Math.ceil((x.until - now) / 1000);
     const left = sec >= 60 ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : sec + 's';
     return `<div class="mod ${x.kind}">${typeof t[x.label] === 'function' ? t[x.label](x) : (t[x.label] || '')} · ${left}</div>`;
@@ -3831,7 +3831,7 @@ function frame(t) {
   const a = autoTaps();
   if (a) earn(a * tapValue() * dt);
   repayTick(ips, dt);
-  if (Date.now() > nextUrgent && !S.calm) spawnUrgent();
+  if (Date.now() > nextUrgent && !S.calm && !modalOpen()) spawnUrgent();
   if (Date.now() > nextEvent && !eventEl && !modalOpen() && S.runEarned >= 2000 && !S.calm) spawnEvent();
   autoBuyTick(dt);
   if (world) world.tick(dt, ips, !!buff);
@@ -4170,7 +4170,7 @@ function spawnEvent(forceId) {
       for (const id of VET_LINES) if (S.lv[id] > 0) { addMod('farm_' + id, 1, 120, 'modFarm', 'good'); Object.assign(S.mods[S.mods.length - 1], { pid: id, pmult: 3 }); }
       toast(t.farmADone); Sound.play('success'); if (world) world.sendVan();
     }];
-    b = [t.farmB, t.farmBSub, false, () => { addMod('farm_vet', 1, 60, 'modFarm', 'good'); Object.assign(S.mods[S.mods.length - 1], { pid: 'vet', pmult: 1.5 }); repAdd(-3); toast(t.farmBDone); }];
+    b = [t.farmB, t.farmBSub, false, () => { const vid = VET_LINES.find(id => S.lv[id] > 0) || 'vet'; addMod('farm_' + vid, 1, 60, 'modFarm', 'good'); Object.assign(S.mods[S.mods.length - 1], { pid: vid, pmult: 1.5 }); repAdd(-3); toast(t.farmBDone); }];
   } else if (ev.kind === 'htender') {
     const ls = htLines(), p = ls[Math.floor(Math.random() * ls.length)], need = S.lv[p.id] + 5;
     desc = R(t.htD(N(p.n), need));
