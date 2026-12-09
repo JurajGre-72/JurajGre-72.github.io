@@ -236,7 +236,7 @@
   .card h3 { margin: 0 0 8px; color: var(--heading); font-size: 19px; }
   .card p { margin: 0 0 14px; color: var(--muted); }
   .card .big { font-size: 26px; font-weight: 800; color: var(--accent); margin: 4px 0 14px; }
-  .card .btns { display: flex; gap: 8px; }
+  .card .btns { display: flex; gap: 8px; position: sticky; bottom: -20px; background: var(--surface); padding: 10px 0 20px; margin-bottom: -20px; }
   .card .btns button {
     flex: 1; border: 0; border-radius: 12px; padding: 11px; font: 800 14px 'Manrope', sans-serif; cursor: pointer;
     background: linear-gradient(180deg, #14BBA0, var(--fill)); color: #fff; box-shadow: 0 4px 0 var(--fill-edge);
@@ -292,6 +292,12 @@
   .days div b { display: block; font-size: 15px; }
   .days div.done { background: var(--fill); border-color: var(--fill-edge); color: #fff; }
   .days div.today { background: linear-gradient(180deg, #FFD15C, var(--gold-fill)); border-color: var(--gold-edge); color: #3A2A00; transform: scale(1.1); box-shadow: 0 3px 0 var(--gold-edge); }
+  .away-split { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 13px; margin: -8px 0 14px; color: var(--muted); }
+  .away-split dd { margin: 0; text-align: right; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .away-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .away-list li { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .card h4 { margin: 0 0 8px; font-size: 14px; color: var(--heading); }
+  .card .small { font-size: 12px; margin: -6px 0 14px; }
   .card .note { font-size: 13px; color: var(--accent); font-weight: 700; margin: -6px 0 14px; }
   .toast.ach { background: linear-gradient(180deg, #FFD15C, var(--gold-fill)); color: #3A2A00; box-shadow: 0 4px 0 var(--gold-edge), 0 8px 20px rgba(0,0,0,.25); }
 </style>
@@ -389,6 +395,19 @@ const TXT = {
     evWaitDone: '🚧 Waiting for the supplier: income ×0.7 for 90 s',
     evBid: 'Place a bid', evSkip: 'Skip', evBidSub: n => `${n}% chance to win`, evWin: r => `🏆 Tender won: +${r}`, evLose: '📉 Tender lost to a competitor', evSkipDone: 'You skipped the tender',
     evAuto: 'No answer in time: ',
+    awayFor: d => `You were away for ${d}.`, awayCap: 'Your team works up to 8 hours without you.',
+    awayRate: 'While you are away, the team earns 50% of normal income.',
+    awaySales: 'Product sales', awayPickers: 'Packed by pickers', awayHappened: 'While you were away',
+    awayOrders: n => `📦 Your pickers packed ${n} orders`,
+    awayUrgent: n => `🚨 You missed ${n} urgent orders. Stay in the game to catch them.`,
+    awayPass: (n, r) => `✅ ${n}: your team passed (+${r})`, awayFail: (n, f) => `❌ ${n}: failed, fine ${f}`,
+    awayDelay: '🚧 Supplier delay: the team waited it out',
+    awayTender: '📑 A pharmacy chain tender went to a competitor',
+    awayAch: n => `🏆 New achievements: ${n}`,
+    awayBuy: n => `🛒 You can now afford ${n} new purchases`,
+    awayDaily: '🎁 Your daily bonus is waiting',
+    awayQuiet: '😴 Quiet time: nothing special happened.',
+    saved: s => `💾 Saved automatically ${s} ago`,
   },
   sk: {
     tabProducts: 'Produkty', tabUpgrades: 'Vylepšenia', tabRegions: 'Regióny', tabAwards: 'Úspechy', tabInvestors: 'Investori',
@@ -418,7 +437,7 @@ const TXT = {
     regionsStat: 'Obsluhované regióny', upgradesStat: 'Vylepšenia', achStat: 'Úspechy', sharesStat: 'Investorské akcie', soldStat: 'Počet predajov firmy',
     playing: 'Hráš už', language: 'Jazyk', reset: 'Reštart hry', close: 'Zavrieť',
     resetQ: 'Začať úplne od nuly? Zmaže sa všetko, aj akcie a úspechy.',
-    welcome: 'Vitaj späť', away: d => `Tvoj tím expedoval ${d}, kým si bol preč.`, collect: 'Vybrať',
+    welcome: 'Vitaj späť', away: d => `Tvoj tím expedoval ${d}, kým ťa nebolo.`, collect: 'Vybrať',
     urgentNames: ['Urgentná objednávka z nemocnice', 'Ťukacie šialenstvo', 'Chrípková sezóna'],
     buffTap: '⚡ Ťuknutia ×7', buffFlu: '🤧 Chrípka: príjem ×3', tapsFor: 'Ťuknutia ×7 na 15 s', incFor: 'Príjem ×3 na 25 s',
     dailyT: 'Denná odmena', dailyDay: n => `Deň ${n} zo 7`, dailyText: 'Vracaj sa každý deň. Odmena rastie až do 7. dňa, potom začne znova.',
@@ -431,6 +450,19 @@ const TXT = {
     evWaitDone: '🚧 Čakáme na dodávateľa: príjem ×0,7 na 90 s',
     evBid: 'Podať ponuku', evSkip: 'Vynechať', evBidSub: n => `šanca ${n} % na výhru`, evWin: r => `🏆 Tender vyhraný: +${r}`, evLose: '📉 Tender vyhral konkurent', evSkipDone: 'Tender si vynechal',
     evAuto: 'Bez odpovede: ',
+    awayFor: d => `Nebolo ťa tu ${d}.`, awayCap: 'Tvoj tím pracuje bez teba najviac 8 hodín.',
+    awayRate: 'Kým si preč, tím zarába 50 % bežného príjmu.',
+    awaySales: 'Predaj produktov', awayPickers: 'Zabalili skladníci', awayHappened: 'Čo sa stalo, kým ťa nebolo',
+    awayOrders: n => `📦 Skladníci zabalili ${n} objednávok`,
+    awayUrgent: n => `🚨 Ušlo ti ${n} urgentných objednávok. Ostaň v hre a chytaj ich.`,
+    awayPass: (n, r) => `✅ ${n}: tím ju zvládol (+${r})`, awayFail: (n, f) => `❌ ${n}: neúspech, pokuta ${f}`,
+    awayDelay: '🚧 Meškanie dodávateľa: tím počkal',
+    awayTender: '📑 Tender siete lekární vyhral konkurent',
+    awayAch: n => `🏆 Nové úspechy: ${n}`,
+    awayBuy: n => `🛒 Teraz si môžeš kúpiť ${n} nových vecí`,
+    awayDaily: '🎁 Čaká ťa denná odmena',
+    awayQuiet: '😴 Pokojný čas: nič zvláštne sa nestalo.',
+    saved: s => `💾 Automaticky uložené pred ${s}`,
   },
 };
 
@@ -1595,6 +1627,7 @@ $('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeMo
 
 function dur(sec) {
   const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60);
+  if (h >= 24) return `${Math.floor(h / 24)} d ${h % 24} h`;
   return h ? `${h} h ${m} min` : m ? `${m} min` : `${Math.floor(sec)} s`;
 }
 
@@ -1620,6 +1653,7 @@ $('statsBtn').addEventListener('click', () => {
       <dt>${t.nextDaily}</dt><dd>${S.daily.last === todayKey() ? t.tomorrow : '✅'}</dd>
       <dt>${t.playing}</dt><dd>${dur((Date.now() - S.started) / 1000)}</dd>
     </dl>
+    <p class="small">${t.saved(dur((Date.now() - lastSave) / 1000))}</p>
     <div class="lang-row"><span>${t.language}</span>
       <div class="seg"><button data-l="sk" class="${S.lang === 'sk' ? 'on' : ''}">Slovenčina</button><button data-l="en" class="${S.lang === 'en' ? 'on' : ''}">English</button></div>
     </div>
@@ -1654,17 +1688,83 @@ document.querySelectorAll('#qty button').forEach(b => b.addEventListener('click'
 }));
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else { offlineCheck(); dailyCheck(); } });
 window.addEventListener('pagehide', save);
+window.addEventListener('beforeunload', save);
 
+function countAffordable() {
+  let n = 0;
+  PRODUCTS.forEach((p, i) => { if (productUnlocked(i) && S.cash >= costFor(p, 1)) n++; });
+  UPGRADES.forEach(u => { if (!S.up[u.id] && upgradeReady(u) && S.cash >= u.cost) n++; });
+  REGIONS.forEach((r, i) => { if (i > 0 && !S.reg[r.id] && S.reg[REGIONS[i - 1].id] && S.cash >= r.cost) n++; });
+  return n;
+}
+function groupLines(lines) {
+  const seen = new Map();
+  for (const l of lines) seen.set(l, (seen.get(l) || 0) + 1);
+  return [...seen].map(([l, n]) => n > 1 ? `${l} <b>×${n}</b>` : l);
+}
 function offlineCheck() {
-  const away = Math.min(OFFLINE_CAP, (Date.now() - S.last) / 1000);
+  const raw = (Date.now() - S.last) / 1000;
   S.last = Date.now();
-  if (away < 60) return;
-  const gain = incomePerSec() * away * OFFLINE_RATE;
-  if (gain < 1) return;
-  earn(gain);
-  openModal(`<h3>${T().welcome}</h3><p>${T().away(dur(away))}</p>
-    <div class="big">+${eur(gain)}</div>
-    <div class="btns"><button id="closeBtn">${T().collect}</button></div>`, () => { $('closeBtn').onclick = closeModal; });
+  if (raw < 60) return;
+  const away = Math.min(OFFLINE_CAP, raw);
+  const t = T();
+  S.mods = S.mods.filter(x => x.until > Date.now());
+  if (buff) endBuff();
+  const buyBefore = countAffordable();
+  const achBefore = new Set(Object.keys(S.ach));
+
+  // money
+  const ips = incomePerSec(), a = autoTaps();
+  const fromSales = ips * away * OFFLINE_RATE;
+  const fromPickers = a * tapValue() * away * OFFLINE_RATE;
+  if (fromSales + fromPickers < 1) return;
+  earn(fromSales + fromPickers);
+
+  // what happened
+  const lines = [];
+  const orders = Math.floor(a * away * OFFLINE_RATE);
+  if (orders > 0) lines.push(t.awayOrders(fmt(orders)));
+  if (S.runEarned >= 2000) {
+    const urgent = Math.floor(away / (75 / urgentRate()));
+    if (urgent > 0) lines.push(t.awayUrgent(fmt(urgent)));
+    const nEvents = Math.min(6, Math.floor(away / 225));
+    const base = Math.max(ips, tapValue() * 2, 5);
+    for (let i = 0; i < nEvents; i++) {
+      const pool = EVENTS.filter(e => e.when());
+      const ev = pool[Math.floor(Math.random() * pool.length)];
+      if (ev.kind === 'insp') {
+        if (Math.random() < inspChance(ev)) {
+          const r = base * 30; earn(r); S.insp.pass++;
+          lines.push(t.awayPass(N(ev.n), eur(r)));
+        } else {
+          const f = Math.min(S.cash * 0.05, base * 40); S.cash -= f; S.insp.fail++;
+          lines.push(t.awayFail(N(ev.n), eur(f)));
+        }
+      } else lines.push(ev.kind === 'delay' ? t.awayDelay : t.awayTender);
+    }
+  }
+  checkAchievements();
+  const newAchs = ACHIEVEMENTS.filter(x => S.ach[x.id] && !achBefore.has(x.id)).map(x => N(x.n));
+  if (newAchs.length) lines.push(t.awayAch(newAchs.join(', ')));
+  const buyNew = countAffordable() - buyBefore;
+  if (buyNew > 0) lines.push(t.awayBuy(buyNew));
+  if (S.daily.last !== todayKey()) lines.push(t.awayDaily);
+  if (!lines.length) lines.push(t.awayQuiet);
+
+  const total = fromSales + fromPickers;
+  openModal(`<h3>👋 ${t.welcome}</h3>
+    <p>${t.awayFor(dur(raw))}${raw > OFFLINE_CAP ? ' ' + t.awayCap : ''}</p>
+    <div class="big">+${eur(total)}</div>
+    <dl class="away-split">
+      <dt>${t.awaySales}</dt><dd>${eur(fromSales)}</dd>
+      ${fromPickers >= 1 ? `<dt>${t.awayPickers}</dt><dd>${eur(fromPickers)}</dd>` : ''}
+    </dl>
+    <h4>${t.awayHappened}</h4>
+    <ul class="away-list">${groupLines(lines).map(l => `<li>${l}</li>`).join('')}</ul>
+    <p class="small">${t.awayRate}</p>
+    <div class="btns"><button id="closeBtn">${t.collect}</button></div>`, () => { $('closeBtn').onclick = closeModal; });
+  if (world) world.update();
+  save();
   render();
 }
 
@@ -1722,8 +1822,7 @@ function spawnEvent(forceId) {
   const t = T(), base = eventScale();
   let a, b; // [label, sub, disabled?, action]
   if (ev.kind === 'insp') {
-    const prepOwned = ev.prep.filter(id => S.up[id]).length;
-    const chance = Math.min(0.95, 0.45 + 0.17 * prepOwned);
+    const chance = inspChance(ev);
     const cost = base * 25;
     a = [t.evConsult, eur(cost) + ' · ' + t.evSureBoost, S.cash < cost, () => { S.cash -= cost; inspPass(ev, 0); }];
     b = [t.evDocs, t.evChance(Math.round(chance * 100)), false, () => Math.random() < chance ? inspPass(ev, base * 90) : inspFail(ev, base)];
@@ -1769,6 +1868,7 @@ function spawnEvent(forceId) {
   requestAnimationFrame(() => { bar.style.width = '96%'; });
   eventTimer = setTimeout(() => choose(b, true), EVENT_SECS * 1000);
 }
+function inspChance(ev) { return Math.min(0.95, 0.45 + 0.17 * ev.prep.filter(id => S.up[id]).length); }
 function inspPass(ev, reward) {
   S.insp.pass++;
   if (reward) earn(reward);
