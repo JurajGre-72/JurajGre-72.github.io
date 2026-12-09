@@ -344,6 +344,29 @@
   .mis.done .prog i { background: linear-gradient(90deg, #FFD15C, var(--gold-fill)); }
   .card .note { font-size: 13px; color: var(--accent); font-weight: 700; margin: -6px 0 14px; }
   .toast.ach { background: linear-gradient(180deg, #FFD15C, var(--gold-fill)); color: #3A2A00; box-shadow: 0 4px 0 var(--gold-edge), 0 8px 20px rgba(0,0,0,.25); }
+
+  .urgent.gold { background: linear-gradient(135deg,#FFE680,#FFC300); border-color: #C99700; box-shadow: 0 4px 0 #C99700, 0 0 24px rgba(255,200,0,.8); }
+  .urgent.cold { background: #DFF4FF; border-color: #2F8FDE; box-shadow: 0 4px 0 #2F8FDE, 0 10px 20px rgba(0,0,0,.25); animation-duration: .4s; }
+  .urgent.fmd { background: #F3E8FF; border-color: #8E5BD6; box-shadow: 0 4px 0 #8E5BD6, 0 10px 20px rgba(0,0,0,.25); }
+  .fmd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .fmd-grid button { font-size: 30px; padding: 10px 0; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); cursor: pointer; }
+  .fmd-grid button.fake { filter: hue-rotate(35deg) saturate(1.3); }
+  .lg-box { font-size: 46px; text-align: center; margin: 6px 0; }
+  .lg-ph { display: grid; gap: 8px; margin: 8px 0; }
+  .lg-ph button { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 700 14px 'Manrope', sans-serif; cursor: pointer; }
+  .lg-ph button span { font-size: 22px; }
+  .hq3d { width: 100%; height: 240px; border-radius: 14px; overflow: hidden; background: linear-gradient(#BFE4F7,#EAF6FC); margin: 8px 0; }
+  .auto-btn { border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 4px 8px; font: 800 12px 'Manrope', sans-serif; cursor: pointer; margin-right: 6px; opacity: .7; }
+  .auto-btn.on { background: var(--teal, #00A78F); color: #fff; border-color: transparent; opacity: 1; }
+  .ico { position: relative; }
+  .ico .pt { position: absolute; right: -4px; bottom: -4px; font-size: 13px; font-style: normal; line-height: 1; }
+  .ghost-btn { background: var(--surface) !important; color: var(--ink) !important; border: 2px solid var(--line) !important; }
+  .name-in { display: block; margin: 10px 0; font-size: 13px; font-weight: 700; }
+  .name-in input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line); font: 600 15px 'Manrope', sans-serif; background: var(--surface); color: var(--ink); }
+  ol.fame { margin: 2px 0 0; padding-left: 20px; }
+  ol.fame li { margin: 2px 0; }
+  dt.full, dd.full { grid-column: 1 / -1; }
+  .fleet-auto { align-items: center; gap: 8px; margin: 4px 0 8px; }
 </style>
 </head>
 <body>
@@ -374,6 +397,7 @@
     <div class="panel-head">
       <div><h2 id="panelTitle">Product lines</h2><div class="sub" id="panelSub"></div></div>
       <div class="seg" id="upf" style="display:none"><button data-f="todo" class="on"></button><button data-f="owned"></button></div>
+      <button class="auto-btn" id="autoBtn">🤖 Auto</button>
       <div class="seg" id="qty">
         <button data-q="1" class="on">×1</button><button data-q="10">×10</button><button data-q="max">Max</button>
       </div>
@@ -403,6 +427,34 @@
 // =====================================================================
 const TXT = {
   en: {
+    extraT: 'Special lines', priceHint: '💡 Tap a product icon to change its price: 🏷️ cheap (more customers, less money) · ⚖️ normal · 💎 premium (more money, customers leave faster).',
+    priceNames: ['🏷️ Cheap', '⚖️ Normal', '💎 Premium'], needLv: (n, l) => `needs ${n} level ${l}`, needLic: n => `needs ${n}`,
+    autoOn: '🤖 Auto-buy ON: buys the cheapest product line', autoOff: '🤖 Auto-buy OFF',
+    wevLasts: 'It lasts 24 hours.', goldBox: 'Golden box!', goldMoney: v => `✨ Golden box: +${v}`, goldIncome: '✨ Golden box: income ×5 for 60 s',
+    goldCust: '✨ Golden box: all customers +10', goldTap: '✨ Golden box: taps ×20 for 20 s', buffGold: '✨ Golden taps ×20', modGold: '✨ Golden box: ×5',
+    coldFix: 'Fridge alarm!', coldOk: v => `🌡️ Fridge fixed! Stock saved · +${v}`, coldFail: v => `🌡️ Too warm! Vaccines lost · −${v}`,
+    modColdFail: x => `🌡️ Cold stock lost: ${N(LINES.find(p => p.id === x.pid).n)}`,
+    fmdChip: 'Suspicious box!', fmdT: 'Find the fake', fmdHelp: 'One box has a wrong code (FMD). Tap the fake one fast!', fmdRound: n => `Round ${n} / 3`,
+    fmdEnd: (f, v) => `Fakes found: ${f} / 3 · reward ${v}`,
+    lgT: 'Right pharmacy', lgHelp: 'Send the box to the pharmacy that ordered it. Wrong pick = −3 s.', lgScore: n => `Points: ${n}`,
+    lgEnd: (n, v) => `Points: ${n} · reward ${v}`, lgCard: 'Mini-game: deliver to the right pharmacy', lgPlay: 'play',
+    vehBack: v => `🚚 Back from the route: +${v}`, vehRename: 'Name for this vehicle:', fleetT: 'Truck fleet',
+    fleetHint: 'Buy vehicles and send them on routes. Tap the name to rename. Night routes (22:00–6:00) pay ×2.', fleetAuto: 'auto', fleetFull: 'full',
+    vehOnRoute: (s, v) => `on route · back in ${s} s · ${v}`, vehReady: (s, v) => `ready · ${s} s route · ${v}`, vehSend: 'send',
+    vehInfo: (s, pay) => `route ${s} s · pays ×${pay}`,
+    hqT: 'Headquarters', hqFloors: (l, m) => `${l} / ${m} floors`, hqLook: 'look', hqBuild: 'build floor', hqDone: '🏢 HQ is finished!',
+    chapter: (n, m) => `Chapter ${n} / ${m}`, nextChapter: 'Next goal', goalWord: 'Goal', storyDone: 'Story finished! 🎉',
+    nDaily: '⭐ Your daily reward is ready!', nFull: '📦 The warehouse is full. Time to expand!', nFleet: '🚚 Your trucks are back from the routes.',
+    nDenied: '🔕 Notifications are blocked in the browser', nOn: '🔔 Notifications ON',
+    shortD: n => `There is a shortage of ${n} on the market. Pharmacies are calling. Import from abroad, or wait?`,
+    evImport: 'Import it', evImportSub: 'sales ×3 for 2 min', evImportDone: n => `✈️ ${n} imported. Pharmacies are happy!`,
+    evWait2: 'Wait', evWait2Sub: 'sales ×0.5 · customers −8', evWait2Done: '⏳ Pharmacies went to the competitor…',
+    modShortUp: x => `📉 Shortage, you have stock: ${N(PRODUCTS.find(p => p.id === x.pid).n)} ×3`,
+    modShortDown: x => `📉 Shortage: ${N(PRODUCTS.find(p => p.id === x.pid).n)} ×0.5`, awayShort: '📉 The team handled a medicine shortage',
+    coName: 'Name of this company (Hall of fame):', fame: 'Hall of fame', goldStat: '✨ Golden boxes', routeStat: '🚚 Routes',
+    calmT: 'Calm mode', calmHelp: '🧘 Calm mode: no random events, urgent orders or alarms. Golden boxes still come.',
+    notifT: 'Notifications', notifHelp: '🔔 Tells you about the daily reward, full warehouse and trucks back home, when the game is in the background.',
+    nightChip: 'Night: deliveries ×2, pickers slower',
     tabProducts: 'Products', tabUpgrades: 'Upgrades', tabRegions: 'Map', tabTeam: 'Team', tabAwards: 'Awards', tabInvestors: 'Investors',
     tProducts: 'Product lines', tUpgrades: 'Upgrades', tRegions: 'Map and market', tTeam: 'Your team', tAwards: 'Achievements', tInvestors: 'Investors',
     perSec: '/ sec', perTap: '/ tap', pickers: 'pickers', tapHint: 'Tap the warehouse', packLabel: 'Pack order',
@@ -504,6 +556,34 @@ const TXT = {
     saved: s => `💾 Saved automatically ${s} ago`,
   },
   sk: {
+    extraT: 'Špeciálne rady', priceHint: '💡 Ťukni na ikonu produktu a zmeň cenu: 🏷️ lacno (viac zákazníkov, menej peňazí) · ⚖️ bežne · 💎 prémiovo (viac peňazí, zákazníci odchádzajú rýchlejšie).',
+    priceNames: ['🏷️ Lacno', '⚖️ Bežne', '💎 Prémiovo'], needLv: (n, l) => `treba ${n} na úrovni ${l}`, needLic: n => `treba: ${n}`,
+    autoOn: '🤖 Auto-nákup ZAP: kupuje najlacnejšiu produktovú radu', autoOff: '🤖 Auto-nákup VYP',
+    wevLasts: 'Trvá to 24 hodín.', goldBox: 'Zlatý balík!', goldMoney: v => `✨ Zlatý balík: +${v}`, goldIncome: '✨ Zlatý balík: príjem ×5 na 60 s',
+    goldCust: '✨ Zlatý balík: všetci zákazníci +10', goldTap: '✨ Zlatý balík: ťuky ×20 na 20 s', buffGold: '✨ Zlaté ťuky ×20', modGold: '✨ Zlatý balík: ×5',
+    coldFix: 'Alarm chladničky!', coldOk: v => `🌡️ Chladnička opravená! Zásoby zachránené · +${v}`, coldFail: v => `🌡️ Príliš teplo! Vakcíny sú znehodnotené · −${v}`,
+    modColdFail: x => `🌡️ Chladené zásoby stratené: ${N(LINES.find(p => p.id === x.pid).n)}`,
+    fmdChip: 'Podozrivé balenie!', fmdT: 'Nájdi falzifikát', fmdHelp: 'Jedno balenie má zlý kód (FMD). Rýchlo ťukni na falošné!', fmdRound: n => `Kolo ${n} / 3`,
+    fmdEnd: (f, v) => `Nájdené falzifikáty: ${f} / 3 · odmena ${v}`,
+    lgT: 'Správna lekáreň', lgHelp: 'Pošli balík do lekárne, ktorá si ho objednala. Zlá voľba = −3 s.', lgScore: n => `Body: ${n}`,
+    lgEnd: (n, v) => `Body: ${n} · odmena ${v}`, lgCard: 'Mini-hra: doruč do správnej lekárne', lgPlay: 'hrať',
+    vehBack: v => `🚚 Návrat z trasy: +${v}`, vehRename: 'Meno pre toto vozidlo:', fleetT: 'Vozový park',
+    fleetHint: 'Kúp vozidlá a posielaj ich na trasy. Ťukni na meno a premenuj ho. Nočné trasy (22:00 – 6:00) platia ×2.', fleetAuto: 'auto', fleetFull: 'plné',
+    vehOnRoute: (s, v) => `na trase · späť o ${s} s · ${v}`, vehReady: (s, v) => `pripravené · trasa ${s} s · ${v}`, vehSend: 'poslať',
+    vehInfo: (s, pay) => `trasa ${s} s · platí ×${pay}`,
+    hqT: 'Centrála', hqFloors: (l, m) => `${l} / ${m} poschodí`, hqLook: 'pozrieť', hqBuild: 'postaviť poschodie', hqDone: '🏢 Centrála je hotová!',
+    chapter: (n, m) => `Kapitola ${n} / ${m}`, nextChapter: 'Ďalší cieľ', goalWord: 'Cieľ', storyDone: 'Príbeh je dokončený! 🎉',
+    nDaily: '⭐ Denná odmena je pripravená!', nFull: '📦 Sklad je plný. Je čas ho rozšíriť!', nFleet: '🚚 Vozidlá sú späť z trás.',
+    nDenied: '🔕 Prehliadač blokuje upozornenia', nOn: '🔔 Upozornenia ZAP',
+    shortD: n => `Na trhu je nedostatok: ${n}. Lekárne volajú. Dovezieš ho zo zahraničia, alebo počkáš?`,
+    evImport: 'Doviezť', evImportSub: 'predaj ×3 na 2 min', evImportDone: n => `✈️ ${n}: dovoz hotový. Lekárne sú spokojné!`,
+    evWait2: 'Počkať', evWait2Sub: 'predaj ×0,5 · zákazníci −8', evWait2Done: '⏳ Lekárne odišli ku konkurencii…',
+    modShortUp: x => `📉 Nedostatok, máš zásoby: ${N(PRODUCTS.find(p => p.id === x.pid).n)} ×3`,
+    modShortDown: x => `📉 Nedostatok: ${N(PRODUCTS.find(p => p.id === x.pid).n)} ×0,5`, awayShort: '📉 Tím zvládol nedostatok liekov',
+    coName: 'Názov tejto firmy (Sieň slávy):', fame: 'Sieň slávy', goldStat: '✨ Zlaté balíky', routeStat: '🚚 Trasy',
+    calmT: 'Pokojný režim', calmHelp: '🧘 Pokojný režim: žiadne náhodné udalosti, súrne objednávky ani alarmy. Zlaté balíky chodia ďalej.',
+    notifT: 'Upozornenia', notifHelp: '🔔 Upozorní na dennú odmenu, plný sklad a vozidlá späť z trás, keď je hra na pozadí.',
+    nightChip: 'Noc: rozvoz ×2, skladníci pomalší',
     tabProducts: 'Produkty', tabUpgrades: 'Vylepšenia', tabRegions: 'Mapa', tabTeam: 'Tím', tabAwards: 'Úspechy', tabInvestors: 'Investori',
     tProducts: 'Produktové rady', tUpgrades: 'Vylepšenia', tRegions: 'Mapa a trh', tTeam: 'Tvoj tím', tAwards: 'Úspechy', tInvestors: 'Investori',
     perSec: '/ s', perTap: '/ ťuk', pickers: 'skladníkov', tapHint: 'Ťukaj na sklad', packLabel: 'Zabaliť',
@@ -627,6 +707,15 @@ const GROWTH = 1.16;
 const MILESTONES = [10, 25, 50, 100, 150, 200, 300, 400, 500];
 
 // fx: tap (×tap), prod (×product), all (×everything), auto (+pickers), tapPct (+% of €/s per tap), urgent (more urgent orders)
+const EXTRA = [
+  { id: 'bvit',  extra: 'brand', icon: '💜', cost: 4e5,   income: 7000,  req: ['supp', 25], n: { en: 'Pharmacopola vitamins', sk: 'Vitamíny Pharmacopola' } },
+  { id: 'vmf',   extra: 'lic', lic: 'licvet', icon: '🐄', cost: 1.5e7, income: 1.2e5, n: { en: 'Medicated feed', sk: 'Medikované krmivá' } },
+  { id: 'bvet',  extra: 'brand', icon: '🐶', cost: 4e7,   income: 5e5,   req: ['vet', 50],  n: { en: 'Pharmacopola Vet Care', sk: 'Pharmacopola Vet Care' } },
+  { id: 'narc',  extra: 'lic', lic: 'licnarc', icon: '🔐', cost: 3e8, income: 2.5e6, n: { en: 'Controlled medicines', sk: 'Lieky s omamnými látkami' } },
+  { id: 'bderm', extra: 'brand', icon: '🌸', cost: 4e9,   income: 3.5e7, req: ['derm', 50], n: { en: 'Pharmacopola Derma', sk: 'Pharmacopola Derma' } },
+  { id: 'pimp',  extra: 'lic', lic: 'licimp', icon: '🌍', cost: 3e10, income: 2e8, n: { en: 'Parallel import', sk: 'Paralelný dovoz' } },
+];
+const LINES = PRODUCTS.concat(EXTRA);
 const UPGRADES = [
   { id: 'scan',   icon: '📟', cost: 60,     fx: { tap: 2 },           n: { en: 'Barcode scanner', sk: 'Čítačka čiarových kódov' }, d: { en: 'Taps ×2', sk: 'Ťuknutia ×2' } },
   { id: 'pick1',  icon: '🧑‍🔧', cost: 400,    fx: { auto: 1 },          n: { en: 'Hire a picker', sk: 'Prijať skladníka' }, d: { en: 'Packs 1 order / sec', sk: 'Zabalí 1 objednávku / s' } },
@@ -700,6 +789,11 @@ for (const p of PRODUCTS) {
   UPGRADES.push({ id: p.id + '2', icon, cost: p.cost * 5000, req: [p.id, 50], fx: { prod: [p.id, 3] },
     n: { en, sk }, d: { en: p.n.en + ' ×3', sk: p.n.sk + ' ×3' } });
 }
+UPGRADES.push(
+  { id: 'licvet',  icon: '📜', cost: 5e6,  fx: { lic: 1 }, n: { en: 'Veterinary licence', sk: 'Veterinárne povolenie' }, d: { en: 'Unlocks medicated feed (needs full-size hall)', sk: 'Odomkne medikované krmivá (treba veľkú halu)' } },
+  { id: 'licnarc', icon: '📜', cost: 1e8,  fx: { lic: 1 }, n: { en: 'Narcotics licence', sk: 'Povolenie na omamné látky' }, d: { en: 'Unlocks controlled medicines · stricter audits', sk: 'Odomkne lieky s omamnými látkami · prísnejšie audity' } },
+  { id: 'licimp',  icon: '📜', cost: 1e10, fx: { lic: 1 }, n: { en: 'Parallel import licence', sk: 'Povolenie na paralelný dovoz' }, d: { en: 'Unlocks parallel import', sk: 'Odomkne paralelný dovoz' } },
+);
 // ... and special upgrades for taps, pickers, inspections, time away and income
 UPGRADES.push(
   { id: 'qp',      icon: '👩‍⚕️', cost: 2e6,   fx: { insp: 0.15 },   n: { en: 'Responsible person (QP)', sk: 'Odborný zástupca' }, d: { en: 'Inspections: +15% pass chance', sk: 'Inšpekcie: +15 % šanca na úspech' } },
@@ -719,7 +813,7 @@ UPGRADES.push(
   { id: 'ai',      icon: '🧠', cost: 1e17,  fx: { all: 5 },       n: { en: 'AI demand forecasting', sk: 'Predikcia dopytu pomocou AI' }, d: { en: 'Everything ×5', sk: 'Všetko ×5' } },
 );
 function upSum(k) { let a = 0; for (const u of UPGRADES) if (S.up[u.id] && u.fx[k]) a += u.fx[k]; return a; }
-function offRate() { return Math.min(1, OFFLINE_RATE + upSum('offRate')); }
+function offRate() { return Math.min(1, OFFLINE_RATE + upSum('offRate') + (S.hq >= 4 ? 0.15 : 0)); }
 function offCap() { return OFFLINE_CAP + upSum('offCap') * 3600; }
 
 const ACH_BONUS = 0.01;
@@ -774,6 +868,16 @@ const ACHIEVEMENTS = [
   { id: 'exp10',  icon: '⏳', ok: () => S.stat.expSaved >= 10, n: { en: 'Nothing wasted', sk: 'Nič nevyhodíme' }, d: { en: 'Sell 10 expiring stocks in time', sk: 'Predaj včas 10 zásob pred exspiráciou' } },
   { id: 'riv60',  icon: '🥇', ok: () => S.runEarned > 1e4 && marketShare() >= 0.6, n: { en: 'Number one', sk: 'Jednotka na trhu' }, d: { en: 'Reach 60% market share', sk: 'Dosiahni 60 % podiel na trhu' } },
   { id: 'rivbuy', icon: '🏢', ok: () => (S.stat.rivBought || 0) >= 1, n: { en: 'Market consolidation', sk: 'Konsolidácia trhu' }, d: { en: 'Buy a competitor', sk: 'Kúp konkurenta' } },
+  { id: 'fleet5', icon: '🚛', ok: () => S.fleet.length >= 5, n: { en: 'Fleet owner', sk: 'Majiteľ vozového parku' }, d: { en: 'Own 5 vehicles', sk: 'Maj 5 vozidiel' } },
+  { id: 'night10', icon: '🌙', ok: () => S.stat.nightRuns >= 10, n: { en: 'Night owl', sk: 'Nočná sova' }, d: { en: 'Make 10 night deliveries (22:00–6:00)', sk: 'Urob 10 nočných rozvozov (22:00 – 6:00)' } },
+  { id: 'brand1', icon: '💜', ok: () => EXTRA.some(p => p.extra === 'brand' && S.lv[p.id] > 0), n: { en: 'Own brand', sk: 'Vlastná značka' }, d: { en: 'Sell a Pharmacopola product', sk: 'Predávaj produkt Pharmacopola' } },
+  { id: 'lic3', icon: '📜', ok: () => S.up.licvet && S.up.licnarc && S.up.licimp, n: { en: 'Fully licensed', sk: 'Všetky povolenia' }, d: { en: 'Get all 3 licences', sk: 'Získaj všetky 3 povolenia' } },
+  { id: 'fmd10', icon: '🔍', ok: () => S.stat.fmd >= 10, n: { en: 'Fake hunter', sk: 'Lovec falzifikátov' }, d: { en: 'Find 10 falsified boxes', sk: 'Nájdi 10 falšovaných balení' } },
+  { id: 'cold5', icon: '🌡️', ok: () => S.stat.coldFix >= 5, n: { en: 'Cool head', sk: 'Chladná hlava' }, d: { en: 'Fix 5 cold-chain alarms', sk: 'Oprav 5 alarmov chladového reťazca' } },
+  { id: 'hq6', icon: '🏢', ok: () => hqLv() >= 6, n: { en: 'Skyscraper', sk: 'Mrakodrap' }, d: { en: 'Finish the HQ building', sk: 'Dostav centrálu' } },
+  { id: 'story10', icon: '📖', ok: () => (S.story || 0) >= STORY.length, n: { en: 'The whole story', sk: 'Celý príbeh' }, d: { en: 'Finish the story', sk: 'Dokonči príbeh' } },
+  { id: 'gold10', icon: '✨', ok: () => S.stat.gold >= 10, n: { en: 'Gold rush', sk: 'Zlatá horúčka' }, d: { en: 'Open 10 golden boxes', sk: 'Otvor 10 zlatých balíkov' } },
+  { id: 'mg20', icon: '🎮', ok: () => S.stat.mgBest >= 20, n: { en: 'Fast hands', sk: 'Rýchle ruky' }, d: { en: 'Score 20 in the pharmacy mini-game', sk: 'Získaj 20 bodov v mini-hre s lekárňami' } },
   { id: 'med1',   icon: '🏅', ok: () => S.medals >= 1, n: { en: 'Weekly winner', sk: 'Víťaz týždňa' }, d: { en: 'Finish a weekly challenge', sk: 'Splň týždennú výzvu' } },
   { id: 'chal7',  icon: '⚡', ok: () => S.stat.dchal >= 7, n: { en: 'Challenge accepted', sk: 'Výzva prijatá' }, d: { en: 'Finish 7 daily challenges', sk: 'Splň 7 denných výziev' } },
   { id: 'regde',  icon: '🇩🇪', ok: () => S.reg.de, n: { en: 'Going west', sk: 'Na západ' }, d: { en: 'Open Germany', sk: 'Otvor Nemecko' } },
@@ -817,6 +921,11 @@ const EVENTS = [
   { id: 'takeover', icon: '🦈', kind: 'takeover', when: () => S.runEarned >= 1e5 && marketShare() < 0.3,
     n: { en: 'Takeover bid: {R}', sk: 'Ponuka na prevzatie: {R}' },
     d: { en: '{R} is much bigger than you and wants to buy your company. If you sell, you get only half of the investor shares.', sk: '{R} je oveľa väčší a chce kúpiť tvoju firmu. Ak predáš, dostaneš len polovicu investorských akcií.' } },
+  { id: 'short',  icon: '📉', kind: 'shortage', when: () => S.runEarned >= 3000 && PRODUCTS.filter(p => S.lv[p.id] > 0).length >= 2,
+    n: { en: 'Medicine shortage', sk: 'Nedostatok liekov' }, d: { en: 'Shortage.', sk: 'Nedostatok.' } },
+  { id: 'narcaud', icon: '🔐', kind: 'insp', prep: ['licnarc', 'qp', 'iso'], when: () => S.lv.narc > 0,
+    n: { en: 'Narcotics audit (ŠÚKL)', sk: 'Audit omamných látok (ŠÚKL)' },
+    d: { en: 'Inspectors count every box of controlled medicines and check the safe and the records.', sk: 'Inšpektori prepočítajú každú škatuľku liekov s omamnými látkami a skontrolujú trezor aj evidenciu.' } },
   { id: 'delay',  icon: '🚧', kind: 'delay', when: () => true,
     n: { en: 'Supplier delay', sk: 'Meškanie dodávateľa' },
     d: { en: 'A manufacturer is late with a big delivery. Pharmacies are waiting.', sk: 'Výrobca mešká s veľkou dodávkou. Lekárne čakajú.' } },
@@ -834,7 +943,7 @@ const OFFLINE_RATE = 0.5;
 // State
 // =====================================================================
 function freshRun(home) {
-  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.map(p => [p.id, 0])), up: {}, reg: { [home || 'ba']: true }, wh: 0, staff: {}, cust: {}, rival: { earned: 0 }, hist: [], runStarted: Date.now() };
+  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.concat(EXTRA).map(p => [p.id, 0])), price: {}, fleet: [], up: {}, reg: { [home || 'ba']: true }, wh: 0, staff: {}, cust: {}, rival: { earned: 0 }, hist: [], runStarted: Date.now() };
 }
 // warehouse size: how many product lines fit and how many product levels (places) in total
 const WH = [
@@ -845,10 +954,10 @@ const WH = [
   { lines: 12, cap: 10000, cost: 1e12,  ry: 1.35, n: { en: 'Automated high-bay', sk: 'Automatizovaný vysokoregálový sklad' } },
   { lines: 12, cap: 40000, cost: 1e15,  ry: 1.5,  n: { en: 'Mega distribution hub', sk: 'Megadistribučné centrum' } },
 ];
-const whUsed = () => PRODUCTS.reduce((a, p) => a + S.lv[p.id], 0);
+const whUsed = () => PRODUCTS.concat(EXTRA).reduce((a, p) => a + (S.lv[p.id] || 0), 0);
 const whFree = () => Math.max(0, WH[S.wh].cap - whUsed());
 const whCost = () => S.wh + 1 < WH.length ? WH[S.wh + 1].cost * difficulty() : Infinity;
-const recalled = id => S.mods.some(x => x.pid === id && x.until > Date.now());
+const recalled = id => S.mods.some(x => x.id === 'recall' && x.pid === id && x.until > Date.now());
 // after each company sale the next run starts in another Slovak city, with higher prices
 const HOMES = ['ba', 'ke', 'za', 'bb', 'po', 'nr', 'tn', 'tt'];
 const homeId = () => S.home || 'ba';
@@ -857,13 +966,13 @@ const difficulty = (pr = S.prestiges) => Math.pow(1.4, Math.min(pr, 12));
 const upCost = u => u.cost * difficulty();
 // the n-th branch you open costs the same in any city, so every start can grow
 const regCost = r => r.id === homeId() ? 0 : REGIONS[Math.min(REGIONS.length - 1, Object.keys(S.reg).length)].cost * difficulty();
-const regBonus = r => r.id === homeId() ? 0 : (r.bonus || 0.10);
+const regBonus = r => r.id === homeId() || (r.flag !== 'sk' && wfx().border) ? 0 : (r.bonus || 0.10);
 function regOpenable(i) { return (i > 0 && S.reg[REGIONS[i - 1].id]) || (i < REGIONS.length - 1 && S.reg[REGIONS[i + 1].id]); }
 function fresh(lang) {
   return Object.assign(freshRun(), {
-    home: 'ba', v2: true, medals: 0, runs: [], chal: {}, earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
+    home: 'ba', v2: true, hq: 0, story: 0, calm: false, autoBuy: false, notif: false, wev: null, wevNext: 0, mgNext: 0, medals: 0, runs: [], chal: {}, earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
     daily: { last: '', streak: 0, best: 0 }, insp: { pass: 0, fail: 0, tender: 0 }, mods: [],
-    stat: { lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
+    stat: { lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
     lang: lang || ((navigator.language || '').toLowerCase().startsWith('sk') ? 'sk' : 'en'),
     started: Date.now(), last: Date.now(),
   });
@@ -878,7 +987,7 @@ try {
     if (d.runEarned == null) S.runEarned = d.earned || 0;
     S.daily = Object.assign({ last: '', streak: 0, best: 0 }, d.daily || {});
     S.insp = Object.assign({ pass: 0, fail: 0, tender: 0 }, d.insp || {});
-    S.stat = Object.assign({ lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0 }, d.stat || {});
+    S.stat = Object.assign({ lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0 }, d.stat || {});
     S.rival = d.rival || { earned: S.runEarned * (0.55 + 0.1 * Math.min(S.prestiges || 0, 6)) }; // older save: rival starts level
     if (d.wh == null) { // older save: give the smallest warehouse that fits what is already owned
       const lines = PRODUCTS.reduce((a, p, i) => S.lv[p.id] > 0 ? i + 1 : a, 0), used = whUsed();
@@ -930,7 +1039,7 @@ function allMult() {
   let m = metaMult();
   for (const u of UPGRADES) if (S.up[u.id] && u.fx.all) m *= u.fx.all;
   for (const r of REGIONS) if (S.reg[r.id]) m *= 1 + regBonus(r);
-  m *= (1 + 0.1 * staffLv('pharm')) * custMult() * rivalMult();
+  m *= (1 + 0.1 * staffLv('pharm')) * custMult() * rivalMult() * (wfx().all || 1) * (hqLv() >= 5 ? 1.5 : 1) * (hqLv() >= 6 ? 2 : 1);
   if (buff && buff.kind === 'all') m *= buff.mult;
   const now = Date.now();
   for (const x of S.mods) if (x.until > now) m *= x.mult;
@@ -943,10 +1052,12 @@ function addMod(id, mult, secs, label, kind) {
 function prodMult(id) {
   let m = 1;
   for (const u of UPGRADES) if (S.up[u.id] && u.fx.prod && u.fx.prod[0] === id) m *= u.fx.prod[1];
-  return m * (season().fx[id] || 1);
+  const now = Date.now();
+  for (const x of S.mods) if (x.pid === id && x.pmult != null && x.until > now) m *= x.pmult;
+  return m * (season().fx[id] || 1) * ((wfx().prod || {})[id] || 1);
 }
-function productIncome(p) { const lv = S.lv[p.id]; if (recalled(p.id)) return 0; return lv * p.income * milestoneMult(lv) * prodMult(p.id); }
-function incomePerSec() { let s = 0; for (const p of PRODUCTS) s += productIncome(p); return s * allMult(); }
+function productIncome(p) { const lv = S.lv[p.id]; if (recalled(p.id)) return 0; return lv * p.income * milestoneMult(lv) * prodMult(p.id) * priceMult(p.id); }
+function incomePerSec() { let s = 0; for (const p of LINES) s += productIncome(p); return s * allMult(); }
 function tapValue() {
   let base = 1, pct = 0;
   for (const u of UPGRADES) if (S.up[u.id]) { if (u.fx.tap) base *= u.fx.tap; if (u.fx.tapPct) pct += u.fx.tapPct; }
@@ -954,7 +1065,11 @@ function tapValue() {
   if (buff && buff.kind === 'tap') v *= buff.mult;
   return v;
 }
-function autoTaps() { let a = 0; for (const u of UPGRADES) if (S.up[u.id] && u.fx.auto) a += u.fx.auto; return a; }
+function autoTaps() {
+  let a = 0; for (const u of UPGRADES) if (S.up[u.id] && u.fx.auto) a += u.fx.auto;
+  const f = (wfx().auto || 1) * (isNight() ? 0.7 : 1); // fewer pickers at night or when sick
+  return a ? Math.max(1, Math.round(a * f)) : 0;
+}
 function urgentRate() { let r = 1; for (const u of UPGRADES) if (S.up[u.id] && u.fx.urgent) r *= u.fx.urgent; return r; }
 
 function costFor(p, n) { return p.cost * difficulty() * Math.pow(GROWTH, S.lv[p.id]) * (Math.pow(GROWTH, n) - 1) / (GROWTH - 1); }
@@ -1408,7 +1523,7 @@ function makeWorld(host) {
   box(0.08, 3.1, CAB_Z1 - CAB_Z0 + 0.2, 0x5C3B22, -9.88, 1.6, (CAB_Z0 + CAB_Z1) / 2);
   for (const y of [0.05, 0.75, 1.45, 2.15, 2.85]) box(0.5, 0.06, CAB_Z1 - CAB_Z0 + 0.2, 0x7A5233, -9.62, y, (CAB_Z0 + CAB_Z1) / 2);
   for (const z of [CAB_Z0 - 0.1, CAB_Z1 + 0.1]) box(0.5, 2.9, 0.06, 0x7A5233, -9.62, 1.45, z);
-  const CUP = { sta: 0x3FA34D, cus: 0x2F6FDE, del: 0xF28C28, exp: 0x9B59B6, riv: 0xE6B422, med: 0xE6B422, cha: 0x00A78F, wh: 0x8A6E4B, rec: 0xE8463A, tap: 0xCD7F32, e1: 0xE6B422, ips: 0xE6B422, all: 0xC0C7CE, lv1: 0xC0C7CE, lv2: 0xC0C7CE, up: 0x00A78F, reg: 0x2F6FDE, urg: 0xE8463A, pr: 0x8E5BD6, dai: 0x3FA34D, ins: 0x003A5B, ten: 0x003A5B };
+  const CUP = { fle: 0x2F6FDE, nig: 0x003A5B, bra: 0x8E5BD6, lic: 0xC9A227, fmd: 0x9B59B6, col: 0x7FD0F0, hq: 0x00A78F, sto: 0xE6B422, gol: 0xFFD700, mg: 0xE8463A, sta: 0x3FA34D, cus: 0x2F6FDE, del: 0xF28C28, exp: 0x9B59B6, riv: 0xE6B422, med: 0xE6B422, cha: 0x00A78F, wh: 0x8A6E4B, rec: 0xE8463A, tap: 0xCD7F32, e1: 0xE6B422, ips: 0xE6B422, all: 0xC0C7CE, lv1: 0xC0C7CE, lv2: 0xC0C7CE, up: 0x00A78F, reg: 0x2F6FDE, urg: 0xE8463A, pr: 0x8E5BD6, dai: 0x3FA34D, ins: 0x003A5B, ten: 0x003A5B };
   const trophies = ACHIEVEMENTS.map((a, i) => {
     const key = Object.keys(CUP).find(k => a.id.startsWith(k)) || 'all';
     const c = CUP[key];
@@ -1419,6 +1534,7 @@ function makeWorld(host) {
     cup.position.y = 0.26; cup.castShadow = true; g.add(cup);
     const per = Math.ceil(ACHIEVEMENTS.length / 4), shelf = Math.min(3, Math.floor(i / per)), slot = i % per;
     g.position.set(-9.55, [0.08, 0.78, 1.48, 2.18][shelf], CAB_Z0 + 0.25 + slot * ((CAB_Z1 - CAB_Z0 - 0.5) / (per - 1)));
+    g.scale.setScalar(Math.min(1, 12 / per));
     g.visible = false; scene.add(g);
     return g;
   });
@@ -1494,7 +1610,7 @@ function makeWorld(host) {
 
   // ---------- theme ----------
   function applyTheme() {
-    const dark = document.documentElement.dataset.theme === 'dark' ||
+    const dark = isNight() || document.documentElement.dataset.theme === 'dark' ||
       (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
     scene.background = new THREE.Color(dark ? 0x061722 : 0xEAF0F3);
     ground.material.color.setHex(dark ? 0x0B2433 : season().ground);
@@ -1555,7 +1671,7 @@ function makeWorld(host) {
   }
 
   // ---------- animation ----------
-  let punch = 0, t = 0, vanTimer = 6, ambient = 0;
+  let punch = 0, t = 0, vanTimer = 6, ambient = 0, nightChk = 0, wasNight = isNight();
   function sendVan() {
     const idle = vans.filter(v => v.userData.state === 'park');
     if (!idle.length) return;
@@ -1655,6 +1771,8 @@ function makeWorld(host) {
     // rush glow + tap punch
     rushLight.intensity += ((rush ? 2.2 : 0) - rushLight.intensity) * Math.min(1, dt * 4);
     punch = Math.max(0, punch - dt * 6);
+    nightChk += dt;
+    if (nightChk > 20) { nightChk = 0; if (isNight() !== wasNight) { wasNight = isNight(); applyTheme(); } }
     const hs = hallShift || 0;
     LOOK.z += (1.2 + hs * 0.45 - LOOK.z) * Math.min(1, dt * 3);
     cam.zoom = 1 + hs * 0.035 + Math.sin(punch * Math.PI) * 0.025;
@@ -1899,7 +2017,7 @@ const CUSTOMERS = [
 ];
 const custCost = c => c.cost * difficulty();
 const custOk = c => !c.req || S.lv[c.req] > 0;
-function custMult() { let m = 1; for (const c of CUSTOMERS) if (S.cust[c.id] != null) m *= 1 + c.bonus * S.cust[c.id] / 100; return m; }
+function custMult() { let m = 1; for (const c of CUSTOMERS) if (S.cust[c.id] != null) m *= 1 + c.bonus * (hqLv() >= 2 ? 1.25 : 1) * S.cust[c.id] / 100; return m; }
 function custAdd(id, d) {
   if (S.cust[id] == null) return;
   S.cust[id] = Math.min(100, S.cust[id] + d);
@@ -1939,7 +2057,7 @@ function hostileSale() { // a rival buys your company: like selling, but you get
   prestige(true, half);
   toast(T().takenOver(by, fmt(half)), true);
 }
-const rivalFactor = () => 0.55 + 0.1 * Math.min(S.prestiges, 6) + 0.25 * (S.rival.bought || 0);
+const rivalFactor = () => 0.55 + 0.1 * Math.min(S.prestiges, 6) + 0.25 * (S.rival.bought || 0) + 0.03 * priceHigh();
 function marketShare() { const a = S.runEarned, b = S.rival.earned; return a + b > 0 ? a / (a + b) : 0.5; }
 function rivalMult() { const s = marketShare(); return (s >= 0.6 ? 1.1 : s < 0.4 ? 0.85 : 1) * (1 + 0.3 * (S.rival.bought || 0)); }
 
@@ -1967,7 +2085,7 @@ function businessTick(dt) {
   // competitor grows with your base income
   S.rival.earned += incomePerSec() / rivalMult() * rivalFactor() * dt;
   // customers slowly lose patience
-  const decay = 0.05 * (1 - 0.08 * staffLv('sales')) * dt;
+  const decay = 0.05 * (1 - 0.08 * staffLv('sales')) * priceDecay() * (hqLv() >= 1 ? 0.85 : 1) * dt;
   for (const id of Object.keys(S.cust)) custAdd(id, -decay);
   // delivery requests on the map
   if (now > nextPin && S.runEarned >= 300) {
@@ -1983,9 +2101,10 @@ function businessTick(dt) {
   pins = pins.filter(p => { if (p.until > now) return true; if (p.cust) custAdd(p.cust, -4); return false; });
   if (pins.length !== before) pinsVer++;
   // far behind: the rival tries to buy you
-  if (marketShare() < 0.2 && S.runEarned >= 1e5 && now > nextTakeover && !eventEl && !modalOpen()) { nextTakeover = now + 300000; spawnEvent('takeover'); }
+  if (!S.calm && marketShare() < 0.2 && S.runEarned >= 1e5 && now > nextTakeover && !eventEl && !modalOpen()) { nextTakeover = now + 300000; spawnEvent('takeover'); }
   // expiring stock
-  if (now > nextExp && !expEl && !modalOpen() && S.runEarned >= 1000 && PRODUCTS.some(p => S.lv[p.id] > 0)) spawnExpiry();
+  chipsTick(now); fleetTick(now); worldEventTick(now);
+  if (now > nextExp && !expEl && !modalOpen() && !S.calm && S.runEarned >= 1000 && PRODUCTS.some(p => S.lv[p.id] > 0)) spawnExpiry();
 }
 
 function spawnExpiry() {
@@ -2020,7 +2139,8 @@ function deliver(pin) {
   const secs = 1.6 / (1 + 0.1 * staffLv('driver'));
   const done = () => {
     vanBusy = false;
-    const v = eventScale() * 10 * driverMult(); earn(v); S.stat.deliv++;
+    const v = eventScale() * 10 * driverMult() * nightPay(); earn(v); S.stat.deliv++;
+    if (isNight()) S.stat.nightRuns++;
     if (pin.cust) custAdd(pin.cust, 10);
     toast(T().delivered(N(r.n), eur(v))); Sound.play('coin');
     if (world) world.sendVan();
@@ -2110,6 +2230,345 @@ function runsSVG() {
   return `<svg viewBox="0 0 300 90" class="runs">${S.runs.map((r, i) => { const hh = Math.log10(Math.max(1, r.e)) / max * 70; return `<rect x="${10 + i * bw + 2}" y="${80 - hh}" width="${bw - 4}" height="${hh}" rx="3"/><text x="${10 + i * bw + bw / 2}" y="88" text-anchor="middle">${i + 1}</text>`; }).join('')}</svg>`;
 }
 
+// =====================================================================
+// More: own brand + licensed lines, prices, shortages, night, world events,
+// golden boxes, cold-chain alarm, fleet, HQ, story, mini-games, notifications
+// =====================================================================
+function lineUnlocked(p) {
+  if (!p.extra) return productUnlocked(PRODUCTS.indexOf(p));
+  if (S.wh < 2) return false;
+  return p.extra === 'brand' ? S.lv[p.req[0]] >= p.req[1] : !!S.up[p.lic];
+}
+
+// price per line: tap the icon to change (-1 low, 0 normal, 1 high)
+const PRICE = { '-1': { m: 0.8, icon: '🟢' }, '0': { m: 1, icon: '⚪' }, '1': { m: 1.3, icon: '🔴' } };
+const priceOf = id => (S.price && S.price[id]) || 0;
+const priceMult = id => PRICE[priceOf(id)].m;
+function priceDecay() { let h = 0, l = 0; for (const p of LINES) { const v = priceOf(p.id); if (v > 0 && S.lv[p.id] > 0) h++; if (v < 0 && S.lv[p.id] > 0) l++; } return Math.max(0.3, 1 + 0.15 * h - 0.1 * l); }
+const priceHigh = () => LINES.filter(p => priceOf(p.id) > 0 && S.lv[p.id] > 0).length;
+function cyclePrice(p) {
+  const v = priceOf(p.id), nv = v === 0 ? 1 : v === 1 ? -1 : 0;
+  S.price[p.id] = nv;
+  toast(`${PRICE[nv].icon} ${N(p.n)}: ${T().priceNames[nv + 1]}`);
+  Sound.play('click'); render();
+}
+
+// night shift 22:00–6:00 real time
+const isNight = () => { const h = new Date().getHours(); return h >= 22 || h < 6; };
+const nightPay = () => isNight() ? 2 : 1;
+
+// rare world events that last a day
+const WEVENTS = [
+  { id: 'pandemic', icon: '😷', fx: { prod: { otc: 2, diag: 2, vacc: 2 }, auto: 0.7 }, n: { en: 'Pandemic', sk: 'Pandémia' }, d: { en: 'OTC, diagnostics and vaccines ×2, but many pickers are sick (×0.7).', sk: 'Voľnopredajné lieky, diagnostika a vakcíny ×2, ale veľa skladníkov je chorých (×0,7).' } },
+  { id: 'energy',   icon: '⚡', fx: { all: 0.85, prod: { cold: 0.7, vacc: 0.7 } }, n: { en: 'Energy crisis', sk: 'Energetická kríza' }, d: { en: 'Electricity is expensive: income ×0.85, cold-chain lines ×0.7.', sk: 'Elektrina je drahá: príjem ×0,85, chladové rady ×0,7.' } },
+  { id: 'eureg',    icon: '🇪🇺', fx: { all: 1.15, insp: -0.1 }, n: { en: 'New EU regulation', sk: 'Nová regulácia EÚ' }, d: { en: 'Prices rise (income ×1.15) but inspections are stricter (-10%).', sk: 'Ceny rastú (príjem ×1,15), ale inšpekcie sú prísnejšie (-10 %).' } },
+  { id: 'boom',     icon: '📈', fx: { all: 1.3 }, n: { en: 'Economic boom', sk: 'Hospodársky rast' }, d: { en: 'People spend more: income ×1.3.', sk: 'Ľudia míňajú viac: príjem ×1,3.' } },
+  { id: 'border',   icon: '🚧', fx: { border: true, all: 1.1 }, n: { en: 'Closed borders', sk: 'Uzavreté hranice' }, d: { en: 'Foreign regions give no bonus, but Slovak demand is up (×1.1).', sk: 'Zahraničné regióny nedávajú bonus, ale dopyt na Slovensku rastie (×1,1).' } },
+];
+const wev = () => S.wev && S.wev.until > Date.now() ? WEVENTS.find(w => w.id === S.wev.id) : null;
+const wfx = () => (wev() || { fx: {} }).fx;
+function worldEventTick(now) {
+  if (wev() || now < (S.wevNext || 0) || S.runEarned < 5e4) return;
+  if (Math.random() < 0.4) {
+    const w = WEVENTS[Math.floor(Math.random() * WEVENTS.length)];
+    S.wev = { id: w.id, until: now + 24 * 3600e3 };
+    S.wevNext = S.wev.until + 24 * 3600e3;
+    openModal(`<h3>${w.icon} ${N(w.n)}</h3><p>${N(w.d)}</p><p class="small">${T().wevLasts}</p><div class="btns"><button id="closeBtn">OK</button></div>`, () => { $('closeBtn').onclick = closeModal; });
+    Sound.play('alert');
+  } else S.wevNext = now + 12 * 3600e3;
+}
+
+// floating chips: golden box, cold-chain alarm, FMD check
+let goldEl = null, nextGold = Date.now() + 240000, coldEl = null, nextCold = Date.now() + 300000, fmdEl = null, nextFmd = Date.now() + 360000;
+function chip(cls, html, secs, onTap, onMiss) {
+  const el = document.createElement('button');
+  el.className = 'urgent ' + cls; el.innerHTML = html;
+  floor.appendChild(el);
+  const w = floor.clientWidth, h = floor.clientHeight;
+  el.style.left = (12 + Math.random() * Math.max(0, w - el.offsetWidth - 24)) + 'px';
+  el.style.top = (20 + Math.random() * Math.max(0, h - el.offsetHeight - 110)) + 'px';
+  el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); onTap(el); });
+  el._t = setTimeout(() => { if (el.isConnected) { el.remove(); if (onMiss) onMiss(); } }, secs * 1000);
+  return el;
+}
+function spawnGold() {
+  goldEl = chip('gold', '<span>✨📦✨</span>' + T().goldBox, 9, el => {
+    clearTimeout(el._t); el.remove(); goldEl = null; S.stat.gold++;
+    const r = Math.random(), base = eventScale();
+    if (r < 0.4) { const v = base * 300; earn(v); toast(T().goldMoney(eur(v)), true); }
+    else if (r < 0.7) { addMod('gold', 5, 60, 'modGold', 'good'); toast(T().goldIncome, true); }
+    else if (r < 0.85) { custAll(30); S.rival.earned *= 0.9; toast(T().goldCust, true); }
+    else { startBuff('tap', 20, 20, T().buffGold); toast(T().goldTap, true); }
+    Sound.play('fanfare'); afterChange();
+  }, () => { goldEl = null; });
+}
+function spawnCold() {
+  let taps = 0, t0 = Date.now();
+  const need = 6;
+  coldEl = chip('cold', `<span>🌡️</span><b class="temp">8,0 °C</b> ${T().coldFix}`, 12, el => {
+    taps++; Sound.play('click');
+    el.querySelector('.temp').textContent = `${taps}/${need}`;
+    if (taps >= need) {
+      clearTimeout(el._t); el.remove(); coldEl = null; S.stat.coldFix++;
+      const v = eventScale() * 15; earn(v); toast(T().coldOk(eur(v))); Sound.play('success'); afterChange();
+    }
+  }, () => {
+    coldEl = null;
+    for (const id of ['cold', 'vacc']) { addMod('coldfail_' + id, 1, 90, 'modColdFail', 'bad'); Object.assign(S.mods[S.mods.length - 1], { pid: id, pmult: 0 }); }
+    const loss = Math.min(S.cash * 0.05, eventScale() * 40) * (1 - 0.08 * staffLv('qa')); S.cash -= loss;
+    toast(T().coldFail(eur(loss)), true); Sound.play('fail'); afterChange();
+  });
+  const iv = setInterval(() => { if (!coldEl) return clearInterval(iv); const tt = coldEl.querySelector('.temp'); if (tt && !tt.textContent.includes('/')) tt.textContent = (8 + (Date.now() - t0) / 1000 * 0.6).toFixed(1).replace('.', ',') + ' °C'; }, 500);
+  Sound.play('alert');
+}
+function spawnFmdChip() {
+  fmdEl = chip('fmd', '<span>🔍</span>' + T().fmdChip, 12, el => { clearTimeout(el._t); el.remove(); fmdEl = null; fmdGame(); }, () => { fmdEl = null; });
+  Sound.play('alert');
+}
+function chipsTick(now) {
+  const calm = S.calm;
+  if (!goldEl && now > nextGold) { nextGold = now + (240 + Math.random() * 300) * 1000; if (Math.random() < 0.45) spawnGold(); }
+  if (calm || modalOpen()) return;
+  if (!coldEl && now > nextCold && (S.lv.cold > 0 || S.lv.vacc > 0)) { nextCold = now + (300 + Math.random() * 240) * 1000; spawnCold(); }
+  if (!fmdEl && now > nextFmd && S.runEarned >= 5000) { nextFmd = now + (360 + Math.random() * 240) * 1000; spawnFmdChip(); }
+}
+
+// mini-game 1: falsified medicines (FMD) – find the fake box
+let gameIv = null;
+function stopGame() { clearInterval(gameIv); gameIv = null; }
+function fmdGame() {
+  const icons = LINES.filter(p => S.lv[p.id] > 0).map(p => p.icon);
+  let round = 0, found = 0, end = 0;
+  const t = T();
+  const next = () => {
+    if (round >= 3) {
+      stopGame();
+      const v = found * eventScale() * 10; earn(v); S.stat.fmd += found;
+      if (found < 3) { const f = (3 - found) * eventScale() * 5; S.cash -= f; }
+      $('modalCard').innerHTML = `<h3>🔍 ${t.fmdT}</h3><p>${t.fmdEnd(found, eur(v))}</p><div class="btns"><button id="closeBtn">OK</button></div>`;
+      $('closeBtn').onclick = closeModal; afterChange(); return;
+    }
+    round++;
+    const ic = icons[Math.floor(Math.random() * icons.length)] || '💊', fake = Math.floor(Math.random() * 9);
+    $('fmdGrid').innerHTML = Array.from({ length: 9 }, (_, i) => `<button data-i="${i}" class="${i === fake ? 'fake' : ''}">${ic}</button>`).join('');
+    setText($('fmdRound'), t.fmdRound(round));
+    end = Date.now() + 8000;
+    $('fmdGrid').querySelectorAll('button').forEach(b => b.onclick = () => {
+      if (+b.dataset.i === fake) { found++; Sound.play('catch'); } else Sound.play('fail');
+      next();
+    });
+  };
+  openModal(`<h3>🔍 ${t.fmdT}</h3><p class="small">${t.fmdHelp}</p><div class="sub" id="fmdRound"></div><div class="fmd-grid" id="fmdGrid"></div><div class="prog"><i id="fmdBar"></i></div>`, () => {
+    next();
+    gameIv = setInterval(() => {
+      const left = Math.max(0, end - Date.now());
+      const bar = $('fmdBar'); if (bar) bar.style.width = (left / 80) + '%';
+      if (!left && $('fmdGrid')) { Sound.play('fail'); next(); }
+    }, 100);
+  });
+}
+
+// mini-game 2: right pharmacy – send each box to the pharmacy that ordered it
+const PHARMACIES = { sk: ['Lekáreň U Anjela', 'Lekáreň Zdravie', 'Lekáreň Pod Hradom', 'Veterina Hlavná', 'Lekáreň Na Korze', 'Lekáreň Slnko'], en: ['Angel Pharmacy', 'Health Pharmacy', 'Castle Pharmacy', 'Main St Vet', 'Promenade Pharmacy', 'Sun Pharmacy'] };
+function loyaltyGame() {
+  if (Date.now() < (S.mgNext || 0)) return;
+  const t = T(), pool = LINES.filter(p => S.lv[p.id] > 0).map(p => p.icon).concat(['💊', '🐾', '🌿', '🧴']).filter((v, i, a) => a.indexOf(v) === i);
+  let score = 0, end = Date.now() + 30000, want = '';
+  const deal = () => {
+    const names = PHARMACIES[S.lang].slice().sort(() => Math.random() - 0.5).slice(0, 3);
+    const ic = pool.slice().sort(() => Math.random() - 0.5);
+    want = ic[0];
+    const right = Math.floor(Math.random() * 3);
+    const lists = [0, 1, 2].map(k => k === right ? [want, ic[3 + k] || ic[1]] : [ic[1 + k], ic[4 + k] || ic[2]]);
+    $('lgBox').textContent = want;
+    $('lgPh').innerHTML = names.map((n, k) => `<button data-k="${k}"><b>${n}</b><span>${lists[k].join(' ')}</span></button>`).join('');
+    $('lgPh').querySelectorAll('button').forEach(b => b.onclick = () => {
+      if (+b.dataset.k === right) { score++; Sound.play('coin'); } else { end -= 3000; Sound.play('fail'); }
+      setText($('lgScore'), t.lgScore(score)); deal();
+    });
+  };
+  openModal(`<h3>🏪 ${t.lgT}</h3><p class="small">${t.lgHelp}</p><div class="lg-box" id="lgBox"></div><div class="lg-ph" id="lgPh"></div>
+    <div class="sub" id="lgScore">${t.lgScore(0)}</div><div class="prog"><i id="lgBar"></i></div>`, () => {
+    deal();
+    gameIv = setInterval(() => {
+      const left = Math.max(0, end - Date.now());
+      $('lgBar').style.width = (left / 300) + '%';
+      if (!left) {
+        stopGame();
+        S.mgNext = Date.now() + 8 * 60000; S.stat.mgBest = Math.max(S.stat.mgBest || 0, score);
+        const v = score * eventScale() * 4; earn(v); custAll(score * 2);
+        $('modalCard').innerHTML = `<h3>🏪 ${t.lgT}</h3><p>${t.lgEnd(score, eur(v))}</p><div class="btns"><button id="closeBtn">OK</button></div>`;
+        $('closeBtn').onclick = closeModal; Sound.play('fanfare'); afterChange();
+      }
+    }, 100);
+  });
+}
+
+// truck fleet
+const VEHICLES = [
+  { id: 'van',   icon: '🚐', cost: 5000,  secs: 30, pay: 8,  n: { en: 'Van', sk: 'Dodávka' } },
+  { id: 'ev',    icon: '🔋', cost: 5e5,   secs: 20, pay: 8,  n: { en: 'Electric van', sk: 'Elektrická dodávka' } },
+  { id: 'cool',  icon: '🧊', cost: 5e6,   secs: 45, pay: 18, req: 'cold', n: { en: 'Refrigerated van', sk: 'Chladiarenská dodávka' } },
+  { id: 'truck', icon: '🚛', cost: 5e8,   secs: 90, pay: 45, n: { en: 'Truck', sk: 'Kamión' } },
+];
+const FLEET_MAX = 8;
+const VAN_NAMES = ['Janko', 'Hanka', 'Ferko', 'Zuzka', 'Rýchlik', 'Modrák', 'Tatra', 'Dunaj', 'Vlasta', 'Bobo', 'Kométa', 'Sokol'];
+const vehCost = v => v.cost * Math.pow(1.6, S.fleet.filter(f => f.type === v.id).length) * difficulty();
+const vehOk = v => !v.req || S.lv[v.req] > 0;
+function buyVehicle(v) {
+  const c = vehCost(v);
+  if (S.fleet.length >= FLEET_MAX || !vehOk(v) || S.cash < c) return;
+  S.cash -= c;
+  const name = VAN_NAMES[S.fleet.length % VAN_NAMES.length];
+  S.fleet.push({ type: v.id, name, back: 0, pay: 0 });
+  toast(`${v.icon} ${N(v.n)} „${name}“`); Sound.play('upgrade');
+  buildList(); afterChange();
+}
+function sendVehicle(f) {
+  if (f.back) return;
+  const v = VEHICLES.find(x => x.id === f.type);
+  f.pay = eventScale() * v.pay * driverMult() * nightPay();
+  f.back = Date.now() + v.secs * 1000 / (1 + 0.1 * staffLv('driver'));
+  if (isNight()) S.stat.nightRuns = (S.stat.nightRuns || 0) + 1;
+  Sound.play('click'); if (world) world.sendVan(); render();
+}
+function fleetTick(now) {
+  for (const f of S.fleet) if (f.back && now >= f.back) {
+    earn(f.pay); S.stat.routes = (S.stat.routes || 0) + 1;
+    toast(`${VEHICLES.find(x => x.id === f.type).icon} „${f.name}“ ${T().vehBack(eur(f.pay))}`);
+    f.back = 0; f.pay = 0; Sound.play('coin');
+    if (S.autoFleet) sendVehicle(f);
+  }
+}
+function renameVehicle(f) {
+  const n = prompt(T().vehRename, f.name);
+  if (n && n.trim()) { f.name = n.trim().slice(0, 18); buildList(); save(); }
+}
+
+// HQ building: floors are permanent (kept after selling)
+const HQ = [
+  { icon: '🛎️', cost: 1e6,  color: 0xF4F7F9, n: { en: 'Reception', sk: 'Recepcia' },                    d: { en: 'Customers lose patience 15% slower', sk: 'Zákazníci strácajú trpezlivosť o 15 % pomalšie' } },
+  { icon: '📞', cost: 1e8,  color: 0x00A78F, n: { en: 'Sales office', sk: 'Obchodné oddelenie' },        d: { en: 'Customer bonuses ×1.25', sk: 'Bonusy od zákazníkov ×1,25' } },
+  { icon: '🧪', cost: 1e10, color: 0x7FD0F0, n: { en: 'Quality lab', sk: 'Laboratórium kvality' },       d: { en: 'Inspections +10%', sk: 'Inšpekcie +10 %' } },
+  { icon: '💻', cost: 1e12, color: 0x2F6FDE, n: { en: 'IT and data centre', sk: 'IT a dátové centrum' },  d: { en: 'Earn +15% more while away', sk: 'Kým nie si v hre, zarábaš o 15 % viac' } },
+  { icon: '🪑', cost: 1e14, color: 0x003A5B, n: { en: 'Boardroom', sk: 'Zasadačka predstavenstva' },      d: { en: 'All income ×1.5', sk: 'Všetky príjmy ×1,5' } },
+  { icon: '🚁', cost: 1e16, color: 0xE6B422, n: { en: 'Helipad and roof logo', sk: 'Heliport a logo na streche' }, d: { en: 'All income ×2', sk: 'Všetky príjmy ×2' } },
+];
+const hqLv = () => S.hq || 0;
+function buildFloor() {
+  const f = HQ[hqLv()];
+  if (!f || S.cash < f.cost) return;
+  S.cash -= f.cost; S.hq = hqLv() + 1;
+  toast(`🏢 ${N(f.n)}: ${N(f.d)}`, true); Sound.play('fanfare');
+  afterChange(); buildList();
+}
+let hqView = null;
+function showHQ() {
+  openModal(`<h3>🏢 ${T().hqT}</h3><div class="hq3d" id="hq3d"></div><div class="sub">${T().hqFloors(hqLv(), HQ.length)}</div>
+    <div class="btns"><button id="closeBtn">${T().close}</button></div>`, () => {
+    $('closeBtn').onclick = closeModal;
+    try { hqView = makeHQ($('hq3d')); } catch (e) { hqView = null; }
+  });
+}
+function makeHQ(host) {
+  const w = host.clientWidth || 300, h = 300;
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(w, h); host.appendChild(r.domElement);
+  const sc = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(35, w / h, 0.1, 100);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x8aa2b0, 0.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(5, 10, 6); sc.add(sun);
+  const M = c => new THREE.MeshLambertMaterial({ color: c });
+  const g = new THREE.Group(); sc.add(g);
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(6, 0.2, 6), M(0x9CCB8E)); ground.position.y = -0.1; g.add(ground);
+  const path = new THREE.Mesh(new THREE.BoxGeometry(1, 0.05, 3), M(0xDDE3E7)); path.position.set(0, 0.03, 2); g.add(path);
+  const FH = 0.8;
+  HQ.forEach((f, i) => {
+    const built = i < hqLv();
+    const m = built ? M(f.color) : new THREE.MeshBasicMaterial({ color: 0xF2B92E, wireframe: true, transparent: true, opacity: 0.35 });
+    const b = new THREE.Mesh(new THREE.BoxGeometry(2.4, FH - 0.04, 2.4), m); b.position.y = i * FH + FH / 2; g.add(b);
+    if (built) for (let k = -1; k <= 1; k++) for (const side of [1.21, -1.21]) {
+      const win = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.02), new THREE.MeshBasicMaterial({ color: 0xBFE6F5 }));
+      win.position.set(k * 0.7, i * FH + FH / 2, side); g.add(win);
+      const win2 = win.clone(); win2.rotation.y = Math.PI / 2; win2.position.set(side, i * FH + FH / 2, k * 0.7); g.add(win2);
+    }
+  });
+  if (hqLv() >= 6) {
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.06, 24), M(0x3C4A55)); pad.position.y = 6 * FH + 0.03; g.add(pad);
+    const hx = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.02, 0.8), M(0xffffff)); hx.position.y = 6 * FH + 0.07; g.add(hx);
+  }
+  if (hqLv() >= 1) { // logo cross on the front
+    const cross = M(0x00A78F);
+    const c1 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.6, 0.05), cross), c2 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.2, 0.05), cross);
+    c1.position.set(0, Math.min(hqLv(), 6) * FH + 0.4, 1.0); c2.position.copy(c1.position); g.add(c1, c2);
+  }
+  const top = Math.max(2, hqLv()) * FH;
+  cam.position.set(6, top * 0.8 + 2.5, 6); cam.lookAt(0, top / 2, 0);
+  let run = true;
+  const loop = () => { if (!run) return; g.rotation.y += 0.006; r.render(sc, cam); requestAnimationFrame(loop); };
+  loop();
+  return { stop() { run = false; r.dispose(); r.domElement.remove(); } };
+}
+
+// story mode: chapters are permanent
+const STORY = [
+  { ok: () => PRODUCTS.filter(p => S.lv[p.id] > 0).length >= 3, n: { en: 'One small warehouse', sk: 'Jeden malý sklad' }, goal: { en: 'Sell 3 product lines', sk: 'Predávaj 3 produktové rady' }, txt: { en: 'It starts with one rented hall and a few boxes of OTC medicines. The phones are ringing. Time to grow.', sk: 'Všetko sa začína jednou prenajatou halou a pár škatuľami voľnopredajných liekov. Telefóny zvonia. Je čas rásť.' } },
+  { ok: () => Object.keys(S.cust).length >= 1, n: { en: 'The first contract', sk: 'Prvá zmluva' }, goal: { en: 'Sign a customer', sk: 'Podpíš zmluvu so zákazníkom' }, txt: { en: 'A pharmacist from a small village calls: "Can you deliver every day?" Your first real customer.', sk: 'Volá lekárnička z malej obce: „Viete nám doviezť každý deň?“ Prvý skutočný zákazník.' } },
+  { ok: () => STAFF.filter(st => staffLv(st.id)).length >= 2, n: { en: 'A real team', sk: 'Skutočný tím' }, goal: { en: 'Hire 2 people', sk: 'Zamestnaj 2 ľudí' }, txt: { en: 'You cannot do it all alone. The first colleagues join and the warehouse feels alive.', sk: 'Všetko sa nedá robiť sám. Prichádzajú prví kolegovia a sklad ožíva.' } },
+  { ok: () => S.insp.pass >= 1, n: { en: 'Under the microscope', sk: 'Pod drobnohľadom' }, goal: { en: 'Pass an inspection', sk: 'Prejdi inšpekciou' }, txt: { en: 'ŠÚKL inspectors arrive with clipboards. Good Distribution Practice is not optional.', sk: 'Prichádzajú inšpektori ŠÚKL s papiermi. Správna distribučná prax nie je voliteľná.' } },
+  { ok: () => S.wh >= 2, n: { en: 'A bigger hall', sk: 'Väčšia hala' }, goal: { en: 'Expand to a full-size hall', sk: 'Rozšír sklad na veľkú halu' }, txt: { en: 'The racks are full to the ceiling. The builders knock down the back wall.', sk: 'Regály sú plné až po strop. Stavbári búrajú zadnú stenu.' } },
+  { ok: () => !!S.reg.ke, n: { en: 'All of Slovakia', sk: 'Celé Slovensko' }, goal: { en: 'Deliver to Košice', sk: 'Dovážaj do Košíc' }, txt: { en: 'From Bratislava to Košice: your vans now cross the whole country.', sk: 'Z Bratislavy až do Košíc: tvoje dodávky jazdia po celej krajine.' } },
+  { ok: () => EXTRA.some(p => p.extra === 'brand' && S.lv[p.id] > 0), n: { en: 'Our own brand', sk: 'Vlastná značka' }, goal: { en: 'Sell a Pharmacopola product', sk: 'Predávaj produkt Pharmacopola' }, txt: { en: 'The first box with your own logo leaves the line. Pharmacies love it.', sk: 'Prvá škatuľka s vlastným logom opúšťa linku. Lekárne ju milujú.' } },
+  { ok: () => !!S.reg.cz, n: { en: 'Across the border', sk: 'Za hranice' }, goal: { en: 'Open Czechia', sk: 'Otvor Česko' }, txt: { en: 'The first truck crosses into Czechia. Pharmacopola is international now.', sk: 'Prvý kamión prechádza do Česka. Pharmacopola je medzinárodná.' } },
+  { ok: () => (S.stat.rivBought || 0) >= 1, n: { en: 'Consolidation', sk: 'Konsolidácia' }, goal: { en: 'Buy a competitor', sk: 'Kúp konkurenta' }, txt: { en: 'The rival who laughed at your small warehouse now signs the sale papers.', sk: 'Konkurent, ktorý sa smial na tvojom malom sklade, teraz podpisuje kúpnu zmluvu.' } },
+  { ok: () => !!(S.reg.at && S.reg.hu && S.reg.pl), n: { en: 'Leader of Central Europe', sk: 'Líder strednej Európy' }, goal: { en: 'Serve Austria, Hungary and Poland', sk: 'Zásobuj Rakúsko, Maďarsko aj Poľsko' }, txt: { en: 'From one small hall to the biggest distributor in Central Europe. The story is complete – but the trucks keep rolling.', sk: 'Z jednej malej haly k najväčšiemu distribútorovi v strednej Európe. Príbeh je dokončený – ale kamióny jazdia ďalej.' } },
+];
+function checkStory() {
+  const c = STORY[S.story || 0];
+  if (!c || !c.ok()) return;
+  S.story = (S.story || 0) + 1;
+  const v = eventScale() * 200 * S.story; earn(v);
+  openModal(`<h3>📖 ${T().chapter(S.story, STORY.length)}: ${N(c.n)}</h3><p>${N(c.txt)}</p><div class="big">+${eur(v)}</div>
+    ${STORY[S.story] ? `<p class="small">${T().nextChapter}: ${N(STORY[S.story].goal)}</p>` : ''}<div class="btns"><button id="closeBtn">OK</button></div>`, () => { $('closeBtn').onclick = closeModal; });
+  Sound.play('fanfare'); newAch = true;
+}
+
+// notifications (only while the game is open in the background)
+let notified = {};
+function notifyCheck() {
+  if (!S.notif || !document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const t = T(), send = (key, body) => {
+    if (notified[key]) return; notified[key] = true;
+    const opt = { body, icon: '../pharma-monitor/assets/pharmacopola-logo-white.svg', tag: key };
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification('Pharmacopola Tycoon', opt)).catch(() => {});
+    else try { new Notification('Pharmacopola Tycoon', opt); } catch (e) {}
+  };
+  if (S.daily.last !== todayKey()) send('daily' + todayKey(), t.nDaily);
+  if (whFree() < 1) send('full' + S.wh + '_' + S.prestiges, t.nFull);
+  if (S.fleet.length && S.fleet.every(f => !f.back)) send('fleet' + Math.floor(Date.now() / 600000), t.nFleet);
+}
+function enableNotif(on) {
+  S.notif = on;
+  if (on && 'Notification' in window) {
+    Notification.requestPermission().then(p => { if (p !== 'granted') { S.notif = false; toast(T().nDenied); } else toast(T().nOn); save(); });
+    try { navigator.serviceWorker && navigator.serviceWorker.register('sw.js'); } catch (e) {}
+  } else if (on) { S.notif = false; toast(T().nDenied); }
+  save();
+}
+
+// auto-buy: buys the cheapest product level you can afford
+let autoAcc2 = 0;
+function autoBuyTick(dt) {
+  if (!S.autoBuy) return;
+  autoAcc2 += dt;
+  if (autoAcc2 < 1.5) return;
+  autoAcc2 = 0;
+  if (whFree() < 1) return;
+  let best = null, bc = Infinity;
+  for (const p of LINES) if (lineUnlocked(p)) { const c = costFor(p, 1); if (c < bc) { bc = c; best = p; } }
+  if (best && S.cash >= bc) { S.cash -= bc; S.lv[best.id]++; S.stat.lv++; afterChange(); }
+}
+
 function checkMissions() {
   ensureMissions();
   let changed = false;
@@ -2156,6 +2615,8 @@ function buildList() {
   list.innerHTML = '';
   for (const k in rows) delete rows[k];
   $('qty').style.display = tab === 'products' ? '' : 'none';
+  $('autoBtn').style.display = tab === 'products' ? '' : 'none';
+  $('autoBtn').classList.toggle('on', !!S.autoBuy);
   $('upf').style.display = tab === 'upgrades' ? '' : 'none';
   $('panelTitle').textContent = T()['t' + tab[0].toUpperCase() + tab.slice(1)];
   $('panelSub').textContent = '';
@@ -2165,12 +2626,17 @@ function buildList() {
     whRow.root.classList.add('wh');
     whRow.btn.addEventListener('click', expandWarehouse);
     list.appendChild(whRow.root);
-    PRODUCTS.forEach((p, i) => {
+    LINES.forEach((p, i) => {
+      if (i === PRODUCTS.length) { const h = document.createElement('h3'); h.className = 'sec'; h.textContent = '🏷️ ' + T().extraT; list.appendChild(h); }
       const el = row(p.icon);
       el.btn.addEventListener('click', () => buyProduct(p));
+      const ico = el.root.querySelector('.ico');
+      ico.insertAdjacentHTML('beforeend', '<i class="pt"></i>');
+      ico.addEventListener('click', () => { if (S.lv[p.id] > 0) cyclePrice(p); });
       rows[p.id] = el; el.data = { p, i };
       list.appendChild(el.root);
     });
+    const ph = document.createElement('p'); ph.className = 'hint'; ph.textContent = T().priceHint; list.appendChild(ph);
   } else if (tab === 'upgrades') {
     const ownedN = UPGRADES.filter(u => S.up[u.id]).length;
     $('upf').children[0].textContent = T().fTodo + ' ' + (UPGRADES.length - ownedN);
@@ -2193,11 +2659,40 @@ function buildList() {
     const h = document.createElement('p');
     h.className = 'hint'; h.textContent = T().teamHint;
     list.appendChild(h);
+    const hq = document.createElement('div');
+    hq.className = 'rivalcard';
+    hq.innerHTML = `<div class="rv-top"><b>🏢 ${T().hqT}</b><span id="hqLv"></span></div><div class="sub" id="hqNext"></div>
+      <div class="rv-row"><button class="buy ghost-btn" id="hqView">👀 ${T().hqLook}</button><button class="buy gold" id="hqBtn"></button></div>`;
+    list.appendChild(hq);
+    $('hqBtn').addEventListener('click', buildFloor); $('hqView').addEventListener('click', showHQ);
+    const hf = document.createElement('h3'); hf.className = 'sec'; hf.textContent = '🚚 ' + T().fleetT; list.appendChild(hf);
+    const af = document.createElement('div'); af.className = 'rv-row fleet-auto';
+    af.innerHTML = `<span class="sub">${T().fleetHint}</span><button class="buy" id="sendAll"></button>`;
+    list.appendChild(af);
+    $('sendAll').addEventListener('click', () => { S.autoFleet = !S.autoFleet; S.fleet.forEach(sendVehicle); render(); });
+    S.fleet.forEach((f, k) => {
+      const v = VEHICLES.find(x => x.id === f.type), el = row(v.icon);
+      el.btn.addEventListener('click', () => sendVehicle(f));
+      el.name.addEventListener('click', () => renameVehicle(f));
+      rows['f_' + k] = el; el.data = { f };
+      list.appendChild(el.root);
+    });
+    VEHICLES.forEach(v => {
+      const el = row(v.icon);
+      el.btn.addEventListener('click', () => buyVehicle(v));
+      el.prog.parentElement.remove();
+      rows['v_' + v.id] = el; el.data = { v };
+      list.appendChild(el.root);
+    });
   } else if (tab === 'regions') {
     const mc = document.createElement('div');
     mc.className = 'mapcard';
     mc.innerHTML = mapSVG() + `<div class="sub">${T().mapHint}</div>`;
     list.appendChild(mc);
+    const gm = document.createElement('div'); gm.className = 'rv-row rivalcard';
+    gm.innerHTML = `<span class="sub">🏪 ${T().lgCard}</span><button class="buy gold" id="lgBtn"></button>`;
+    list.appendChild(gm);
+    $('lgBtn').addEventListener('click', loyaltyGame);
     const rc = document.createElement('div');
     rc.className = 'rivalcard';
     rc.innerHTML = `<div class="rv-top"><b>🥊 ${T().rivalT}: ${rivalName()}</b><span id="rvTxt"></span></div><div class="rv-bar"><i id="rvBar"></i></div>
@@ -2232,6 +2727,12 @@ function buildList() {
     mc.innerHTML = `<h3>🎯 ${T().missionsT}</h3><div class="sub">${T().missionsSub}</div>` +
       S.missions.list.map((m, i) => `<div class="mis" id="mis${i}"><div class="mis-top"><span></span><span></span></div><div class="prog"><i></i></div></div>`).join('');
     list.appendChild(mc);
+    const sc = document.createElement('div');
+    sc.className = 'missions story';
+    const ch = STORY[S.story || 0];
+    sc.innerHTML = ch ? `<h3>📖 ${T().chapter((S.story || 0) + 1, STORY.length)}: ${N(ch.n)}</h3><div class="sub">${T().goalWord}: ${N(ch.goal)}</div>`
+      : `<h3>📖 ${T().storyDone}</h3>`;
+    list.insertBefore(sc, list.firstChild);
     ensureChal();
     const cc = document.createElement('div');
     cc.className = 'missions chal';
@@ -2302,11 +2803,12 @@ function render() {
     }
     for (const id in rows) {
       const { p, i } = rows[id].data, el = rows[id];
-      const unlocked = productUnlocked(i);
+      const unlocked = lineUnlocked(p);
       el.root.classList.toggle('locked', !unlocked);
       const lv = S.lv[p.id];
-      setHTML(el.name, unlocked ? `${N(p.n)}<span class="lvl">${t.lv} ${lv}</span>` : `???<span class="lvl">${productFits(i) ? t.prodLocked(N(PRODUCTS[i - 1].n)) : t.whLocked}</span>`);
-      const each = p.income * milestoneMult(lv) * prodMult(p.id) * allM;
+      setHTML(el.name, unlocked ? `${N(p.n)}<span class="lvl">${t.lv} ${lv}</span>` : `${p.extra ? N(p.n) : '???'}<span class="lvl">${p.extra ? extraLockText(p) : productFits(i) ? t.prodLocked(N(PRODUCTS[i - 1].n)) : t.whLocked}</span>`);
+      setText(el.root.querySelector('.pt'), lv > 0 ? PRICE[priceOf(p.id)].icon : '');
+      const each = p.income * milestoneMult(lv) * prodMult(p.id) * priceMult(p.id) * allM;
       const nm = nextMilestone(lv);
       setText(el.meta, (recalled(p.id) ? t.recalled + ' · ' : '') + (season().fx[p.id] ? season().icon + ' ×' + season().fx[p.id] + ' · ' : '') + t.prodMeta(eur(productIncome(p) * allM), eur(each), nm));
       const pm = prevMilestone(lv);
@@ -2335,8 +2837,35 @@ function render() {
       el.btn.disabled = owned || !ready || S.cash < upCost(u);
     }
   } else if (tab === 'team') {
+    const hn = HQ[hqLv()];
+    setText($('hqLv'), t.hqFloors(hqLv(), HQ.length));
+    setText($('hqNext'), hn ? `${hn.icon} ${N(hn.n)}: ${N(hn.d)}` : t.hqDone);
+    setHTML($('hqBtn'), hn ? `${eur(hn.cost)}<small>${t.hqBuild}</small>` : '✔');
+    $('hqBtn').disabled = !hn || S.cash < hn.cost;
+    setHTML($('sendAll'), `${S.autoFleet ? '✅' : '▶️'}<small>${t.fleetAuto}</small>`);
+    const now = Date.now();
     for (const id in rows) {
-      const { st } = rows[id].data, el = rows[id], lv = staffLv(st.id), c = staffCost(st);
+      const dta = rows[id].data, el = rows[id];
+      if (dta.f) {
+        const f = dta.f, v = VEHICLES.find(x => x.id === f.type);
+        setHTML(el.name, `„${f.name}“ ✏️<span class="lvl">${N(v.n)}</span>`);
+        const left = f.back ? Math.max(0, Math.ceil((f.back - now) / 1000)) : 0;
+        setText(el.meta, f.back ? t.vehOnRoute(left, eur(f.pay)) : t.vehReady(v.secs, eur(eventScale() * v.pay * driverMult() * nightPay())));
+        el.prog.style.width = f.back ? (100 - left / v.secs * 100).toFixed(1) + '%' : '0%';
+        setHTML(el.btn, f.back ? '⏳' : `🚀<small>${t.vehSend}</small>`);
+        el.btn.disabled = !!f.back;
+        continue;
+      }
+      if (dta.v) {
+        const v = dta.v, c = vehCost(v), ok = vehOk(v);
+        el.root.classList.toggle('locked', !ok);
+        setHTML(el.name, `${N(v.n)}<span class="lvl">${S.fleet.filter(f => f.type === v.id).length}×</span>`);
+        setText(el.meta, ok ? t.vehInfo(v.secs, v.pay) : t.custNeeds(N(PRODUCTS.find(p => p.id === v.req).n)));
+        setHTML(el.btn, S.fleet.length >= FLEET_MAX ? t.fleetFull : `${eur(c)}<small>${t.buy}</small>`);
+        el.btn.disabled = !ok || S.fleet.length >= FLEET_MAX || S.cash < c;
+        continue;
+      }
+      const { st } = dta, lv = staffLv(st.id), c = staffCost(st);
       const fx = v => N(st.d).replace('{v}', S.lang === 'sk' ? String(+v.toFixed(2)).replace('.', ',') : String(+v.toFixed(2)));
       el.root.classList.toggle('done', lv >= STAFF_MAX);
       setHTML(el.name, `${N(st.n)}<span class="lvl">${lv ? t.lv + ' ' + lv : t.notHired}</span>`);
@@ -2347,6 +2876,9 @@ function render() {
     }
   } else if (tab === 'regions') {
     drawPins();
+    const cd = Math.max(0, Math.ceil(((S.mgNext || 0) - Date.now()) / 1000));
+    setHTML($('lgBtn'), cd ? `⏳<small>${dur(cd)}</small>` : `🎮<small>${t.lgPlay}</small>`);
+    $('lgBtn').disabled = cd > 0;
     document.querySelectorAll('.map .city').forEach(g => g.classList.toggle('own', !!S.reg[g.dataset.r]));
     const sh = marketShare(), pct = S.lang === 'sk' ? ' %' : '%';
     setText($('rvTxt'), R(t.youVs(Math.round(sh * 100) + pct, Math.round((1 - sh) * 100) + pct)));
@@ -2425,10 +2957,10 @@ function render() {
   }
 
   // gold dots
-  const canProd = (whFree() > 0 && PRODUCTS.some((p, i) => productUnlocked(i) && S.cash >= costFor(p, 1))) || S.cash >= whCost();
+  const canProd = (whFree() > 0 && LINES.some(p => lineUnlocked(p) && S.cash >= costFor(p, 1))) || S.cash >= whCost();
   const canUp = UPGRADES.some(u => !S.up[u.id] && upgradeReady(u) && S.cash >= upCost(u));
   const canReg = pins.length > 0 || REGIONS.some((r, i) => !S.reg[r.id] && regOpenable(i) && S.cash >= regCost(r)) || CUSTOMERS.some(c => S.cust[c.id] == null && custOk(c) && S.cash >= custCost(c));
-  const canTeam = STAFF.some(st => staffLv(st.id) < STAFF_MAX && S.cash >= staffCost(st));
+  const canTeam = STAFF.some(st => staffLv(st.id) < STAFF_MAX && S.cash >= staffCost(st)) || S.fleet.some(f => !f.back) || (HQ[hqLv()] && S.cash >= HQ[hqLv()].cost);
   const canInv = sharesClaimable() >= Math.max(1, S.shares);
   const dots = { products: canProd, upgrades: canUp, team: canTeam, regions: canReg, awards: newAch, investors: canInv };
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('has', b.dataset.tab !== tab && !!dots[b.dataset.tab]));
@@ -2436,7 +2968,9 @@ function render() {
   const now = Date.now();
   if (S.mods.some(x => x.until <= now)) S.mods = S.mods.filter(x => x.until > now);
   const se = season();
-  setHTML($('mods'), `<div class="mod season">${se.icon} ${N(se.n)}</div>` + S.mods.map(x => {
+  const we = wev();
+  setHTML($('mods'), `<div class="mod season">${se.icon} ${N(se.n)}</div>` + (isNight() ? `<div class="mod season">🌙 ${t.nightChip}</div>` : '') +
+    (we ? `<div class="mod season">${we.icon} ${N(we.n)} · ${Math.ceil((S.wev.until - now) / 3600e3)} h</div>` : '') + S.mods.map(x => {
     const sec = Math.ceil((x.until - now) / 1000);
     const left = sec >= 60 ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : sec + 's';
     return `<div class="mod ${x.kind}">${typeof t[x.label] === 'function' ? t[x.label](x) : (t[x.label] || '')} · ${left}</div>`;
@@ -2459,6 +2993,12 @@ function buyProduct(p) {
   const nm = nextMilestone(before);
   if (nm && S.lv[p.id] >= nm) { toast(T().milestone(N(p.n), prevMilestone(S.lv[p.id]))); Sound.play('milestone'); }
   afterChange();
+}
+function extraLockText(p) {
+  const t = T();
+  if (S.wh < 2) return t.whLocked;
+  if (p.extra === 'brand') return t.needLv(N(PRODUCTS.find(x => x.id === p.req[0]).n), p.req[1]);
+  return t.needLic(N(UPGRADES.find(u => u.id === p.lic).n));
 }
 function hireStaff(st) {
   const c = staffCost(st);
@@ -2515,19 +3055,22 @@ function buyRegion(r, i) {
 }
 function afterChange() { checkAchievements(); if (world) world.update(); render(); }
 
+let coName = '';
 function confirmPrestige() {
   const n = sharesClaimable();
   if (n < 1) return;
   openModal(`<h3>${T().invConfirmT}</h3><p>${T().invConfirm(fmt(n))}</p><p>${T().invMove(N(REGIONS.find(r => r.id === homeFor(S.prestiges + 1)).n), fmtX(difficulty(S.prestiges + 1)))}</p>
+    <label class="name-in">${T().coName}<input id="coName" maxlength="30" value="Pharmacopola ${N(REGIONS.find(r => r.id === homeId()).n)} #${S.prestiges + 1}"></label>
     <div class="btns"><button class="ghost" id="cancelBtn">${T().cancel}</button><button id="okBtn">${T().sell}</button></div>`, () => {
     $('cancelBtn').onclick = closeModal;
-    $('okBtn').onclick = () => { closeModal(); prestige(); };
+    $('okBtn').onclick = () => { coName = $('coName').value.trim(); closeModal(); prestige(); };
   });
 }
 function prestige(forced, give) {
   const n = forced ? give : sharesClaimable();
   if (n < 1 && !forced) return;
-  S.runs.push({ e: S.runEarned, s: Math.round((Date.now() - S.runStarted) / 1000), h: homeId() });
+  S.runs.push({ e: S.runEarned, s: Math.round((Date.now() - S.runStarted) / 1000), h: homeId(), name: coName || `Pharmacopola #${S.prestiges + 1}` });
+  coName = '';
   S.runs = S.runs.slice(-10);
   S.shares += n; S.prestiges++;
   S.home = homeFor(S.prestiges);
@@ -2648,11 +3191,12 @@ function frame(t) {
   earn(ips * dt);
   const a = autoTaps();
   if (a) earn(a * tapValue() * dt);
-  if (Date.now() > nextUrgent) spawnUrgent();
-  if (Date.now() > nextEvent && !eventEl && !modalOpen() && S.runEarned >= 2000) spawnEvent();
+  if (Date.now() > nextUrgent && !S.calm) spawnUrgent();
+  if (Date.now() > nextEvent && !eventEl && !modalOpen() && S.runEarned >= 2000 && !S.calm) spawnEvent();
+  autoBuyTick(dt);
   if (world) world.tick(dt, ips, !!buff);
   businessTick(dt);
-  if (t - lastAch > 1000) { checkAchievements(); checkMissions(); checkChal(); sampleHist(); lastAch = t; }
+  if (t - lastAch > 1000) { checkAchievements(); checkMissions(); checkChal(); checkStory(); sampleHist(); lastAch = t; }
   if (t - lastRender > 100) { render(); if (world) world.update(); lastRender = t; }
   if (Date.now() - lastSave > 5000) { save(); lastSave = Date.now(); }
   requestAnimationFrame(frame);
@@ -2687,6 +3231,7 @@ function openModal(html, bind) {
   if (bind) bind();
 }
 function closeModal() {
+  stopGame(); if (hqView) { hqView.stop(); hqView = null; }
   $('modal').classList.remove('open');
   const next = modalQ.shift();
   if (next) openModal(next[0], next[1]);
@@ -2709,7 +3254,10 @@ $('statsBtn').addEventListener('click', () => {
     <div class="chart-h">📈 ${t.chartRun}</div>${chartSVG(S.hist.filter(h => h[0] <= (Date.now() - S.runStarted) / 60000).concat([[(Date.now() - S.runStarted) / 60000 + 0.5, S.runEarned]]), 300, 90, 'line') || `<p class="small">${t.chartWait}</p>`}
     ${S.runs.length ? `<div class="chart-h">🏁 ${t.chartRuns}</div>${runsSVG()}` : ''}
     <dl class="stats">
+      ${S.runs.length ? `<dt class="full">🏛️ ${t.fame}</dt><dd class="full"><ol class="fame">${S.runs.slice().sort((a, b) => b.e - a.e).slice(0, 5).map(r => `<li><b>${r.name || 'Pharmacopola'}</b> · ${eur(r.e)} · ${dur(r.s)}</li>`).join('')}</ol></dd>` : ''}
       <dt>${t.bestRun}</dt><dd>${best ? eur(best) : '–'}</dd>
+      <dt>${t.goldStat}</dt><dd>${S.stat.gold} · 🌡️ ${S.stat.coldFix} · 🔍 ${S.stat.fmd}</dd>
+      <dt>${t.routeStat}</dt><dd>${S.stat.routes} · 🌙 ${S.stat.nightRuns}</dd>
       <dt>${t.fastRun}</dt><dd>${isFinite(fast) ? dur(fast) : '–'}</dd>
       <dt>${t.share}</dt><dd>${Math.round(marketShare() * 100)} %</dd>
       <dt>${t.delivStat}</dt><dd>${fmt(S.stat.deliv)}</dd>
@@ -2737,6 +3285,10 @@ $('statsBtn').addEventListener('click', () => {
     <div class="lang-row"><span>${t.sounds}</span><div class="seg"><button data-snd="1" class="${S.snd.sound ? 'on' : ''}">🔊</button><button data-snd="0" class="${S.snd.sound ? '' : 'on'}">🔇</button></div></div>
     <div class="lang-row"><span>${t.music}</span><div class="seg"><button data-mus="1" class="${S.snd.music ? 'on' : ''}">🎵</button><button data-mus="0" class="${S.snd.music ? '' : 'on'}">🔇</button></div></div>
     <div class="lang-row"><span>${t.volume}</span><input class="vol" id="volIn" type="range" min="0" max="1" step="0.05" value="${S.snd.vol}"></div>
+    <div class="lang-row"><span>${t.calmT}</span><div class="seg"><button data-calm="1" class="${S.calm ? 'on' : ''}">🧘</button><button data-calm="0" class="${S.calm ? '' : 'on'}">🎲</button></div></div>
+    <p class="small">${t.calmHelp}</p>
+    <div class="lang-row"><span>${t.notifT}</span><div class="seg"><button data-nt="1" class="${S.notif ? 'on' : ''}">🔔</button><button data-nt="0" class="${S.notif ? '' : 'on'}">🔕</button></div></div>
+    <p class="small">${t.notifHelp}</p>
     <p class="small">${t.saved(dur((Date.now() - lastSave) / 1000))}</p>
     <div class="lang-row"><span>${t.language}</span>
       <div class="seg"><button data-l="sk" class="${S.lang === 'sk' ? 'on' : ''}">Slovenčina</button><button data-l="en" class="${S.lang === 'en' ? 'on' : ''}">English</button></div>
@@ -2749,6 +3301,8 @@ $('statsBtn').addEventListener('click', () => {
     $('modalCard').querySelectorAll('[data-mus]').forEach(b => b.onclick = () => { S.snd.music = b.dataset.mus === '1'; segOn('[data-mus]', b); applySound(); });
     $('volIn').oninput = e => { S.snd.vol = +e.target.value; applySound(); };
     $('volIn').onchange = () => Sound.play('click');
+    $('modalCard').querySelectorAll('[data-calm]').forEach(b => b.onclick = () => { S.calm = b.dataset.calm === '1'; segOn('[data-calm]', b); save(); });
+    $('modalCard').querySelectorAll('[data-nt]').forEach(b => b.onclick = () => { segOn('[data-nt]', b); enableNotif(b.dataset.nt === '1'); });
     $('resetBtn').onclick = () => {
       if (!confirm(t.resetQ)) return;
       S = fresh(S.lang); endBuff(); removeUrgent(); endEvent(); save(); closeModal();
@@ -2784,12 +3338,14 @@ document.querySelectorAll('#upf button').forEach(b => b.addEventListener('click'
   document.querySelectorAll('#upf button').forEach(x => x.classList.toggle('on', x === b));
   buildList(); $('list').scrollTop = 0;
 }));
+$('autoBtn').addEventListener('click', () => { S.autoBuy = !S.autoBuy; $('autoBtn').classList.toggle('on', S.autoBuy); toast(S.autoBuy ? T().autoOn : T().autoOff); Sound.play('click'); save(); });
 document.querySelectorAll('#qty button').forEach(b => b.addEventListener('click', () => {
   qty = b.dataset.q === 'max' ? 'max' : +b.dataset.q;
   document.querySelectorAll('#qty button').forEach(x => x.classList.toggle('on', x === b));
   render();
 }));
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else { offlineCheck(); dailyCheck(); } });
+setInterval(notifyCheck, 60000);
 window.addEventListener('pagehide', save);
 window.addEventListener('beforeunload', save);
 
@@ -2829,7 +3385,7 @@ function offlineCheck() {
   const lines = [];
   S.rival.earned += ips / rivalMult() * rivalFactor() * away;
   const custBefore = Object.keys(S.cust).length;
-  for (const id of Object.keys(S.cust)) custAdd(id, -Math.min(30, 0.05 * (1 - 0.08 * staffLv('sales')) * away));
+  for (const id of Object.keys(S.cust)) custAdd(id, -Math.min(30, 0.05 * (1 - 0.08 * staffLv('sales')) * priceDecay() * (hqLv() >= 1 ? 0.85 : 1) * away));
   if (Object.keys(S.cust).length < custBefore) lines.push(t.awayCust(custBefore - Object.keys(S.cust).length));
   const orders = Math.floor(a * away * rate);
   if (orders > 0) lines.push(t.awayOrders(fmt(orders)));
@@ -2849,7 +3405,7 @@ function offlineCheck() {
           const f = Math.min(S.cash * 0.05, base * 40); S.cash -= f; S.insp.fail++;
           lines.push(t.awayFail(N(ev.n), eur(f)));
         }
-      } else lines.push(ev.kind === 'delay' ? t.awayDelay : ev.kind === 'boom' ? t.awayFlu : ev.kind === 'recall' ? t.awayRecall : ev.kind === 'rival' ? R(t.awayRival) : ev.kind === 'takeover' ? R(t.awayTakeover) : t.awayTender);
+      } else lines.push(ev.kind === 'delay' ? t.awayDelay : ev.kind === 'boom' ? t.awayFlu : ev.kind === 'recall' ? t.awayRecall : ev.kind === 'rival' ? R(t.awayRival) : ev.kind === 'takeover' ? R(t.awayTakeover) : ev.kind === 'shortage' ? t.awayShort : t.awayTender);
     }
   }
   checkAchievements();
@@ -2949,6 +3505,13 @@ function spawnEvent(forceId) {
       if (Math.random() < 0.4) { const f = Math.min(S.cash * 0.05, base * 20); S.cash -= f; toast(t.evRecallFine(eur(f))); Sound.play('fail'); }
       else toast(t.evRecallDone(N(p.n)));
     }];
+  } else if (ev.kind === 'shortage') {
+    const owned = PRODUCTS.filter(x => S.lv[x.id] > 0), p = owned[Math.floor(Math.random() * owned.length)];
+    desc = t.shortD(N(p.n));
+    const cost = base * 30;
+    const pm = (mult, label) => { addMod('short', 1, 120, label, mult > 1 ? 'good' : 'bad'); Object.assign(S.mods[S.mods.length - 1], { pid: p.id, pmult: mult }); };
+    a = [t.evImport, eur(cost) + ' · ' + t.evImportSub, S.cash < (needCash = cost), () => { S.cash -= cost; pm(3, 'modShortUp'); toast(t.evImportDone(N(p.n))); Sound.play('success'); }];
+    b = [t.evWait2, t.evWait2Sub, false, () => { pm(0.5, 'modShortDown'); custAll(-8); toast(t.evWait2Done); }];
   } else if (ev.kind === 'takeover') {
     desc = R(desc);
     a = [t.evSellOut, t.evSellOutSub(fmt(Math.floor(sharesClaimable() / 2))), false, () => hostileSale()];
@@ -3007,7 +3570,7 @@ function spawnEvent(forceId) {
   requestAnimationFrame(() => { bar.style.width = '96%'; });
   eventTimer = setTimeout(() => choose(b, true), EVENT_SECS * 1000);
 }
-function inspChance(ev) { return Math.min(0.95, 0.45 + 0.17 * ev.prep.filter(id => S.up[id]).length + upSum('insp') + 0.04 * staffLv('qa')); }
+function inspChance(ev) { return Math.min(0.95, 0.45 + 0.17 * ev.prep.filter(id => S.up[id]).length + upSum('insp') + 0.04 * staffLv('qa') + (wfx().insp || 0) + (hqLv() >= 3 ? 0.1 : 0)); }
 function inspPass(ev, reward) {
   S.insp.pass++;
   custAll(3);
