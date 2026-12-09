@@ -1071,7 +1071,7 @@ const EVENTS = [
   { id: 'narcaud', icon: '🔐', kind: 'insp', prep: ['licnarc', 'qp', 'iso'], when: () => S.lv.narc > 0,
     n: { en: 'Narcotics audit (ŠÚKL)', sk: 'Audit omamných látok (ŠÚKL)' },
     d: { en: 'Inspectors count every box of controlled medicines and check the safe and the records.', sk: 'Inšpektori prepočítajú každú škatuľku liekov s omamnými látkami a skontrolujú trezor aj evidenciu.' } },
-  { id: 'tax', icon: '🧾', kind: 'tax', when: () => taxDue(),
+  { id: 'taxbill', icon: '🧾', kind: 'tax', when: () => taxDue(),
     n: { en: 'Tax bill', sk: 'Daňový výmer' }, d: { en: 'Tax.', sk: 'Daň.' } },
   { id: 'strike', icon: '🪧', kind: 'strike', when: () => Object.values(S.staff || {}).reduce((a, b) => a + b, 0) >= 3 && autoTaps() > 0,
     n: { en: 'Pickers want a raise', sk: 'Skladníci chcú vyššie platy' },
@@ -2757,20 +2757,20 @@ const stars = () => { const v = ((S.rep == null ? 60 : S.rep) / 20).toFixed(1); 
 function repayTick(ipsNet, dt) {
   if (!(S.debt > 0)) return;
   S.debt = Math.max(0, S.debt - ipsNet / 3 * dt); // 25 % of (net before debt) = net / 3
-  if (S.debt <= 0) { S.debt = 0; S.stat.loans = (S.stat.loans || 0) + 1; toast(T().debtDone, true); Sound.play('success'); }
+  if (S.debt <= 0) { S.debt = 0; if (S.loanOwed) { S.stat.loans = (S.stat.loans || 0) + 1; S.loanOwed = false; } toast(T().debtDone, true); Sound.play('success'); }
 }
 const loanSize = () => Math.max(5000, grossPerSec() * (1 - costRate()) * 600);
 function takeLoan() {
   if (S.iron || S.debt > 0 || S.runEarned < 1000) return;
   const v = loanSize();
-  S.cash += v; S.debt = v * 1.3;
+  S.cash += v; S.debt = v * 1.3; S.loanOwed = true;
   toast(T().loanGot(eur(v), eur(S.debt))); Sound.play('coin'); render(); save();
 }
 function payDebt() {
   if (!(S.debt > 0)) return;
   const p = Math.min(S.cash, S.debt);
   S.cash -= p; S.debt -= p;
-  if (S.debt <= 0.5) { S.debt = 0; S.stat.loans = (S.stat.loans || 0) + 1; toast(T().debtDone, true); }
+  if (S.debt <= 0.5) { S.debt = 0; if (S.loanOwed) { S.stat.loans = (S.stat.loans || 0) + 1; S.loanOwed = false; } toast(T().debtDone, true); }
   Sound.play('click'); render(); save();
 }
 
@@ -2781,7 +2781,7 @@ function taxDue() { return S.runEarned >= 2e4 && Date.now() > (S.taxNext || 0) &
 function taxDone() { S.taxBase = S.runEarned; S.taxNext = Date.now() + TAX_EVERY * 1000; }
 function taxTick(now) {
   if (!S.taxNext) { S.taxNext = now + TAX_EVERY * 1000; S.taxBase = S.runEarned; return; }
-  if (taxDue() && !eventEl && !modalOpen()) spawnEvent('tax');
+  if (taxDue() && !eventEl && !modalOpen()) spawnEvent('taxbill');
 }
 
 // R&D lab: develop your own generic medicines (each one: +20 % all income in this company)
@@ -2841,7 +2841,7 @@ const CONTRACTS = [
 const CON_EVERY = 600;
 const conOn = id => S.con && S.con[id];
 const conMult = pid => CONTRACTS.some(c => conOn(c.id) && c.lines.includes(pid)) ? 1.3 : 1;
-const conMin = c => Math.max(5000, eventScale() * 150) * (c.lines.filter(id => S.lv[id] > 0).length || 1) / 3;
+const conMin = c => Math.max(5000, eventScale() * 100) * (c.lines.filter(id => S.lv[id] > 0).length || 1) / 3;
 const conOk = c => S.runEarned >= 2e5 && c.lines.some(id => S.lv[id] > 0);
 function signContract(c) {
   S.con = S.con || {};
@@ -3710,6 +3710,7 @@ function prestige(forced, give) {
   S.shares += n; S.prestiges++;
   S.home = homeFor(S.prestiges);
   pins = []; pinsVer++; endExpiry();
+  if (S.recv > 0) { earn(S.recv); S.recv = 0; }
   if (S.iron && !forced) { S.ironWins = (S.ironWins || 0) + 1; S.stat.ironSold = (S.stat.ironSold || 0) + 1; }
   Object.assign(S, freshRun(S.home));
   S.iron = !!S.ironNext; S.ironNext = false;
@@ -4017,6 +4018,7 @@ function offlineCheck() {
   const ips = incomePerSec(), a = autoTaps();
   const fromSales = ips * away * rate;
   const fromPickers = a * tapValue() * away * rate;
+  for (const k of Object.values(S.con || {})) k.due += away * 1000; // contracts pause while you are away
   if (fromSales + fromPickers < 1) return;
   if (S.debt > 0) S.debt = Math.max(0, S.debt - fromSales / 3);
   earn(fromSales + fromPickers);
@@ -4035,13 +4037,14 @@ function offlineCheck() {
     const nEvents = Math.min(6, Math.floor(away / 225));
     const base = Math.max(ips, tapValue() * 2, 5);
     for (let i = 0; i < nEvents; i++) {
-      const pool = EVENTS.filter(e => e.when());
+      const pool = EVENTS.filter(e => e.when() && ['insp', 'recall', 'boom', 'delay', 'rival', 'tender', 'shortage'].includes(e.kind));
       const ev = pool[Math.floor(Math.random() * pool.length)];
       if (ev.kind === 'insp') {
         if (Math.random() < inspChance(ev)) {
           const r = base * 30; earn(r); S.insp.pass++;
           lines.push(t.awayPass(N(ev.n), eur(r)));
         } else {
+          if (S.iron) { lines.push(t.ironClosed); S.stat.ironLost = (S.stat.ironLost || 0) + 1; setTimeout(() => prestige(true, 0), 1500); break; }
           const f = Math.min(S.cash * 0.05, base * 40); S.cash -= f; S.insp.fail++;
           lines.push(t.awayFail(N(ev.n), eur(f)));
         }
@@ -4184,7 +4187,7 @@ function spawnEvent(forceId) {
     const bill = taxBill();
     desc = t.taxD(eur(bill), Math.round(taxRate() * 100));
     a = [t.evTaxPay, eur(bill), S.cash < (needCash = bill), () => { S.cash -= bill; if (S.pl) S.pl.tax += bill; taxDone(); repAdd(3); S.stat.taxOk++; toast(t.evTaxPaid); Sound.play('success'); }];
-    b = [t.evTaxLate, t.evTaxLateSub(eur(bill * 1.5)), false, () => { S.debt = (S.debt || 0) + bill * 1.5; if (S.pl) S.pl.tax += bill * 1.5; taxDone(); repAdd(-10); toast(t.evTaxLateDone); Sound.play('fail'); }];
+    b = [t.evTaxLate, t.evTaxLateSub(eur(bill * 1.5)), false, () => { S.debt = (S.debt || 0) + bill * 1.5; if (S.pl) S.pl.tax += bill; taxDone(); repAdd(-10); toast(t.evTaxLateDone); Sound.play('fail'); }];
   } else if (ev.kind === 'strike') {
     const cost = base * 20;
     a = [t.evRaise, eur(cost) + ' · ' + t.evRaiseSub, S.cash < (needCash = cost), () => { S.cash -= cost; repAdd(1); toast(t.evRaiseDone); Sound.play('success'); }];
@@ -4279,6 +4282,7 @@ if (!world) $('app').classList.add('flat');
 
 applyLang();
 applySound(false);
+dayTick();
 offlineCheck();
 dailyCheck();
 ensureMissions();
