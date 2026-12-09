@@ -332,6 +332,7 @@
   .rv-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--heading); flex-wrap: wrap; }
   .rv-bar { height: 10px; border-radius: 99px; background: #E8463A; overflow: hidden; margin: 6px 0; }
   .rv-bar i { display: block; height: 100%; background: linear-gradient(90deg, #19C4A8, #00A78F); transition: width .4s; }
+  .buy.gold { background: linear-gradient(180deg, #F7C948, #E6B422); color: #3A2A00; box-shadow: 0 4px 0 #B8891A; }
   .rv-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   h3.sec { margin: 14px 4px 8px; font-size: 15px; color: var(--heading); }
   .chart-h { font-size: 12px; font-weight: 800; color: var(--muted); margin: 6px 0 2px; }
@@ -455,16 +456,20 @@ const TXT = {
     teamHint: 'Each person gives a bonus. Promote them up to Lv 10. The team resets when you sell the company.',
     notHired: 'not hired', hire: 'hire', promote: 'promote',
     mapHint: 'Tap 📦 on the map to deliver an order. Missed deliveries make customers unhappy.',
-    rivalT: 'Market race', youVs: (a, b) => `You ${a} · RivalPharm ${b}`, campaign: 'campaign',
-    rivalLead: 'You lead the market: income ×1.1', rivalBehind: 'RivalPharm leads: income ×0.85', rivalEven: 'Close race. Reach 60% for income ×1.1.',
-    campaignDone: '📣 Marketing campaign: RivalPharm lost customers', custT: 'Customers', regT: 'Regions',
+    rivalT: 'Market race', buyRival: 'buy {R}', buyRivalNeed: 'need 65%', boughtN: n => `bought rivals: ${n} (income ×${(1 + 0.3 * n).toFixed(1)})`,
+    buyRivalTxt: 'Lead with 65% and buy the rival: income +30% for this company, its customers like you. A stronger rival comes next.',
+    rivalBought: (a, b) => `🏢 You bought ${a}! New rival: ${b}`, takenOver: (by, n) => `🦈 ${by} bought your company. You got only ${n} shares.`,
+    evSellOut: 'Sell to them', evSellOutSub: n => `+${n} shares, new start`, evDefend: 'Fight back', evDefendSub: 'costs 15% of cash',
+    evDefendDone: '🛡️ You stopped the takeover. {R} lost ground.', awayTakeover: '🦈 {R} tried to buy you. The team said no.', youVs: (a, b) => `You ${a} · {R} ${b}`, campaign: 'campaign',
+    rivalLead: 'You lead the market: income ×1.1', rivalBehind: '{R} leads: income ×0.85', rivalEven: 'Close race. Reach 60% for income ×1.1.',
+    campaignDone: '📣 Marketing campaign: {R} lost customers', custT: 'Customers', regT: 'Regions',
     custOffer: b => `Sign a contract: up to +${b} income`, custNeeds: n => `Needs: ${n}`,
     custSat: (s, b) => `Happiness ${s} · income +${b}`, sign: 'sign', care: 'visit',
     custSigned: n => `🤝 New customer: ${n}`, custCared: n => `💐 ${n}: customers are happier`, custLost: n => `💔 Contract lost: ${n}. Keep customers happy!`,
     expiring: 'expires soon!', expSaved: (n, v) => `⏳ ${n}: sold before expiry +${v}`, expLost: (n, v) => `🗑️ ${n}: stock expired, disposal -${v}`,
     delivered: (c, v) => `🚐 Delivered to ${c}: +${v}`,
-    evMatch: 'Match prices', evMatchDone: '🥊 Customers stay with you', evIgnore: 'Ignore', evIgnoreSub: 'a customer may leave', evIgnoreDone: '😬 RivalPharm took some orders',
-    awayRival: '🥊 RivalPharm attacked your prices', awayCust: n => `💔 You lost ${n} customer contract(s)`,
+    evMatch: 'Match prices', evMatchDone: '🥊 Customers stay with you', evIgnore: 'Ignore', evIgnoreSub: 'a customer may leave', evIgnoreDone: '😬 {R} took some orders',
+    awayRival: '🥊 {R} attacked your prices', awayCust: n => `💔 You lost ${n} customer contract(s)`,
     chalT: 'Challenges', chalSub: 'Daily challenge: income ×3 for 5 min. Weekly challenge: a medal worth +5% forever.',
     chalDay: 'Today', chalWeek: 'This week', chalDayReward: 'income ×3', chalWeekReward: '🏅 medal',
     medalsTxt: (n, b) => `Medals: ${n} (+${b}% to everything, kept after selling)`,
@@ -552,16 +557,20 @@ const TXT = {
     teamHint: 'Každý človek dáva bonus. Povýš ich až na úr. 10. Pri predaji firmy sa tím vynuluje.',
     notHired: 'neprijatý', hire: 'prijať', promote: 'povýšiť',
     mapHint: 'Ťukni na 📦 na mape a doruč objednávku. Zmeškané rozvozy zákazníkov nahnevajú.',
-    rivalT: 'Boj o trh', youVs: (a, b) => `Ty ${a} · RivalPharm ${b}`, campaign: 'kampaň',
-    rivalLead: 'Vedieš trh: príjem ×1,1', rivalBehind: 'Vedie RivalPharm: príjem ×0,85', rivalEven: 'Tesný boj. Pri 60 % získaš príjem ×1,1.',
-    campaignDone: '📣 Marketingová kampaň: RivalPharm stratil zákazníkov', custT: 'Zákazníci', regT: 'Regióny',
+    rivalT: 'Boj o trh', buyRival: 'kúpiť {R}', buyRivalNeed: 'treba 65 %', boughtN: n => `kúpení konkurenti: ${n} (príjem ×${(1 + 0.3 * n).toFixed(1).replace('.', ',')})`,
+    buyRivalTxt: 'Veď trh so 65 % a kúp konkurenta: príjem +30 % pre túto firmu, jeho zákazníci ťa majú radi. Potom príde silnejší konkurent.',
+    rivalBought: (a, b) => `🏢 ${a} je teraz tvoja firma! Nový konkurent: ${b}`, takenOver: (by, n) => `🦈 ${by} kúpil tvoju firmu. Dostávaš len ${n} akcií.`,
+    evSellOut: 'Predať im', evSellOutSub: n => `+${n} akcií, nový štart`, evDefend: 'Brániť sa', evDefendSub: 'stojí 15 % hotovosti',
+    evDefendDone: '🛡️ Prevzatie je odvrátené. {R} stratil pozície.', awayTakeover: '🦈 {R} ťa chcel kúpiť. Tím odmietol.', youVs: (a, b) => `Ty ${a} · {R} ${b}`, campaign: 'kampaň',
+    rivalLead: 'Vedieš trh: príjem ×1,1', rivalBehind: 'Vedie {R}: príjem ×0,85', rivalEven: 'Tesný boj. Pri 60 % získaš príjem ×1,1.',
+    campaignDone: '📣 Marketingová kampaň: {R} stratil zákazníkov', custT: 'Zákazníci', regT: 'Regióny',
     custOffer: b => `Podpíš zmluvu: až +${b} príjmu`, custNeeds: n => `Treba: ${n}`,
     custSat: (s, b) => `Spokojnosť ${s} · príjem +${b}`, sign: 'podpísať', care: 'návšteva',
     custSigned: n => `🤝 Nový zákazník: ${n}`, custCared: n => `💐 ${n}: zákazníci sú spokojnejší`, custLost: n => `💔 Stratená zmluva: ${n}. Staraj sa o zákazníkov!`,
     expiring: 'čoskoro exspiruje!', expSaved: (n, v) => `⏳ ${n}: predané pred exspiráciou +${v}`, expLost: (n, v) => `🗑️ ${n}: tovar exspiroval, likvidácia -${v}`,
     delivered: (c, v) => `🚐 Doručené: ${c} +${v}`,
-    evMatch: 'Vyrovnať ceny', evMatchDone: '🥊 Zákazníci ostávajú u teba', evIgnore: 'Ignorovať', evIgnoreSub: 'zákazník môže odísť', evIgnoreDone: '😬 RivalPharm zobral časť objednávok',
-    awayRival: '🥊 RivalPharm útočil na tvoje ceny', awayCust: n => `💔 Stratené zmluvy so zákazníkmi: ${n}`,
+    evMatch: 'Vyrovnať ceny', evMatchDone: '🥊 Zákazníci ostávajú u teba', evIgnore: 'Ignorovať', evIgnoreSub: 'zákazník môže odísť', evIgnoreDone: '😬 {R} zobral časť objednávok',
+    awayRival: '🥊 {R} útočil na tvoje ceny', awayCust: n => `💔 Stratené zmluvy so zákazníkmi: ${n}`,
     chalT: 'Výzvy', chalSub: 'Denná výzva: príjem ×3 na 5 min. Týždenná výzva: medaila s bonusom +5 % navždy.',
     chalDay: 'Dnes', chalWeek: 'Tento týždeň', chalDayReward: 'príjem ×3', chalWeekReward: '🏅 medaila',
     medalsTxt: (n, b) => `Medaily: ${n} (+${b} % ku všetkému, ostávajú aj po predaji)`,
@@ -764,6 +773,7 @@ const ACHIEVEMENTS = [
   { id: 'deliv25', icon: '🚐', ok: () => S.stat.deliv >= 25, n: { en: 'On the road', sk: 'Na cestách' }, d: { en: 'Make 25 deliveries on the map', sk: 'Urob 25 rozvozov na mape' } },
   { id: 'exp10',  icon: '⏳', ok: () => S.stat.expSaved >= 10, n: { en: 'Nothing wasted', sk: 'Nič nevyhodíme' }, d: { en: 'Sell 10 expiring stocks in time', sk: 'Predaj včas 10 zásob pred exspiráciou' } },
   { id: 'riv60',  icon: '🥇', ok: () => S.runEarned > 1e4 && marketShare() >= 0.6, n: { en: 'Number one', sk: 'Jednotka na trhu' }, d: { en: 'Reach 60% market share', sk: 'Dosiahni 60 % podiel na trhu' } },
+  { id: 'rivbuy', icon: '🏢', ok: () => (S.stat.rivBought || 0) >= 1, n: { en: 'Market consolidation', sk: 'Konsolidácia trhu' }, d: { en: 'Buy a competitor', sk: 'Kúp konkurenta' } },
   { id: 'med1',   icon: '🏅', ok: () => S.medals >= 1, n: { en: 'Weekly winner', sk: 'Víťaz týždňa' }, d: { en: 'Finish a weekly challenge', sk: 'Splň týždennú výzvu' } },
   { id: 'chal7',  icon: '⚡', ok: () => S.stat.dchal >= 7, n: { en: 'Challenge accepted', sk: 'Výzva prijatá' }, d: { en: 'Finish 7 daily challenges', sk: 'Splň 7 denných výziev' } },
   { id: 'regde',  icon: '🇩🇪', ok: () => S.reg.de, n: { en: 'Going west', sk: 'Na západ' }, d: { en: 'Open Germany', sk: 'Otvor Nemecko' } },
@@ -802,8 +812,11 @@ const EVENTS = [
     n: { en: 'Product recall', sk: 'Stiahnutie šarže z trhu' },
     d: { en: 'A manufacturer recalls a batch.', sk: 'Výrobca sťahuje šaržu z trhu.' } },
   { id: 'rival',  icon: '🥊', kind: 'rival', when: () => S.runEarned >= 20000,
-    n: { en: 'RivalPharm price attack', sk: 'Cenový útok RivalPharm' },
-    d: { en: 'RivalPharm s.r.o. offers your customers lower prices. Match them?', sk: 'RivalPharm s.r.o. ponúka tvojim zákazníkom nižšie ceny. Vyrovnáš ich?' } },
+    n: { en: 'Price attack: {R}', sk: 'Cenový útok: {R}' },
+    d: { en: '{R} offers your customers lower prices. Match them?', sk: '{R} ponúka tvojim zákazníkom nižšie ceny. Vyrovnáš ich?' } },
+  { id: 'takeover', icon: '🦈', kind: 'takeover', when: () => S.runEarned >= 1e5 && marketShare() < 0.3,
+    n: { en: 'Takeover bid: {R}', sk: 'Ponuka na prevzatie: {R}' },
+    d: { en: '{R} is much bigger than you and wants to buy your company. If you sell, you get only half of the investor shares.', sk: '{R} je oveľa väčší a chce kúpiť tvoju firmu. Ak predáš, dostaneš len polovicu investorských akcií.' } },
   { id: 'delay',  icon: '🚧', kind: 'delay', when: () => true,
     n: { en: 'Supplier delay', sk: 'Meškanie dodávateľa' },
     d: { en: 'A manufacturer is late with a big delivery. Pharmacies are waiting.', sk: 'Výrobca mešká s veľkou dodávkou. Lekárne čakajú.' } },
@@ -1901,10 +1914,34 @@ const custAll = d => Object.keys(S.cust).forEach(id => custAdd(id, d));
 const custRandom = () => { const ids = Object.keys(S.cust); return ids.length ? ids[Math.floor(Math.random() * ids.length)] : null; };
 
 // competitor: a fictional rival distributor that grows with you
-const RIVAL = 'RivalPharm s.r.o.';
-const rivalFactor = () => 0.55 + 0.1 * Math.min(S.prestiges, 6);
+const RIVALS = ['RivalPharm s.r.o.', 'NovaMed Distribúcia a.s.', 'EuroDistri GmbH', 'MegaPharm Holding'];
+const rivalName = () => RIVALS[(S.rival.bought || 0) % RIVALS.length];
+const R = str => String(str).replace(/\{R\}/g, rivalName());
+const buyRivalCost = () => S.rival.earned * 0.6;
+const canBuyRival = () => marketShare() >= 0.65 && S.runEarned >= 1e5;
+let nextTakeover = 0;
+function buyRival() {
+  const c = buyRivalCost();
+  if (!canBuyRival() || S.cash < c) return;
+  const old = rivalName();
+  S.cash -= c;
+  S.rival.bought = (S.rival.bought || 0) + 1; S.stat.rivBought = (S.stat.rivBought || 0) + 1;
+  S.rival.earned = S.runEarned * 0.6; // the next rival starts strong: no instant chain buying
+  Object.keys(S.cust).forEach(id => custAdd(id, 15));
+  toast(T().rivalBought(old, rivalName()), true); Sound.play('fanfare');
+  if (world) world.sendVan();
+  afterChange(); buildList();
+}
+function hostileSale() { // a rival buys your company: like selling, but you get only half the shares
+  const half = Math.floor(sharesClaimable() / 2);
+  const by = rivalName();
+  S.stat.takenOver = (S.stat.takenOver || 0) + 1;
+  prestige(true, half);
+  toast(T().takenOver(by, fmt(half)), true);
+}
+const rivalFactor = () => 0.55 + 0.1 * Math.min(S.prestiges, 6) + 0.25 * (S.rival.bought || 0);
 function marketShare() { const a = S.runEarned, b = S.rival.earned; return a + b > 0 ? a / (a + b) : 0.5; }
-function rivalMult() { const s = marketShare(); return s >= 0.6 ? 1.1 : s < 0.4 ? 0.85 : 1; }
+function rivalMult() { const s = marketShare(); return (s >= 0.6 ? 1.1 : s < 0.4 ? 0.85 : 1) * (1 + 0.3 * (S.rival.bought || 0)); }
 
 // seasons follow the real calendar
 const SEASONS = [
@@ -1945,6 +1982,8 @@ function businessTick(dt) {
   const before = pins.length;
   pins = pins.filter(p => { if (p.until > now) return true; if (p.cust) custAdd(p.cust, -4); return false; });
   if (pins.length !== before) pinsVer++;
+  // far behind: the rival tries to buy you
+  if (marketShare() < 0.2 && S.runEarned >= 1e5 && now > nextTakeover && !eventEl && !modalOpen()) { nextTakeover = now + 300000; spawnEvent('takeover'); }
   // expiring stock
   if (now > nextExp && !expEl && !modalOpen() && S.runEarned >= 1000 && PRODUCTS.some(p => S.lv[p.id] > 0)) spawnExpiry();
 }
@@ -2161,10 +2200,12 @@ function buildList() {
     list.appendChild(mc);
     const rc = document.createElement('div');
     rc.className = 'rivalcard';
-    rc.innerHTML = `<div class="rv-top"><b>🥊 ${T().rivalT}</b><span id="rvTxt"></span></div><div class="rv-bar"><i id="rvBar"></i></div>
-      <div class="rv-row"><span class="sub" id="rvSub"></span><button class="buy" id="rvBtn"></button></div>`;
+    rc.innerHTML = `<div class="rv-top"><b>🥊 ${T().rivalT}: ${rivalName()}</b><span id="rvTxt"></span></div><div class="rv-bar"><i id="rvBar"></i></div>
+      <div class="rv-row"><span class="sub" id="rvSub"></span><button class="buy" id="rvBtn"></button></div>
+      <div class="rv-row"><span class="sub">${T().buyRivalTxt}</span><button class="buy gold" id="rvBuy"></button></div>`;
     list.appendChild(rc);
     $('rvBtn').addEventListener('click', rivalCampaign);
+    $('rvBuy').addEventListener('click', buyRival);
     const hc = document.createElement('h3'); hc.className = 'sec'; hc.textContent = '🤝 ' + T().custT; list.appendChild(hc);
     CUSTOMERS.forEach(c => {
       const el = row(c.icon);
@@ -2308,9 +2349,12 @@ function render() {
     drawPins();
     document.querySelectorAll('.map .city').forEach(g => g.classList.toggle('own', !!S.reg[g.dataset.r]));
     const sh = marketShare(), pct = S.lang === 'sk' ? ' %' : '%';
-    setText($('rvTxt'), t.youVs(Math.round(sh * 100) + pct, Math.round((1 - sh) * 100) + pct));
+    setText($('rvTxt'), R(t.youVs(Math.round(sh * 100) + pct, Math.round((1 - sh) * 100) + pct)));
     $('rvBar').style.width = (sh * 100).toFixed(1) + '%';
-    setText($('rvSub'), sh >= 0.6 ? t.rivalLead : sh < 0.4 ? t.rivalBehind : t.rivalEven);
+    setText($('rvSub'), R(sh >= 0.6 ? t.rivalLead : sh < 0.4 ? t.rivalBehind : t.rivalEven) + (S.rival.bought ? ' · ' + t.boughtN(S.rival.bought) : ''));
+    const bc = buyRivalCost(), ok = canBuyRival();
+    setHTML($('rvBuy'), `${ok ? eur(bc) : t.buyRivalNeed}<small>${R(t.buyRival)}</small>`);
+    $('rvBuy').disabled = !ok || S.cash < bc;
     const rc = rivalCost();
     setHTML($('rvBtn'), `${eur(rc)}<small>${t.campaign}</small>`);
     $('rvBtn').disabled = S.cash < rc;
@@ -2441,7 +2485,7 @@ function rivalCampaign() {
   const c = rivalCost();
   if (S.cash < c) return;
   S.cash -= c; S.rival.earned *= 0.7;
-  toast(T().campaignDone); Sound.play('success');
+  toast(R(T().campaignDone)); Sound.play('success');
   afterChange();
 }
 function expandWarehouse() {
@@ -2480,9 +2524,9 @@ function confirmPrestige() {
     $('okBtn').onclick = () => { closeModal(); prestige(); };
   });
 }
-function prestige() {
-  const n = sharesClaimable();
-  if (n < 1) return;
+function prestige(forced, give) {
+  const n = forced ? give : sharesClaimable();
+  if (n < 1 && !forced) return;
   S.runs.push({ e: S.runEarned, s: Math.round((Date.now() - S.runStarted) / 1000), h: homeId() });
   S.runs = S.runs.slice(-10);
   S.shares += n; S.prestiges++;
@@ -2494,7 +2538,7 @@ function prestige() {
   checkAchievements();
   save();
   tab = 'products'; selectTab();
-  toast(T().sold(fmt(n)));
+  if (!forced) toast(T().sold(fmt(n)));
   toast(T().newStart(N(REGIONS.find(r => r.id === S.home).n), fmtX(difficulty())), true);
   Sound.play('fanfare');
 }
@@ -2805,7 +2849,7 @@ function offlineCheck() {
           const f = Math.min(S.cash * 0.05, base * 40); S.cash -= f; S.insp.fail++;
           lines.push(t.awayFail(N(ev.n), eur(f)));
         }
-      } else lines.push(ev.kind === 'delay' ? t.awayDelay : ev.kind === 'boom' ? t.awayFlu : ev.kind === 'recall' ? t.awayRecall : ev.kind === 'rival' ? t.awayRival : t.awayTender);
+      } else lines.push(ev.kind === 'delay' ? t.awayDelay : ev.kind === 'boom' ? t.awayFlu : ev.kind === 'recall' ? t.awayRecall : ev.kind === 'rival' ? R(t.awayRival) : ev.kind === 'takeover' ? R(t.awayTakeover) : t.awayTender);
     }
   }
   checkAchievements();
@@ -2905,10 +2949,15 @@ function spawnEvent(forceId) {
       if (Math.random() < 0.4) { const f = Math.min(S.cash * 0.05, base * 20); S.cash -= f; toast(t.evRecallFine(eur(f))); Sound.play('fail'); }
       else toast(t.evRecallDone(N(p.n)));
     }];
+  } else if (ev.kind === 'takeover') {
+    desc = R(desc);
+    a = [t.evSellOut, t.evSellOutSub(fmt(Math.floor(sharesClaimable() / 2))), false, () => hostileSale()];
+    b = [t.evDefend, t.evDefendSub, false, () => { S.cash *= 0.85; S.rival.earned *= 0.75; toast(R(t.evDefendDone)); }];
   } else if (ev.kind === 'rival') {
+    desc = R(desc);
     const cost = base * 25;
     a = [t.evMatch, eur(cost), S.cash < (needCash = cost), () => { S.cash -= cost; custAll(5); toast(t.evMatchDone); }];
-    b = [t.evIgnore, t.evIgnoreSub, false, () => { const id = custRandom(); if (id) custAdd(id, -25); S.rival.earned += incomePerSec() * 120; toast(t.evIgnoreDone); }];
+    b = [t.evIgnore, t.evIgnoreSub, false, () => { const id = custRandom(); if (id) custAdd(id, -25); S.rival.earned += incomePerSec() * 120; toast(R(t.evIgnoreDone)); }];
   } else if (ev.kind === 'boom') {
     const cost = base * 20;
     a = [t.evStock, eur(cost) + ' · ' + t.evStockSub, S.cash < (needCash = cost), () => { S.cash -= cost; addMod('flu', 2, 120, 'modFlu', 'good'); toast(t.evStockDone); Sound.play('success'); if (world) world.sendVan(); }];
@@ -2928,7 +2977,7 @@ function spawnEvent(forceId) {
   }
   eventEl = document.createElement('div');
   eventEl.className = 'event';
-  eventEl.innerHTML = `<h4><span>${ev.icon}</span>${N(ev.n)}</h4><p>${desc}</p>
+  eventEl.innerHTML = `<h4><span>${ev.icon}</span>${R(N(ev.n))}</h4><p>${desc}</p>
     <div class="ev-btns">
       <button data-c="a" ${a[2] ? 'disabled' : ''}>${a[0]}<small>${a[1]}</small></button>
       <button data-c="b" class="alt">${b[0]}${b[1] ? `<small>${b[1]}</small>` : ''}</button>
