@@ -69,6 +69,14 @@ GitHub only allows that with a token, so the first use asks for one:
 
 Without a token, "Run it on GitHub instead" opens the workflow page, where *Run workflow* does the same.
 
+## Read / unread tracking
+
+Each item has a tick box. Tick items, or use **Select all** (every item matching the current filters), then
+**Mark as read** or **Mark as unread**; the **All / Unread / Read** filter shows what is done and what is still open.
+**Mark all read** in the top bar marks everything. Items found after that stay unread (NEW) until marked.
+Marks are stored per browser (`localStorage`: `pm-last-visit`, `pm-read`, `pm-unread`) and in the Mac app on that
+computer; they are not shared between devices or people.
+
 ## Plain-language explanations
 
 Every item shows three short parts under its title, on the dashboard and in the notification e-mail:

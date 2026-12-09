@@ -136,17 +136,17 @@ try {
   }
 
   // ------------------------------------------------------------------ mark read / only new
-  console.log('Mark all read / Only new');
+  console.log('Mark all read / Unread filter');
   const newBefore = Number(await page.locator('#sNew').innerText());
-  await page.check('#onlyNew');
+  await page.click('#status button[data-v="unread"]');
   const onlyNewCount = await count(page, 'article.item');
-  check('"Only new" shows only NEW items', onlyNewCount === Math.min(newBefore, 60) && (await count(page, 'article.item .pill.new')) === onlyNewCount,
+  check('"Unread" shows only NEW items', onlyNewCount === Math.min(newBefore, 60) && (await count(page, 'article.item .pill.new')) === onlyNewCount,
     `${onlyNewCount} vs ${newBefore}`);
   await page.click('#markRead');
   check('"Mark all read" zeroes the counter', (await page.locator('#sNew').innerText()) === '0');
   check('"Mark all read" clears NEW badges', (await count(page, '.pill.new')) === 0);
-  check('"Only new" now empty', (await count(page, 'article.item')) === 0);
-  await page.uncheck('#onlyNew');
+  check('"Unread" now empty', (await count(page, 'article.item')) === 0);
+  await page.click('#status button[data-v="all"]');
   await page.reload();
   await page.waitForSelector('article.item');
   check('read state remembered after reload', (await page.locator('#sNew').innerText()) === '0');
@@ -432,6 +432,7 @@ try {
   {
     const p7 = await newPage();
     const withEx = JSON.parse(JSON.stringify(DATA));
+    withEx.items.forEach((i) => { delete i.explain; });  // only the first item has one in this test
     withEx.items[0].explain = { about: 'A decree of the Ministry of Health.', what_changed: 'Section 30 now requires a temperature log.',
       impact: 'Update the cold-chain SOP before 1 July.' };
     await p7.route(ITEMS_URL, (r) => r.fulfill({ json: withEx }));
@@ -448,6 +449,76 @@ try {
     check('errors on the page', p7.errors.length === 0, p7.errors.join(' | '));
     await p7.screenshot({ path: process.env.EXPLAIN_SHOT || '/dev/null', clip: { x: 0, y: 300, width: 1200, height: 420 } }).catch(() => {});
     await p7.context().close();
+  }
+
+  console.log('Marking chosen items read / unread');
+  {
+    const p9 = await newPage();
+    const fx = JSON.parse(JSON.stringify(DATA));
+    const now = new Date().toISOString(), old = '2020-01-01T00:00:00Z';
+    fx.items.forEach((i, n) => { i.detected = n < 5 ? now : old; });  // the five newest are unread on a first visit
+    const lawIds = new Set(fx.items.filter((i) => i.category === 'Law change').map((i) => i.id));
+    await p9.route(ITEMS_URL, (r) => r.fulfill({ json: fx }));
+    await p9.route('https://api.github.com/**', (r) => r.fulfill({ json: { workflow_runs: [] } }));
+    await p9.goto(URL);
+    await p9.waitForSelector('article.item');
+    const unread = async () => Number(await p9.locator('#sNew').innerText());
+    const firstId = await p9.locator('article.item').first().getAttribute('data-id');
+    const card = (id) => p9.locator(`article.item[data-id="${id}"]`);
+    check('five unread at the start', (await unread()) === 5);
+    check('action buttons are off until something is ticked', await p9.locator('#selRead').isDisabled() && await p9.locator('#selUnread').isDisabled());
+
+    await card(firstId).locator('input.sel').check();
+    check('ticking an item selects it', (await p9.locator('#selCount').innerText()) === '1 selected' && await p9.locator('#selRead').isEnabled()
+      && /selected/.test(await card(firstId).getAttribute('class')));
+    await p9.click('#selRead');
+    check('"Mark as read" marks just that item', (await unread()) === 4 && (await card(firstId).locator('.pill.new').count()) === 0
+      && /Read/.test(await card(firstId).locator('.pill.read').innerText()));
+    check('the selection is cleared afterwards', (await p9.locator('#selCount').innerText()) === '' && await p9.locator('#selRead').isDisabled());
+
+    await p9.reload();
+    await p9.waitForSelector('article.item');
+    check('marks are remembered after reloading', (await unread()) === 4 && (await card(firstId).locator('.pill.read').count()) === 1);
+
+    const oldId = await p9.locator('article.item').nth(6).getAttribute('data-id');  // read already (found before the first visit)
+    await card(firstId).locator('input.sel').check();
+    await card(oldId).locator('input.sel').check();
+    check('several items can be ticked', (await p9.locator('#selCount').innerText()) === '2 selected');
+    await p9.click('#selUnread');
+    check('"Mark as unread" brings both back', (await unread()) === 6 && (await card(oldId).locator('.pill.new').count()) === 1);
+
+    await p9.click('#status button[data-v="unread"]');
+    check('"Unread" filter lists exactly the unread ones', (await count(p9, 'article.item')) === 6 && (await count(p9, 'article.item .pill.read')) === 0);
+    await p9.click('#status button[data-v="read"]');
+    check('"Read" filter lists only read ones', (await count(p9, 'article.item .pill.new')) === 0 && (await count(p9, 'article.item')) > 0);
+    await p9.click('#status button[data-v="all"]');
+
+    await p9.selectOption('#cat', 'Law change');
+    await p9.check('#selAll');
+    check('"Select all" takes every item matching the filters', (await p9.locator('#selCount').innerText()) === `${lawIds.size} selected`
+      && /\(\d+\)/.test(await p9.locator('#selAllLabel').innerText()));
+    await p9.click('#selRead');
+    await p9.selectOption('#cat', '');
+    const stillUnread = fx.items.filter((i, n) => (n < 5 || i.id === oldId) && !lawIds.has(i.id) && i.id !== firstId).length + (lawIds.has(firstId) ? 0 : 1);
+    check('…and marks only those', (await unread()) === stillUnread, `${await unread()} vs ${stillUnread}`);
+
+    await p9.check('#selAll');
+    await p9.click('#selClear');
+    check('"Clear selection" unticks everything', (await p9.locator('#selCount').innerText()) === '' && (await count(p9, 'input.sel:checked')) === 0);
+
+    await p9.click('#markRead');
+    check('"Mark all read" also clears items marked unread one by one', (await unread()) === 0 && (await count(p9, '.pill.new')) === 0);
+    await p9.reload();
+    await p9.waitForSelector('article.item');
+    check('…and stays so after reloading', (await unread()) === 0);
+
+    await p9.click('#lang button[data-v="sk"]');
+    await p9.locator('article.item').first().locator('input.sel').check();
+    check('Slovak labels', (await p9.locator('#selCount').innerText()) === 'Vybrané: 1' && (await p9.locator('#selRead').innerText()).includes('Označiť ako prečítané')
+      && (await p9.locator('#selAllLabel').innerText()).startsWith('Vybrať všetky') && (await p9.locator('#status button[data-v="unread"]').innerText()) === 'Neprečítané'
+      && (await p9.locator('article.item .pill.read').first().innerText()).includes('Prečítané'));
+    check('errors on the page', p9.errors.length === 0, p9.errors.join(' | '));
+    await p9.context().close();
   }
 
   console.log('Slovak / English switch');
