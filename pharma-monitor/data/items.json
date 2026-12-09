@@ -1,6 +1,371 @@
 {
  "items": [
   {
+   "id": "sdp:https://health.ec.europa.eu/medicinal-products/falsified-medicines_en:5579f5f323",
+   "source": "sdp",
+   "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
+   "title": "Changed: EU – Falsified medicines and safety features (FMD)",
+   "url": "https://health.ec.europa.eu/medicinal-products/falsified-medicines_en",
+   "date": "2026-12-09T18:27:43Z",
+   "detected": "2026-12-09T18:27:43Z",
+   "category": "SDP / GDP",
+   "priority": "high",
+   "tags": [
+    "Wholesale distribution"
+   ],
+   "summary": "Added: News announcement: 9 December 2026 · Members representing patients’ organisations: Call for expressions of interest for the EMA COMP Committee · News announcement: 9 December 2026 · Independent Scientific experts: Call for expressions of interest for the EMA PRAC Committee | Removed: 4 lines",
+   "explain": {
+    "about": "Official good-distribution-practice (SDP/GDP) reference page: EU – Falsified medicines and safety features (FMD).",
+    "what_changed": "Added: News announcement: 9 December 2026 · Members representing patients’ organisations: Call for expressions of interest for the EMA COMP Committee · News announcement: 9 December 2026 · Independent Scientific experts: Call for expressions of interest for the EMA PRAC Committee | Removed: 4 lines",
+    "impact": "Check whether your SDP procedures (SOPs, training, quality system) need updating.",
+    "auto": true,
+    "sk": {
+     "about": "Oficiálna referenčná stránka správnej distribučnej praxe (SDP/GDP): EU – Falsified medicines and safety features (FMD).",
+     "what_changed": "Pridané: News announcement: 9 December 2026 · Members representing patients’ organisations: Call for expressions of interest for the EMA COMP Committee · News announcement: 9 December 2026 · Independent Scientific experts: Call for expressions of interest for the EMA PRAC Committee | Odstránené riadky: 4",
+     "impact": "Skontrolujte, či treba aktualizovať vaše postupy SDP (SOP, školenia, systém kvality)."
+    }
+   },
+   "title_sk": "Zmena: EU – Falsified medicines and safety features (FMD)",
+   "category_sk": "SDP / GDP",
+   "tags_sk": [
+    "Veľkodistribúcia"
+   ]
+  },
+  {
+   "id": "sdp:https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en:78cb7cecc7",
+   "source": "sdp",
+   "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
+   "title": "Changed: EU – EudraLex Volume 4 (GMP/GDP guidelines)",
+   "url": "https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en",
+   "date": "2026-12-09T18:27:43Z",
+   "detected": "2026-12-09T18:27:43Z",
+   "category": "SDP / GDP",
+   "priority": "high",
+   "tags": [
+    "Wholesale distribution",
+    "Veterinary care"
+   ],
+   "summary": "Added: News announcement: 9 December 2026 · Members representing patients’ organisations: Call for expressions of interest for the EMA COMP Committee · News announcement: 9 December 2026 · Independent Scientific experts: Call for expressions of interest for the EMA PRAC Committee | Removed: 4 lines",
+   "explain": {
+    "about": "Official good-distribution-practice (SDP/GDP) reference page: EU – EudraLex Volume 4 (GMP/GDP guidelines).",
+    "what_changed": "Added: News announcement: 9 December 2026 · Members representing patients’ organisations: Call for expressions of interest for the EMA COMP Committee · News announcement: 9 December 2026 · Independent Scientific experts: Call for expressions of interest for the EMA PRAC Committee | Removed: 4 lines",
+    "impact": "Check whether your SDP procedures (SOPs, training, quality system) need updating.",
+    "auto": true,
+    "sk": {
+     "about": "Oficiálna referenčná stránka správnej distribučnej praxe (SDP/GDP): EU – EudraLex Volume 4 (GMP/GDP guidelines).",
+     "what_changed": "Pridané: News announcement: 9 December 2026 · Members representing patients’ organisations: Call for expressions of interest for the EMA COMP Committee · News announcement: 9 December 2026 · Independent Scientific experts: Call for expressions of interest for the EMA PRAC Committee | Odstránené riadky: 4",
+     "impact": "Skontrolujte, či treba aktualizovať vaše postupy SDP (SOP, školenia, systém kvality)."
+    }
+   },
+   "title_sk": "Zmena: EU – EudraLex Volume 4 (GMP/GDP guidelines)",
+   "category_sk": "SDP / GDP",
+   "tags_sk": [
+    "Veľkodistribúcia",
+    "Veterinárna starostlivosť"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/pre-odbornikov-a-firmy/dostupnost-a-kvalita-liekov:d2ad0445fe",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Updated page: Dostupnosť a kvalita liekov",
+   "url": "https://www.sukl.sk/pre-odbornikov-a-firmy/dostupnost-a-kvalita-liekov",
+   "date": "2026-12-09T18:27:36Z",
+   "detected": "2026-12-09T18:27:36Z",
+   "category": "ŠÚKL website",
+   "priority": "high",
+   "tags": [
+    "Medicines",
+    "Recall / quality defect"
+   ],
+   "summary": "Hlásenia nedostatkov v kvalite liekov, hlásenia o zmene dostupnosti liekov, hlásenie o dovoze, spotrebe a vývoze liekov. · Rýchle odkazy · Nový portál hlásení od 14. 12. 2026 · Rapid Alert · Overenie dostupnosti lieku",
+   "explain": {
+    "about": "ŠÚKL web page “Dostupnosť a kvalita liekov” (ŠÚKL website).",
+    "what_changed": "The page was updated. It begins: Hlásenia nedostatkov v kvalite liekov, hlásenia o zmene dostupnosti liekov, hlásenie o dovoze, spotrebe a vývoze liekov. · Rýchle odkazy · Nový portál hlásení od 14. 12. 2026 · Rapid Alert · Overenie dostupnosti lieku",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Dostupnosť a kvalita liekov“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola aktualizovaná. Začína: Hlásenia nedostatkov v kvalite liekov, hlásenia o zmene dostupnosti liekov, hlásenie o dovoze, spotrebe a vývoze liekov. · Rýchle odkazy · Nový portál hlásení od 14. 12. 2026 · Rapid Alert · Overenie dostupnosti lieku",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Aktualizovaná stránka: Dostupnosť a kvalita liekov",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": [
+    "Lieky",
+    "Stiahnutie / chyba kvality"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/kamiren-xl-4-mg-97798-2:5fc99001c4",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: KAMIREN XL 4 mg 97798",
+   "url": "https://www.sukl.sk/kamiren-xl-4-mg-97798-2",
+   "date": "2026-12-09T18:27:34Z",
+   "detected": "2026-12-09T18:27:34Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Zrušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “KAMIREN XL 4 mg 97798” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Zrušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „KAMIREN XL 4 mg 97798“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Zrušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: KAMIREN XL 4 mg 97798",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/terbinafin-teva-250-mg-35830-2:766b0d7c93",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Terbinafin Teva 250 mg 35830",
+   "url": "https://www.sukl.sk/terbinafin-teva-250-mg-35830-2",
+   "date": "2026-12-09T18:27:33Z",
+   "detected": "2026-12-09T18:27:33Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Terbinafin Teva 250 mg 35830” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Terbinafin Teva 250 mg 35830“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Terbinafin Teva 250 mg 35830",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/paralen-500-03837-2:eb20505c06",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: PARALEN 500 03837",
+   "url": "https://www.sukl.sk/paralen-500-03837-2",
+   "date": "2026-12-09T18:27:33Z",
+   "detected": "2026-12-09T18:27:33Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “PARALEN 500 03837” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „PARALEN 500 03837“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: PARALEN 500 03837",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "https://svps.sk/?p=17443",
+   "source": "svps",
+   "source_name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
+   "title": "Objednávky a faktúry za predošlé obdobie",
+   "url": "https://svps.sk/objednavky-a-faktury-za-predosle-obdobie/",
+   "date": "2026-12-09T13:35:20Z",
+   "detected": "2026-12-09T18:27:56Z",
+   "category": "ŠVPS notice",
+   "priority": "medium",
+   "tags": [
+    "Veterinary care"
+   ],
+   "summary": "The post Objednávky a faktúry za predošlé obdobie appeared first on Štátna veterinárna a potravinová správa .",
+   "explain": {
+    "about": "State Veterinary and Food Administration (ŠVPS SR): Objednávky a faktúry za predošlé obdobie",
+    "what_changed": "The post Objednávky a faktúry za predošlé obdobie appeared first on Štátna veterinárna a potravinová správa .",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Štátna veterinárna a potravinová správa (ŠVPS SR): Objednávky a faktúry za predošlé obdobie",
+     "what_changed": "The post Objednávky a faktúry za predošlé obdobie appeared first on Štátna veterinárna a potravinová správa .",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Objednávky a faktúry za predošlé obdobie",
+   "category_sk": "Oznam ŠVPS",
+   "tags_sk": [
+    "Veterinárna starostlivosť"
+   ]
+  },
+  {
+   "id": "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/sukl-spusta-novy-portal-pre-hlasenia-o-dostupnosti-liekov",
+   "source": "sukl",
+   "source_name": "ŠÚKL · Aktuality",
+   "title": "ŠÚKL spúšťa nový portál pre hlásenia o dostupnosti liekov",
+   "url": "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/sukl-spusta-novy-portal-pre-hlasenia-o-dostupnosti-liekov",
+   "date": "2026-12-09T13:28:33Z",
+   "detected": "2026-12-09T18:27:30Z",
+   "category": "ŠÚKL notice",
+   "priority": "low",
+   "tags": [
+    "Medicines"
+   ],
+   "summary": "Portál na hlásenie uvedenia, obnovenia, prerušenia a zrušenia dodávok liekov bude aktívny od 14. decembra.",
+   "explain": {
+    "about": "ŠÚKL announcement (ŠÚKL notice): ŠÚKL spúšťa nový portál pre hlásenia o dostupnosti liekov",
+    "what_changed": "Portál na hlásenie uvedenia, obnovenia, prerušenia a zrušenia dodávok liekov bude aktívny od 14. decembra.",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Oznam ŠÚKL (Oznam ŠÚKL): ŠÚKL spúšťa nový portál pre hlásenia o dostupnosti liekov",
+     "what_changed": "Portál na hlásenie uvedenia, obnovenia, prerušenia a zrušenia dodávok liekov bude aktívny od 14. decembra.",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "ŠÚKL spúšťa nový portál pre hlásenia o dostupnosti liekov",
+   "category_sk": "Oznam ŠÚKL",
+   "tags_sk": [
+    "Lieky"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/sumamed-93590-obnovenie-23.12.2026:8cd3edc44a",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Sumamed cps dur 6x250 mg (blis.PVC/PVDC/Al) (93590) - Obnovenie 23.12.2026",
+   "url": "https://www.sukl.sk/sumamed-93590-obnovenie-23.12.2026",
+   "date": "2026-12-09T12:00:00Z",
+   "detected": "2026-12-09T18:27:34Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply resumed"
+   ],
+   "summary": "Typ oznámenia: Obnovenie · Platnosť od: 23.12.2026 · Dátum hlásenia: 9.12.2026 12:57 · Kód ŠÚKL: 93590",
+   "explain": {
+    "about": "ŠÚKL supply notice for Sumamed cps dur 6x250 mg (blis.PVC/PVDC/Al) (93590).",
+    "what_changed": "Type: Resumption · Valid from: 23.12.2026 · Reported: 9.12.2026 12:57 · ŠÚKL code: 93590",
+    "impact": "Supply resumes: the product can be ordered again from the date given.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Sumamed cps dur 6x250 mg (blis.PVC/PVDC/Al) (93590).",
+     "what_changed": "Typ oznámenia: Obnovenie · Platnosť od: 23.12.2026 · Dátum hlásenia: 9.12.2026 12:57 · Kód ŠÚKL: 93590",
+     "impact": "Dodávky sa obnovujú: liek bude možné znovu objednať od uvedeného dátumu."
+    }
+   },
+   "title_sk": "Sumamed cps dur 6x250 mg (blis.PVC/PVDC/Al) (93590) - Obnovenie 23.12.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Obnovenie dodávok"
+   ]
+  },
+  {
+   "id": "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/skratenie-uradnych-hodin-podatelne-15.-decembra-2026",
+   "source": "sukl",
+   "source_name": "ŠÚKL · Aktuality",
+   "title": "Skrátenie úradných hodín podateľne 15. decembra 2026",
+   "url": "https://www.sukl.sk/pre-verejnost-pacientov-a-media/oznamy-a-upozornenia/skratenie-uradnych-hodin-podatelne-15.-decembra-2026",
+   "date": "2026-12-09T08:03:14Z",
+   "detected": "2026-12-09T18:27:30Z",
+   "category": "ŠÚKL notice",
+   "priority": "low",
+   "tags": [],
+   "summary": "Dňa 15. decembra 2026 bude podateľňa ŠÚKL otvorená do 12.00 hod.",
+   "explain": {
+    "about": "ŠÚKL announcement (ŠÚKL notice): Skrátenie úradných hodín podateľne 15. decembra 2026",
+    "what_changed": "Dňa 15. decembra 2026 bude podateľňa ŠÚKL otvorená do 12.00 hod.",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Oznam ŠÚKL (Oznam ŠÚKL): Skrátenie úradných hodín podateľne 15. decembra 2026",
+     "what_changed": "Dňa 15. decembra 2026 bude podateľňa ŠÚKL otvorená do 12.00 hod.",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Skrátenie úradných hodín podateľne 15. decembra 2026",
+   "category_sk": "Oznam ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "lp:LPEU/2026/823:ZAPIS_PREDBEZNEHO_STANOVISKA",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LPEU/2026/823 · Akt EÚ: C(2026)9060 VYKONÁVACIE ROZHODNUTIE KOMISIE ktoré sa týka povolení na uvedenie na trh pre humánne lieky s obsahom účinnej látky „kyselina alendrónová / cholekalciferol, kyselina alendrónová / vápnik / cholekalciferol“ v zmysle článku 107e smernice Európskeho parlamentu a Rady 2001/83/ES",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LPEU/2026/823",
+   "date": "2026-12-09T08:00:00Z",
+   "detected": "2026-12-09T18:27:25Z",
+   "category": "Draft law",
+   "priority": "high",
+   "tags": [
+    "Medicines",
+    "Zápis predbežného stanoviska k návrhu aktu EÚ"
+   ],
+   "summary": "Moved from stage “Schválenie gestora” to “Zápis predbežného stanoviska k návrhu aktu EÚ” · Stage: Zápis predbežného stanoviska k návrhu aktu EÚ (since 09.12.2026)",
+   "explain": {
+    "about": "EU act handled by a Slovak ministry in the Slov-Lex legislative process: C(2026)9060 VYKONÁVACIE ROZHODNUTIE KOMISIE ktoré sa týka povolení na uvedenie na trh pre humánne lieky s obsahom účinnej látky „kyselina alendrónová / cholekalciferol, kyselina alendrónová / vápnik / cholekalciferol“…",
+    "what_changed": "Moved from stage “Schválenie gestora” to “Zápis predbežného stanoviska k návrhu aktu EÚ” · Stage: Zápis predbežného stanoviska k návrhu aktu EÚ (since 09.12.2026)",
+    "impact": "Slovakia's position on a proposed EU act: it may change EU rules later; no action needed now.",
+    "auto": true,
+    "sk": {
+     "about": "Akt EÚ v gescii slovenského ministerstva v legislatívnom procese Slov-Lex: C(2026)9060 VYKONÁVACIE ROZHODNUTIE KOMISIE ktoré sa týka povolení na uvedenie na trh pre humánne lieky s obsahom účinnej látky „kyselina alendrónová / cholekalciferol, kyselina alendrónová / vápnik / cholekalciferol“…",
+     "what_changed": "Presunuté zo štádia „Schválenie gestora“ do štádia „Zápis predbežného stanoviska k návrhu aktu EÚ“ · Štádium: Zápis predbežného stanoviska k návrhu aktu EÚ (od 09.12.2026)",
+     "impact": "Stanovisko Slovenska k návrhu aktu EÚ: neskôr môže zmeniť pravidlá EÚ; zatiaľ netreba nič robiť."
+    }
+   },
+   "title_sk": "LPEU/2026/823 · Akt EÚ: C(2026)9060 VYKONÁVACIE ROZHODNUTIE KOMISIE ktoré sa týka povolení na uvedenie na trh pre humánne lieky s obsahom účinnej látky „kyselina alendrónová / cholekalciferol, kyselina alendrónová / vápnik / cholekalciferol“ v zmysle článku 107e smernice Európskeho parlamentu a Rady 2001/83/ES",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Lieky",
+    "Zápis predbežného stanoviska k návrhu aktu EÚ"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/679:MPK",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/679 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky o požiadavkách na prírodnú minerálnu vodu, pramenitú vodu a balenú pitnú vodu",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/679",
+   "date": "2026-12-09T08:00:00Z",
+   "detected": "2026-12-09T18:27:26Z",
+   "category": "Draft law",
+   "priority": "medium",
+   "tags": [
+    "Ministry of Health",
+    "Pripomienkové konanie"
+   ],
+   "summary": "Stage: Pripomienkové konanie (since 09.12.2026) · Comments can be submitted until 17.12.2026 · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "deadline": "2026-12-17",
+   "explain": {
+    "about": "Draft decree in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky o požiadavkách na prírodnú minerálnu vodu, pramenitú vodu a balenú pitnú vodu",
+    "what_changed": "Stage: Pripomienkové konanie (since 09.12.2026) · Comments can be submitted until 17.12.2026",
+    "impact": "Comments are open until 17.12.2026: this is the stage where the draft can still be influenced.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh vyhlášky v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky o požiadavkách na prírodnú minerálnu vodu, pramenitú vodu a balenú pitnú vodu",
+     "what_changed": "Štádium: Pripomienkové konanie (od 09.12.2026) · Pripomienky možno podať do 17.12.2026",
+     "impact": "Prebieha pripomienkové konanie (do 17.12.2026): v tejto fáze sa návrh ešte dá ovplyvniť."
+    }
+   },
+   "title_sk": "LP/2026/679 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky o požiadavkách na prírodnú minerálnu vodu, pramenitú vodu a balenú pitnú vodu",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Ministerstvo zdravotníctva",
+    "Pripomienkové konanie"
+   ]
+  },
+  {
    "id": "lp:LP/2026/661:VYHODNOTENIE_MPK",
    "source": "slovlex_lp",
    "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
@@ -99,6 +464,41 @@
    "tags_sk": [
     "Ministerstvo zdravotníctva",
     "Vyhodnotenie pripomienkového konania"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/568:SPRACOVANIE_PREDKLADATEL",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/568 · Vyhláška: Návrh vyhlášky Úradu jadrového dozoru Slovenskej republiky č. .../2027 Z. z. , ktorou sa ustanovujú podrobnosti o požiadavkách pri preprave rádioaktívnych materiálov a o schválení typu prepravného obalového súboru",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/568",
+   "date": "2026-12-09T08:00:00Z",
+   "detected": "2026-12-09T18:27:24Z",
+   "category": "Draft law",
+   "priority": "low",
+   "tags": [
+    "Waste & packaging",
+    "Transport of goods",
+    "Spracovanie predkladateľom"
+   ],
+   "summary": "Moved from stage “Vyhodnotenie pripomienkového konania” to “Spracovanie predkladateľom” · Stage: Spracovanie predkladateľom (since 09.12.2026) · Submitted by: Úrad jadrového dozoru Slovenskej republiky",
+   "explain": {
+    "about": "Draft decree in the Slov-Lex legislative process, submitted by Úrad jadrového dozoru Slovenskej republiky: Návrh vyhlášky Úradu jadrového dozoru Slovenskej republiky č. .../2027 Z. z. , ktorou sa ustanovujú podrobnosti o požiadavkách pri preprave rádioaktívnych materiálov a o schválení typu prepravného obalového súboru",
+    "what_changed": "Moved from stage “Vyhodnotenie pripomienkového konania” to “Spracovanie predkladateľom” · Stage: Spracovanie predkladateľom (since 09.12.2026)",
+    "impact": "A draft, not yet law: watch how it develops; no action needed now.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh vyhlášky v legislatívnom procese Slov-Lex, predkladateľ: Úrad jadrového dozoru Slovenskej republiky: Návrh vyhlášky Úradu jadrového dozoru Slovenskej republiky č. .../2027 Z. z. , ktorou sa ustanovujú podrobnosti o požiadavkách pri preprave rádioaktívnych materiálov a o schválení typu prepravného obalového súboru",
+     "what_changed": "Presunuté zo štádia „Vyhodnotenie pripomienkového konania“ do štádia „Spracovanie predkladateľom“ · Štádium: Spracovanie predkladateľom (od 09.12.2026)",
+     "impact": "Návrh, zatiaľ neplatí: sledujte jeho vývoj; teraz netreba nič robiť."
+    }
+   },
+   "title_sk": "LP/2026/568 · Vyhláška: Návrh vyhlášky Úradu jadrového dozoru Slovenskej republiky č. .../2027 Z. z. , ktorou sa ustanovujú podrobnosti o požiadavkách pri preprave rádioaktívnych materiálov a o schválení typu prepravného obalového súboru",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Odpady a obaly",
+    "Preprava tovaru",
+    "Spracovanie predkladateľom"
    ]
   },
   {
@@ -28997,101 +29397,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
+   "checked": "2026-12-09T18:26:59Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
-   "new": 0,
+   "checked": "2026-12-09T18:26:59Z",
+   "new": 2,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
+   "checked": "2026-12-09T18:26:59Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
+   "checked": "2026-12-09T18:26:59Z",
    "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
+   "checked": "2026-12-09T18:26:59Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
+   "checked": "2026-12-09T18:26:59Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
+   "checked": "2026-12-09T18:26:59Z",
    "new": 3,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
+   "checked": "2026-12-09T18:26:59Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
+   "checked": "2026-12-09T18:26:59Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
+   "checked": "2026-12-09T18:26:59Z",
    "new": 0,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
-   "new": 0,
+   "checked": "2026-12-09T18:26:59Z",
+   "new": 1,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
-   "new": 0,
+   "checked": "2026-12-09T18:26:59Z",
+   "new": 5,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
+   "checked": "2026-12-09T18:26:59Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-09T02:08:36Z",
-   "new": 0,
+   "checked": "2026-12-09T18:26:59Z",
+   "new": 2,
    "error": null
   }
  },
- "updated": "2026-12-09T02:08:36Z"
+ "updated": "2026-12-09T18:26:59Z"
 }
