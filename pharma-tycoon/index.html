@@ -2344,7 +2344,7 @@ function fmdGame() {
     if (round >= 3) {
       stopGame();
       const v = found * eventScale() * 10; earn(v); S.stat.fmd += found;
-      if (found < 3) { const f = (3 - found) * eventScale() * 5; S.cash -= f; }
+      if (found < 3) { const f = (3 - found) * eventScale() * 5; S.cash = Math.max(0, S.cash - f); }
       $('modalCard').innerHTML = `<h3>🔍 ${t.fmdT}</h3><p>${t.fmdEnd(found, eur(v))}</p><div class="btns"><button id="closeBtn">OK</button></div>`;
       $('closeBtn').onclick = closeModal; afterChange(); return;
     }
@@ -2424,11 +2424,13 @@ function buyVehicle(v) {
   toast(`${v.icon} ${N(v.n)} „${name}“`); Sound.play('upgrade');
   buildList(); afterChange();
 }
+const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 function sendVehicle(f) {
   if (f.back) return;
   const v = VEHICLES.find(x => x.id === f.type);
   f.pay = eventScale() * v.pay * driverMult() * nightPay();
-  f.back = Date.now() + v.secs * 1000 / (1 + 0.1 * staffLv('driver'));
+  f.dur = v.secs / (1 + 0.1 * staffLv('driver'));
+  f.back = Date.now() + f.dur * 1000;
   if (isNight()) S.stat.nightRuns = (S.stat.nightRuns || 0) + 1;
   Sound.play('click'); if (world) world.sendVan(); render();
 }
@@ -2467,11 +2469,11 @@ function showHQ() {
   openModal(`<h3>🏢 ${T().hqT}</h3><div class="hq3d" id="hq3d"></div><div class="sub">${T().hqFloors(hqLv(), HQ.length)}</div>
     <div class="btns"><button id="closeBtn">${T().close}</button></div>`, () => {
     $('closeBtn').onclick = closeModal;
-    try { hqView = makeHQ($('hq3d')); } catch (e) { hqView = null; }
+    try { hqView = makeHQ($('hq3d')); } catch (e) { hqView = null; console.warn('HQ view', e); $('hq3d').textContent = '🏢'; }
   });
 }
 function makeHQ(host) {
-  const w = host.clientWidth || 300, h = 300;
+  const w = host.clientWidth || 300, h = host.clientHeight || 240;
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(w, h); host.appendChild(r.domElement);
   const sc = new THREE.Scene();
@@ -2500,14 +2502,14 @@ function makeHQ(host) {
   if (hqLv() >= 1) { // logo cross on the front
     const cross = M(0x00A78F);
     const c1 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.6, 0.05), cross), c2 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.2, 0.05), cross);
-    c1.position.set(0, Math.min(hqLv(), 6) * FH + 0.4, 1.0); c2.position.copy(c1.position); g.add(c1, c2);
+    c1.position.set(0, (Math.min(hqLv(), 6) - 0.5) * FH, 1.23); c2.position.copy(c1.position); g.add(c1, c2);
   }
   const top = Math.max(2, hqLv()) * FH;
   cam.position.set(6, top * 0.8 + 2.5, 6); cam.lookAt(0, top / 2, 0);
   let run = true;
   const loop = () => { if (!run) return; g.rotation.y += 0.006; r.render(sc, cam); requestAnimationFrame(loop); };
   loop();
-  return { stop() { run = false; r.dispose(); r.domElement.remove(); } };
+  return { stop() { run = false; r.dispose(); r.forceContextLoss(); r.domElement.remove(); } };
 }
 
 // story mode: chapters are permanent
@@ -2669,7 +2671,7 @@ function buildList() {
     const af = document.createElement('div'); af.className = 'rv-row fleet-auto';
     af.innerHTML = `<span class="sub">${T().fleetHint}</span><button class="buy" id="sendAll"></button>`;
     list.appendChild(af);
-    $('sendAll').addEventListener('click', () => { S.autoFleet = !S.autoFleet; S.fleet.forEach(sendVehicle); render(); });
+    $('sendAll').addEventListener('click', () => { S.autoFleet = !S.autoFleet; if (S.autoFleet) S.fleet.forEach(sendVehicle); render(); });
     S.fleet.forEach((f, k) => {
       const v = VEHICLES.find(x => x.id === f.type), el = row(v.icon);
       el.btn.addEventListener('click', () => sendVehicle(f));
@@ -2848,10 +2850,10 @@ function render() {
       const dta = rows[id].data, el = rows[id];
       if (dta.f) {
         const f = dta.f, v = VEHICLES.find(x => x.id === f.type);
-        setHTML(el.name, `„${f.name}“ ✏️<span class="lvl">${N(v.n)}</span>`);
+        setHTML(el.name, `„${esc(f.name)}“ ✏️<span class="lvl">${N(v.n)}</span>`);
         const left = f.back ? Math.max(0, Math.ceil((f.back - now) / 1000)) : 0;
-        setText(el.meta, f.back ? t.vehOnRoute(left, eur(f.pay)) : t.vehReady(v.secs, eur(eventScale() * v.pay * driverMult() * nightPay())));
-        el.prog.style.width = f.back ? (100 - left / v.secs * 100).toFixed(1) + '%' : '0%';
+        setText(el.meta, f.back ? t.vehOnRoute(left, eur(f.pay)) : t.vehReady(Math.round(v.secs / (1 + 0.1 * staffLv('driver'))), eur(eventScale() * v.pay * driverMult() * nightPay())));
+        el.prog.style.width = f.back ? (100 - left / (f.dur || v.secs) * 100).toFixed(1) + '%' : '0%';
         setHTML(el.btn, f.back ? '⏳' : `🚀<small>${t.vehSend}</small>`);
         el.btn.disabled = !!f.back;
         continue;
@@ -3255,7 +3257,7 @@ $('statsBtn').addEventListener('click', () => {
     <div class="chart-h">📈 ${t.chartRun}</div>${chartSVG(S.hist.filter(h => h[0] <= (Date.now() - S.runStarted) / 60000).concat([[(Date.now() - S.runStarted) / 60000 + 0.5, S.runEarned]]), 300, 90, 'line') || `<p class="small">${t.chartWait}</p>`}
     ${S.runs.length ? `<div class="chart-h">🏁 ${t.chartRuns}</div>${runsSVG()}` : ''}
     <dl class="stats">
-      ${S.runs.length ? `<dt class="full">🏛️ ${t.fame}</dt><dd class="full"><ol class="fame">${S.runs.slice().sort((a, b) => b.e - a.e).slice(0, 5).map(r => `<li><b>${r.name || 'Pharmacopola'}</b> · ${eur(r.e)} · ${dur(r.s)}</li>`).join('')}</ol></dd>` : ''}
+      ${S.runs.length ? `<dt class="full">🏛️ ${t.fame}</dt><dd class="full"><ol class="fame">${S.runs.slice().sort((a, b) => b.e - a.e).slice(0, 5).map(r => `<li><b>${esc(r.name || 'Pharmacopola')}</b> · ${eur(r.e)} · ${dur(r.s)}</li>`).join('')}</ol></dd>` : ''}
       <dt>${t.bestRun}</dt><dd>${best ? eur(best) : '–'}</dd>
       <dt>${t.goldStat}</dt><dd>${S.stat.gold} · 🌡️ ${S.stat.coldFix} · 🔍 ${S.stat.fmd}</dd>
       <dt>${t.routeStat}</dt><dd>${S.stat.routes} · 🌙 ${S.stat.nightRuns}</dd>
