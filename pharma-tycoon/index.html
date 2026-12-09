@@ -252,6 +252,47 @@
     box-shadow: 0 4px 0 #001E2E, 0 8px 20px rgba(0,0,0,.25);
   }
   .toast.show { opacity: 1; }
+
+  /* timed effects */
+  .mods { position: absolute; top: 10px; left: 10px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; pointer-events: none; }
+  .mod { background: rgba(0,58,91,.88); color: #fff; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.2); font-variant-numeric: tabular-nums; }
+  .mod.good { background: rgba(0,124,107,.92); }
+  .mod.bad { background: rgba(192,52,42,.92); }
+
+  /* events (inspections etc.) */
+  .event {
+    position: absolute; left: 10px; right: 10px; bottom: 58px; z-index: 5; cursor: default;
+    background: var(--surface); color: var(--ink); border-radius: 16px; padding: 12px;
+    border: 2px solid var(--navy); box-shadow: 0 5px 0 var(--navy), 0 14px 28px rgba(0,0,0,.3);
+    animation: slideUp .25s ease-out;
+  }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .event h4 { margin: 0 0 2px; font-size: 15px; color: var(--heading); display: flex; gap: 8px; align-items: center; }
+  .event h4 span { font-size: 22px; }
+  .event p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+  .ev-btns { display: flex; gap: 8px; }
+  .ev-btns button {
+    flex: 1; border: 0; border-radius: 11px; padding: 8px 6px; cursor: pointer; line-height: 1.2;
+    font: 800 13px 'Manrope', sans-serif; color: #fff;
+    background: linear-gradient(180deg, #14BBA0, var(--fill)); box-shadow: 0 4px 0 var(--fill-edge); transform: translateY(-2px);
+  }
+  .ev-btns button:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+  .ev-btns button.alt { background: var(--surface-2); color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+  .ev-btns button:disabled { background: var(--off); color: var(--muted); box-shadow: 0 4px 0 var(--off-edge); }
+  .ev-btns small { display: block; font-size: 11px; font-weight: 700; opacity: .85; }
+  .ev-timer { height: 4px; background: var(--off); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+  .ev-timer i { display: block; height: 100%; width: 100%; background: var(--gold-fill); transition: width 1s linear; }
+
+  /* daily bonus */
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 0 0 14px; }
+  .days div {
+    border-radius: 10px; padding: 6px 0; text-align: center; font-size: 10px; font-weight: 800;
+    background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
+  }
+  .days div b { display: block; font-size: 15px; }
+  .days div.done { background: var(--fill); border-color: var(--fill-edge); color: #fff; }
+  .days div.today { background: linear-gradient(180deg, #FFD15C, var(--gold-fill)); border-color: var(--gold-edge); color: #3A2A00; transform: scale(1.1); box-shadow: 0 3px 0 var(--gold-edge); }
+  .card .note { font-size: 13px; color: var(--accent); font-weight: 700; margin: -6px 0 14px; }
   .toast.ach { background: linear-gradient(180deg, #FFD15C, var(--gold-fill)); color: #3A2A00; box-shadow: 0 4px 0 var(--gold-edge), 0 8px 20px rgba(0,0,0,.25); }
 </style>
 </head>
@@ -273,6 +314,7 @@
 
   <section class="floor" id="floor">
     <button class="pack" id="pack" aria-label="Pack order">📦<br><span id="packLabel">Pack order</span></button>
+    <div class="mods" id="mods"></div>
     <div class="tap-pill" id="tapPill"><b id="packSub">+€1</b> · <span id="tapHint">Tap the warehouse</span></div>
   </section>
 
@@ -337,6 +379,16 @@ const TXT = {
     welcome: 'Welcome back', away: d => `Your team kept shipping for ${d} while you were away.`, collect: 'Collect',
     urgentNames: ['Hospital rush order', 'Tap frenzy', 'Flu season'],
     buffTap: '⚡ Taps ×7', buffFlu: '🤧 Flu season: income ×3', tapsFor: 'Taps ×7 for 15s', incFor: 'Income ×3 for 25s',
+    dailyT: 'Daily bonus', dailyDay: n => `Day ${n} of 7`, dailyText: 'Come back every day. The bonus grows until day 7, then starts again.',
+    dailyBoost: '⭐ Day 7: also income ×2 for 10 min', dailyLost: 'Your streak started again. Play every day to keep it.', claim: 'Claim', dayShort: 'Day',
+    nextDaily: 'Next daily bonus', streakStat: 'Daily streak (best)', inspStat: 'Inspections passed / failed', tomorrow: 'tomorrow',
+    modBoost: '⭐ Daily: income ×2', modPass: '🏅 Inspection passed: ×1.5', modFail: '⚠️ Inspection failed: ×0.5', modDelay: '🚧 Supplier delay: ×0.7',
+    evConsult: 'Hire consultant', evDocs: 'Show documents', evChance: n => `${n}% chance`, evSureBoost: 'sure pass',
+    evPass: (n, r) => `✅ ${n} passed` + (r ? `: +${r}` : ''), evFail: (n, f) => `❌ ${n} failed: fine ${f}, income ×0.5 for 60 s`,
+    evExpress: 'Express shipping', evWait: 'Wait it out', evWaitSub: 'income ×0.7, 90 s', evExpressDone: '🚚 Express shipping paid, pharmacies happy',
+    evWaitDone: '🚧 Waiting for the supplier: income ×0.7 for 90 s',
+    evBid: 'Place a bid', evSkip: 'Skip', evBidSub: n => `${n}% chance to win`, evWin: r => `🏆 Tender won: +${r}`, evLose: '📉 Tender lost to a competitor', evSkipDone: 'You skipped the tender',
+    evAuto: 'No answer in time: ',
   },
   sk: {
     tabProducts: 'Produkty', tabUpgrades: 'Vylepšenia', tabRegions: 'Regióny', tabAwards: 'Úspechy', tabInvestors: 'Investori',
@@ -369,6 +421,16 @@ const TXT = {
     welcome: 'Vitaj späť', away: d => `Tvoj tím expedoval ${d}, kým si bol preč.`, collect: 'Vybrať',
     urgentNames: ['Urgentná objednávka z nemocnice', 'Ťukacie šialenstvo', 'Chrípková sezóna'],
     buffTap: '⚡ Ťuknutia ×7', buffFlu: '🤧 Chrípka: príjem ×3', tapsFor: 'Ťuknutia ×7 na 15 s', incFor: 'Príjem ×3 na 25 s',
+    dailyT: 'Denná odmena', dailyDay: n => `Deň ${n} zo 7`, dailyText: 'Vracaj sa každý deň. Odmena rastie až do 7. dňa, potom začne znova.',
+    dailyBoost: '⭐ 7. deň: navyše príjem ×2 na 10 min', dailyLost: 'Séria začala odznova. Hraj každý deň, nech ju udržíš.', claim: 'Vybrať', dayShort: 'Deň',
+    nextDaily: 'Ďalšia denná odmena', streakStat: 'Denná séria (najlepšia)', inspStat: 'Inšpekcie úspešné / neúspešné', tomorrow: 'zajtra',
+    modBoost: '⭐ Denná: príjem ×2', modPass: '🏅 Inšpekcia OK: ×1,5', modFail: '⚠️ Inšpekcia zlyhala: ×0,5', modDelay: '🚧 Meškanie dodávky: ×0,7',
+    evConsult: 'Najať konzultanta', evDocs: 'Ukázať doklady', evChance: n => `šanca ${n} %`, evSureBoost: 'istý úspech',
+    evPass: (n, r) => `✅ ${n}: bez nálezu` + (r ? `, +${r}` : ''), evFail: (n, f) => `❌ ${n}: pokuta ${f}, príjem ×0,5 na 60 s`,
+    evExpress: 'Expresná preprava', evWait: 'Počkať', evWaitSub: 'príjem ×0,7, 90 s', evExpressDone: '🚚 Expresná preprava zaplatená, lekárne sú spokojné',
+    evWaitDone: '🚧 Čakáme na dodávateľa: príjem ×0,7 na 90 s',
+    evBid: 'Podať ponuku', evSkip: 'Vynechať', evBidSub: n => `šanca ${n} % na výhru`, evWin: r => `🏆 Tender vyhraný: +${r}`, evLose: '📉 Tender vyhral konkurent', evSkipDone: 'Tender si vynechal',
+    evAuto: 'Bez odpovede: ',
   },
 };
 
@@ -454,8 +516,39 @@ const ACHIEVEMENTS = [
   { id: 'urg1',   icon: '🚨', ok: () => S.urgentHit >= 1,  n: { en: 'On call', sk: 'V pohotovosti' }, d: { en: 'Catch an urgent order', sk: 'Chyť urgentnú objednávku' } },
   { id: 'urg25',  icon: '🦸', ok: () => S.urgentHit >= 25, n: { en: 'Emergency hero', sk: 'Hrdina pohotovosti' }, d: { en: 'Catch 25 urgent orders', sk: 'Chyť 25 urgentných objednávok' } },
   { id: 'pr1',    icon: '💼', ok: () => S.prestiges >= 1,  n: { en: 'First exit', sk: 'Prvý exit' }, d: { en: 'Sell the company once', sk: 'Raz predaj firmu' } },
+  { id: 'daily1', icon: '📅', ok: () => S.daily.streak >= 1, n: { en: 'Good morning', sk: 'Dobré ráno' }, d: { en: 'Claim a daily bonus', sk: 'Vyber dennú odmenu' } },
+  { id: 'daily7', icon: '🗓️', ok: () => S.daily.best >= 7,  n: { en: 'Full week', sk: 'Celý týždeň' }, d: { en: 'Reach a 7-day streak', sk: 'Dosiahni 7-dňovú sériu' } },
+  { id: 'insp1',  icon: '🏅', ok: () => S.insp.pass >= 1,   n: { en: 'Clean record', sk: 'Čistý štít' }, d: { en: 'Pass an inspection', sk: 'Prejdi inšpekciou' } },
+  { id: 'insp10', icon: '🎖️', ok: () => S.insp.pass >= 10,  n: { en: "Inspectors' favourite", sk: 'Miláčik inšpektorov' }, d: { en: 'Pass 10 inspections', sk: 'Prejdi 10 inšpekciami' } },
+  { id: 'tender', icon: '📈', ok: () => S.insp.tender >= 1, n: { en: 'Tender winner', sk: 'Víťaz tendra' }, d: { en: 'Win a pharmacy tender', sk: 'Vyhraj tender siete lekární' } },
   { id: 'pr5',    icon: '🎩', ok: () => S.prestiges >= 5,  n: { en: 'Serial founder', sk: 'Sériový zakladateľ' }, d: { en: 'Sell the company 5 times', sk: 'Predaj firmu 5-krát' } },
 ];
+
+// random events: inspections are helped by the upgrades listed in prep
+const EVENTS = [
+  { id: 'sukl',   icon: '🏛️', kind: 'insp', prep: ['gdp', 'rxlic', 'erp'], when: () => true,
+    n: { en: 'ŠÚKL inspection', sk: 'Inšpekcia ŠÚKL' },
+    d: { en: 'State Institute for Drug Control inspectors check your Good Distribution Practice.', sk: 'Inšpektori Štátneho ústavu pre kontrolu liečiv kontrolujú správnu distribučnú prax.' } },
+  { id: 'uskvbl', icon: '🐾', kind: 'insp', prep: ['vetfr', 'gdp'], when: () => S.lv.vet > 0,
+    n: { en: 'ÚŠKVBL inspection', sk: 'Inšpekcia ÚŠKVBL' },
+    d: { en: 'Veterinary medicines inspectors check how you store and record vet products.', sk: 'Inšpektori pre veterinárne liečivá kontrolujú skladovanie a evidenciu veterinárnych produktov.' } },
+  { id: 'tax',    icon: '🧾', kind: 'insp', prep: ['erp', 'scan'], when: () => true,
+    n: { en: 'Tax office audit', sk: 'Kontrola finančnej správy' },
+    d: { en: 'The Financial Administration wants to see your invoices and VAT returns.', sk: 'Finančná správa chce vidieť vaše faktúry a priznania k DPH.' } },
+  { id: 'ruvz',   icon: '🧼', kind: 'insp', prep: ['gloves', 'line'], when: () => true,
+    n: { en: 'Public health check (RÚVZ)', sk: 'Hygienická kontrola RÚVZ' },
+    d: { en: 'The regional public health office checks cleanliness and pest control in the warehouse.', sk: 'Regionálny úrad verejného zdravotníctva kontroluje čistotu a deratizáciu skladu.' } },
+  { id: 'coldau', icon: '🌡️', kind: 'insp', prep: ['coldt', 'vetfr', 'erp'], when: () => S.lv.cold > 0,
+    n: { en: 'Cold-chain audit', sk: 'Audit chladového reťazca' },
+    d: { en: 'Auditors check the temperature logs of your 2–8 °C products.', sk: 'Audítori kontrolujú záznamy teplôt produktov skladovaných pri 2–8 °C.' } },
+  { id: 'delay',  icon: '🚧', kind: 'delay', when: () => true,
+    n: { en: 'Supplier delay', sk: 'Meškanie dodávateľa' },
+    d: { en: 'A manufacturer is late with a big delivery. Pharmacies are waiting.', sk: 'Výrobca mešká s veľkou dodávkou. Lekárne čakajú.' } },
+  { id: 'tender', icon: '📑', kind: 'tender', when: () => true,
+    n: { en: 'Pharmacy chain tender', sk: 'Tender siete lekární' },
+    d: { en: 'A big pharmacy chain is looking for a new distributor. Place a bid?', sk: 'Veľká sieť lekární hľadá nového distribútora. Podáš ponuku?' } },
+];
+const EVENT_SECS = 25;
 
 const SAVE_KEY = 'pharmacopola-tycoon-v1';
 const OFFLINE_CAP = 8 * 3600;
@@ -470,6 +563,7 @@ function freshRun() {
 function fresh(lang) {
   return Object.assign(freshRun(), {
     earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
+    daily: { last: '', streak: 0, best: 0 }, insp: { pass: 0, fail: 0, tender: 0 }, mods: [],
     lang: lang || ((navigator.language || '').toLowerCase().startsWith('sk') ? 'sk' : 'en'),
     started: Date.now(), last: Date.now(),
   });
@@ -482,6 +576,9 @@ try {
     S = Object.assign(fresh(), d);
     S.lv = Object.assign(freshRun().lv, d.lv || {});
     if (d.runEarned == null) S.runEarned = d.earned || 0;
+    S.daily = Object.assign({ last: '', streak: 0, best: 0 }, d.daily || {});
+    S.insp = Object.assign({ pass: 0, fail: 0, tender: 0 }, d.insp || {});
+    if (!Array.isArray(S.mods)) S.mods = [];
   }
 } catch (e) { /* storage unavailable: play without saving */ }
 
@@ -524,7 +621,13 @@ function allMult() {
   for (const u of UPGRADES) if (S.up[u.id] && u.fx.all) m *= u.fx.all;
   for (const r of REGIONS) if (S.reg[r.id]) m *= 1 + r.bonus;
   if (buff && buff.kind === 'all') m *= buff.mult;
+  const now = Date.now();
+  for (const x of S.mods) if (x.until > now) m *= x.mult;
   return m;
+}
+function addMod(id, mult, secs, label, kind) {
+  S.mods = S.mods.filter(x => x.id !== id && x.until > Date.now());
+  S.mods.push({ id, mult, until: Date.now() + secs * 1000, label, kind });
 }
 function prodMult(id) {
   let m = 1;
@@ -1062,6 +1165,8 @@ function makeWorld(host) {
       if (moving) for (const w of u.wheels) w.rotation.y -= dt * 25;
     }
 
+    moveInspector(dt);
+
     // flags wave
     flags.forEach((f, i) => { if (f.visible) f.userData.cloth.rotation.y = Math.sin(t * 2.4 + i) * 0.25; });
 
@@ -1080,11 +1185,31 @@ function makeWorld(host) {
 
     renderer.render(scene, cam);
   }
+  // inspector with clipboard, walks around while an inspection is open
+  const inspector = person(0x5A6B78, SKIN[1]);
+  inspector.userData.carry.visible = false;
+  box(0.32, 0.42, 0.04, 0xF4F7F9, 0.28, 0.95, 0.2, inspector, { noCast: true });
+  inspector.visible = false;
+  let inspT = 0;
+  function visitor(on) {
+    inspector.visible = on;
+    if (on) inspT = 0;
+  }
+  function moveInspector(dt) {
+    if (!inspector.visible) return;
+    inspT += dt * 0.35;
+    const x = -1 + Math.cos(inspT) * 4.2, z = -0.6 + Math.sin(inspT) * 1.6;
+    const dx = -Math.sin(inspT), dz = Math.cos(inspT) * 0.4;
+    inspector.position.set(x, Math.abs(Math.sin(t * 9)) * 0.04, z);
+    inspector.rotation.y = Math.atan2(dx, dz);
+    const sw = Math.sin(t * 9) * 0.45;
+    inspector.userData.legL.rotation.x = sw; inspector.userData.legR.rotation.x = -sw;
+  }
   function tap() { punch = 1; workerHop = 1; addParcel(true); }
   function reset() { for (const r of racks) { r.g.visible = false; r.shown = -1; } update(); }
 
   update();
-  return { update, tick, tap, sendVan, reset, addParcel: () => addParcel(false), applyTheme };
+  return { update, tick, tap, sendVan, reset, visitor, addParcel: () => addParcel(false), applyTheme };
 }
 
 // =====================================================================
@@ -1263,6 +1388,13 @@ function render() {
   const dots = { products: canProd, upgrades: canUp, regions: canReg, awards: newAch, investors: canInv };
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('has', b.dataset.tab !== tab && !!dots[b.dataset.tab]));
 
+  const now = Date.now();
+  if (S.mods.some(x => x.until <= now)) S.mods = S.mods.filter(x => x.until > now);
+  setHTML($('mods'), S.mods.map(x => {
+    const sec = Math.ceil((x.until - now) / 1000);
+    const left = sec >= 60 ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : sec + 's';
+    return `<div class="mod ${x.kind}">${t[x.label] || ''} · ${left}</div>`;
+  }).join(''));
   if (buff) setText(buffEl, `${buff.label} · ${Math.max(0, Math.ceil((buff.until - Date.now()) / 1000))}s`);
 }
 
@@ -1299,16 +1431,17 @@ function confirmPrestige() {
   const n = sharesClaimable();
   if (n < 1) return;
   openModal(`<h3>${T().invConfirmT}</h3><p>${T().invConfirm(fmt(n))}</p>
-    <div class="btns"><button class="ghost" id="cancelBtn">${T().cancel}</button><button id="okBtn">${T().sell}</button></div>`);
-  $('cancelBtn').onclick = closeModal;
-  $('okBtn').onclick = () => { closeModal(); prestige(); };
+    <div class="btns"><button class="ghost" id="cancelBtn">${T().cancel}</button><button id="okBtn">${T().sell}</button></div>`, () => {
+    $('cancelBtn').onclick = closeModal;
+    $('okBtn').onclick = () => { closeModal(); prestige(); };
+  });
 }
 function prestige() {
   const n = sharesClaimable();
   if (n < 1) return;
   S.shares += n; S.prestiges++;
   Object.assign(S, freshRun());
-  endBuff(); removeUrgent();
+  endBuff(); removeUrgent(); endEvent();
   if (world) world.reset();
   checkAchievements();
   save();
@@ -1338,7 +1471,7 @@ function doTap(x, y) {
   try { navigator.vibrate && navigator.vibrate(6); } catch (e) {}
 }
 floor.addEventListener('pointerdown', e => {
-  if (e.target.closest('.urgent')) return;
+  if (e.target.closest('.urgent, .event')) return;
   e.preventDefault();
   const r = floor.getBoundingClientRect();
   doTap(e.clientX - r.left + (Math.random() * 24 - 12), e.clientY - r.top - 24);
@@ -1417,6 +1550,7 @@ function frame(t) {
   const a = autoTaps();
   if (a) earn(a * tapValue() * dt);
   if (Date.now() > nextUrgent) spawnUrgent();
+  if (Date.now() > nextEvent && !eventEl && !modalOpen() && S.runEarned >= 2000) spawnEvent();
   if (world) world.tick(dt, ips, !!buff);
   if (t - lastAch > 1000) { checkAchievements(); lastAch = t; }
   if (t - lastRender > 100) { render(); if (world) world.update(); lastRender = t; }
@@ -1444,8 +1578,19 @@ function nextToast() {
   el.classList.add('show');
   setTimeout(nextToast, 2300);
 }
-function openModal(html) { $('modalCard').innerHTML = html; $('modal').classList.add('open'); }
-function closeModal() { $('modal').classList.remove('open'); }
+const modalQ = [];
+function modalOpen() { return $('modal').classList.contains('open'); }
+function openModal(html, bind) {
+  if (modalOpen()) { modalQ.push([html, bind]); return; }
+  $('modalCard').innerHTML = html;
+  $('modal').classList.add('open');
+  if (bind) bind();
+}
+function closeModal() {
+  $('modal').classList.remove('open');
+  const next = modalQ.shift();
+  if (next) openModal(next[0], next[1]);
+}
 $('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 
 function dur(sec) {
@@ -1470,20 +1615,24 @@ $('statsBtn').addEventListener('click', () => {
       <dt>${t.achStat}</dt><dd>${achCount()} / ${ACHIEVEMENTS.length}</dd>
       <dt>${t.sharesStat}</dt><dd>${fmt(S.shares)}</dd>
       <dt>${t.soldStat}</dt><dd>${S.prestiges}</dd>
+      <dt>${t.streakStat}</dt><dd>${S.daily.streak} (${S.daily.best})</dd>
+      <dt>${t.inspStat}</dt><dd>${S.insp.pass} / ${S.insp.fail}</dd>
+      <dt>${t.nextDaily}</dt><dd>${S.daily.last === todayKey() ? t.tomorrow : '✅'}</dd>
       <dt>${t.playing}</dt><dd>${dur((Date.now() - S.started) / 1000)}</dd>
     </dl>
     <div class="lang-row"><span>${t.language}</span>
       <div class="seg"><button data-l="sk" class="${S.lang === 'sk' ? 'on' : ''}">Slovenčina</button><button data-l="en" class="${S.lang === 'en' ? 'on' : ''}">English</button></div>
     </div>
-    <div class="btns"><button class="ghost" id="resetBtn">${t.reset}</button><button id="closeBtn">${t.close}</button></div>`);
-  $('closeBtn').onclick = closeModal;
-  $('modalCard').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { setLang(b.dataset.l); closeModal(); });
-  $('resetBtn').onclick = () => {
-    if (!confirm(t.resetQ)) return;
-    S = fresh(S.lang); endBuff(); removeUrgent(); save(); closeModal();
-    if (world) world.reset();
-    tab = 'products'; selectTab();
-  };
+    <div class="btns"><button class="ghost" id="resetBtn">${t.reset}</button><button id="closeBtn">${t.close}</button></div>`, () => {
+    $('closeBtn').onclick = closeModal;
+    $('modalCard').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { setLang(b.dataset.l); closeModal(); });
+    $('resetBtn').onclick = () => {
+      if (!confirm(t.resetQ)) return;
+      S = fresh(S.lang); endBuff(); removeUrgent(); endEvent(); save(); closeModal();
+      if (world) world.reset();
+      tab = 'products'; selectTab();
+    };
+  });
 });
 
 function setLang(l) { S.lang = l; save(); applyLang(); }
@@ -1503,7 +1652,7 @@ document.querySelectorAll('#qty button').forEach(b => b.addEventListener('click'
   document.querySelectorAll('#qty button').forEach(x => x.classList.toggle('on', x === b));
   render();
 }));
-document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else offlineCheck(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else { offlineCheck(); dailyCheck(); } });
 window.addEventListener('pagehide', save);
 
 function offlineCheck() {
@@ -1515,9 +1664,123 @@ function offlineCheck() {
   earn(gain);
   openModal(`<h3>${T().welcome}</h3><p>${T().away(dur(away))}</p>
     <div class="big">+${eur(gain)}</div>
-    <div class="btns"><button id="closeBtn">${T().collect}</button></div>`);
-  $('closeBtn').onclick = closeModal;
+    <div class="btns"><button id="closeBtn">${T().collect}</button></div>`, () => { $('closeBtn').onclick = closeModal; });
   render();
+}
+
+// =====================================================================
+// Daily bonus
+// =====================================================================
+function todayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function dailyCheck() {
+  const k = todayKey();
+  if (S.daily.last === k || $('modalCard').querySelector('#claimBtn')) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const keep = S.daily.last === todayKey(y);
+  const lost = !!S.daily.last && !keep;
+  const streak = keep ? S.daily.streak + 1 : 1;
+  const day = (streak - 1) % 7 + 1;
+  const reward = Math.max(incomePerSec() * 120 * day, 100 * day * metaMult());
+  const t = T();
+  let days = '';
+  for (let i = 1; i <= 7; i++) days += `<div class="${i < day ? 'done' : i === day ? 'today' : ''}">${t.dayShort}<b>${i === 7 ? '⭐' : i}</b></div>`;
+  openModal(`<h3>🎁 ${t.dailyT}</h3><p>${t.dailyDay(day)} · ${t.dailyText}</p>
+    <div class="days">${days}</div>
+    ${lost ? `<p>${t.dailyLost}</p>` : ''}
+    <div class="big">+${eur(reward)}</div>
+    ${day === 7 ? `<div class="note">${t.dailyBoost}</div>` : ''}
+    <div class="btns"><button id="claimBtn">${t.claim}</button></div>`, () => {
+    $('claimBtn').onclick = () => {
+      if (S.daily.last === todayKey()) { closeModal(); return; }
+      earn(reward);
+      S.daily = { last: todayKey(), streak, best: Math.max(S.daily.best, streak) };
+      if (day === 7) addMod('daily', 2, 600, 'modBoost', 'good');
+      if (world) world.sendVan();
+      closeModal(); afterChange(); save();
+    };
+  });
+}
+
+// =====================================================================
+// Events: inspections, supplier delay, tender
+// =====================================================================
+let eventEl = null, eventTimer = null, eventTick = null, nextEvent = Date.now() + (90 + Math.random() * 60) * 1000;
+function eventScale() { return Math.max(incomePerSec(), tapValue() * 2, 5); }
+function scheduleEvent() { nextEvent = Date.now() + (150 + Math.random() * 150) * 1000; }
+function endEvent() {
+  clearTimeout(eventTimer); clearInterval(eventTick);
+  if (eventEl) eventEl.remove();
+  eventEl = null;
+  if (world) world.visitor(false);
+  scheduleEvent();
+}
+function spawnEvent(forceId) {
+  if (eventEl) return;
+  const pool = EVENTS.filter(e => e.when() && (!forceId || e.id === forceId));
+  if (!pool.length) return;
+  const ev = pool[Math.floor(Math.random() * pool.length)];
+  const t = T(), base = eventScale();
+  let a, b; // [label, sub, disabled?, action]
+  if (ev.kind === 'insp') {
+    const prepOwned = ev.prep.filter(id => S.up[id]).length;
+    const chance = Math.min(0.95, 0.45 + 0.17 * prepOwned);
+    const cost = base * 25;
+    a = [t.evConsult, eur(cost) + ' · ' + t.evSureBoost, S.cash < cost, () => { S.cash -= cost; inspPass(ev, 0); }];
+    b = [t.evDocs, t.evChance(Math.round(chance * 100)), false, () => Math.random() < chance ? inspPass(ev, base * 90) : inspFail(ev, base)];
+  } else if (ev.kind === 'delay') {
+    const cost = base * 30;
+    a = [t.evExpress, eur(cost), S.cash < cost, () => { S.cash -= cost; toast(t.evExpressDone); if (world) world.sendVan(); }];
+    b = [t.evWait, t.evWaitSub, false, () => { addMod('delay', 0.7, 90, 'modDelay', 'bad'); toast(t.evWaitDone); }];
+  } else {
+    const cost = base * 40, chance = 0.6;
+    a = [t.evBid, eur(cost) + ' · ' + t.evBidSub(Math.round(chance * 100)), S.cash < cost, () => {
+      S.cash -= cost;
+      if (Math.random() < chance) { const r = base * 150; earn(r); S.insp.tender++; toast(t.evWin(eur(r))); if (world) world.sendVan(); }
+      else toast(t.evLose);
+    }];
+    b = [t.evSkip, '', false, () => toast(t.evSkipDone)];
+  }
+  eventEl = document.createElement('div');
+  eventEl.className = 'event';
+  eventEl.innerHTML = `<h4><span>${ev.icon}</span>${N(ev.n)}</h4><p>${N(ev.d)}</p>
+    <div class="ev-btns">
+      <button data-c="a" ${a[2] ? 'disabled' : ''}>${a[0]}<small>${a[1]}</small></button>
+      <button data-c="b" class="alt">${b[0]}${b[1] ? `<small>${b[1]}</small>` : ''}</button>
+    </div>
+    <div class="ev-timer"><i></i></div>`;
+  floor.appendChild(eventEl);
+  if (world) world.visitor(ev.kind === 'insp');
+  const choose = (opt, auto) => {
+    if (!eventEl) return;
+    if (auto) toast(t.evAuto + opt[0]);
+    endEvent();
+    opt[3]();
+    afterChange(); save();
+  };
+  eventEl.addEventListener('pointerdown', e => e.stopPropagation());
+  eventEl.querySelector('[data-c=a]').onclick = () => choose(a);
+  eventEl.querySelector('[data-c=b]').onclick = () => choose(b);
+  const start = Date.now(), bar = eventEl.querySelector('.ev-timer i');
+  eventTick = setInterval(() => {
+    bar.style.width = Math.max(0, 100 - (Date.now() - start) / (EVENT_SECS * 10)) + '%';
+    const btnA = eventEl && eventEl.querySelector('[data-c=a]');
+    if (btnA && a[2] && ev.kind !== 'tender') { /* keep disabled */ }
+  }, 1000);
+  requestAnimationFrame(() => { bar.style.width = '96%'; });
+  eventTimer = setTimeout(() => choose(b, true), EVENT_SECS * 1000);
+}
+function inspPass(ev, reward) {
+  S.insp.pass++;
+  if (reward) earn(reward);
+  addMod('insp', 1.5, 120, 'modPass', 'good');
+  toast(T().evPass(N(ev.n), reward ? eur(reward) : ''));
+}
+function inspFail(ev, base) {
+  S.insp.fail++;
+  const fine = Math.min(S.cash * 0.15, base * 120);
+  S.cash -= fine;
+  addMod('insp', 0.5, 60, 'modFail', 'bad');
+  toast(T().evFail(N(ev.n), eur(fine)));
 }
 
 let world = null;
@@ -1526,6 +1789,7 @@ if (!world) $('app').classList.add('flat');
 
 applyLang();
 offlineCheck();
+dailyCheck();
 checkAchievements();
 newAch = false;
 scheduleUrgent();
