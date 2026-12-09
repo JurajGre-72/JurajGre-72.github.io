@@ -556,33 +556,33 @@ const TXT = {
     saved: s => `💾 Saved automatically ${s} ago`,
   },
   sk: {
-    extraT: 'Špeciálne rady', priceHint: '💡 Ťukni na ikonu produktu a zmeň cenu: 🏷️ lacno (viac zákazníkov, menej peňazí) · ⚖️ bežne · 💎 prémiovo (viac peňazí, zákazníci odchádzajú rýchlejšie).',
-    priceNames: ['🏷️ Lacno', '⚖️ Bežne', '💎 Prémiovo'], needLv: (n, l) => `treba ${n} na úrovni ${l}`, needLic: n => `treba: ${n}`,
-    autoOn: '🤖 Auto-nákup ZAP: kupuje najlacnejšiu produktovú radu', autoOff: '🤖 Auto-nákup VYP',
+    extraT: 'Špeciálne produktové rady', priceHint: '💡 Ťukni na ikonu produktu a zmeň cenu: 🏷️ nízka cena (viac zákazníkov, menej peňazí) · ⚖️ bežná cena · 💎 prémiová cena (viac peňazí, zákazníci odchádzajú rýchlejšie).',
+    priceNames: ['🏷️ Nízka cena', '⚖️ Bežná cena', '💎 Prémiová cena'], needLv: (n, l) => `treba ${n} na úrovni ${l}`, needLic: n => `treba: ${n}`,
+    autoOn: '🤖 Automatický nákup ZAP: kupuje najlacnejšiu produktovú radu', autoOff: '🤖 Automatický nákup VYP',
     wevLasts: 'Trvá to 24 hodín.', goldBox: 'Zlatý balík!', goldMoney: v => `✨ Zlatý balík: +${v}`, goldIncome: '✨ Zlatý balík: príjem ×5 na 60 s',
-    goldCust: '✨ Zlatý balík: všetci zákazníci +10', goldTap: '✨ Zlatý balík: ťuky ×20 na 20 s', buffGold: '✨ Zlaté ťuky ×20', modGold: '✨ Zlatý balík: ×5',
+    goldCust: '✨ Zlatý balík: všetci zákazníci +10', goldTap: '✨ Zlatý balík: ťuknutia ×20 na 20 s', buffGold: '✨ Zlaté ťuknutia ×20', modGold: '✨ Zlatý balík: ×5',
     coldFix: 'Alarm chladničky!', coldOk: v => `🌡️ Chladnička opravená! Zásoby zachránené · +${v}`, coldFail: v => `🌡️ Príliš teplo! Vakcíny sú znehodnotené · −${v}`,
     modColdFail: x => `🌡️ Chladené zásoby stratené: ${N(LINES.find(p => p.id === x.pid).n)}`,
-    fmdChip: 'Podozrivé balenie!', fmdT: 'Nájdi falzifikát', fmdHelp: 'Jedno balenie má zlý kód (FMD). Rýchlo ťukni na falošné!', fmdRound: n => `Kolo ${n} / 3`,
+    fmdChip: 'Podozrivé balenie!', fmdT: 'Nájdi falzifikát', fmdHelp: 'Jedno balenie má neplatný bezpečnostný kód (FMD). Rýchlo ťukni na falzifikát!', fmdRound: n => `Kolo ${n} / 3`,
     fmdEnd: (f, v) => `Nájdené falzifikáty: ${f} / 3 · odmena ${v}`,
     lgT: 'Správna lekáreň', lgHelp: 'Pošli balík do lekárne, ktorá si ho objednala. Zlá voľba = −3 s.', lgScore: n => `Body: ${n}`,
     lgEnd: (n, v) => `Body: ${n} · odmena ${v}`, lgCard: 'Mini-hra: doruč do správnej lekárne', lgPlay: 'hrať',
     vehBack: v => `🚚 Návrat z trasy: +${v}`, vehRename: 'Meno pre toto vozidlo:', fleetT: 'Vozový park',
-    fleetHint: 'Kúp vozidlá a posielaj ich na trasy. Ťukni na meno a premenuj ho. Nočné trasy (22:00 – 6:00) platia ×2.', fleetAuto: 'auto', fleetFull: 'plné',
+    fleetHint: 'Kúp vozidlá a posielaj ich na trasy. Ťukni na meno a premenuj ho. Nočné trasy (22:00 – 6:00) zarábajú ×2.', fleetAuto: 'auto', fleetFull: 'plný',
     vehOnRoute: (s, v) => `na trase · späť o ${s} s · ${v}`, vehReady: (s, v) => `pripravené · trasa ${s} s · ${v}`, vehSend: 'poslať',
-    vehInfo: (s, pay) => `trasa ${s} s · platí ×${pay}`,
+    vehInfo: (s, pay) => `trasa ${s} s · zárobok ×${pay}`,
     hqT: 'Centrála', hqFloors: (l, m) => `${l} / ${m} poschodí`, hqLook: 'pozrieť', hqBuild: 'postaviť poschodie', hqDone: '🏢 Centrála je hotová!',
     chapter: (n, m) => `Kapitola ${n} / ${m}`, nextChapter: 'Ďalší cieľ', goalWord: 'Cieľ', storyDone: 'Príbeh je dokončený! 🎉',
     nDaily: '⭐ Denná odmena je pripravená!', nFull: '📦 Sklad je plný. Je čas ho rozšíriť!', nFleet: '🚚 Vozidlá sú späť z trás.',
     nDenied: '🔕 Prehliadač blokuje upozornenia', nOn: '🔔 Upozornenia ZAP',
-    shortD: n => `Na trhu je nedostatok: ${n}. Lekárne volajú. Dovezieš ho zo zahraničia, alebo počkáš?`,
+    shortD: n => `Na trhu je nedostatok: ${n}. Lekárne volajú. Dovezieš tovar zo zahraničia, alebo počkáš?`,
     evImport: 'Doviezť', evImportSub: 'predaj ×3 na 2 min', evImportDone: n => `✈️ ${n}: dovoz hotový. Lekárne sú spokojné!`,
     evWait2: 'Počkať', evWait2Sub: 'predaj ×0,5 · zákazníci −8', evWait2Done: '⏳ Lekárne odišli ku konkurencii…',
     modShortUp: x => `📉 Nedostatok, máš zásoby: ${N(PRODUCTS.find(p => p.id === x.pid).n)} ×3`,
     modShortDown: x => `📉 Nedostatok: ${N(PRODUCTS.find(p => p.id === x.pid).n)} ×0,5`, awayShort: '📉 Tím zvládol nedostatok liekov',
     coName: 'Názov tejto firmy (Sieň slávy):', fame: 'Sieň slávy', goldStat: '✨ Zlaté balíky', routeStat: '🚚 Trasy',
-    calmT: 'Pokojný režim', calmHelp: '🧘 Pokojný režim: žiadne náhodné udalosti, súrne objednávky ani alarmy. Zlaté balíky chodia ďalej.',
-    notifT: 'Upozornenia', notifHelp: '🔔 Upozorní na dennú odmenu, plný sklad a vozidlá späť z trás, keď je hra na pozadí.',
+    calmT: 'Pokojný režim', calmHelp: '🧘 Pokojný režim: žiadne náhodné udalosti, súrne objednávky ani alarmy. Zlaté balíky sa objavujú aj naďalej.',
+    notifT: 'Upozornenia', notifHelp: '🔔 Upozorní na dennú odmenu, plný sklad a návrat vozidiel z trás, keď je hra na pozadí.',
     nightChip: 'Noc: rozvoz ×2, skladníci pomalší',
     tabProducts: 'Produkty', tabUpgrades: 'Vylepšenia', tabRegions: 'Mapa', tabTeam: 'Tím', tabAwards: 'Úspechy', tabInvestors: 'Investori',
     tProducts: 'Produktové rady', tUpgrades: 'Vylepšenia', tRegions: 'Mapa a trh', tTeam: 'Tvoj tím', tAwards: 'Úspechy', tInvestors: 'Investori',
@@ -837,7 +837,7 @@ const ACHIEVEMENTS = [
   { id: 'upall',  icon: '⭐', ok: () => UPGRADES.every(u => S.up[u.id]), n: { en: 'State of the art', sk: 'Špička v obore' }, d: { en: 'Buy every upgrade', sk: 'Kúp všetky vylepšenia' } },
   { id: 'reg1',   icon: '📍', ok: () => S.reg.tt, n: { en: 'First branch', sk: 'Prvá pobočka' }, d: { en: 'Open Trnava', sk: 'Otvor Trnavu' } },
   { id: 'regsk',  icon: '🇸🇰', ok: () => S.reg.ke, n: { en: 'All of Slovakia', sk: 'Celé Slovensko' }, d: { en: 'Reach Košice', sk: 'Dostaň sa do Košíc' }, gift: { en: '🇸🇰 big Slovak banner', sk: '🇸🇰 veľká slovenská zástava' } },
-  { id: 'regcz',  icon: '🌍', ok: () => S.reg.cz, n: { en: 'Going abroad', sk: 'Za hranice' }, d: { en: 'Open Czechia', sk: 'Otvor Česko' } },
+  { id: 'regcz',  icon: '🌍', ok: () => S.reg.cz, n: { en: 'Going abroad', sk: 'Za hranice' }, d: { en: 'Open Czechia', sk: 'Vstúp na český trh' } },
   { id: 'regall', icon: '🇪🇺', ok: () => REGIONS.every(r => S.reg[r.id]), n: { en: 'Central Europe', sk: 'Stredná Európa' }, d: { en: 'Open every region', sk: 'Otvor všetky regióny' } },
   { id: 'urg1',   icon: '🚨', ok: () => S.urgentHit >= 1,  n: { en: 'On call', sk: 'V pohotovosti' }, d: { en: 'Catch an urgent order', sk: 'Chyť urgentnú objednávku' } },
   { id: 'urg25',  icon: '🦸', ok: () => S.urgentHit >= 25, n: { en: 'Emergency hero', sk: 'Hrdina pohotovosti' }, d: { en: 'Catch 25 urgent orders', sk: 'Chyť 25 urgentných objednávok' }, gift: { en: '🚑 ambulance at the dock', sk: '🚑 sanitka pri rampe' } },
@@ -868,12 +868,12 @@ const ACHIEVEMENTS = [
   { id: 'exp10',  icon: '⏳', ok: () => S.stat.expSaved >= 10, n: { en: 'Nothing wasted', sk: 'Nič nevyhodíme' }, d: { en: 'Sell 10 expiring stocks in time', sk: 'Predaj včas 10 zásob pred exspiráciou' } },
   { id: 'riv60',  icon: '🥇', ok: () => S.runEarned > 1e4 && marketShare() >= 0.6, n: { en: 'Number one', sk: 'Jednotka na trhu' }, d: { en: 'Reach 60% market share', sk: 'Dosiahni 60 % podiel na trhu' } },
   { id: 'rivbuy', icon: '🏢', ok: () => (S.stat.rivBought || 0) >= 1, n: { en: 'Market consolidation', sk: 'Konsolidácia trhu' }, d: { en: 'Buy a competitor', sk: 'Kúp konkurenta' } },
-  { id: 'fleet5', icon: '🚛', ok: () => S.fleet.length >= 5, n: { en: 'Fleet owner', sk: 'Majiteľ vozového parku' }, d: { en: 'Own 5 vehicles', sk: 'Maj 5 vozidiel' } },
-  { id: 'night10', icon: '🌙', ok: () => S.stat.nightRuns >= 10, n: { en: 'Night owl', sk: 'Nočná sova' }, d: { en: 'Make 10 night deliveries (22:00–6:00)', sk: 'Urob 10 nočných rozvozov (22:00 – 6:00)' } },
+  { id: 'fleet5', icon: '🚛', ok: () => S.fleet.length >= 5, n: { en: 'Fleet owner', sk: 'Vlastný vozový park' }, d: { en: 'Own 5 vehicles', sk: 'Maj 5 vozidiel' } },
+  { id: 'night10', icon: '🌙', ok: () => S.stat.nightRuns >= 10, n: { en: 'Night owl', sk: 'Nočná sova' }, d: { en: 'Make 10 night deliveries (22:00–6:00)', sk: 'Absolvuj 10 nočných rozvozov (22:00 – 6:00)' } },
   { id: 'brand1', icon: '💜', ok: () => EXTRA.some(p => p.extra === 'brand' && S.lv[p.id] > 0), n: { en: 'Own brand', sk: 'Vlastná značka' }, d: { en: 'Sell a Pharmacopola product', sk: 'Predávaj produkt Pharmacopola' } },
   { id: 'lic3', icon: '📜', ok: () => S.up.licvet && S.up.licnarc && S.up.licimp, n: { en: 'Fully licensed', sk: 'Všetky povolenia' }, d: { en: 'Get all 3 licences', sk: 'Získaj všetky 3 povolenia' } },
-  { id: 'fmd10', icon: '🔍', ok: () => S.stat.fmd >= 10, n: { en: 'Fake hunter', sk: 'Lovec falzifikátov' }, d: { en: 'Find 10 falsified boxes', sk: 'Nájdi 10 falšovaných balení' } },
-  { id: 'cold5', icon: '🌡️', ok: () => S.stat.coldFix >= 5, n: { en: 'Cool head', sk: 'Chladná hlava' }, d: { en: 'Fix 5 cold-chain alarms', sk: 'Oprav 5 alarmov chladového reťazca' } },
+  { id: 'fmd10', icon: '🔍', ok: () => S.stat.fmd >= 10, n: { en: 'Fake hunter', sk: 'Hon na falzifikáty' }, d: { en: 'Find 10 falsified boxes', sk: 'Nájdi 10 falšovaných balení' } },
+  { id: 'cold5', icon: '🌡️', ok: () => S.stat.coldFix >= 5, n: { en: 'Cool head', sk: 'Chladná hlava' }, d: { en: 'Fix 5 cold-chain alarms', sk: 'Vyrieš 5 alarmov chladového reťazca' } },
   { id: 'hq6', icon: '🏢', ok: () => hqLv() >= 6, n: { en: 'Skyscraper', sk: 'Mrakodrap' }, d: { en: 'Finish the HQ building', sk: 'Dostav centrálu' } },
   { id: 'story10', icon: '📖', ok: () => (S.story || 0) >= STORY.length, n: { en: 'The whole story', sk: 'Celý príbeh' }, d: { en: 'Finish the story', sk: 'Dokonči príbeh' } },
   { id: 'gold10', icon: '✨', ok: () => S.stat.gold >= 10, n: { en: 'Gold rush', sk: 'Zlatá horúčka' }, d: { en: 'Open 10 golden boxes', sk: 'Otvor 10 zlatých balíkov' } },
@@ -2260,8 +2260,8 @@ const nightPay = () => isNight() ? 2 : 1;
 // rare world events that last a day
 const WEVENTS = [
   { id: 'pandemic', icon: '😷', fx: { prod: { otc: 2, diag: 2, vacc: 2 }, auto: 0.7 }, n: { en: 'Pandemic', sk: 'Pandémia' }, d: { en: 'OTC, diagnostics and vaccines ×2, but many pickers are sick (×0.7).', sk: 'Voľnopredajné lieky, diagnostika a vakcíny ×2, ale veľa skladníkov je chorých (×0,7).' } },
-  { id: 'energy',   icon: '⚡', fx: { all: 0.85, prod: { cold: 0.7, vacc: 0.7 } }, n: { en: 'Energy crisis', sk: 'Energetická kríza' }, d: { en: 'Electricity is expensive: income ×0.85, cold-chain lines ×0.7.', sk: 'Elektrina je drahá: príjem ×0,85, chladové rady ×0,7.' } },
-  { id: 'eureg',    icon: '🇪🇺', fx: { all: 1.15, insp: -0.1 }, n: { en: 'New EU regulation', sk: 'Nová regulácia EÚ' }, d: { en: 'Prices rise (income ×1.15) but inspections are stricter (-10%).', sk: 'Ceny rastú (príjem ×1,15), ale inšpekcie sú prísnejšie (-10 %).' } },
+  { id: 'energy',   icon: '⚡', fx: { all: 0.85, prod: { cold: 0.7, vacc: 0.7 } }, n: { en: 'Energy crisis', sk: 'Energetická kríza' }, d: { en: 'Electricity is expensive: income ×0.85, cold-chain lines ×0.7.', sk: 'Elektrina je drahá: príjem ×0,85, lieky chladového reťazca ×0,7.' } },
+  { id: 'eureg',    icon: '🇪🇺', fx: { all: 1.15, insp: -0.1 }, n: { en: 'New EU regulation', sk: 'Nová regulácia EÚ' }, d: { en: 'Prices rise (income ×1.15) but inspections are stricter (-10%).', sk: 'Ceny rastú (príjem ×1,15), ale inšpekcie sú prísnejšie (−10 %).' } },
   { id: 'boom',     icon: '📈', fx: { all: 1.3 }, n: { en: 'Economic boom', sk: 'Hospodársky rast' }, d: { en: 'People spend more: income ×1.3.', sk: 'Ľudia míňajú viac: príjem ×1,3.' } },
   { id: 'border',   icon: '🚧', fx: { border: true, all: 1.1 }, n: { en: 'Closed borders', sk: 'Uzavreté hranice' }, d: { en: 'Foreign regions give no bonus, but Slovak demand is up (×1.1).', sk: 'Zahraničné regióny nedávajú bonus, ale dopyt na Slovensku rastie (×1,1).' } },
 ];
@@ -2369,7 +2369,7 @@ function fmdGame() {
 }
 
 // mini-game 2: right pharmacy – send each box to the pharmacy that ordered it
-const PHARMACIES = { sk: ['Lekáreň U Anjela', 'Lekáreň Zdravie', 'Lekáreň Pod Hradom', 'Veterina Hlavná', 'Lekáreň Na Korze', 'Lekáreň Slnko'], en: ['Angel Pharmacy', 'Health Pharmacy', 'Castle Pharmacy', 'Main St Vet', 'Promenade Pharmacy', 'Sun Pharmacy'] };
+const PHARMACIES = { sk: ['Lekáreň U Anjela', 'Lekáreň Zdravie', 'Lekáreň Pod Hradom', 'Vet. lekáreň Hlavná', 'Lekáreň Na Korze', 'Lekáreň Slnko'], en: ['Angel Pharmacy', 'Health Pharmacy', 'Castle Pharmacy', 'Main St Vet', 'Promenade Pharmacy', 'Sun Pharmacy'] };
 function loyaltyGame() {
   if (Date.now() < (S.mgNext || 0)) return;
   const t = T(), pool = LINES.filter(p => S.lv[p.id] > 0).map(p => p.icon).concat(['💊', '🐾', '🌿', '🧴']).filter((v, i, a) => a.indexOf(v) === i);
@@ -2513,14 +2513,14 @@ function makeHQ(host) {
 // story mode: chapters are permanent
 const STORY = [
   { ok: () => PRODUCTS.filter(p => S.lv[p.id] > 0).length >= 3, n: { en: 'One small warehouse', sk: 'Jeden malý sklad' }, goal: { en: 'Sell 3 product lines', sk: 'Predávaj 3 produktové rady' }, txt: { en: 'It starts with one rented hall and a few boxes of OTC medicines. The phones are ringing. Time to grow.', sk: 'Všetko sa začína jednou prenajatou halou a pár škatuľami voľnopredajných liekov. Telefóny zvonia. Je čas rásť.' } },
-  { ok: () => Object.keys(S.cust).length >= 1, n: { en: 'The first contract', sk: 'Prvá zmluva' }, goal: { en: 'Sign a customer', sk: 'Podpíš zmluvu so zákazníkom' }, txt: { en: 'A pharmacist from a small village calls: "Can you deliver every day?" Your first real customer.', sk: 'Volá lekárnička z malej obce: „Viete nám doviezť každý deň?“ Prvý skutočný zákazník.' } },
-  { ok: () => STAFF.filter(st => staffLv(st.id)).length >= 2, n: { en: 'A real team', sk: 'Skutočný tím' }, goal: { en: 'Hire 2 people', sk: 'Zamestnaj 2 ľudí' }, txt: { en: 'You cannot do it all alone. The first colleagues join and the warehouse feels alive.', sk: 'Všetko sa nedá robiť sám. Prichádzajú prví kolegovia a sklad ožíva.' } },
+  { ok: () => Object.keys(S.cust).length >= 1, n: { en: 'The first contract', sk: 'Prvá zmluva' }, goal: { en: 'Sign a customer', sk: 'Podpíš zmluvu so zákazníkom' }, txt: { en: 'A pharmacist from a small village calls: "Can you deliver every day?" Your first real customer.', sk: 'Volá lekárnik z malej obce: „Viete nám dovážať každý deň?“ Prvý skutočný zákazník.' } },
+  { ok: () => STAFF.filter(st => staffLv(st.id)).length >= 2, n: { en: 'A real team', sk: 'Skutočný tím' }, goal: { en: 'Hire 2 people', sk: 'Zamestnaj 2 ľudí' }, txt: { en: 'You cannot do it all alone. The first colleagues join and the warehouse feels alive.', sk: 'Všetko sa nedá zvládnuť osamote. Prichádzajú prví kolegovia a sklad ožíva.' } },
   { ok: () => S.insp.pass >= 1, n: { en: 'Under the microscope', sk: 'Pod drobnohľadom' }, goal: { en: 'Pass an inspection', sk: 'Prejdi inšpekciou' }, txt: { en: 'ŠÚKL inspectors arrive with clipboards. Good Distribution Practice is not optional.', sk: 'Prichádzajú inšpektori ŠÚKL s papiermi. Správna distribučná prax nie je voliteľná.' } },
   { ok: () => S.wh >= 2, n: { en: 'A bigger hall', sk: 'Väčšia hala' }, goal: { en: 'Expand to a full-size hall', sk: 'Rozšír sklad na veľkú halu' }, txt: { en: 'The racks are full to the ceiling. The builders knock down the back wall.', sk: 'Regály sú plné až po strop. Stavbári búrajú zadnú stenu.' } },
   { ok: () => !!S.reg.ke, n: { en: 'All of Slovakia', sk: 'Celé Slovensko' }, goal: { en: 'Deliver to Košice', sk: 'Dovážaj do Košíc' }, txt: { en: 'From Bratislava to Košice: your vans now cross the whole country.', sk: 'Z Bratislavy až do Košíc: tvoje dodávky jazdia po celej krajine.' } },
   { ok: () => EXTRA.some(p => p.extra === 'brand' && S.lv[p.id] > 0), n: { en: 'Our own brand', sk: 'Vlastná značka' }, goal: { en: 'Sell a Pharmacopola product', sk: 'Predávaj produkt Pharmacopola' }, txt: { en: 'The first box with your own logo leaves the line. Pharmacies love it.', sk: 'Prvá škatuľka s vlastným logom opúšťa linku. Lekárne ju milujú.' } },
-  { ok: () => !!S.reg.cz, n: { en: 'Across the border', sk: 'Za hranice' }, goal: { en: 'Open Czechia', sk: 'Otvor Česko' }, txt: { en: 'The first truck crosses into Czechia. Pharmacopola is international now.', sk: 'Prvý kamión prechádza do Česka. Pharmacopola je medzinárodná.' } },
-  { ok: () => (S.stat.rivBought || 0) >= 1, n: { en: 'Consolidation', sk: 'Konsolidácia' }, goal: { en: 'Buy a competitor', sk: 'Kúp konkurenta' }, txt: { en: 'The rival who laughed at your small warehouse now signs the sale papers.', sk: 'Konkurent, ktorý sa smial na tvojom malom sklade, teraz podpisuje kúpnu zmluvu.' } },
+  { ok: () => !!S.reg.cz, n: { en: 'Across the border', sk: 'Za hranice' }, goal: { en: 'Open Czechia', sk: 'Vstúp na český trh' }, txt: { en: 'The first truck crosses into Czechia. Pharmacopola is international now.', sk: 'Prvý kamión prechádza do Česka. Pharmacopola je medzinárodná.' } },
+  { ok: () => (S.stat.rivBought || 0) >= 1, n: { en: 'Consolidation', sk: 'Konsolidácia' }, goal: { en: 'Buy a competitor', sk: 'Kúp konkurenta' }, txt: { en: 'The rival who laughed at your small warehouse now signs the sale papers.', sk: 'Konkurent, ktorý sa smial z tvojho malého skladu, teraz podpisuje kúpnu zmluvu.' } },
   { ok: () => !!(S.reg.at && S.reg.hu && S.reg.pl), n: { en: 'Leader of Central Europe', sk: 'Líder strednej Európy' }, goal: { en: 'Serve Austria, Hungary and Poland', sk: 'Zásobuj Rakúsko, Maďarsko aj Poľsko' }, txt: { en: 'From one small hall to the biggest distributor in Central Europe. The story is complete – but the trucks keep rolling.', sk: 'Z jednej malej haly k najväčšiemu distribútorovi v strednej Európe. Príbeh je dokončený – ale kamióny jazdia ďalej.' } },
 ];
 function checkStory() {
