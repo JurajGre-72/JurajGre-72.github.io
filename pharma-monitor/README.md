@@ -69,6 +69,13 @@ GitHub only allows that with a token, so the first use asks for one:
 
 Without a token, "Run it on GitHub instead" opens the workflow page, where *Run workflow* does the same.
 
+## iPhone and iPad
+
+No App Store app is needed: open the dashboard in Safari, tap **Share** → **Add to Home Screen** → **Add**. It then
+opens full screen from its own icon (web-app manifest, `apple-touch-icon`, `viewport-fit=cover` with safe-area padding so
+the top bar stays below the clock and notch) and updates itself. The download page shows these steps first on iPhones
+and iPads. A native App Store app would need a paid Apple Developer account and App Store review.
+
 ## Read / unread tracking
 
 Each item has a tick box. Tick items, or use **Select all** (every item matching the current filters), then

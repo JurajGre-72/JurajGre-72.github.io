@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PHARMACOPOLA Regulatory Monitor</title>
 <meta name="description" content="New Slovak laws and regulator announcements relevant to pharmaceutical and veterinary distribution.">
 <meta name="robots" content="noindex">
 <!-- change on every dashboard change: open pages and the Mac app see it and load the new version -->
-<meta name="pm-build" content="2026-12-09.1">
+<meta name="pm-build" content="2026-12-09.2">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -124,10 +124,11 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 28px 16px 80px; }
+  /* iPhone home-screen app: the page runs under the status bar and notch, so keep content inside the safe area */
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 28px calc(16px + env(safe-area-inset-right)) calc(80px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
 
   .bar { background: var(--bar); color: var(--bar-ink); border-bottom: 4px solid var(--brand-teal); }
-  .bar-in { max-width: 1000px; margin: 0 auto; padding: 14px 16px; display: flex; gap: 12px 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .bar-in { max-width: 1000px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 14px calc(16px + env(safe-area-inset-left)); display: flex; gap: 12px 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   .bar .logo { display: block; height: 30px; width: auto; }
   .bar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .bar .btn { background: transparent; color: var(--bar-ink); border-color: rgba(255, 255, 255, .35); }
@@ -181,7 +182,7 @@
   .stat .v small { font-size: 13px; font-weight: 500; color: var(--muted); }
   .stat.alert .v { color: var(--high); }
 
-  .controls { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); }
+  .controls { position: sticky; top: env(safe-area-inset-top); z-index: 5; background: var(--bg); padding: 10px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); }
   .search { flex: 1 1 220px; min-width: 0; position: relative; }
   .search input { width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 12px 8px 34px; }
   .search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted); }
@@ -405,6 +406,7 @@
         Najjednoduchšia inštalácia: otvorte <i>Terminál</i> a vložte <code>curl -fsSL https://jurajgre-72.github.io/pharma-monitor/install-mac.sh | bash</code>
         (bez bezpečnostných otázok). Alebo <a href="https://github.com/JurajGre-72/JurajGre-72.github.io/releases/download/monitor-mac-latest/PHARMACOPOLA-Monitor.dmg">stiahnite .dmg</a>
         – macOS sa potom spýta na <i>Systémové nastavenia → Súkromie a bezpečnosť → Napriek tomu otvoriť</i>. Potrebuje macOS 11 alebo novší.</li>
+      <li><b>iPhone a iPad:</b> otvorte monitor v <b>Safari</b>, ťuknite na <b>Zdieľať</b> (□↑) → <b>Pridať na plochu</b> → <b>Pridať</b>. Potom sa otvára cez vlastnú ikonu na celú obrazovku ako aplikácia a aktualizuje sa sám.</li>
       <li><b>Chcete ho poslať kolegovi?</b> Pošlite mu <a href="download/">jurajgre-72.github.io/pharma-monitor/download/</a> –
         jednoduchú stránku v slovenčine a angličtine s tlačidlom na stiahnutie a návodom krok za krokom.</li>
       <li><b>Skontrolovať aktualizácie</b> hneď zobrazí najnovšie výsledky – bez prihlásenia. Ak práve beží kontrola, počká na ňu a potom ukáže, čo našla.
@@ -426,6 +428,7 @@
         Easiest install: open <i>Terminal</i> and paste <code>curl -fsSL https://jurajgre-72.github.io/pharma-monitor/install-mac.sh | bash</code>
         (no security prompts). Or <a id="macDownload" href="https://github.com/JurajGre-72/JurajGre-72.github.io/releases/download/monitor-mac-latest/PHARMACOPOLA-Monitor.dmg">download the .dmg</a>
         – macOS then asks for <i>System Settings → Privacy &amp; Security → Open Anyway</i>. Needs macOS 11 or newer.</li>
+      <li><b>iPhone and iPad:</b> open the monitor in <b>Safari</b>, tap <b>Share</b> (□↑) → <b>Add to Home Screen</b> → <b>Add</b>. It then opens full screen from its own icon, like an app, and updates itself.</li>
       <li><b>Sharing with a colleague?</b> Send them <a id="shareLink" href="download/">jurajgre-72.github.io/pharma-monitor/download/</a> –
         a simple page in Slovak and English with a download button and step-by-step instructions.</li>
       <li><b>Check for updates</b> shows the newest results at once – no sign-in needed. If a check is running at that moment, it waits for it and then shows what it found.

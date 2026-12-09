@@ -617,6 +617,48 @@ try {
     await p6.context().close();
   }
 
+  console.log('iPhone and iPad');
+  {
+    const firstCard = (pg, lang) => pg.evaluate((l) => [...document.querySelectorAll(`section[data-lang="${l}"] .card`)]
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0].querySelector('h2').textContent.trim(), lang);
+    const iphoneUA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
+    const ph = await newPage({ viewport: { width: 390, height: 844 }, userAgent: iphoneUA, locale: 'sk-SK', isMobile: true, hasTouch: true });
+    await ph.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'platform', { get: () => 'iPhone' }); });
+    await ph.goto(new globalThis.URL('download/', URL).href);
+    const card = await firstCard(ph, 'sk');
+    check('iPhone visitors see the iPhone card first', card.startsWith('iPhone a iPad'), card);
+    check('its button opens the dashboard', (await ph.getAttribute('#iosSk', 'href')) === '../' && (await ph.getAttribute('#iosEn', 'href')) === '../');
+    check('the steps say Share → Add to Home Screen', /Zdieľať[\s\S]*Pridať na plochu/.test(await ph.locator('section[data-lang="sk"] .card.ios').innerText()));
+    check('no horizontal scroll on the iPhone download page', (await ph.evaluate(() => document.documentElement.scrollWidth)) <= 390);
+    check('errors on the page', ph.errors.length === 0, ph.errors.join(' | '));
+    await ph.context().close();
+
+    // iPads report themselves as a Mac ("MacIntel") – touch support tells them apart
+    const pad = await newPage({ viewport: { width: 820, height: 1180 }, locale: 'en-US', hasTouch: true,
+      userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15' });
+    await pad.addInitScript(() => {
+      Object.defineProperty(Navigator.prototype, 'platform', { get: () => 'MacIntel' });
+      Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => 5 });
+    });
+    await pad.goto(new globalThis.URL('download/?lang=en', URL).href);
+    check('iPad visitors see the iPhone/iPad card first, not the Mac one', (await firstCard(pad, 'en')).startsWith('iPhone and iPad'));
+    await pad.context().close();
+    const mac = await newPage({ locale: 'en-US' });
+    await mac.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'platform', { get: () => 'MacIntel' }); });
+    await mac.goto(new globalThis.URL('download/?lang=en', URL).href);
+    check('Mac visitors still see the Mac cards first', (await firstCard(mac, 'en')).startsWith('Mac'));
+    await mac.context().close();
+
+    // the Home Screen app draws under the status bar: the dashboard must keep its content in the safe area
+    const dash = await newPage({ viewport: { width: 390, height: 844 } });
+    await dash.goto(URL);
+    await dash.waitForSelector('article.item');
+    const vp = await dash.getAttribute('meta[name="viewport"]', 'content');
+    const barPad = await dash.evaluate(() => getComputedStyle(document.querySelector('.bar-in')).paddingTop);
+    check('dashboard keeps clear of the iPhone notch (viewport-fit=cover + safe-area padding)', /viewport-fit=cover/.test(vp) && barPad === '14px', `${vp} / ${barPad}`);
+    await dash.context().close();
+  }
+
   console.log('Phone layout');
   page = await newPage({ viewport: { width: 375, height: 800 } });
   await page.goto(URL);
