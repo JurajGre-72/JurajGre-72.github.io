@@ -1,6 +1,107 @@
 {
  "items": [
   {
+   "id": "lp:LP/2026/661:VYHODNOTENIE_MPK",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/661 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa dopĺňa vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 553/2007 Z. z., ktorou sa ustanovujú podrobnosti o požiadavkách na prevádzku zdravotníckych zariadení z hľadiska ochrany zdravia v znení vyhlášky č. 192/2015 Z. z.",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/661",
+   "date": "2026-12-09T08:00:00Z",
+   "detected": "2026-12-09T02:09:12Z",
+   "category": "Draft law",
+   "priority": "medium",
+   "tags": [
+    "Ministry of Health",
+    "Healthcare providers",
+    "Vyhodnotenie pripomienkového konania"
+   ],
+   "summary": "Moved from stage “Pripomienkové konanie” to “Vyhodnotenie pripomienkového konania” · Stage: Vyhodnotenie pripomienkového konania (since 09.12.2026) · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "explain": {
+    "about": "Draft decree in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa dopĺňa vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 553/2007 Z. z., ktorou sa ustanovujú podrobnosti o požiadavkách na prevádzku…",
+    "what_changed": "Moved from stage “Pripomienkové konanie” to “Vyhodnotenie pripomienkového konania” · Stage: Vyhodnotenie pripomienkového konania (since 09.12.2026)",
+    "impact": "A draft, not yet law: watch how it develops; no action needed now.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh vyhlášky v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa dopĺňa vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 553/2007 Z. z., ktorou sa ustanovujú podrobnosti o požiadavkách na prevádzku…",
+     "what_changed": "Presunuté zo štádia „Pripomienkové konanie“ do štádia „Vyhodnotenie pripomienkového konania“ · Štádium: Vyhodnotenie pripomienkového konania (od 09.12.2026)",
+     "impact": "Návrh, zatiaľ neplatí: sledujte jeho vývoj; teraz netreba nič robiť."
+    }
+   },
+   "title_sk": "LP/2026/661 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa dopĺňa vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 553/2007 Z. z., ktorou sa ustanovujú podrobnosti o požiadavkách na prevádzku zdravotníckych zariadení z hľadiska ochrany zdravia v znení vyhlášky č. 192/2015 Z. z.",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Ministerstvo zdravotníctva",
+    "Poskytovatelia zdravotnej starostlivosti",
+    "Vyhodnotenie pripomienkového konania"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/658:VYHODNOTENIE_MPK",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/658 · Nelegislatívny všeobecný materiál: Národný akčný plán boja proti antimikrobiálnej rezistencii v Slovenskej republike na obdobie rokov 2027-2030",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/658",
+   "date": "2026-12-09T08:00:00Z",
+   "detected": "2026-12-09T02:09:09Z",
+   "category": "Draft law",
+   "priority": "medium",
+   "tags": [
+    "Antimicrobials",
+    "Vyhodnotenie pripomienkového konania"
+   ],
+   "summary": "Moved from stage “Pripomienkové konanie” to “Vyhodnotenie pripomienkového konania” · Stage: Vyhodnotenie pripomienkového konania (since 09.12.2026) · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "explain": {
+    "about": "Draft in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Národný akčný plán boja proti antimikrobiálnej rezistencii v Slovenskej republike na obdobie rokov 2027-2030",
+    "what_changed": "Moved from stage “Pripomienkové konanie” to “Vyhodnotenie pripomienkového konania” · Stage: Vyhodnotenie pripomienkového konania (since 09.12.2026)",
+    "impact": "A draft, not yet law: watch how it develops; no action needed now.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Národný akčný plán boja proti antimikrobiálnej rezistencii v Slovenskej republike na obdobie rokov 2027-2030",
+     "what_changed": "Presunuté zo štádia „Pripomienkové konanie“ do štádia „Vyhodnotenie pripomienkového konania“ · Štádium: Vyhodnotenie pripomienkového konania (od 09.12.2026)",
+     "impact": "Návrh, zatiaľ neplatí: sledujte jeho vývoj; teraz netreba nič robiť."
+    }
+   },
+   "title_sk": "LP/2026/658 · Nelegislatívny všeobecný materiál: Národný akčný plán boja proti antimikrobiálnej rezistencii v Slovenskej republike na obdobie rokov 2027-2030",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Antimikrobiká",
+    "Vyhodnotenie pripomienkového konania"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/643:VYHODNOTENIE_MPK",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/643 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa mení vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 62/2025 Z. z., ktorou sa definujú podmienky úhrady a úhrada podľa klasifikačného systému pre definovanú časť diagnosticko-terapeutických skupín",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/643",
+   "date": "2026-12-09T08:00:00Z",
+   "detected": "2026-12-09T02:09:11Z",
+   "category": "Draft law",
+   "priority": "medium",
+   "tags": [
+    "Ministry of Health",
+    "Vyhodnotenie pripomienkového konania"
+   ],
+   "summary": "Moved from stage “Pripomienkové konanie” to “Vyhodnotenie pripomienkového konania” · Stage: Vyhodnotenie pripomienkového konania (since 09.12.2026) · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "explain": {
+    "about": "Draft decree in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa mení vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 62/2025 Z. z., ktorou sa definujú podmienky úhrady a úhrada podľa…",
+    "what_changed": "Moved from stage “Pripomienkové konanie” to “Vyhodnotenie pripomienkového konania” · Stage: Vyhodnotenie pripomienkového konania (since 09.12.2026)",
+    "impact": "A draft, not yet law: watch how it develops; no action needed now.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh vyhlášky v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa mení vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 62/2025 Z. z., ktorou sa definujú podmienky úhrady a úhrada podľa…",
+     "what_changed": "Presunuté zo štádia „Pripomienkové konanie“ do štádia „Vyhodnotenie pripomienkového konania“ · Štádium: Vyhodnotenie pripomienkového konania (od 09.12.2026)",
+     "impact": "Návrh, zatiaľ neplatí: sledujte jeho vývoj; teraz netreba nič robiť."
+    }
+   },
+   "title_sk": "LP/2026/643 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa mení vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 62/2025 Z. z., ktorou sa definujú podmienky úhrady a úhrada podľa klasifikačného systému pre definovanú časť diagnosticko-terapeutických skupín",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Ministerstvo zdravotníctva",
+    "Vyhodnotenie pripomienkového konania"
+   ]
+  },
+  {
    "id": "sukl_web:https://www.sukl.sk/terbinafin-teva-250-mg-35830-prerusenie-2.11.2026:fa17d9252a",
    "source": "sukl_web",
    "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
@@ -28896,101 +28997,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
+   "checked": "2026-12-09T02:08:36Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
+   "checked": "2026-12-09T02:08:36Z",
    "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
+   "checked": "2026-12-09T02:08:36Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
-   "new": 1,
+   "checked": "2026-12-09T02:08:36Z",
+   "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
+   "checked": "2026-12-09T02:08:36Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
+   "checked": "2026-12-09T02:08:36Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
-   "new": 2,
+   "checked": "2026-12-09T02:08:36Z",
+   "new": 3,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
+   "checked": "2026-12-09T02:08:36Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
+   "checked": "2026-12-09T02:08:36Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
+   "checked": "2026-12-09T02:08:36Z",
    "new": 0,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
+   "checked": "2026-12-09T02:08:36Z",
    "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
-   "new": 4,
+   "checked": "2026-12-09T02:08:36Z",
+   "new": 0,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
+   "checked": "2026-12-09T02:08:36Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-08T15:56:17Z",
+   "checked": "2026-12-09T02:08:36Z",
    "new": 0,
    "error": null
   }
  },
- "updated": "2026-12-08T15:56:17Z"
+ "updated": "2026-12-09T02:08:36Z"
 }

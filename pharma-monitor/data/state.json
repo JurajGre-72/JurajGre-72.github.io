@@ -5747,7 +5747,9 @@
    "305/2026": "2026-12-04T01:29:23Z",
    "306/2026": "2026-12-04T01:29:25Z",
    "307/2026": "2026-12-08T02:35:21Z",
-   "308/2026": "2026-12-08T02:35:45Z"
+   "308/2026": "2026-12-08T02:35:45Z",
+   "309/2026": "2026-12-09T02:08:38Z",
+   "310/2026": "2026-12-09T02:08:40Z"
   }
  },
  "slovlex_lp": {
@@ -9255,7 +9257,7 @@
     "tags": []
    },
    "LP/2026/567": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9313,12 +9315,12 @@
     "tags": []
    },
    "LP/2026/643": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 2,
     "tags": [
      "Ministry of Health"
     ],
-    "stage_name": "Pripomienkové konanie"
+    "stage_name": "Vyhodnotenie pripomienkového konania"
    },
    "LP/2026/642": {
     "stage": "SPRACOVANIE_PREDKLADATEL",
@@ -9556,13 +9558,13 @@
     "tags": []
    },
    "LP/2026/661": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 2,
     "tags": [
      "Ministry of Health",
      "Healthcare providers"
     ],
-    "stage_name": "Pripomienkové konanie"
+    "stage_name": "Vyhodnotenie pripomienkového konania"
    },
    "LP/2026/659": {
     "stage": "MPK",
@@ -9598,12 +9600,12 @@
     "tags": []
    },
    "LP/2026/658": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 2,
     "tags": [
      "Antimicrobials"
     ],
-    "stage_name": "Pripomienkové konanie"
+    "stage_name": "Vyhodnotenie pripomienkového konania"
    },
    "LPEU/2026/809": {
     "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
@@ -9873,6 +9875,16 @@
    },
    "LP/2026/684": {
     "stage": "PROCES_UKONCENY",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/688": {
+    "stage": "PROCES_UKONCENY",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/687": {
+    "stage": "MPK",
     "rel": 0,
     "tags": []
    }
