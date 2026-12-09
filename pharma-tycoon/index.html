@@ -343,6 +343,11 @@
   details.tip { margin: 8px 4px; font-size: 12px; color: var(--muted); }
   details.tip summary { cursor: pointer; font-weight: 700; }
   #hdrInfo { font-size: 12px; }
+  .spark { width: 100%; height: 36px; display: block; margin: 6px 0; }
+  .grade { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-weight: 900; color: #fff; background: #8A99A6; }
+  .grade.gA { background: #00A78F; } .grade.gB { background: #3FA34D; } .grade.gC { background: #C9A227; } .grade.gD { background: #E67E22; } .grade.gF { background: #C0342A; }
+  dl.pl { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; margin: 6px 0; font-size: 13px; }
+  dl.pl dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .chart-h { font-size: 12px; font-weight: 800; color: var(--muted); margin: 6px 0 2px; }
   svg.line { width: 100%; height: 90px; background: var(--off); border-radius: 10px; }
   svg.line polyline { fill: none; stroke: #00A78F; stroke-width: 2.5; stroke-linejoin: round; }
@@ -435,6 +440,18 @@
 // =====================================================================
 const TXT = {
   en: {
+    insT: 'Health insurers', insHint: 'Prescription lines are paid by insurers, later. Factoring = money now, −8 %.', factBtn: 'factoring',
+    insLine: (v, d) => `Waiting: ${v} · next payment in ${d}`, insPaid: v => `🏥 Insurers paid ${v}`, factDone: v => `🏥 Factoring: +${v}`,
+    plT: 'Monthly report', plLast: 'Last report', plRev: 'Revenue', plCosts: 'Running costs', plTax: 'Taxes', plGrowth: 'Growth', plBest: 'Best line',
+    plNone: 'The first report comes after 10 minutes.', plNext: d => `Next report in ${d}`, plReady: g => `📊 New report: grade ${g}`,
+    conT: 'Supplier contracts', conHint: 'Contract = these lines earn ×1.3, but you must buy them for the minimum every 10 min. Miss it = fine.',
+    conOffer: ic => `${ic} · ×1.3 income`, conState: (sp, mn, d) => `bought ${sp} / ${mn} · ${d}`, conSign: 'sign', conCancelB: 'cancel',
+    conSigned: n => `✍️ Contract with ${n} signed`, conCancel: (n, f) => `✂️ Contract with ${n} cancelled · −${f}`,
+    conMet: n => `🤝 ${n}: minimum met`, conMissed: (n, f) => `⚠️ ${n}: minimum missed, fine ${f}`,
+    ipoT: 'Stock exchange', ipoClosed: 'Not listed yet', ipoValue: v => `Company value ${v}`, ipoSold: n => `${n} % sold`,
+    ipoInfo: d => `Price moves with income, stars and the market. Dividends: −${d} % income.`, ipoLocked: v => `🔒 Opens at ${v} earned in this company`,
+    ipoReady: 'Ready to list! Then sell parts (max 40 %) for cash.', ipoGo: 'go public', ipoDone: '🔔 Pharmacopola is on the stock exchange!',
+    stakeSell: 'sell 10 %', stakeBuy: 'buy back 10 %', stakeSold: v => `📈 10 % sold for ${v}`, stakeBought: '📈 10 % bought back',
     repT: 'Reputation', rdGen: 'Own generics',
     priceTipT: 'How prices work', staffT: 'Staff', gamesT: 'Mini-games',
     finT: 'Finances', finLine: (g, c, tin, tb) => `Sales ${g}/s · running costs −${c} % · tax in ${tin}: ${tb}`, finDebt: d => `debt ${d} (−25 % income)`,
@@ -577,6 +594,18 @@ const TXT = {
     saved: s => `💾 Saved automatically ${s} ago`,
   },
   sk: {
+    insT: 'Zdravotné poisťovne', insHint: 'Lieky na predpis platia poisťovne, ale neskôr. Faktoring = peniaze hneď, −8 %.', factBtn: 'faktoring',
+    insLine: (v, d) => `Čaká sa: ${v} · ďalšia platba o ${d}`, insPaid: v => `🏥 Poisťovne zaplatili ${v}`, factDone: v => `🏥 Faktoring: +${v}`,
+    plT: 'Mesačná správa', plLast: 'Posledná správa', plRev: 'Tržby', plCosts: 'Prevádzkové náklady', plTax: 'Dane', plGrowth: 'Rast', plBest: 'Najlepší rad',
+    plNone: 'Prvá správa príde o 10 minút.', plNext: d => `Ďalšia správa o ${d}`, plReady: g => `📊 Nová správa: známka ${g}`,
+    conT: 'Dodávateľské zmluvy', conHint: 'Zmluva = tieto rady zarábajú ×1,3, ale každých 10 min ich musíš nakúpiť aspoň za minimum. Inak pokuta.',
+    conOffer: ic => `${ic} · príjem ×1,3`, conState: (sp, mn, d) => `nakúpené ${sp} / ${mn} · ${d}`, conSign: 'podpísať', conCancelB: 'zrušiť',
+    conSigned: n => `✍️ Zmluva s firmou ${n} je podpísaná`, conCancel: (n, f) => `✂️ Zmluva s firmou ${n} je zrušená · −${f}`,
+    conMet: n => `🤝 ${n}: minimum splnené`, conMissed: (n, f) => `⚠️ ${n}: minimum nesplnené, pokuta ${f}`,
+    ipoT: 'Burza', ipoClosed: 'Firma zatiaľ nie je na burze', ipoValue: v => `Hodnota firmy ${v}`, ipoSold: n => `predané ${n} %`,
+    ipoInfo: d => `Cena sa hýbe podľa príjmu, hviezdičiek a trhu. Dividendy: −${d} % príjmu.`, ipoLocked: v => `🔒 Otvorí sa, keď firma zarobí ${v}`,
+    ipoReady: 'Firma môže ísť na burzu! Potom predávaj podiely (max 40 %) za hotovosť.', ipoGo: 'ísť na burzu', ipoDone: '🔔 Pharmacopola je na burze!',
+    stakeSell: 'predať 10 %', stakeBuy: 'odkúpiť 10 %', stakeSold: v => `📈 10 % predaných za ${v}`, stakeBought: '📈 10 % odkúpených späť',
     repT: 'Reputácia', rdGen: 'Vlastné generiká',
     priceTipT: 'Ako fungujú ceny', staffT: 'Zamestnanci', gamesT: 'Mini-hry',
     finT: 'Financie', finLine: (g, c, tin, tb) => `Tržby ${g}/s · prevádzkové náklady −${c} % · daň o ${tin}: ${tb}`, finDebt: d => `dlh ${d} (−25 % príjmu)`,
@@ -922,6 +951,9 @@ const ACHIEVEMENTS = [
   { id: 'rep90', icon: '⭐', ok: () => (S.rep || 0) >= 90, n: { en: 'Five stars', sk: 'Päť hviezdičiek' }, d: { en: 'Reach 4.5 stars of reputation', sk: 'Dosiahni reputáciu 4,5 hviezdičky' } },
   { id: 'gen3', icon: '🧪', ok: () => (S.generics || 0) >= 3, n: { en: 'Own research', sk: 'Vlastný výskum' }, d: { en: 'Develop 3 generics', sk: 'Vyvíň 3 generiká' } },
   { id: 'gen6', icon: '🧬', ok: () => (S.generics || 0) >= 6, n: { en: 'Own production', sk: 'Vlastná výroba liekov' }, d: { en: 'Develop all 6 generics', sk: 'Vyvíň všetkých 6 generík' } },
+  { id: 'con5', icon: '🤝', ok: () => S.stat.conOk >= 5, n: { en: 'Reliable partner', sk: 'Spoľahlivé partnerstvo' }, d: { en: 'Meet 5 supplier contract minimums', sk: 'Splň 5 minimálnych odberov z dodávateľských zmlúv' } },
+  { id: 'ipo1', icon: '🔔', ok: () => S.stat.ipos >= 1, n: { en: 'Ring the bell', sk: 'Zvonec na burze' }, d: { en: 'List the company on the stock exchange', sk: 'Uveď firmu na burzu' } },
+  { id: 'plA5', icon: '📊', ok: () => S.stat.plA >= 5, n: { en: 'Straight A', sk: 'Samé jednotky' }, d: { en: 'Get 5 A grades in reports', sk: 'Získaj 5-krát známku A v správe' } },
   { id: 'med1',   icon: '🏅', ok: () => S.medals >= 1, n: { en: 'Weekly winner', sk: 'Víťaz týždňa' }, d: { en: 'Finish a weekly challenge', sk: 'Splň týždennú výzvu' } },
   { id: 'chal7',  icon: '⚡', ok: () => S.stat.dchal >= 7, n: { en: 'Challenge accepted', sk: 'Výzva prijatá' }, d: { en: 'Finish 7 daily challenges', sk: 'Splň 7 denných výziev' } },
   { id: 'regde',  icon: '🇩🇪', ok: () => S.reg.de, n: { en: 'Going west', sk: 'Na západ' }, d: { en: 'Open Germany', sk: 'Otvor Nemecko' } },
@@ -992,7 +1024,7 @@ const OFFLINE_RATE = 0.5;
 // State
 // =====================================================================
 function freshRun(home) {
-  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.concat(EXTRA).map(p => [p.id, 0])), price: {}, fleet: [], rep: 60, debt: 0, generics: 0, rd: null, taxNext: 0, taxBase: 0, up: {}, reg: { [home || 'ba']: true }, wh: 0, staff: {}, cust: {}, rival: { earned: 0 }, hist: [], runStarted: Date.now() };
+  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.concat(EXTRA).map(p => [p.id, 0])), price: {}, fleet: [], rep: 60, debt: 0, generics: 0, rd: null, taxNext: 0, taxBase: 0, recv: 0, recvNext: 0, con: {}, ipo: null, pl: null, up: {}, reg: { [home || 'ba']: true }, wh: 0, staff: {}, cust: {}, rival: { earned: 0 }, hist: [], runStarted: Date.now() };
 }
 // warehouse size: how many product lines fit and how many product levels (places) in total
 const WH = [
@@ -1021,7 +1053,7 @@ function fresh(lang) {
   return Object.assign(freshRun(), {
     home: 'ba', v2: true, hq: 0, story: 0, calm: false, autoBuy: false, notif: false, wev: null, wevNext: 0, mgNext: 0, medals: 0, runs: [], chal: {}, earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
     daily: { last: '', streak: 0, best: 0 }, insp: { pass: 0, fail: 0, tender: 0 }, mods: [],
-    stat: { lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
+    stat: { lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0, conOk: 0, ipos: 0, plA: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
     lang: lang || ((navigator.language || '').toLowerCase().startsWith('sk') ? 'sk' : 'en'),
     started: Date.now(), last: Date.now(),
   });
@@ -1036,7 +1068,7 @@ try {
     if (d.runEarned == null) S.runEarned = d.earned || 0;
     S.daily = Object.assign({ last: '', streak: 0, best: 0 }, d.daily || {});
     S.insp = Object.assign({ pass: 0, fail: 0, tender: 0 }, d.insp || {});
-    S.stat = Object.assign({ lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0 }, d.stat || {});
+    S.stat = Object.assign({ lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0, conOk: 0, ipos: 0, plA: 0 }, d.stat || {});
     S.rival = d.rival || { earned: S.runEarned * (0.55 + 0.1 * Math.min(S.prestiges || 0, 6)) }; // older save: rival starts level
     if (d.wh == null) { // older save: give the smallest warehouse that fits what is already owned
       const lines = PRODUCTS.reduce((a, p, i) => S.lv[p.id] > 0 ? i + 1 : a, 0), used = whUsed();
@@ -1104,7 +1136,7 @@ function prodMult(id) {
   for (const u of UPGRADES) if (S.up[u.id] && u.fx.prod && u.fx.prod[0] === id) m *= u.fx.prod[1];
   const now = Date.now();
   for (const x of S.mods) if (x.pid === id && x.pmult != null && x.until > now) m *= x.pmult;
-  return m * (season().fx[id] || 1) * ((wfx().prod || {})[id] || 1);
+  return m * (season().fx[id] || 1) * ((wfx().prod || {})[id] || 1) * conMult(id);
 }
 function productIncome(p) { const lv = S.lv[p.id]; if (recalled(p.id)) return 0; return lv * p.income * milestoneMult(lv) * prodMult(p.id) * priceMult(p.id); }
 function incomePerSec() { return grossPerSec() * netFactor(); }
@@ -2154,7 +2186,7 @@ function businessTick(dt) {
   // far behind: the rival tries to buy you
   if (!S.calm && marketShare() < 0.2 && S.runEarned >= 1e5 && now > nextTakeover && !eventEl && !modalOpen()) { nextTakeover = now + 300000; spawnEvent('takeover'); }
   // expiring stock
-  chipsTick(now); fleetTick(now); worldEventTick(now); hardTick(now, dt);
+  chipsTick(now); fleetTick(now); worldEventTick(now); hardTick(now, dt); financeTick(now, dt);
   if (now > nextExp && !expEl && !modalOpen() && !S.calm && S.runEarned >= 1000 && PRODUCTS.some(p => S.lv[p.id] > 0)) spawnExpiry();
 }
 
@@ -2633,7 +2665,7 @@ function costRate() {
   return Math.min(0.65, base * Math.max(0.2, 1 - upSum('costCut') - (hqLv() >= 4 ? 0.1 : 0)));
 }
 const debtCut = () => (S.debt > 0 ? 0.25 : 0); // a quarter of income goes to the bank while you owe money
-const netFactor = () => (1 - costRate()) * (1 - debtCut());
+const netFactor = () => (1 - costRate()) * (1 - debtCut()) * (1 - divCut());
 function grossPerSec() { let s = 0; for (const p of LINES) s += productIncome(p); return s * allMult(); }
 
 // reputation 0–100: shown as 0–5 stars, income ×0.75 … ×1.2
@@ -2697,6 +2729,119 @@ function hardTick(now, dt) {
   const r = S.rep == null ? 60 : S.rep;
   S.rep = r + (50 - r) * 0.0002 * dt; // reputation slowly fades back to average
 }
+
+// =====================================================================
+// Group 1: insurers, supplier contracts, stock exchange (IPO), P&L report
+// =====================================================================
+// health insurers pay prescription lines late: that money waits as receivables
+const INS_LINES = ['rx', 'diag', 'cold', 'dev', 'vacc', 'narc', 'pimp'];
+function insShare() {
+  let a = 0, b = 0;
+  for (const p of LINES) { const v = productIncome(p); b += v; if (INS_LINES.includes(p.id)) a += v; }
+  return b > 0 ? Math.min(0.5, a / b) : 0; // part of the patient pays at once
+}
+function insTick(now) {
+  if (!S.recvNext) S.recvNext = now + 180000;
+  if (now < S.recvNext) return;
+  S.recvNext = now + (120 + Math.random() * 120) * 1000;
+  if (S.recv > 1) { const v = S.recv; S.recv = 0; earn(v); toast(T().insPaid(eur(v))); Sound.play('coin'); }
+}
+function factoring() {
+  if (!(S.recv > 1)) return;
+  const v = S.recv * 0.92; S.recv = 0; earn(v);
+  toast(T().factDone(eur(v))); Sound.play('coin'); render(); save();
+}
+
+// supplier contracts: better margin on some lines, but a minimum purchase every 10 minutes
+const CONTRACTS = [
+  { id: 'danubia', icon: '🌿', name: 'Danubia Generics', lines: ['otc', 'supp', 'derm', 'bvit', 'bderm'] },
+  { id: 'vetabo',  icon: '🐾', name: 'VetaPharm Bohemia', lines: ['vet', 'pet', 'feed', 'vmf', 'bvet'] },
+  { id: 'nordmed', icon: '❄️', name: 'NordMed Biologics', lines: ['rx', 'diag', 'cold', 'dev', 'vacc'] },
+];
+const CON_EVERY = 600;
+const conOn = id => S.con && S.con[id];
+const conMult = pid => CONTRACTS.some(c => conOn(c.id) && c.lines.includes(pid)) ? 1.3 : 1;
+const conMin = c => Math.max(5000, eventScale() * 150) * (c.lines.filter(id => S.lv[id] > 0).length || 1) / 3;
+const conOk = c => S.runEarned >= 2e5 && c.lines.some(id => S.lv[id] > 0);
+function signContract(c) {
+  S.con = S.con || {};
+  if (conOn(c.id)) { // cancel costs half of the minimum
+    const fee = S.con[c.id].min * 0.5;
+    if (S.cash < fee) return;
+    S.cash -= fee; delete S.con[c.id]; toast(T().conCancel(c.name, eur(fee))); Sound.play('click'); buildList(); save(); return;
+  }
+  if (!conOk(c)) return;
+  S.con[c.id] = { min: conMin(c), spent: 0, due: Date.now() + CON_EVERY * 1000 };
+  toast(T().conSigned(c.name)); Sound.play('success'); buildList(); save();
+}
+function conSpend(pid, v) { for (const c of CONTRACTS) if (conOn(c.id) && c.lines.includes(pid)) S.con[c.id].spent += v; }
+function conTick(now) {
+  for (const c of CONTRACTS) {
+    const k = conOn(c.id); if (!k || now < k.due) continue;
+    if (k.spent >= k.min) { repAdd(1); S.stat.conOk = (S.stat.conOk || 0) + 1; toast(T().conMet(c.name)); }
+    else {
+      const fine = (k.min - k.spent) * 0.5, pay = Math.min(S.cash, fine);
+      S.cash -= pay; if (fine > pay) S.debt = (S.debt || 0) + (fine - pay);
+      repAdd(-4); toast(T().conMissed(c.name, eur(fine)), true); Sound.play('fail');
+    }
+    k.spent = 0; k.due = now + CON_EVERY * 1000; k.min = conMin(c);
+  }
+}
+
+// stock exchange: list the company, then sell parts of it (max 40 %); every 10 % sold costs 5 % of income as dividends
+const IPO_AT = 5e8;
+const ipoValue = () => grossPerSec() * (1 - costRate()) * 3600 * ((S.rep == null ? 60 : S.rep) / 60) * (S.ipo ? S.ipo.noise : 1);
+const ipoFee = () => Math.max(1e6, eventScale() * 600);
+const divCut = () => S.ipo ? 0.05 * S.ipo.sold : 0;
+function goPublic() {
+  if (S.ipo || S.runEarned < IPO_AT || S.cash < ipoFee()) return;
+  S.cash -= ipoFee(); S.ipo = { sold: 0, noise: 1, hist: [] };
+  S.stat.ipos = (S.stat.ipos || 0) + 1;
+  toast(T().ipoDone, true); Sound.play('fanfare'); buildList(); save();
+}
+function sellStake() {
+  if (!S.ipo || S.ipo.sold >= 4) return;
+  const v = ipoValue() * 0.1;
+  S.ipo.sold++; S.cash += v;
+  toast(T().stakeSold(eur(v))); Sound.play('coin'); render(); save();
+}
+function buyStake() {
+  if (!S.ipo || S.ipo.sold < 1) return;
+  const c = ipoValue() * 0.12; if (S.cash < c) return;
+  S.cash -= c; S.ipo.sold--;
+  toast(T().stakeBought); Sound.play('click'); render(); save();
+}
+function ipoTick(now) {
+  if (!S.ipo || now < (S.ipo.next || 0)) return;
+  S.ipo.next = now + 60000;
+  S.ipo.noise = Math.max(0.6, Math.min(1.5, S.ipo.noise * (0.9 + Math.random() * 0.2) + (1 - S.ipo.noise) * 0.1));
+  S.ipo.hist.push(ipoValue()); if (S.ipo.hist.length > 30) S.ipo.hist.shift();
+}
+function spark(arr) {
+  if (!arr || arr.length < 2) return '';
+  const mx = Math.max(...arr), mn = Math.min(...arr), w = 200, h = 36;
+  const pts = arr.map((v, i) => `${(i / (arr.length - 1) * w).toFixed(1)},${(h - (mx > mn ? (v - mn) / (mx - mn) : 0.5) * h).toFixed(1)}`).join(' ');
+  const up = arr[arr.length - 1] >= arr[0];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${up ? '#00A78F' : '#C0342A'}" stroke-width="2.5"/></svg>`;
+}
+
+// P&L report every 10 minutes, with a grade A–F
+const PL_EVERY = 600;
+function plTick(now, dt, gross) {
+  S.pl = S.pl || { start: now, rev0: S.runEarned, costs: 0, tax: 0, grades: [], last: null, prevRev: 0 };
+  S.pl.costs += gross * costRate() * dt;
+  if (now - S.pl.start < PL_EVERY * 1000) return;
+  const rev = S.runEarned - S.pl.rev0, prev = S.pl.prevRev;
+  const ratio = prev > 0 ? rev / prev : 1.2;
+  const g = ratio >= 1.5 ? 'A' : ratio >= 1.15 ? 'B' : ratio >= 0.95 ? 'C' : ratio >= 0.7 ? 'D' : 'F';
+  let best = null, bv = 0; for (const p of LINES) { const v = productIncome(p); if (v > bv) { bv = v; best = p; } }
+  S.pl.last = { rev, costs: S.pl.costs, tax: S.pl.tax, profit: rev - S.pl.tax, grade: g, best: best ? best.id : null, ratio };
+  S.pl.grades = S.pl.grades.concat(g).slice(-8);
+  if (g === 'A') { repAdd(3); S.stat.plA = (S.stat.plA || 0) + 1; } else if (g === 'F') repAdd(-3);
+  toast(T().plReady(g), g === 'A');
+  Object.assign(S.pl, { start: now, rev0: S.runEarned, costs: 0, tax: 0, prevRev: rev });
+}
+function financeTick(now, dt) { insTick(now); conTick(now); ipoTick(now); }
 
 function checkMissions() {
   ensureMissions();
@@ -2901,6 +3046,24 @@ function buildList() {
       <div class="rv-row"><button class="buy" id="loanBtn"></button><button class="buy ghost-btn" id="payBtn"></button></div>`;
     list.appendChild(fc);
     $('loanBtn').addEventListener('click', takeLoan); $('payBtn').addEventListener('click', payDebt);
+    const ic = document.createElement('div'); ic.className = 'rivalcard';
+    ic.innerHTML = `<div class="rv-top"><b>🏥 ${T().insT}</b><span id="insShare"></span></div><div class="sub" id="insLine"></div>
+      <div class="rv-row"><span class="sub">${T().insHint}</span><button class="buy" id="factBtn"></button></div>`;
+    list.appendChild(ic); $('factBtn').addEventListener('click', factoring);
+    sec('pl', '📊 ' + T().plT, (S.pl && S.pl.grades.length) ? S.pl.grades.join(' ') : '');
+    const pc = document.createElement('div'); pc.className = 'rivalcard'; pc.id = 'plCard'; list.appendChild(pc);
+    sec('con', '🤝 ' + T().conT, CONTRACTS.filter(c => conOn(c.id)).length + ' / ' + CONTRACTS.length);
+    CONTRACTS.forEach(c => {
+      const el = row(c.icon); el.btn.addEventListener('click', () => signContract(c));
+      rows['k_' + c.id] = el; el.data = { k: c }; list.appendChild(el.root);
+    });
+    const ch = document.createElement('p'); ch.className = 'hint'; ch.textContent = T().conHint; list.appendChild(ch);
+    sec('ipo', '📈 ' + T().ipoT);
+    const xc = document.createElement('div'); xc.className = 'rivalcard';
+    xc.innerHTML = `<div class="rv-top"><b id="ipoVal"></b><span id="ipoSold"></span></div><div id="ipoSpark"></div><div class="sub" id="ipoLine"></div>
+      <div class="rv-row"><button class="buy gold" id="ipoBtn"></button><button class="buy" id="sellSt"></button><button class="buy ghost-btn" id="buySt"></button></div>`;
+    list.appendChild(xc);
+    $('ipoBtn').addEventListener('click', goPublic); $('sellSt').addEventListener('click', sellStake); $('buySt').addEventListener('click', buyStake);
     sec('rd', '🧪 ' + T().rdT);
     const rc = document.createElement('div'); rc.className = 'rivalcard';
     rc.innerHTML = `<div class="rv-top"><b>${T().rdGen}</b><span id="rdN"></span></div><div class="sub" id="rdLine"></div>
@@ -3104,6 +3267,32 @@ function render() {
       setText(el.btn, got ? '✅' : '🔒');
     }
   } else if (tab === 'investors') {
+    setText($('insShare'), Math.round(insShare() * 100) + (S.lang === 'sk' ? ' %' : '%'));
+    setText($('insLine'), t.insLine(eur(S.recv || 0), dur(Math.max(0, Math.ceil(((S.recvNext || 0) - Date.now()) / 1000)))));
+    setHTML($('factBtn'), `${eur((S.recv || 0) * 0.92)}<small>${t.factBtn}</small>`); $('factBtn').disabled = !(S.recv > 1);
+    const pl = S.pl, pls = pl ? Math.max(0, Math.ceil((pl.start + PL_EVERY * 1000 - Date.now()) / 1000)) : PL_EVERY;
+    setHTML($('plCard'), (pl && pl.last ? `<div class="rv-top"><b>${t.plLast}</b><span class="grade g${pl.last.grade}">${pl.last.grade}</span></div>
+      <dl class="pl"><dt>${t.plRev}</dt><dd>${eur(pl.last.rev)}</dd><dt>${t.plCosts}</dt><dd>−${eur(pl.last.costs)}</dd><dt>${t.plTax}</dt><dd>−${eur(pl.last.tax)}</dd>
+      <dt>${t.plGrowth}</dt><dd>${Math.round((pl.last.ratio - 1) * 100)} %</dd><dt>${t.plBest}</dt><dd>${pl.last.best ? N(LINES.find(x => x.id === pl.last.best).n) : '–'}</dd></dl>` : `<div class="sub">${t.plNone}</div>`)
+      + `<div class="sub">${t.plNext(dur(pls))}</div>`);
+    for (const c of CONTRACTS) {
+      const el = rows['k_' + c.id], k = conOn(c.id), ok = conOk(c);
+      el.root.classList.toggle('locked', !ok && !k);
+      setHTML(el.name, `${c.name}<span class="lvl">${k ? '✅' : ''}</span>`);
+      setText(el.meta, k ? t.conState(eur(k.spent), eur(k.min), dur(Math.max(0, Math.ceil((k.due - Date.now()) / 1000)))) : t.conOffer(c.lines.map(id => (LINES.find(x => x.id === id) || {}).icon).join('')));
+      el.prog.style.width = k ? Math.min(100, k.spent / k.min * 100).toFixed(1) + '%' : '0%';
+      setHTML(el.btn, k ? `${eur(k.min * 0.5)}<small>${t.conCancelB}</small>` : `✍️<small>${t.conSign}</small>`);
+      el.btn.disabled = k ? S.cash < k.min * 0.5 : !ok;
+    }
+    const pv = ipoValue();
+    setText($('ipoVal'), S.ipo ? t.ipoValue(eur(pv)) : t.ipoClosed);
+    setText($('ipoSold'), S.ipo ? t.ipoSold(S.ipo.sold * 10) : '');
+    setHTML($('ipoSpark'), S.ipo ? spark(S.ipo.hist) : '');
+    setText($('ipoLine'), S.ipo ? t.ipoInfo(Math.round(divCut() * 100)) : S.runEarned < IPO_AT ? t.ipoLocked(eur(IPO_AT)) : t.ipoReady);
+    $('ipoBtn').style.display = S.ipo ? 'none' : ''; $('sellSt').style.display = $('buySt').style.display = S.ipo ? '' : 'none';
+    setHTML($('ipoBtn'), `${eur(ipoFee())}<small>${t.ipoGo}</small>`); $('ipoBtn').disabled = S.runEarned < IPO_AT || S.cash < ipoFee();
+    setHTML($('sellSt'), `+${eur(pv * 0.1)}<small>${t.stakeSell}</small>`); $('sellSt').disabled = !S.ipo || S.ipo.sold >= 4;
+    setHTML($('buySt'), `${eur(pv * 0.12)}<small>${t.stakeBuy}</small>`); $('buySt').disabled = !S.ipo || S.ipo.sold < 1 || S.cash < pv * 0.12;
     const tl = Math.max(0, Math.ceil(((S.taxNext || 0) - Date.now()) / 1000));
     setText($('finStars'), `⭐ ${stars()} / 5`);
     setText($('finLine'), t.finLine(eur(grossPerSec()), Math.round(costRate() * 100), S.runEarned >= 2e4 ? dur(tl) : '–', eur(taxBill())) + (S.debt > 0 ? ' · ' + t.finDebt(eur(S.debt)) : ''));
@@ -3172,7 +3361,7 @@ function buyProduct(p) {
   const c = costFor(p, n);
   if (S.cash < c) return;
   const before = S.lv[p.id];
-  S.cash -= c; S.lv[p.id] += n; S.stat.lv += n;
+  S.cash -= c; S.lv[p.id] += n; S.stat.lv += n; conSpend(p.id, c);
   Sound.play('buy');
   const nm = nextMilestone(before);
   if (nm && S.lv[p.id] >= nm) { toast(T().milestone(N(p.n), prevMilestone(S.lv[p.id]))); Sound.play('milestone'); }
@@ -3371,8 +3560,9 @@ function frame(t) {
   const dt = Math.min(0.25, (t - lastT) / 1000);
   lastT = t;
   if (buff && Date.now() > buff.until) endBuff();
-  const ips = incomePerSec();
-  earn(ips * dt);
+  const ips = incomePerSec(), ins = insShare();
+  earn(ips * dt * (1 - ins)); S.recv = (S.recv || 0) + ips * dt * ins; // insurers pay later
+  plTick(Date.now(), dt, grossPerSec());
   const a = autoTaps();
   if (a) earn(a * tapValue() * dt);
   repayTick(ips, dt);
@@ -3694,8 +3884,8 @@ function spawnEvent(forceId) {
   } else if (ev.kind === 'tax') {
     const bill = taxBill();
     desc = t.taxD(eur(bill));
-    a = [t.evTaxPay, eur(bill), S.cash < (needCash = bill), () => { S.cash -= bill; taxDone(); repAdd(3); S.stat.taxOk++; toast(t.evTaxPaid); Sound.play('success'); }];
-    b = [t.evTaxLate, t.evTaxLateSub(eur(bill * 1.5)), false, () => { S.debt = (S.debt || 0) + bill * 1.5; taxDone(); repAdd(-10); toast(t.evTaxLateDone); Sound.play('fail'); }];
+    a = [t.evTaxPay, eur(bill), S.cash < (needCash = bill), () => { S.cash -= bill; if (S.pl) S.pl.tax += bill; taxDone(); repAdd(3); S.stat.taxOk++; toast(t.evTaxPaid); Sound.play('success'); }];
+    b = [t.evTaxLate, t.evTaxLateSub(eur(bill * 1.5)), false, () => { S.debt = (S.debt || 0) + bill * 1.5; if (S.pl) S.pl.tax += bill * 1.5; taxDone(); repAdd(-10); toast(t.evTaxLateDone); Sound.play('fail'); }];
   } else if (ev.kind === 'strike') {
     const cost = base * 20;
     a = [t.evRaise, eur(cost) + ' · ' + t.evRaiseSub, S.cash < (needCash = cost), () => { S.cash -= cost; repAdd(1); toast(t.evRaiseDone); Sound.play('success'); }];
