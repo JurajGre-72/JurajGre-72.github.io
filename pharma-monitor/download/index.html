@@ -70,8 +70,8 @@
   [data-lang] { display: none; }
   html[lang="sk"] [data-lang="sk"], html[lang="en"] [data-lang="en"] { display: flex; flex-direction: column; }
   /* the visitor's own system first: Windows card on Windows, Mac cards elsewhere */
-  .card.mac { order: 2; } .card.win { order: 3; } .small.end { order: 4; }
-  html[data-os="win"] .card.win { order: 1; }
+  .card.mac { order: 2; } .card.win, .card.ios { order: 3; } .small.end { order: 4; }
+  html[data-os="win"] .card.win, html[data-os="ios"] .card.ios { order: 1; }
   .big[disabled] { opacity: .6; cursor: default; }
   .installed { display: none; }
   html[data-installed] .installed { display: block; }
@@ -100,14 +100,14 @@
 
     <div class="card mac">
       <h2>Mac – možnosť 1: Ikona v Docku <span class="tag">Najjednoduchšie</span></h2>
-      <p>Nič sa neinštaluje a nezobrazí sa žiadne bezpečnostné upozornenie. Funguje na Macu s macOS 14 (Sonoma) alebo novším aj na telefóne.</p>
+      <p>Nič sa neinštaluje a nezobrazí sa žiadne bezpečnostné upozornenie. Funguje na Macu s macOS 14 (Sonoma) alebo novším.</p>
       <a class="big" href="../" id="openSk">Otvoriť monitor</a>
       <ol>
         <li>Kliknite na zelené tlačidlo vyššie – monitor sa otvorí v <b>Safari</b>.</li>
         <li>V hornej lište kliknite na <b>Súbor</b> (File) → <b>Pridať do Docku…</b> (Add to Dock) → <b>Pridať</b>.</li>
         <li>Hotovo. V Docku je teraz ikona PHARMACOPOLA a otvára sa ako samostatná aplikácia.</li>
       </ol>
-      <p class="small" style="margin-top:10px">Na iPhone: v Safari klepnite na <b>Zdieľať</b> → <b>Pridať na plochu</b>. Na starších Macoch si monitor uložte do záložiek.</p>
+      <p class="small" style="margin-top:10px">Na starších Macoch si monitor uložte do záložiek.</p>
     </div>
 
     <div class="card mac">
@@ -140,7 +140,20 @@
       </div>
     </div>
 
-    <p class="small end">Mac: potrebný je macOS 11 alebo novší. Windows: Windows 10 alebo 11. Monitor sa aktualizuje sám – nové verzie netreba sťahovať znova.</p>
+    <div class="card ios">
+      <h2>iPhone a iPad <span class="tag">Bez inštalácie</span></h2>
+      <p>Monitor sa pridá na plochu ako ikona a otvára sa na celú obrazovku ako aplikácia. Nič sa nesťahuje z App Store a aktualizuje sa sám.</p>
+      <a class="big" href="../" id="iosSk">Otvoriť monitor</a>
+      <ol>
+        <li>Otvorte túto stránku v <b>Safari</b> a ťuknite na zelené tlačidlo vyššie – otvorí sa monitor.</li>
+        <li>Ťuknite na <b>Zdieľať</b> (štvorček so šípkou □↑) – v spodnej lište, na iPade hore.</li>
+        <li>Ťuknite na <b>Pridať na plochu</b> (Add to Home Screen). Ak ho nevidíte, posuňte zoznam nižšie alebo ťuknite na <b>Viac</b>.</li>
+        <li>Ťuknite na <b>Pridať</b>. Hotovo – ikona PHARMACOPOLA je na ploche.</li>
+      </ol>
+      <div class="note">Monitor otvárajte vždy cez ikonu na ploche – tam si pamätá vaše značky „prečítané“, jazyk a tmavý režim.</div>
+    </div>
+
+    <p class="small end">iPhone a iPad: v Safari. Mac: potrebný je macOS 11 alebo novší. Windows: Windows 10 alebo 11. Monitor sa aktualizuje sám – nové verzie netreba sťahovať znova.</p>
   </section>
 
   <!-- ======================================================== ENGLISH -->
@@ -150,14 +163,14 @@
 
     <div class="card mac">
       <h2>Mac – option 1: Icon in the Dock <span class="tag">Easiest</span></h2>
-      <p>Nothing to install and no security warnings. Works on Macs with macOS 14 (Sonoma) or newer and on phones.</p>
+      <p>Nothing to install and no security warnings. Works on Macs with macOS 14 (Sonoma) or newer.</p>
       <a class="big" href="../" id="openEn">Open the monitor</a>
       <ol>
         <li>Click the green button above – the monitor opens in <b>Safari</b>.</li>
         <li>In the menu bar click <b>File</b> → <b>Add to Dock…</b> → <b>Add</b>.</li>
         <li>Done. The PHARMACOPOLA icon is now in the Dock and opens like an app.</li>
       </ol>
-      <p class="small" style="margin-top:10px">On iPhone: in Safari tap <b>Share</b> → <b>Add to Home Screen</b>. On older Macs, bookmark the monitor instead.</p>
+      <p class="small" style="margin-top:10px">On older Macs, bookmark the monitor instead.</p>
     </div>
 
     <div class="card mac">
@@ -190,7 +203,20 @@
       </div>
     </div>
 
-    <p class="small end">Mac: needs macOS 11 or newer. Windows: Windows 10 or 11. The monitor updates itself – no need to download new versions.</p>
+    <div class="card ios">
+      <h2>iPhone and iPad <span class="tag">Nothing to install</span></h2>
+      <p>The monitor goes on your Home Screen as an icon and opens full screen, like an app. Nothing from the App Store, and it updates itself.</p>
+      <a class="big" href="../" id="iosEn">Open the monitor</a>
+      <ol>
+        <li>Open this page in <b>Safari</b> and tap the green button above – the monitor opens.</li>
+        <li>Tap <b>Share</b> (the square with an arrow □↑) – in the bottom bar, at the top on iPad.</li>
+        <li>Tap <b>Add to Home Screen</b>. If you don't see it, scroll down the list or tap <b>More</b>.</li>
+        <li>Tap <b>Add</b>. Done – the PHARMACOPOLA icon is on your Home Screen.</li>
+      </ol>
+      <div class="note">Always open the monitor from the Home Screen icon – that is where it remembers your read marks, language and dark mode.</div>
+    </div>
+
+    <p class="small end">iPhone and iPad: in Safari. Mac: needs macOS 11 or newer. Windows: Windows 10 or 11. The monitor updates itself – no need to download new versions.</p>
   </section>
 </main>
 
@@ -210,9 +236,11 @@
     setLang(['sk', 'en'].includes(fromUrl) ? fromUrl : saved || browser);
     document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
 
-    // Windows visitors see the Windows card first
+    // the visitor's own system first: iPhone/iPad card on iOS (iPads report "MacIntel", so check touch too), Windows card on Windows
     const ua = navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || navigator.userAgent || '';
-    if (/win/i.test(ua)) root.dataset.os = 'win';
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios) root.dataset.os = 'ios';
+    else if (/win/i.test(ua)) root.dataset.os = 'win';
 
     // "Install the app": Edge and Chrome hand the page an install prompt once they consider the monitor installable
     let prompt = null;
