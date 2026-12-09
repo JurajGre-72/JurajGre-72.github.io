@@ -312,6 +312,8 @@
   .mis-top span:last-child { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .mis.done .mis-top span:first-child { text-decoration: line-through; color: var(--muted); }
   .mis .prog { margin-top: 4px; }
+  .prog i.full { background: linear-gradient(90deg, #F2B92E, #E8463A); }
+  .row.wh { border: 2px dashed #F2B92E; }
   .mis.done .prog i { background: linear-gradient(90deg, #FFD15C, var(--gold-fill)); }
   .card .note { font-size: 13px; color: var(--accent); font-weight: 700; margin: -6px 0 14px; }
   .toast.ach { background: linear-gradient(180deg, #FFD15C, var(--gold-fill)); color: #3A2A00; box-shadow: 0 4px 0 var(--gold-edge), 0 8px 20px rgba(0,0,0,.25); }
@@ -423,6 +425,13 @@ const TXT = {
     awayDelay: '🚧 Supplier delay: the team waited it out',
     awayTender: '📑 A pharmacy chain tender went to a competitor',
     awayFlu: '🤧 A flu season came and went',
+    whTitle: n => `Warehouse: ${n}`, whMeta: (u, c) => `${u} / ${c} places used`, whNext: (n, l, c) => ` · next: ${n} (${l} lines, ${c} places)`,
+    whMax: 'biggest warehouse', whFull: '📦 Warehouse full! Expand it first (top of the list).', whToast: n => `🏗️ Warehouse expanded: ${n}`,
+    whLocked: '🚧 expand the warehouse first', whBtnFull: 'full', whExpand: 'expand',
+    recallD: n => `A manufacturer recalls a batch of ${n}. Pharmacies must send it back and you must block it in stock. Sales of this line stop.`,
+    evRecallFast: 'Fast recall', evRecallSub: s => `sales stop ${s} s`, evRecallSlow: 'Slow recall', evRecallSlowSub: 'sales stop 2 min · risk of a fine',
+    evRecallDone: n => `⛔ ${n}: batch blocked and sent back`, evRecallFine: f => `⚠️ ŠÚKL fine for a slow recall: -${f}`,
+    modRecall: x => `⛔ Recall: ${N(PRODUCTS.find(p => p.id === x.pid).n)}`, recalled: '⛔ recalled', awayRecall: '⛔ The team handled a product recall',
     evStock: 'Stock up', evStockSub: 'income ×2 for 2 min', evNormal: 'Normal stock', evNormalSub: 'income ×1.3 for 1 min', evStockDone: '🤧 Pharmacies are happy, vans are rolling!',
     modFlu: '🤧 Flu season: ×2', modFlu2: '🤧 Flu season: ×1.3',
     awayAch: n => `🏆 New achievements: ${n}`,
@@ -491,6 +500,13 @@ const TXT = {
     awayDelay: '🚧 Meškanie dodávateľa: tím počkal',
     awayTender: '📑 Tender siete lekární vyhral konkurent',
     awayFlu: '🤧 Prešla chrípková sezóna',
+    whTitle: n => `Sklad: ${n}`, whMeta: (u, c) => `obsadené ${u} / ${c} miest`, whNext: (n, l, c) => ` · ďalej: ${n} (${l} radov, ${c} miest)`,
+    whMax: 'najväčší sklad', whFull: '📦 Sklad je plný! Najprv ho rozšír (hore v zozname).', whToast: n => `🏗️ Sklad rozšírený: ${n}`,
+    whLocked: '🚧 najprv rozšír sklad', whBtnFull: 'plný', whExpand: 'rozšíriť',
+    recallD: n => `Výrobca sťahuje šaržu: ${n}. Lekárne ju musia vrátiť a ty ju musíš v sklade zablokovať. Predaj tohto radu stojí.`,
+    evRecallFast: 'Rýchle stiahnutie', evRecallSub: s => `predaj stojí ${s} s`, evRecallSlow: 'Pomalé stiahnutie', evRecallSlowSub: 'predaj stojí 2 min · riziko pokuty',
+    evRecallDone: n => `⛔ ${n}: šarža zablokovaná a vrátená`, evRecallFine: f => `⚠️ Pokuta ŠÚKL za pomalé stiahnutie: -${f}`,
+    modRecall: x => `⛔ Stiahnutie: ${N(PRODUCTS.find(p => p.id === x.pid).n)}`, recalled: '⛔ stiahnuté', awayRecall: '⛔ Tím zvládol stiahnutie šarže z trhu',
     evStock: 'Naskladniť', evStockSub: 'príjem ×2 na 2 min', evNormal: 'Bežné zásoby', evNormalSub: 'príjem ×1,3 na 1 min', evStockDone: '🤧 Lekárne sú spokojné, dodávky idú!',
     modFlu: '🤧 Chrípková sezóna: ×2', modFlu2: '🤧 Chrípková sezóna: ×1,3',
     awayAch: n => `🏆 Nové úspechy: ${n}`,
@@ -527,7 +543,7 @@ const PRODUCTS = [
   { id: 'vacc', icon: '💉', color: 0xF4D03F, cost: 1.2e8, income: 350000, n: { en: 'Vaccines', sk: 'Vakcíny' } },
   { id: 'feed', icon: '🐄', color: 0xA0703C, cost: 4.5e8,  income: 900000, n: { en: 'Farm animal health',   sk: 'Zdravie hospodárskych zvierat' } },
 ];
-const GROWTH = 1.15;
+const GROWTH = 1.16;
 const MILESTONES = [10, 25, 50, 100, 150, 200, 300, 400, 500];
 
 // fx: tap (×tap), prod (×product), all (×everything), auto (+pickers), tapPct (+% of €/s per tap), urgent (more urgent orders)
@@ -626,7 +642,7 @@ function upSum(k) { let a = 0; for (const u of UPGRADES) if (S.up[u.id] && u.fx[
 function offRate() { return Math.min(1, OFFLINE_RATE + upSum('offRate')); }
 function offCap() { return OFFLINE_CAP + upSum('offCap') * 3600; }
 
-const ACH_BONUS = 0.02;
+const ACH_BONUS = 0.01;
 const SHARE_BONUS = 0.05;
 const ACHIEVEMENTS = [
   { id: 'tap1',   icon: '👆', ok: () => S.taps >= 1,       n: { en: 'First order', sk: 'Prvá objednávka' }, d: { en: 'Pack 1 order by hand', sk: 'Ručne zabaľ 1 objednávku' } },
@@ -668,6 +684,9 @@ const ACHIEVEMENTS = [
   { id: 'insp25', icon: '🛡️', ok: () => S.insp.pass >= 25,  n: { en: 'GDP champion', sk: 'Šampión správnej distribučnej praxe' }, d: { en: 'Pass 25 inspections', sk: 'Prejdi 25 inšpekciami' } },
   { id: 'daily30', icon: '📆', ok: () => S.daily.best >= 30, n: { en: 'Loyal boss', sk: 'Verný šéf' }, d: { en: 'Reach a 30-day streak', sk: 'Dosiahni 30-dňovú sériu' } },
   { id: 'pr10',   icon: '🧳', ok: () => S.prestiges >= 10, n: { en: 'Deal maker', sk: 'Majster obchodov' }, d: { en: 'Sell the company 10 times', sk: 'Predaj firmu 10-krát' } },
+  { id: 'wh2',    icon: '🏗️', ok: () => S.wh >= 2, n: { en: 'Room to grow', sk: 'Priestor na rast' }, d: { en: 'Expand to a full-size hall', sk: 'Rozšír sklad na veľkú halu' } },
+  { id: 'wh5',    icon: '🏙️', ok: () => S.wh >= 5, n: { en: 'Mega hub', sk: 'Megacentrum' }, d: { en: 'Build the mega distribution hub', sk: 'Postav megadistribučné centrum' } },
+  { id: 'recall1', icon: '⛔', ok: () => S.stat.recall >= 1, n: { en: 'Safety first', sk: 'Bezpečnosť na prvom mieste' }, d: { en: 'Handle a product recall', sk: 'Zvládni stiahnutie šarže' } },
   { id: 'regde',  icon: '🇩🇪', ok: () => S.reg.de, n: { en: 'Going west', sk: 'Na západ' }, d: { en: 'Open Germany', sk: 'Otvor Nemecko' } },
 ];
 
@@ -700,6 +719,9 @@ const EVENTS = [
   { id: 'flu',    icon: '🤧', kind: 'boom', when: () => true,
     n: { en: 'Flu season!', sk: 'Chrípková sezóna!' },
     d: { en: 'Pharmacies are ordering a lot. Stock up for a bigger boost?', sk: 'Lekárne veľa objednávajú. Naskladníš viac pre väčší zisk?' } },
+  { id: 'recall', icon: '⛔', kind: 'recall', when: () => S.runEarned >= 5000 && PRODUCTS.filter(p => S.lv[p.id] > 0).length >= 2,
+    n: { en: 'Product recall', sk: 'Stiahnutie šarže z trhu' },
+    d: { en: 'A manufacturer recalls a batch.', sk: 'Výrobca sťahuje šaržu z trhu.' } },
   { id: 'delay',  icon: '🚧', kind: 'delay', when: () => true,
     n: { en: 'Supplier delay', sk: 'Meškanie dodávateľa' },
     d: { en: 'A manufacturer is late with a big delivery. Pharmacies are waiting.', sk: 'Výrobca mešká s veľkou dodávkou. Lekárne čakajú.' } },
@@ -717,22 +739,36 @@ const OFFLINE_RATE = 0.5;
 // State
 // =====================================================================
 function freshRun(home) {
-  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.map(p => [p.id, 0])), up: {}, reg: { [home || 'ba']: true }, runStarted: Date.now() };
+  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.map(p => [p.id, 0])), up: {}, reg: { [home || 'ba']: true }, wh: 0, runStarted: Date.now() };
 }
+// warehouse size: how many product lines fit and how many product levels (places) in total
+const WH = [
+  { lines: 4,  cap: 100,   cost: 0,     ry: 1,    n: { en: 'Starter hall', sk: 'Malá hala' } },
+  { lines: 8,  cap: 350,   cost: 30000, ry: 1,    n: { en: 'Hall extension', sk: 'Prístavba haly' } },
+  { lines: 12, cap: 1000,  cost: 4e6,   ry: 1,    n: { en: 'Full-size hall', sk: 'Veľká hala' } },
+  { lines: 12, cap: 3000,  cost: 8e8,   ry: 1.2,  n: { en: 'High-bay racks', sk: 'Vysokoregálový sklad' } },
+  { lines: 12, cap: 10000, cost: 1e12,  ry: 1.35, n: { en: 'Automated high-bay', sk: 'Automatizovaný vysokoregálový sklad' } },
+  { lines: 12, cap: 40000, cost: 1e15,  ry: 1.5,  n: { en: 'Mega distribution hub', sk: 'Megadistribučné centrum' } },
+];
+const whUsed = () => PRODUCTS.reduce((a, p) => a + S.lv[p.id], 0);
+const whFree = () => Math.max(0, WH[S.wh].cap - whUsed());
+const whCost = () => S.wh + 1 < WH.length ? WH[S.wh + 1].cost * difficulty() : Infinity;
+const recalled = id => S.mods.some(x => x.pid === id && x.until > Date.now());
 // after each company sale the next run starts in another Slovak city, with higher prices
 const HOMES = ['ba', 'ke', 'za', 'bb', 'po', 'nr', 'tn', 'tt'];
 const homeId = () => S.home || 'ba';
 const homeFor = pr => HOMES[pr % HOMES.length];
-const difficulty = (pr = S.prestiges) => 1 + 0.25 * Math.min(pr, 8);
+const difficulty = (pr = S.prestiges) => Math.pow(1.4, Math.min(pr, 12));
+const upCost = u => u.cost * difficulty();
 // the n-th branch you open costs the same in any city, so every start can grow
-const regCost = r => r.id === homeId() ? 0 : REGIONS[Math.min(REGIONS.length - 1, Object.keys(S.reg).length)].cost;
+const regCost = r => r.id === homeId() ? 0 : REGIONS[Math.min(REGIONS.length - 1, Object.keys(S.reg).length)].cost * difficulty();
 const regBonus = r => r.id === homeId() ? 0 : (r.bonus || 0.10);
 function regOpenable(i) { return (i > 0 && S.reg[REGIONS[i - 1].id]) || (i < REGIONS.length - 1 && S.reg[REGIONS[i + 1].id]); }
 function fresh(lang) {
   return Object.assign(freshRun(), {
-    home: 'ba', earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
+    home: 'ba', v2: true, earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
     daily: { last: '', streak: 0, best: 0 }, insp: { pass: 0, fail: 0, tender: 0 }, mods: [],
-    stat: { lv: 0, up: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
+    stat: { lv: 0, up: 0, recall: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
     lang: lang || ((navigator.language || '').toLowerCase().startsWith('sk') ? 'sk' : 'en'),
     started: Date.now(), last: Date.now(),
   });
@@ -747,7 +783,13 @@ try {
     if (d.runEarned == null) S.runEarned = d.earned || 0;
     S.daily = Object.assign({ last: '', streak: 0, best: 0 }, d.daily || {});
     S.insp = Object.assign({ pass: 0, fail: 0, tender: 0 }, d.insp || {});
-    S.stat = Object.assign({ lv: 0, up: 0 }, d.stat || {});
+    S.stat = Object.assign({ lv: 0, up: 0, recall: 0 }, d.stat || {});
+    if (d.wh == null) { // older save: give the smallest warehouse that fits what is already owned
+      const lines = PRODUCTS.reduce((a, p, i) => S.lv[p.id] > 0 ? i + 1 : a, 0), used = whUsed();
+      S.wh = WH.findIndex(w => w.lines >= lines && w.cap >= used);
+      if (S.wh < 0) S.wh = WH.length - 1;
+    }
+    if (!d.v2) { S.shares = Math.min(S.shares, sharesTotal()); S.v2 = true; } // new, harder share formula
     S.snd = Object.assign({ sound: true, music: false, vol: 0.7 }, d.snd || {});
     if (!Array.isArray(S.mods)) S.mods = [];
   }
@@ -806,7 +848,7 @@ function prodMult(id) {
   for (const u of UPGRADES) if (S.up[u.id] && u.fx.prod && u.fx.prod[0] === id) m *= u.fx.prod[1];
   return m;
 }
-function productIncome(p) { const lv = S.lv[p.id]; return lv * p.income * milestoneMult(lv) * prodMult(p.id); }
+function productIncome(p) { const lv = S.lv[p.id]; if (recalled(p.id)) return 0; return lv * p.income * milestoneMult(lv) * prodMult(p.id); }
 function incomePerSec() { let s = 0; for (const p of PRODUCTS) s += productIncome(p); return s * allMult(); }
 function tapValue() {
   let base = 1, pct = 0;
@@ -821,17 +863,19 @@ function urgentRate() { let r = 1; for (const u of UPGRADES) if (S.up[u.id] && u
 function costFor(p, n) { return p.cost * difficulty() * Math.pow(GROWTH, S.lv[p.id]) * (Math.pow(GROWTH, n) - 1) / (GROWTH - 1); }
 function maxAfford(p) {
   const first = p.cost * difficulty() * Math.pow(GROWTH, S.lv[p.id]);
-  return Math.max(0, Math.floor(Math.log(S.cash * (GROWTH - 1) / first + 1) / Math.log(GROWTH)));
+  return Math.min(whFree(), Math.max(0, Math.floor(Math.log(S.cash * (GROWTH - 1) / first + 1) / Math.log(GROWTH))));
 }
-function productUnlocked(i) { return i === 0 || S.lv[PRODUCTS[i - 1].id] > 0 || S.lv[PRODUCTS[i].id] > 0; }
+function productFits(i) { return i < WH[S.wh].lines; }
+function productUnlocked(i) { return productFits(i) && (i === 0 || S.lv[PRODUCTS[i - 1].id] > 0 || S.lv[PRODUCTS[i].id] > 0); }
 function upgradeReady(u) {
   return (!u.req || S.lv[u.req[0]] >= u.req[1]) && (!u.after || S.up[u.after]) && (!u.reqEarned || S.runEarned >= u.reqEarned);
 }
 
 // prestige: total shares come from all-time company value
-function sharesTotal() { return Math.floor(Math.sqrt(S.earned / 1e6)); }
+// investor shares grow with the cube root of all money ever earned (harder than before)
+function sharesTotal() { return Math.floor(Math.cbrt(S.earned / 1e8)); }
 function sharesClaimable() { return Math.max(0, sharesTotal() - S.shares); }
-function nextShareAt() { const n = Math.max(sharesTotal(), S.shares) + 1; return n * n * 1e6; }
+function nextShareAt() { const n = Math.max(sharesTotal(), S.shares) + 1; return n * n * n * 1e8; }
 
 function earn(n) { S.cash += n; S.earned += n; S.runEarned += n; }
 
@@ -958,7 +1002,7 @@ function makeWorld(host) {
 
   // ---------- racks ----------
   const SLOTS = [];
-  for (const z of [-6.3, -3.3, -0.3]) for (const x of [-6.4, -2.6, 1.2, 5.0]) SLOTS.push([x, z]);
+  for (const z of [-0.3, -3.3, -6.3]) for (const x of [-6.4, -2.6, 1.2, 5.0]) SLOTS.push([x, z]); // front row first: the hall grows backwards
   const racks = PRODUCTS.map((p, i) => {
     const [x, z] = SLOTS[i];
     const slot = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.3), new THREE.MeshBasicMaterial({ color: p.color, transparent: true, opacity: 0.18 }));
@@ -986,9 +1030,14 @@ function makeWorld(host) {
     });
     box(1.5, 0.62, 0.08, p.color, 0, 3.45, 0.42, g, { noCast: true });
     plane(1.4, 0.52, tex, 0, 3.45, 0.47, 0, g);
+    // red-white tape shown while the product is recalled
+    const tape = new THREE.Group();
+    const red = mat(0xE8463A), white = mat(0xF4F7F9);
+    for (const y of [0.9, 1.9]) for (let k = 0; k < 6; k++) box(0.5, 0.12, 0.04, k % 2 ? white : red, -1.25 + k * 0.5, y, 0.62, tape, { noCast: true });
+    tape.rotation.z = 0; tape.visible = false; g.add(tape);
     g.visible = false;
     scene.add(g);
-    return { g, boxes, shown: -1, pop: 0, front: new THREE.Vector3(x, 0, z + 1.1) };
+    return { g, boxes, tape, shown: -1, pop: 0, front: new THREE.Vector3(x, 0, z + 1.1) };
   });
 
   // ---------- packing table + conveyor ----------
@@ -1262,7 +1311,7 @@ function makeWorld(host) {
   box(0.08, 3.1, CAB_Z1 - CAB_Z0 + 0.2, 0x5C3B22, -9.88, 1.6, (CAB_Z0 + CAB_Z1) / 2);
   for (const y of [0.05, 0.75, 1.45, 2.15, 2.85]) box(0.5, 0.06, CAB_Z1 - CAB_Z0 + 0.2, 0x7A5233, -9.62, y, (CAB_Z0 + CAB_Z1) / 2);
   for (const z of [CAB_Z0 - 0.1, CAB_Z1 + 0.1]) box(0.5, 2.9, 0.06, 0x7A5233, -9.62, 1.45, z);
-  const CUP = { tap: 0xCD7F32, e1: 0xE6B422, ips: 0xE6B422, all: 0xC0C7CE, lv1: 0xC0C7CE, lv2: 0xC0C7CE, up: 0x00A78F, reg: 0x2F6FDE, urg: 0xE8463A, pr: 0x8E5BD6, dai: 0x3FA34D, ins: 0x003A5B, ten: 0x003A5B };
+  const CUP = { wh: 0x8A6E4B, rec: 0xE8463A, tap: 0xCD7F32, e1: 0xE6B422, ips: 0xE6B422, all: 0xC0C7CE, lv1: 0xC0C7CE, lv2: 0xC0C7CE, up: 0x00A78F, reg: 0x2F6FDE, urg: 0xE8463A, pr: 0x8E5BD6, dai: 0x3FA34D, ins: 0x003A5B, ten: 0x003A5B };
   const trophies = ACHIEVEMENTS.map((a, i) => {
     const key = Object.keys(CUP).find(k => a.id.startsWith(k)) || 'all';
     const c = CUP[key];
@@ -1271,8 +1320,8 @@ function makeWorld(host) {
     cyl(0.025, 0.12, c, 0, 0.12, 0, g, 6);
     const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.05, 0.17, 10), mat(c));
     cup.position.y = 0.26; cup.castShadow = true; g.add(cup);
-    const shelf = Math.min(3, Math.floor(i / 10)), slot = i % 10;
-    g.position.set(-9.55, [0.08, 0.78, 1.48, 2.18][shelf], CAB_Z0 + 0.25 + slot * ((CAB_Z1 - CAB_Z0 - 0.5) / 9));
+    const per = Math.ceil(ACHIEVEMENTS.length / 4), shelf = Math.min(3, Math.floor(i / per)), slot = i % per;
+    g.position.set(-9.55, [0.08, 0.78, 1.48, 2.18][shelf], CAB_Z0 + 0.25 + slot * ((CAB_Z1 - CAB_Z0 - 0.5) / (per - 1)));
     g.visible = false; scene.add(g);
     return g;
   });
@@ -1404,6 +1453,8 @@ function makeWorld(host) {
     if (tierNow !== tier) { tier = tierNow; paintHall(); }
     ACHIEVEMENTS.forEach((a, i) => { trophies[i].visible = !!S.ach[a.id]; });
     for (const id in specials) specials[id].visible = !!S.ach[id];
+    PRODUCTS.forEach((p, i) => { racks[i].tape.visible = recalled(p.id); racks[i].g.scale.y = WH[S.wh].ry; });
+    applyHall();
   }
 
   // ---------- animation ----------
@@ -1507,7 +1558,9 @@ function makeWorld(host) {
     // rush glow + tap punch
     rushLight.intensity += ((rush ? 2.2 : 0) - rushLight.intensity) * Math.min(1, dt * 4);
     punch = Math.max(0, punch - dt * 6);
-    cam.zoom = 1 + Math.sin(punch * Math.PI) * 0.025;
+    const hs = hallShift || 0;
+    LOOK.z += (1.2 + hs * 0.45 - LOOK.z) * Math.min(1, dt * 3);
+    cam.zoom = 1 + hs * 0.035 + Math.sin(punch * Math.PI) * 0.025;
     cam.position.x = LOOK.x + 26 + Math.sin(t * 0.25) * 0.6;
     cam.position.z = LOOK.z + 26 - Math.sin(t * 0.25) * 0.6;
     cam.lookAt(LOOK);
@@ -1537,6 +1590,29 @@ function makeWorld(host) {
   }
   function tap() { punch = 1; workerHop = 1; addParcel(true); }
   function reset() { for (const r of racks) { r.g.visible = false; r.shown = -1; } update(); }
+
+  // ---------- warehouse size: the back wall moves out when the hall is expanded ----------
+  const BACK = -8.1, rackSet = new Set(racks.map(r => r.g));
+  const keepVis = new Set([...Object.values(specials), ...Object.values(props), inspector]);
+  const movers = [], spans = [], hideables = [];
+  const tierKids = [].concat(...Object.values(tierGroups)).reduce((a, g) => a.concat(g.children), []);
+  for (const o of [...scene.children, ...tierKids]) {
+    if (rackSet.has(o) || o === ground || o === road || (o.isLight && !o.isPointLight)) continue;
+    const d = o.geometry && o.geometry.parameters && o.geometry.parameters.depth;
+    if (d >= 3 && o.position.z - d / 2 < -6) spans.push({ o, near: o.position.z + d / 2, far: o.position.z - d / 2, d });
+    else if (o.position.z <= -7.3) movers.push({ o, z: o.position.z });
+    else if (o.position.z < -0.9 && !keepVis.has(o)) hideables.push(o);
+  }
+  let hallShift = null;
+  function applyHall() {
+    const shift = [6, 3][S.wh] || 0;
+    for (const o of keepVis) if (o !== inspector && o.position.z < BACK + shift + 0.3) o.visible = false;
+    if (shift === hallShift) return;
+    hallShift = shift;
+    movers.forEach(m => { m.o.position.z = m.z + shift; });
+    spans.forEach(sp => { const far = Math.min(sp.near - 0.2, sp.far + shift), d = sp.near - far; sp.o.scale.z = d / sp.d; sp.o.position.z = (sp.near + far) / 2; });
+    hideables.forEach(o => { o.visible = o.position.z > BACK + shift + 0.2; });
+  }
 
   update();
   return { update, tick, tap, sendVan, reset, visitor, addParcel: () => addParcel(false), applyTheme };
@@ -1726,6 +1802,7 @@ function checkMissions() {
 // =====================================================================
 let tab = 'products';
 let upFilter = 'todo';
+let whRow = null;
 let qty = 1;
 let newAch = false;
 const rows = {};
@@ -1752,6 +1829,10 @@ function buildList() {
   $('panelSub').textContent = '';
 
   if (tab === 'products') {
+    whRow = row('🏗️');
+    whRow.root.classList.add('wh');
+    whRow.btn.addEventListener('click', expandWarehouse);
+    list.appendChild(whRow.root);
     PRODUCTS.forEach((p, i) => {
       const el = row(p.icon);
       el.btn.addEventListener('click', () => buyProduct(p));
@@ -1841,21 +1922,31 @@ function render() {
 
   if (tab === 'products') {
     const allM = allMult();
+    if (whRow) {
+      const w = WH[S.wh], nx = WH[S.wh + 1], used = whUsed(), c = whCost();
+      setHTML(whRow.name, `${t.whTitle(N(w.n))}`);
+      setText(whRow.meta, t.whMeta(fmt(used), fmt(w.cap)) + (nx ? t.whNext(N(nx.n), nx.lines, fmt(nx.cap)) : ' · ' + t.whMax));
+      whRow.prog.style.width = Math.min(100, used / w.cap * 100).toFixed(1) + '%';
+      whRow.prog.classList.toggle('full', used >= w.cap * 0.9);
+      setHTML(whRow.btn, nx ? `${eur(c)}<small>${t.whExpand}</small>` : '✔');
+      whRow.btn.disabled = !nx || S.cash < c;
+    }
     for (const id in rows) {
       const { p, i } = rows[id].data, el = rows[id];
       const unlocked = productUnlocked(i);
       el.root.classList.toggle('locked', !unlocked);
       const lv = S.lv[p.id];
-      setHTML(el.name, unlocked ? `${N(p.n)}<span class="lvl">${t.lv} ${lv}</span>` : `???<span class="lvl">${t.prodLocked(N(PRODUCTS[i - 1].n))}</span>`);
+      setHTML(el.name, unlocked ? `${N(p.n)}<span class="lvl">${t.lv} ${lv}</span>` : `???<span class="lvl">${productFits(i) ? t.prodLocked(N(PRODUCTS[i - 1].n)) : t.whLocked}</span>`);
       const each = p.income * milestoneMult(lv) * prodMult(p.id) * allM;
       const nm = nextMilestone(lv);
-      setText(el.meta, t.prodMeta(eur(productIncome(p) * allM), eur(each), nm));
+      setText(el.meta, (recalled(p.id) ? t.recalled + ' · ' : '') + t.prodMeta(eur(productIncome(p) * allM), eur(each), nm));
       const pm = prevMilestone(lv);
       el.prog.style.width = nm ? ((lv - pm) / (nm - pm) * 100).toFixed(1) + '%' : '100%';
       const n = qty === 'max' ? Math.max(1, maxAfford(p)) : qty;
       const c = costFor(p, n);
-      setHTML(el.btn, `${eur(c)}<small>${t.buy} ×${n}</small>`);
-      el.btn.disabled = !unlocked || S.cash < c;
+      const full = unlocked && whFree() < 1;
+      setHTML(el.btn, full ? `🚧<small>${t.whBtnFull}</small>` : `${eur(c)}<small>${t.buy} ×${n}</small>`);
+      el.btn.disabled = !unlocked || full || S.cash < c;
     }
   } else if (tab === 'upgrades') {
     for (const id in rows) {
@@ -1871,8 +1962,8 @@ function render() {
         else if (u.reqEarned) need = t.needsEarn(eur(u.reqEarned));
       }
       setText(el.meta, N(u.d) + need);
-      setHTML(el.btn, owned ? t.owned : eur(u.cost));
-      el.btn.disabled = owned || !ready || S.cash < u.cost;
+      setHTML(el.btn, owned ? t.owned : eur(upCost(u)));
+      el.btn.disabled = owned || !ready || S.cash < upCost(u);
     }
   } else if (tab === 'regions') {
     for (const id in rows) {
@@ -1919,8 +2010,8 @@ function render() {
   }
 
   // gold dots
-  const canProd = PRODUCTS.some((p, i) => productUnlocked(i) && S.cash >= costFor(p, 1));
-  const canUp = UPGRADES.some(u => !S.up[u.id] && upgradeReady(u) && S.cash >= u.cost);
+  const canProd = (whFree() > 0 && PRODUCTS.some((p, i) => productUnlocked(i) && S.cash >= costFor(p, 1))) || S.cash >= whCost();
+  const canUp = UPGRADES.some(u => !S.up[u.id] && upgradeReady(u) && S.cash >= upCost(u));
   const canReg = REGIONS.some((r, i) => !S.reg[r.id] && regOpenable(i) && S.cash >= regCost(r));
   const canInv = sharesClaimable() >= Math.max(1, S.shares);
   const dots = { products: canProd, upgrades: canUp, regions: canReg, awards: newAch, investors: canInv };
@@ -1931,7 +2022,7 @@ function render() {
   setHTML($('mods'), S.mods.map(x => {
     const sec = Math.ceil((x.until - now) / 1000);
     const left = sec >= 60 ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : sec + 's';
-    return `<div class="mod ${x.kind}">${t[x.label] || ''} · ${left}</div>`;
+    return `<div class="mod ${x.kind}">${typeof t[x.label] === 'function' ? t[x.label](x) : (t[x.label] || '')} · ${left}</div>`;
   }).join(''));
   if (buff) setText(buffEl, `${buff.label} · ${Math.max(0, Math.ceil((buff.until - Date.now()) / 1000))}s`);
 }
@@ -1941,6 +2032,7 @@ function render() {
 // =====================================================================
 function buyProduct(p) {
   const n = qty === 'max' ? maxAfford(p) : qty;
+  if (n > whFree()) { toast(T().whFull); Sound.play('fail'); return; }
   if (n < 1) return;
   const c = costFor(p, n);
   if (S.cash < c) return;
@@ -1951,9 +2043,18 @@ function buyProduct(p) {
   if (nm && S.lv[p.id] >= nm) { toast(T().milestone(N(p.n), prevMilestone(S.lv[p.id]))); Sound.play('milestone'); }
   afterChange();
 }
+function expandWarehouse() {
+  const c = whCost();
+  if (S.cash < c) return;
+  S.cash -= c; S.wh++;
+  toast(T().whToast(N(WH[S.wh].n)), true);
+  Sound.play('fanfare');
+  if (world) { world.update(); world.sendVan(); }
+  afterChange(); save();
+}
 function buyUpgrade(u) {
-  if (S.up[u.id] || !upgradeReady(u) || S.cash < u.cost) return;
-  S.cash -= u.cost; S.up[u.id] = true; S.stat.up++;
+  if (S.up[u.id] || !upgradeReady(u) || S.cash < upCost(u)) return;
+  S.cash -= upCost(u); S.up[u.id] = true; S.stat.up++;
   if (u.mod) { toast(T().modToast(N(u.n))); Sound.play('fanfare'); if (world) world.tap(); }
   else { toast(`${u.icon} ${N(u.n)}: ${N(u.d)}`); Sound.play('upgrade'); }
   if (tab === 'upgrades') buildList();
@@ -2231,8 +2332,9 @@ window.addEventListener('beforeunload', save);
 
 function countAffordable() {
   let n = 0;
-  PRODUCTS.forEach((p, i) => { if (productUnlocked(i) && S.cash >= costFor(p, 1)) n++; });
-  UPGRADES.forEach(u => { if (!S.up[u.id] && upgradeReady(u) && S.cash >= u.cost) n++; });
+  if (whFree() > 0) PRODUCTS.forEach((p, i) => { if (productUnlocked(i) && S.cash >= costFor(p, 1)) n++; });
+  if (S.cash >= whCost()) n++;
+  UPGRADES.forEach(u => { if (!S.up[u.id] && upgradeReady(u) && S.cash >= upCost(u)) n++; });
   REGIONS.forEach((r, i) => { if (!S.reg[r.id] && regOpenable(i) && S.cash >= regCost(r)) n++; });
   return n;
 }
@@ -2280,7 +2382,7 @@ function offlineCheck() {
           const f = Math.min(S.cash * 0.05, base * 40); S.cash -= f; S.insp.fail++;
           lines.push(t.awayFail(N(ev.n), eur(f)));
         }
-      } else lines.push(ev.kind === 'delay' ? t.awayDelay : ev.kind === 'boom' ? t.awayFlu : t.awayTender);
+      } else lines.push(ev.kind === 'delay' ? t.awayDelay : ev.kind === 'boom' ? t.awayFlu : ev.kind === 'recall' ? t.awayRecall : t.awayTender);
     }
   }
   checkAchievements();
@@ -2362,22 +2464,35 @@ function spawnEvent(forceId) {
   const ev = pool[Math.floor(Math.random() * pool.length)];
   const t = T(), base = eventScale();
   let a, b; // [label, sub, disabled?, action]
+  let desc = N(ev.d);
+  let needCash = 0; // money the first button needs; re-checked while the card is open
   if (ev.kind === 'insp') {
     const chance = inspChance(ev);
     const cost = base * 25;
-    a = [t.evConsult, eur(cost) + ' · ' + t.evSureBoost, S.cash < cost, () => { S.cash -= cost; inspPass(ev, 0); }];
+    a = [t.evConsult, eur(cost) + ' · ' + t.evSureBoost, S.cash < (needCash = cost), () => { S.cash -= cost; inspPass(ev, 0); }];
     b = [t.evDocs, t.evChance(Math.round(chance * 100)), false, () => Math.random() < chance ? inspPass(ev, base * 90) : inspFail(ev, base)];
+  } else if (ev.kind === 'recall') {
+    const owned = PRODUCTS.filter(x => S.lv[x.id] > 0), p = owned[Math.floor(Math.random() * owned.length)];
+    desc = t.recallD(N(p.n));
+    const cost = base * 15, fast = S.up.erp ? 15 : 30;
+    const stop = secs => { addMod('recall', 1, secs, 'modRecall', 'bad'); S.mods[S.mods.length - 1].pid = p.id; S.stat.recall++; if (world) world.update(); };
+    a = [t.evRecallFast, eur(cost) + ' · ' + t.evRecallSub(fast), S.cash < (needCash = cost), () => { S.cash -= cost; stop(fast); toast(t.evRecallDone(N(p.n))); }];
+    b = [t.evRecallSlow, t.evRecallSlowSub, false, () => {
+      stop(120);
+      if (Math.random() < 0.4) { const f = Math.min(S.cash * 0.05, base * 20); S.cash -= f; toast(t.evRecallFine(eur(f))); Sound.play('fail'); }
+      else toast(t.evRecallDone(N(p.n)));
+    }];
   } else if (ev.kind === 'boom') {
     const cost = base * 20;
-    a = [t.evStock, eur(cost) + ' · ' + t.evStockSub, S.cash < cost, () => { S.cash -= cost; addMod('flu', 2, 120, 'modFlu', 'good'); toast(t.evStockDone); Sound.play('success'); if (world) world.sendVan(); }];
+    a = [t.evStock, eur(cost) + ' · ' + t.evStockSub, S.cash < (needCash = cost), () => { S.cash -= cost; addMod('flu', 2, 120, 'modFlu', 'good'); toast(t.evStockDone); Sound.play('success'); if (world) world.sendVan(); }];
     b = [t.evNormal, t.evNormalSub, false, () => { addMod('flu', 1.3, 60, 'modFlu2', 'good'); toast(t.evStockDone); }];
   } else if (ev.kind === 'delay') {
     const cost = base * 30;
-    a = [t.evExpress, eur(cost), S.cash < cost, () => { S.cash -= cost; toast(t.evExpressDone); if (world) world.sendVan(); }];
+    a = [t.evExpress, eur(cost), S.cash < (needCash = cost), () => { S.cash -= cost; toast(t.evExpressDone); if (world) world.sendVan(); }];
     b = [t.evWait, t.evWaitSub, false, () => { addMod('delay', 0.7, 90, 'modDelay', 'bad'); toast(t.evWaitDone); }];
   } else {
     const cost = base * 40, chance = 0.6;
-    a = [t.evBid, eur(cost) + ' · ' + t.evBidSub(Math.round(chance * 100)), S.cash < cost, () => {
+    a = [t.evBid, eur(cost) + ' · ' + t.evBidSub(Math.round(chance * 100)), S.cash < (needCash = cost), () => {
       S.cash -= cost;
       if (Math.random() < chance) { const r = base * 150; earn(r); S.insp.tender++; toast(t.evWin(eur(r))); Sound.play('success'); if (world) world.sendVan(); }
       else { toast(t.evLose); Sound.play('fail'); }
@@ -2386,7 +2501,7 @@ function spawnEvent(forceId) {
   }
   eventEl = document.createElement('div');
   eventEl.className = 'event';
-  eventEl.innerHTML = `<h4><span>${ev.icon}</span>${N(ev.n)}</h4><p>${N(ev.d)}</p>
+  eventEl.innerHTML = `<h4><span>${ev.icon}</span>${N(ev.n)}</h4><p>${desc}</p>
     <div class="ev-btns">
       <button data-c="a" ${a[2] ? 'disabled' : ''}>${a[0]}<small>${a[1]}</small></button>
       <button data-c="b" class="alt">${b[0]}${b[1] ? `<small>${b[1]}</small>` : ''}</button>
@@ -2397,6 +2512,7 @@ function spawnEvent(forceId) {
   Sound.play(ev.kind === 'insp' ? 'doorbell' : 'alert');
   const choose = (opt, auto) => {
     if (!eventEl) return;
+    if (opt === a && S.cash < needCash) return;
     if (auto) toast(t.evAuto + opt[0]);
     endEvent();
     opt[3]();
@@ -2406,11 +2522,12 @@ function spawnEvent(forceId) {
   eventEl.querySelector('[data-c=a]').onclick = () => choose(a);
   eventEl.querySelector('[data-c=b]').onclick = () => choose(b);
   const start = Date.now(), bar = eventEl.querySelector('.ev-timer i');
+  let ticks = 0;
   eventTick = setInterval(() => {
-    bar.style.width = Math.max(0, 100 - (Date.now() - start) / (EVENT_SECS * 10)) + '%';
     const btnA = eventEl && eventEl.querySelector('[data-c=a]');
-    if (btnA && a[2] && ev.kind !== 'tender') { /* keep disabled */ }
-  }, 1000);
+    if (btnA) btnA.disabled = S.cash < needCash; // unlock as soon as you can pay
+    if (++ticks % 4 === 0) bar.style.width = Math.max(0, 100 - (Date.now() - start) / (EVENT_SECS * 10)) + '%';
+  }, 250);
   requestAnimationFrame(() => { bar.style.width = '96%'; });
   eventTimer = setTimeout(() => choose(b, true), EVENT_SECS * 1000);
 }
