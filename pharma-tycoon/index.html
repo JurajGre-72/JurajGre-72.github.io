@@ -343,6 +343,10 @@
   details.tip { margin: 8px 4px; font-size: 12px; color: var(--muted); }
   details.tip summary { cursor: pointer; font-weight: 700; }
   #hdrInfo { font-size: 12px; }
+  .mgr { padding: 4px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
+  .iron-in { display: flex; gap: 8px; align-items: center; font-weight: 800; margin: 10px 0 2px; }
+  .iron-in input { width: 20px; height: 20px; }
+  ol.board li.today { color: var(--teal, #00A78F); }
   .spark { width: 100%; height: 36px; display: block; margin: 6px 0; }
   .grade { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-weight: 900; color: #fff; background: #8A99A6; }
   .grade.gA { background: #00A78F; } .grade.gB { background: #3FA34D; } .grade.gC { background: #C9A227; } .grade.gD { background: #E67E22; } .grade.gF { background: #C0342A; }
@@ -440,6 +444,15 @@
 // =====================================================================
 const TXT = {
   en: {
+    energyT: 'Team energy', enOk: 'The team is fresh', enLow: '😓 Tired: income ×0.9, pickers slower, more inspection mistakes', enLow2: '😵 Exhausted: income ×0.8',
+    trainLv: (l, m) => `training ${l} / ${m}`, tbBtn: 'team-building', vacBtn: 'vacation', trBtn: 'training course',
+    tbDone: '🎳 Team-building: energy +30', vacDone: '🏖️ Team on vacation for 60 s. Back fresh!', trainDone: l => `🎓 Training done: level ${l} (taps, inspections, research)`, modVac: '🏖️ Vacation: no pickers',
+    mgrT: 'Branch managers', mgrNone: 'No managers yet.', mgrHint: 'One per opened branch. Each has a trait.', mgrHire: 'hire', mgrNeed: 'open a branch',
+    mgrHired: (n, tr) => `🧑‍💼 ${n} leads a branch: ${tr}`,
+    mgrTrait: { fast: 'fast (+10 % pickers and urgent orders)', careful: 'careful (inspections +5 %, costs −2 %)', greedy: 'greedy (income +10 %, reputation falls)', charm: 'charming (customers leave 10 % slower)' },
+    ironChk: 'Next company in Ironman mode', ironHelp: 'No loans, taxes 40 %, one failed inspection closes the company. Each Ironman sale: +10 % to everything forever.',
+    ironClosed: '⚔️ Ironman: the inspection failed. The company is closed!',
+    boardT: 'Best days', boardNone: 'Play today to start the board.', today: 'today',
     insT: 'Health insurers', insHint: 'Prescription lines are paid by insurers, later. Factoring = money now, −8 %.', factBtn: 'factoring',
     insLine: (v, d) => `Waiting: ${v} · next payment in ${d}`, insPaid: v => `🏥 Insurers paid ${v}`, factDone: v => `🏥 Factoring: +${v}`,
     plT: 'Monthly report', plLast: 'Last report', plRev: 'Revenue', plCosts: 'Running costs', plTax: 'Taxes', plGrowth: 'Growth', plBest: 'Best line',
@@ -456,7 +469,7 @@ const TXT = {
     priceTipT: 'How prices work', staffT: 'Staff', gamesT: 'Mini-games',
     finT: 'Finances', finLine: (g, c, tin, tb) => `Sales ${g}/s · running costs −${c} % · tax in ${tin}: ${tb}`, finDebt: d => `debt ${d} (−25 % income)`,
     loanTake: 'bank loan', debtPay: 'pay debt', loanGot: (v, d) => `🏦 Loan ${v}. You pay back ${d} from 25 % of income.`, debtDone: '🏦 All debts paid back!',
-    taxD: b => `The tax office sends the bill: 20 % of what you earned in the last 10 minutes, ${b}. Pay now, or pay later with a 50 % penalty?`,
+    taxD: (b, r) => `The tax office sends the bill: ${r} % of what you earned in the last 10 minutes, ${b}. Pay now, or pay later with a 50 % penalty?`,
     evTaxPay: 'Pay now', evTaxPaid: '🧾 Tax paid on time. Reputation up!', evTaxLate: 'Pay later', evTaxLateSub: v => `debt ${v} · reputation −`,
     evTaxLateDone: '🧾 Tax debt with penalty. The bank takes 25 % of income until it is paid.',
     evRaise: 'Give a raise', evRaiseSub: 'pickers stay happy', evRaiseDone: '🤝 Raise agreed. Back to work!',
@@ -594,6 +607,15 @@ const TXT = {
     saved: s => `💾 Saved automatically ${s} ago`,
   },
   sk: {
+    energyT: 'Energia tímu', enOk: 'Tím je svieži', enLow: '😓 Únava: príjem ×0,9, skladníci pomalší, viac chýb pri inšpekciách', enLow2: '😵 Vyčerpanie: príjem ×0,8',
+    trainLv: (l, m) => `školenia ${l} / ${m}`, tbBtn: 'teambuilding', vacBtn: 'dovolenka', trBtn: 'školenie',
+    tbDone: '🎳 Teambuilding: energia +30', vacDone: '🏖️ Tím je 60 s na dovolenke. Vráti sa svieži!', trainDone: l => `🎓 Školenie hotové: úroveň ${l} (ťuknutia, inšpekcie, vývoj)`, modVac: '🏖️ Dovolenka: bez skladníkov',
+    mgrT: 'Vedenie pobočiek', mgrNone: 'Zatiaľ žiadne vedenie pobočiek.', mgrHint: 'Jeden človek na každú otvorenú pobočku. Každý má inú povahu.', mgrHire: 'zamestnať', mgrNeed: 'otvor pobočku',
+    mgrHired: (n, tr) => `🧑‍💼 ${n} vedie pobočku: ${tr}`,
+    mgrTrait: { fast: 'rýchlosť (+10 % skladníci a urgentné objednávky)', careful: 'dôkladnosť (inšpekcie +5 %, náklady −2 %)', greedy: 'chamtivosť (príjem +10 %, reputácia klesá)', charm: 'šarm (zákazníci odchádzajú o 10 % pomalšie)' },
+    ironChk: 'Ďalšia firma v režime Ironman', ironHelp: 'Žiadne úvery, dane 40 %, jedna neúspešná inšpekcia firmu zatvorí. Každý predaj v režime Ironman: +10 % ku všetkému navždy.',
+    ironClosed: '⚔️ Ironman: inšpekcia neprešla. Firma je zatvorená!',
+    boardT: 'Najlepšie dni', boardNone: 'Hraj dnes a rebríček sa začne.', today: 'dnes',
     insT: 'Zdravotné poisťovne', insHint: 'Lieky na predpis platia poisťovne, ale neskôr. Faktoring = peniaze hneď, −8 %.', factBtn: 'faktoring',
     insLine: (v, d) => `Čaká sa: ${v} · ďalšia platba o ${d}`, insPaid: v => `🏥 Poisťovne zaplatili ${v}`, factDone: v => `🏥 Faktoring: +${v}`,
     plT: 'Mesačná správa', plLast: 'Posledná správa', plRev: 'Tržby', plCosts: 'Prevádzkové náklady', plTax: 'Dane', plGrowth: 'Rast', plBest: 'Najlepší rad',
@@ -610,7 +632,7 @@ const TXT = {
     priceTipT: 'Ako fungujú ceny', staffT: 'Zamestnanci', gamesT: 'Mini-hry',
     finT: 'Financie', finLine: (g, c, tin, tb) => `Tržby ${g}/s · prevádzkové náklady −${c} % · daň o ${tin}: ${tb}`, finDebt: d => `dlh ${d} (−25 % príjmu)`,
     loanTake: 'úver z banky', debtPay: 'splatiť dlh', loanGot: (v, d) => `🏦 Úver ${v}. Splácaš ${d} z 25 % príjmu.`, debtDone: '🏦 Všetky dlhy sú splatené!',
-    taxD: b => `Daňový úrad posiela výmer: 20 % z toho, čo firma zarobila za posledných 10 minút, teda ${b}. Zaplatíš hneď, alebo neskôr s pokutou 50 %?`,
+    taxD: (b, r) => `Daňový úrad posiela výmer: ${r} % z toho, čo firma zarobila za posledných 10 minút, teda ${b}. Zaplatíš hneď, alebo neskôr s pokutou 50 %?`,
     evTaxPay: 'Zaplatiť hneď', evTaxPaid: '🧾 Daň je zaplatená načas. Reputácia stúpa!', evTaxLate: 'Zaplatiť neskôr', evTaxLateSub: v => `dlh ${v} · reputácia −`,
     evTaxLateDone: '🧾 Daňový dlh s pokutou. Banka berie 25 % príjmu, kým nie je splatený.',
     evRaise: 'Pridať na platoch', evRaiseSub: 'skladníci budú spokojní', evRaiseDone: '🤝 Dohoda o platoch. Späť do práce!',
@@ -954,6 +976,10 @@ const ACHIEVEMENTS = [
   { id: 'con5', icon: '🤝', ok: () => S.stat.conOk >= 5, n: { en: 'Reliable partner', sk: 'Spoľahlivé partnerstvo' }, d: { en: 'Meet 5 supplier contract minimums', sk: 'Splň 5 minimálnych odberov z dodávateľských zmlúv' } },
   { id: 'ipo1', icon: '🔔', ok: () => S.stat.ipos >= 1, n: { en: 'Ring the bell', sk: 'Zvonec na burze' }, d: { en: 'List the company on the stock exchange', sk: 'Uveď firmu na burzu' } },
   { id: 'plA5', icon: '📊', ok: () => S.stat.plA >= 5, n: { en: 'Straight A', sk: 'Samé jednotky' }, d: { en: 'Get 5 A grades in reports', sk: 'Získaj 5-krát známku A v správe' } },
+  { id: 'iron1', icon: '⚔️', ok: () => S.stat.ironSold >= 1, n: { en: 'Iron will', sk: 'Železná vôľa' }, d: { en: 'Sell a company in Ironman mode', sk: 'Predaj firmu v režime Ironman' } },
+  { id: 'train5', icon: '🎓', ok: () => (S.train || 0) >= 5, n: { en: 'Learning company', sk: 'Učiaca sa firma' }, d: { en: 'Train the team to level 5', sk: 'Vyškoľ tím na úroveň 5' } },
+  { id: 'mgr5', icon: '🧑‍💼', ok: () => (S.mgr || []).length >= 5, n: { en: 'Middle management', sk: 'Stredný manažment' }, d: { en: 'Hire 5 branch managers', sk: 'Zamestnaj 5 vedúcich pobočiek' } },
+  { id: 'day1', icon: '📅', ok: () => Object.keys(S.days || {}).length >= 7, n: { en: 'Seven days', sk: 'Sedem dní' }, d: { en: 'Play on 7 different days', sk: 'Hraj v 7 rôznych dňoch' } },
   { id: 'med1',   icon: '🏅', ok: () => S.medals >= 1, n: { en: 'Weekly winner', sk: 'Víťaz týždňa' }, d: { en: 'Finish a weekly challenge', sk: 'Splň týždennú výzvu' } },
   { id: 'chal7',  icon: '⚡', ok: () => S.stat.dchal >= 7, n: { en: 'Challenge accepted', sk: 'Výzva prijatá' }, d: { en: 'Finish 7 daily challenges', sk: 'Splň 7 denných výziev' } },
   { id: 'regde',  icon: '🇩🇪', ok: () => S.reg.de, n: { en: 'Going west', sk: 'Na západ' }, d: { en: 'Open Germany', sk: 'Otvor Nemecko' } },
@@ -1024,7 +1050,7 @@ const OFFLINE_RATE = 0.5;
 // State
 // =====================================================================
 function freshRun(home) {
-  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.concat(EXTRA).map(p => [p.id, 0])), price: {}, fleet: [], rep: 60, debt: 0, generics: 0, rd: null, taxNext: 0, taxBase: 0, recv: 0, recvNext: 0, con: {}, ipo: null, pl: null, up: {}, reg: { [home || 'ba']: true }, wh: 0, staff: {}, cust: {}, rival: { earned: 0 }, hist: [], runStarted: Date.now() };
+  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.concat(EXTRA).map(p => [p.id, 0])), price: {}, fleet: [], rep: 60, debt: 0, generics: 0, rd: null, taxNext: 0, taxBase: 0, recv: 0, recvNext: 0, con: {}, ipo: null, pl: null, energy: 100, train: 0, tbNext: 0, mgr: [], iron: false, up: {}, reg: { [home || 'ba']: true }, wh: 0, staff: {}, cust: {}, rival: { earned: 0 }, hist: [], runStarted: Date.now() };
 }
 // warehouse size: how many product lines fit and how many product levels (places) in total
 const WH = [
@@ -1051,9 +1077,9 @@ const regBonus = r => r.id === homeId() || (r.flag !== 'sk' && wfx().border) ? 0
 function regOpenable(i) { return (i > 0 && S.reg[REGIONS[i - 1].id]) || (i < REGIONS.length - 1 && S.reg[REGIONS[i + 1].id]); }
 function fresh(lang) {
   return Object.assign(freshRun(), {
-    home: 'ba', v2: true, hq: 0, story: 0, calm: false, autoBuy: false, notif: false, wev: null, wevNext: 0, mgNext: 0, medals: 0, runs: [], chal: {}, earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
+    home: 'ba', v2: true, ironWins: 0, ironNext: false, days: {}, dayKey: '', dayBase: 0, hq: 0, story: 0, calm: false, autoBuy: false, notif: false, wev: null, wevNext: 0, mgNext: 0, medals: 0, runs: [], chal: {}, earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
     daily: { last: '', streak: 0, best: 0 }, insp: { pass: 0, fail: 0, tender: 0 }, mods: [],
-    stat: { lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0, conOk: 0, ipos: 0, plA: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
+    stat: { lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0, conOk: 0, ipos: 0, plA: 0, ironSold: 0, ironLost: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
     lang: lang || ((navigator.language || '').toLowerCase().startsWith('sk') ? 'sk' : 'en'),
     started: Date.now(), last: Date.now(),
   });
@@ -1068,7 +1094,7 @@ try {
     if (d.runEarned == null) S.runEarned = d.earned || 0;
     S.daily = Object.assign({ last: '', streak: 0, best: 0 }, d.daily || {});
     S.insp = Object.assign({ pass: 0, fail: 0, tender: 0 }, d.insp || {});
-    S.stat = Object.assign({ lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0, conOk: 0, ipos: 0, plA: 0 }, d.stat || {});
+    S.stat = Object.assign({ lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0, conOk: 0, ipos: 0, plA: 0, ironSold: 0, ironLost: 0 }, d.stat || {});
     S.rival = d.rival || { earned: S.runEarned * (0.55 + 0.1 * Math.min(S.prestiges || 0, 6)) }; // older save: rival starts level
     if (d.wh == null) { // older save: give the smallest warehouse that fits what is already owned
       const lines = PRODUCTS.reduce((a, p, i) => S.lv[p.id] > 0 ? i + 1 : a, 0), used = whUsed();
@@ -1115,12 +1141,12 @@ function nextMilestone(level) { for (const t of MILESTONES) if (level < t) retur
 function prevMilestone(level) { let p = 0; for (const t of MILESTONES) if (level >= t) p = t; return p; }
 
 function achCount() { return Object.keys(S.ach).length; }
-function metaMult() { return (1 + SHARE_BONUS * S.shares) * (1 + ACH_BONUS * achCount()) * (1 + 0.05 * S.medals); }
+function metaMult() { return (1 + SHARE_BONUS * S.shares) * (1 + ACH_BONUS * achCount()) * (1 + 0.05 * S.medals) * ironMult(); }
 function allMult() {
   let m = metaMult();
   for (const u of UPGRADES) if (S.up[u.id] && u.fx.all) m *= u.fx.all;
   for (const r of REGIONS) if (S.reg[r.id]) m *= 1 + regBonus(r);
-  m *= (1 + 0.1 * staffLv('pharm')) * custMult() * rivalMult() * (wfx().all || 1) * (hqLv() >= 5 ? 1.5 : 1) * (hqLv() >= 6 ? 2 : 1) * repMult() * genMult();
+  m *= (1 + 0.1 * staffLv('pharm')) * custMult() * rivalMult() * (wfx().all || 1) * (hqLv() >= 5 ? 1.5 : 1) * (hqLv() >= 6 ? 2 : 1) * repMult() * genMult() * energyMult() * (1 + 0.1 * mgrN('greedy'));
   if (buff && buff.kind === 'all') m *= buff.mult;
   const now = Date.now();
   for (const x of S.mods) if (x.until > now) m *= x.mult;
@@ -1143,17 +1169,17 @@ function incomePerSec() { return grossPerSec() * netFactor(); }
 function tapValue() {
   let base = 1, pct = 0;
   for (const u of UPGRADES) if (S.up[u.id]) { if (u.fx.tap) base *= u.fx.tap; if (u.fx.tapPct) pct += u.fx.tapPct; }
-  let v = base * (1 + 0.5 * staffLv('lead')) * metaMult() + incomePerSec() * pct;
+  let v = base * (1 + 0.5 * staffLv('lead')) * (1 + 0.15 * (S.train || 0)) * metaMult() + incomePerSec() * pct;
   if (buff && buff.kind === 'tap') v *= buff.mult;
   return v;
 }
 function autoTaps() {
   let a = 0; for (const u of UPGRADES) if (S.up[u.id] && u.fx.auto) a += u.fx.auto;
-  const f = (wfx().auto || 1) * (isNight() ? 0.7 : 1); // fewer pickers at night or when sick
-  if (S.mods.some(x => x.id === 'strike' && x.until > Date.now())) return 0; // pickers on strike
+  const f = (wfx().auto || 1) * (isNight() ? 0.7 : 1) * (1 + 0.1 * mgrN('fast')) * (energy() < 40 ? 0.8 : 1); // fewer pickers at night, when sick or tired
+  if (staffOff()) return 0; // pickers on strike or on vacation
   return a ? Math.max(1, Math.round(a * f)) : 0;
 }
-function urgentRate() { let r = 1; for (const u of UPGRADES) if (S.up[u.id] && u.fx.urgent) r *= u.fx.urgent; return r; }
+function urgentRate() { let r = 1 + 0.1 * mgrN('fast'); for (const u of UPGRADES) if (S.up[u.id] && u.fx.urgent) r *= u.fx.urgent; return r; }
 
 function costFor(p, n) { return p.cost * difficulty() * Math.pow(GROWTH, S.lv[p.id]) * (Math.pow(GROWTH, n) - 1) / (GROWTH - 1); }
 function maxAfford(p) {
@@ -2168,7 +2194,7 @@ function businessTick(dt) {
   // competitor grows with your base income
   S.rival.earned += incomePerSec() / rivalMult() * rivalFactor() * dt;
   // customers slowly lose patience
-  const decay = 0.05 * (1 - 0.08 * staffLv('sales')) * priceDecay() * (hqLv() >= 1 ? 0.85 : 1) * dt;
+  const decay = 0.05 * (1 - 0.08 * staffLv('sales')) * priceDecay() * (hqLv() >= 1 ? 0.85 : 1) * (1 - 0.1 * mgrN('charm')) * dt;
   for (const id of Object.keys(S.cust)) custAdd(id, -decay);
   // delivery requests on the map
   if (now > nextPin && S.runEarned >= 300) {
@@ -2186,7 +2212,7 @@ function businessTick(dt) {
   // far behind: the rival tries to buy you
   if (!S.calm && marketShare() < 0.2 && S.runEarned >= 1e5 && now > nextTakeover && !eventEl && !modalOpen()) { nextTakeover = now + 300000; spawnEvent('takeover'); }
   // expiring stock
-  chipsTick(now); fleetTick(now); worldEventTick(now); hardTick(now, dt); financeTick(now, dt);
+  chipsTick(now); fleetTick(now); worldEventTick(now); hardTick(now, dt); financeTick(now, dt); peopleTick(dt);
   if (now > nextExp && !expEl && !modalOpen() && !S.calm && S.runEarned >= 1000 && PRODUCTS.some(p => S.lv[p.id] > 0)) spawnExpiry();
 }
 
@@ -2660,7 +2686,7 @@ function autoBuyTick(dt) {
 // running costs: rent, salaries, fuel and energy eat part of the gross income
 function costRate() {
   const staff = Object.values(S.staff || {}).reduce((a, b) => a + b, 0);
-  const base = 0.05 + 0.04 * S.wh + 0.008 * staff + 0.012 * (S.fleet || []).length + 0.01 * (Object.keys(S.reg).length - 1)
+  const base = Math.max(0, 0.05 - 0.02 * mgrN('careful')) + 0.04 * S.wh + 0.008 * staff + 0.012 * (S.fleet || []).length + 0.01 * (Object.keys(S.reg).length - 1)
     + 0.025 * Math.min(S.prestiges, 10) + (wev() && wev().id === 'energy' ? 0.08 : 0);
   return Math.min(0.65, base * Math.max(0.2, 1 - upSum('costCut') - (hqLv() >= 4 ? 0.1 : 0)));
 }
@@ -2681,7 +2707,7 @@ function repayTick(ipsNet, dt) {
 }
 const loanSize = () => Math.max(5000, grossPerSec() * (1 - costRate()) * 600);
 function takeLoan() {
-  if (S.debt > 0 || S.runEarned < 1000) return;
+  if (S.iron || S.debt > 0 || S.runEarned < 1000) return;
   const v = loanSize();
   S.cash += v; S.debt = v * 1.3;
   toast(T().loanGot(eur(v), eur(S.debt))); Sound.play('coin'); render(); save();
@@ -2696,7 +2722,7 @@ function payDebt() {
 
 // taxes: every 10 minutes the tax office wants 20 % of what you earned since the last bill
 const TAX_RATE = 0.2, TAX_EVERY = 600;
-const taxBill = () => Math.max(0, (S.runEarned - (S.taxBase || 0)) * TAX_RATE);
+const taxBill = () => Math.max(0, (S.runEarned - (S.taxBase || 0)) * taxRate());
 function taxDue() { return S.runEarned >= 2e4 && Date.now() > (S.taxNext || 0) && taxBill() > 0; }
 function taxDone() { S.taxBase = S.runEarned; S.taxNext = Date.now() + TAX_EVERY * 1000; }
 function taxTick(now) {
@@ -2709,7 +2735,7 @@ const GENERICS = ['Pharmacopol 500', 'Vetamox Forte', 'Dermacopol Krém', 'Kardi
 const genMult = () => 1 + 0.2 * (S.generics || 0);
 const rdCost = () => Math.max(2e4, grossPerSec() * (1 - costRate()) * 400) * (1 + (S.generics || 0));
 const rdSecs = () => Math.round(300 * (1 + 0.5 * (S.generics || 0)));
-const rdChance = () => Math.min(0.9, 0.5 + 0.05 * staffLv('qa') + (S.up.iso ? 0.1 : 0));
+const rdChance = () => Math.min(0.9, 0.5 + 0.05 * staffLv('qa') + (S.up.iso ? 0.1 : 0) + 0.03 * (S.train || 0));
 function startRD() {
   if (S.rd || (S.generics || 0) >= GENERICS.length || S.runEarned < 5e4) return;
   const c = rdCost(); if (S.cash < c) return;
@@ -2843,6 +2869,66 @@ function plTick(now, dt, gross) {
 }
 function financeTick(now, dt) { insTick(now); conTick(now); ipoTick(now); }
 
+// =====================================================================
+// Group 2: tired staff & training, branch managers, Ironman, best days
+// =====================================================================
+const energy = () => (S.energy == null ? 100 : S.energy);
+const energyMult = () => energy() < 15 ? 0.8 : energy() < 40 ? 0.9 : 1;
+const vacCost = () => Math.max(2000, eventScale() * 30);
+const tbCost = () => Math.max(700, eventScale() * 10);
+const trainCost = () => Math.max(5000, eventScale() * 80) * (1 + (S.train || 0));
+const TRAIN_MAX = 5;
+function teamVacation() {
+  const c = vacCost(); if (S.cash < c || energy() > 95) return;
+  S.cash -= c; S.energy = 100; addMod('vac', 1, 60, 'modVac', 'bad');
+  toast(T().vacDone); Sound.play('success'); render(); save();
+}
+function teamBuilding() {
+  const c = tbCost(); if (S.cash < c || Date.now() < (S.tbNext || 0) || energy() > 95) return;
+  S.cash -= c; S.energy = Math.min(100, energy() + 30); S.tbNext = Date.now() + 300000;
+  toast(T().tbDone); Sound.play('success'); render(); save();
+}
+function trainTeam() {
+  const c = trainCost(); if (S.cash < c || (S.train || 0) >= TRAIN_MAX) return;
+  S.cash -= c; S.train = (S.train || 0) + 1; S.energy = Math.max(0, energy() - 10);
+  toast(T().trainDone(S.train)); Sound.play('success'); render(); save();
+}
+const staffOff = () => S.mods.some(x => (x.id === 'strike' || x.id === 'vac') && x.until > Date.now());
+
+// branch managers: one per opened branch, each with a trait
+const MGR_TRAITS = { fast: '⚡', careful: '🛡️', greedy: '💰', charm: '😊' };
+const MGR_NAMES = ['Zuzana Hricová', 'Tomáš Šimko', 'Eva Lukáčová', 'Marek Kollár', 'Petra Bieliková', 'Ján Ďurica', 'Lenka Vargová', 'Róbert Mikuš', 'Alžbeta Kráľová', 'Dávid Krajčí'];
+const mgrN = tr => (S.mgr || []).filter(m => m.trait === tr).length;
+const mgrMax = () => Math.max(0, Object.keys(S.reg).length - 1);
+const mgrCost = () => Math.max(1e4, eventScale() * 60) * (1 + (S.mgr || []).length);
+function hireManager() {
+  S.mgr = S.mgr || [];
+  const c = mgrCost(); if (S.mgr.length >= mgrMax() || S.cash < c) return;
+  const tr = Object.keys(MGR_TRAITS)[Math.floor(Math.random() * 4)];
+  const name = MGR_NAMES.filter(n => !S.mgr.some(m => m.name === n))[0] || 'Manažment';
+  S.cash -= c; S.mgr.push({ name, trait: tr });
+  toast(T().mgrHired(name, T().mgrTrait[tr])); Sound.play('success'); buildList(); save();
+}
+
+// Ironman: no loans, 40 % taxes, one failed inspection closes the company; each Ironman sale: +10 % forever
+const taxRate = () => S.iron ? 0.4 : TAX_RATE;
+const ironMult = () => 1 + 0.1 * (S.ironWins || 0);
+
+// best days: money earned per calendar day
+function dayTick() {
+  const k = todayKey();
+  if (S.dayKey !== k) { S.dayKey = k; S.dayBase = S.earned; }
+  S.days = S.days || {};
+  S.days[k] = Math.max(S.days[k] || 0, S.earned - S.dayBase);
+  const ks = Object.keys(S.days);
+  if (ks.length > 40) { ks.sort((a, b) => S.days[a] - S.days[b]); delete S.days[ks[0] === k ? ks[1] : ks[0]]; }
+}
+function peopleTick(dt) {
+  const staff = Object.values(S.staff || {}).reduce((a, b) => a + b, 0);
+  if (staff > 0 && !staffOff()) S.energy = Math.max(0, energy() - dt / 40 * (isNight() ? 1.5 : 1));
+  if (mgrN('greedy')) repAdd(-0.002 * mgrN('greedy') * dt);
+}
+
 function checkMissions() {
   ensureMissions();
   let changed = false;
@@ -2945,6 +3031,16 @@ function buildList() {
     const h = document.createElement('p');
     h.className = 'hint'; h.textContent = T().teamHint;
     list.appendChild(h);
+    const ec = document.createElement('div'); ec.className = 'rivalcard';
+    ec.innerHTML = `<div class="rv-top"><b>💪 ${T().energyT}</b><span id="enVal"></span></div><div class="rv-bar"><i id="enBar"></i></div><div class="sub" id="enLine"></div>
+      <div class="rv-row"><button class="buy" id="tbBtn"></button><button class="buy" id="vacBtn"></button><button class="buy gold" id="trBtn"></button></div>`;
+    list.appendChild(ec);
+    $('tbBtn').addEventListener('click', teamBuilding); $('vacBtn').addEventListener('click', teamVacation); $('trBtn').addEventListener('click', trainTeam);
+    sec('mgr', '🧑‍💼 ' + T().mgrT, (S.mgr || []).length + ' / ' + mgrMax());
+    const mc2 = document.createElement('div'); mc2.className = 'rivalcard';
+    mc2.innerHTML = ((S.mgr || []).map(m => `<div class="mgr">${MGR_TRAITS[m.trait]} <b>${m.name}</b> · ${T().mgrTrait[m.trait]}</div>`).join('') || `<div class="sub">${T().mgrNone}</div>`)
+      + `<div class="rv-row"><span class="sub">${T().mgrHint}</span><button class="buy gold" id="mgrBtn"></button></div>`;
+    list.appendChild(mc2); $('mgrBtn').addEventListener('click', hireManager);
     sec('hq', '🏢 ' + T().hqT);
     const hq = document.createElement('div');
     hq.className = 'rivalcard';
@@ -3029,6 +3125,11 @@ function buildList() {
       ['d', 'w'].map(k => `<div class="mis" id="chal${k}"><div class="mis-top"><span></span><span></span></div><div class="prog"><i></i></div></div>`).join('') +
       `<div class="sub">🏅 ${T().medalsTxt(S.medals, S.medals * 5)}</div>`;
     list.appendChild(cc);
+    sec('board', '📅 ' + T().boardT);
+    const bc = document.createElement('div'); bc.className = 'rivalcard';
+    const days = Object.entries(S.days || {}).sort((a, b) => b[1] - a[1]).slice(0, 7);
+    bc.innerHTML = days.length ? `<ol class="fame board">${days.map(([k, v], i) => `<li class="${k === todayKey() ? 'today' : ''}">${['🥇', '🥈', '🥉'][i] || ''} <b>${k.split('-').reverse().join('. ')}</b>${k === todayKey() ? ' · ' + T().today : ''} · ${eur(v)}</li>`).join('')}</ol>` : `<div class="sub">${T().boardNone}</div>`;
+    list.appendChild(bc);
     sec('ach', '🏆 ' + T().tAwards, achCount() + ' / ' + ACHIEVEMENTS.length);
     ACHIEVEMENTS.forEach(a => {
       const el = row(a.icon);
@@ -3110,7 +3211,7 @@ function render() {
   const tv = tapValue(), a = autoTaps();
   setText($('tapInfo'), eur(tv) + ' ' + t.perTap + (a ? ` · ${a} ${t.pickers}` : ''));
   setText($('packSub'), '+' + eur(tv));
-  setText($('hdrInfo'), `⭐ ${stars()}` + (S.debt > 0 ? ` · 🏦 −${eur(S.debt)}` : ''));
+  setText($('hdrInfo'), (S.iron ? '⚔️ ' : '') + `⭐ ${stars()} · 💪 ${Math.round(energy())}` + (S.debt > 0 ? ` · 🏦 −${eur(S.debt)}` : ''));
 
   if (tab === 'products') {
     const allM = allMult();
@@ -3159,6 +3260,14 @@ function render() {
       el.btn.disabled = owned || !ready || S.cash < upCost(u);
     }
   } else if (tab === 'team') {
+    const en = Math.round(energy());
+    setText($('enVal'), en + ' %'); $('enBar').style.width = en + '%'; $('enBar').style.background = en < 15 ? '#C0342A' : en < 40 ? '#E67E22' : '#00A78F';
+    setText($('enLine'), (en < 15 ? t.enLow2 : en < 40 ? t.enLow : t.enOk) + ' · ' + t.trainLv(S.train || 0, TRAIN_MAX));
+    const tbc = Math.max(0, Math.ceil(((S.tbNext || 0) - Date.now()) / 1000));
+    setHTML($('tbBtn'), tbc ? `⏳<small>${dur(tbc)}</small>` : `${eur(tbCost())}<small>${t.tbBtn}</small>`); $('tbBtn').disabled = tbc > 0 || S.cash < tbCost() || en > 95;
+    setHTML($('vacBtn'), `${eur(vacCost())}<small>${t.vacBtn}</small>`); $('vacBtn').disabled = S.cash < vacCost() || en > 95;
+    setHTML($('trBtn'), (S.train || 0) >= TRAIN_MAX ? '✔' : `${eur(trainCost())}<small>${t.trBtn}</small>`); $('trBtn').disabled = (S.train || 0) >= TRAIN_MAX || S.cash < trainCost();
+    setHTML($('mgrBtn'), (S.mgr || []).length >= mgrMax() ? `🔒<small>${t.mgrNeed}</small>` : `${eur(mgrCost())}<small>${t.mgrHire}</small>`); $('mgrBtn').disabled = (S.mgr || []).length >= mgrMax() || S.cash < mgrCost();
     const hn = HQ[hqLv()];
     setText($('hqLv'), t.hqFloors(hqLv(), HQ.length));
     setText($('hqNext'), hn ? `${hn.icon} ${N(hn.n)}: ${N(hn.d)}` : t.hqDone);
@@ -3434,9 +3543,10 @@ function confirmPrestige() {
   if (n < 1) return;
   openModal(`<h3>${T().invConfirmT}</h3><p>${T().invConfirm(fmt(n))}</p><p>${T().invMove(N(REGIONS.find(r => r.id === homeFor(S.prestiges + 1)).n), fmtX(difficulty(S.prestiges + 1)))}</p>
     <label class="name-in">${T().coName}<input id="coName" maxlength="30" value="Pharmacopola ${N(REGIONS.find(r => r.id === homeId()).n)} #${S.prestiges + 1}"></label>
+    <label class="iron-in"><input type="checkbox" id="ironChk"> ⚔️ ${T().ironChk}</label><p class="small">${T().ironHelp}</p>
     <div class="btns"><button class="ghost" id="cancelBtn">${T().cancel}</button><button id="okBtn">${T().sell}</button></div>`, () => {
     $('cancelBtn').onclick = closeModal;
-    $('okBtn').onclick = () => { coName = $('coName').value.trim(); closeModal(); prestige(); };
+    $('okBtn').onclick = () => { S.ironNext = $('ironChk').checked; coName = $('coName').value.trim(); closeModal(); prestige(); };
   });
 }
 function prestige(forced, give) {
@@ -3448,7 +3558,9 @@ function prestige(forced, give) {
   S.shares += n; S.prestiges++;
   S.home = homeFor(S.prestiges);
   pins = []; pinsVer++; endExpiry();
+  if (S.iron && !forced) { S.ironWins = (S.ironWins || 0) + 1; S.stat.ironSold = (S.stat.ironSold || 0) + 1; }
   Object.assign(S, freshRun(S.home));
+  S.iron = !!S.ironNext; S.ironNext = false;
   endBuff(); removeUrgent(); endEvent();
   if (world) world.reset();
   checkAchievements();
@@ -3571,7 +3683,7 @@ function frame(t) {
   autoBuyTick(dt);
   if (world) world.tick(dt, ips, !!buff);
   businessTick(dt);
-  if (t - lastAch > 1000) { checkAchievements(); checkMissions(); checkChal(); checkStory(); sampleHist(); lastAch = t; }
+  if (t - lastAch > 1000) { checkAchievements(); checkMissions(); checkChal(); checkStory(); dayTick(); sampleHist(); lastAch = t; }
   if (t - lastRender > 100) { render(); if (world) world.update(); lastRender = t; }
   if (Date.now() - lastSave > 5000) { save(); lastSave = Date.now(); }
   requestAnimationFrame(frame);
@@ -3883,7 +3995,7 @@ function spawnEvent(forceId) {
     }];
   } else if (ev.kind === 'tax') {
     const bill = taxBill();
-    desc = t.taxD(eur(bill));
+    desc = t.taxD(eur(bill), Math.round(taxRate() * 100));
     a = [t.evTaxPay, eur(bill), S.cash < (needCash = bill), () => { S.cash -= bill; if (S.pl) S.pl.tax += bill; taxDone(); repAdd(3); S.stat.taxOk++; toast(t.evTaxPaid); Sound.play('success'); }];
     b = [t.evTaxLate, t.evTaxLateSub(eur(bill * 1.5)), false, () => { S.debt = (S.debt || 0) + bill * 1.5; if (S.pl) S.pl.tax += bill * 1.5; taxDone(); repAdd(-10); toast(t.evTaxLateDone); Sound.play('fail'); }];
   } else if (ev.kind === 'strike') {
@@ -3955,7 +4067,7 @@ function spawnEvent(forceId) {
   requestAnimationFrame(() => { bar.style.width = '96%'; });
   eventTimer = setTimeout(() => choose(b, true), EVENT_SECS * 1000);
 }
-function inspChance(ev) { return Math.min(0.95, 0.45 + 0.17 * ev.prep.filter(id => S.up[id]).length + upSum('insp') + 0.04 * staffLv('qa') + (wfx().insp || 0) + (hqLv() >= 3 ? 0.1 : 0)); }
+function inspChance(ev) { return Math.min(0.95, 0.45 + 0.17 * ev.prep.filter(id => S.up[id]).length + upSum('insp') + 0.04 * staffLv('qa') + (wfx().insp || 0) + (hqLv() >= 3 ? 0.1 : 0) + 0.05 * mgrN('careful') + 0.03 * (S.train || 0) - (energy() < 40 ? 0.1 : 0)); }
 function inspPass(ev, reward) {
   S.insp.pass++;
   custAll(3);
@@ -3966,6 +4078,7 @@ function inspPass(ev, reward) {
 }
 function inspFail(ev, base) {
   S.insp.fail++;
+  if (S.iron) { toast(T().ironClosed, true); Sound.play('fail'); S.stat.ironLost = (S.stat.ironLost || 0) + 1; setTimeout(() => prestige(true, 0), 300); return; }
   const fine = Math.min(S.cash * 0.15, base * 120);
   S.cash -= fine;
   addMod('insp', 0.5, 60, 'modFail', 'bad');
