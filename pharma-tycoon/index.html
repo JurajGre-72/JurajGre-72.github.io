@@ -91,7 +91,7 @@
 
   /* 3D warehouse */
   .floor {
-    position: relative; flex: 0 0 auto; height: 40dvh; min-height: 240px;
+    position: relative; flex: 0 0 auto; height: 34dvh; min-height: 210px;
     overflow: hidden; margin-top: -8px; cursor: pointer;
   }
   .floor canvas { display: block; width: 100%; height: 100%; }
@@ -174,7 +174,7 @@
     display: flex; align-items: center; justify-content: center; font-size: 23px;
   }
   .info { flex: 1 1 auto; min-width: 0; }
-  .name { font-weight: 800; font-size: 14px; color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .name { font-weight: 800; font-size: 14px; color: var(--heading); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; }
   .name .lvl { color: var(--muted); font-weight: 700; font-size: 12px; margin-left: 4px; }
   .meta { color: var(--muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .prog { height: 6px; background: var(--off); border-radius: 99px; margin-top: 5px; overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
@@ -335,6 +335,29 @@
   .buy.gold { background: linear-gradient(180deg, #F7C948, #E6B422); color: #3A2A00; box-shadow: 0 4px 0 #B8891A; }
   .rv-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   h3.sec { margin: 14px 4px 8px; font-size: 15px; color: var(--heading); }
+  button.sec.fold { display: flex; align-items: center; gap: 8px; width: 100%; margin: 12px 0 8px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--line); color: var(--heading); font: 800 15px 'Manrope', sans-serif; cursor: pointer; text-align: left; }
+  button.sec.fold span { flex: 1; }
+  button.sec.fold em { font-style: normal; font-size: 12px; font-weight: 700; opacity: .7; }
+  button.sec.fold i { font-style: normal; transition: transform .2s; }
+  button.sec.fold.shut i { transform: rotate(-90deg); }
+  details.tip { margin: 8px 4px; font-size: 12px; color: var(--muted); }
+  details.tip summary { cursor: pointer; font-weight: 700; }
+  #hdrInfo { font-size: 12px; }
+  .mod.warn { background: rgba(214,120,20,.95); }
+  .style-tag { font-size: 11px; font-weight: 800; background: var(--line); border-radius: 99px; padding: 2px 8px; margin-left: 4px; }
+  .fefo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .fefo-grid button { padding: 12px 6px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-size: 26px; cursor: pointer; }
+  .fefo-grid button b { display: block; font: 800 13px 'Manrope', sans-serif; margin-top: 4px; }
+  .rv-row.lay { margin: 6px 0; }
+  .mgr { padding: 4px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
+  .iron-in { display: flex; gap: 8px; align-items: center; font-weight: 800; margin: 10px 0 2px; }
+  .iron-in input { width: 20px; height: 20px; }
+  ol.board li.today { color: var(--teal, #00A78F); }
+  .spark { width: 100%; height: 36px; display: block; margin: 6px 0; }
+  .grade { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-weight: 900; color: #fff; background: #8A99A6; }
+  .grade.gA { background: #00A78F; } .grade.gB { background: #3FA34D; } .grade.gC { background: #C9A227; } .grade.gD { background: #E67E22; } .grade.gF { background: #C0342A; }
+  dl.pl { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; margin: 6px 0; font-size: 13px; }
+  dl.pl dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .chart-h { font-size: 12px; font-weight: 800; color: var(--muted); margin: 6px 0 2px; }
   svg.line { width: 100%; height: 90px; background: var(--off); border-radius: 10px; }
   svg.line polyline { fill: none; stroke: #00A78F; stroke-width: 2.5; stroke-linejoin: round; }
@@ -383,7 +406,7 @@
     </div>
     <div class="cash">
       <div class="cash-val" id="cash">€0</div>
-      <div class="cash-sub"><b id="ips">€0</b> <span id="perSec">/ sec</span><br><span id="tapInfo">€1 / tap</span></div>
+      <div class="cash-sub"><b id="ips">€0</b> <span id="perSec">/ sec</span><br><span id="tapInfo">€1 / tap</span><br><span id="hdrInfo"></span></div>
     </div>
   </header>
 
@@ -411,7 +434,7 @@
     <button data-tab="team"><span>👥</span><em data-t="tabTeam">Team</em><i class="dot"></i></button>
     <button data-tab="regions"><span>🗺️</span><em data-t="tabRegions">Map</em><i class="dot"></i></button>
     <button data-tab="awards"><span>🏆</span><em data-t="tabAwards">Awards</em><i class="dot"></i></button>
-    <button data-tab="investors"><span>💼</span><em data-t="tabInvestors">Investors</em><i class="dot"></i></button>
+    <button data-tab="investors"><span>💼</span><em data-t="tabInvestors">Office</em><i class="dot"></i></button>
   </nav>
 </div>
 
@@ -427,9 +450,48 @@
 // =====================================================================
 const TXT = {
   en: {
+    styleN: { cheap: 'price fighter', aggressive: 'shark', premium: 'premium' }, styleD: { cheap: '🏷️ Cheap rival: your premium prices hurt more, customers leave faster.', aggressive: '🦈 Aggressive rival: tries to buy you sooner (below 30 % share).', premium: '💎 Premium rival: grows faster.' },
+    dis_floodA: 'Pump it out', dis_floodB: 'Wait', dis_floodSub: '2 lines stop for 90 s', dis_hackA: 'IT experts', dis_hackB: 'Restore backups', dis_hackSub: 'income ×0.5 for 2 min',
+    dis_crashA: 'Repair it', dis_crashB: 'Write it off', dis_crashSub: 'you lose the vehicle', disSaved: '🛟 Crisis handled!', disHit: '💥 That hurt. Reputation down.',
+    modFlood: x => `🌊 Flooded: ${N(PRODUCTS.find(p => p.id === x.pid).n)}`, modHack: '💻 Systems down: ×0.5',
+    farmD: dz => `Farms report ${dz}. Vets need medicines, disinfection and vaccines fast. Send your vet team with a full truck?`,
+    farmA: 'Send vet team', farmASub: 'vet lines ×3 for 2 min', farmADone: '🐖 Vet team on the way! Farms are grateful.', farmB: 'Just sell', farmBSub: 'vet ×1.5 · farmers unhappy', farmBDone: '🐖 Farms had to wait…',
+    modFarm: x => `🐖 Outbreak: ${N(LINES.find(p => p.id === x.pid).n)} ×${x.pmult}`,
+    htD: (n, l) => `A hospital wants a supplier of ${n}. Rival bidder: {R} – the winner gets money now, but must reach level ${l} of this line within 10 minutes.`,
+    htHigh: 'High bid', htLow: 'Low bid', htWon: (v, n, l) => `🏥 Tender won: +${v}! Now get ${n} to level ${l} within 10 min.`, htLost: '🏥 {R} won the tender.',
+    modDuty: x => `🏥 Deliver: ${N(PRODUCTS.find(p => p.id === x.pid).n)} → lv ${x.need}`, dutyOk: (n, v) => `🏥 Hospital delivered (${n}): bonus +${v}`, dutyFail: (n, f) => `🏥 Delivery missed (${n}): fine ${f}`,
+    megaNew: (n, l) => `📦 Mega order in 3 min: ${n}! Reach level ${l}.`, megaOk: n => `📦 Mega order delivered: ${n} ×3 for 3 min!`, megaFail: n => `📦 Not enough ${n}. Pharmacies are angry.`,
+    modMega: x => `📦 Mega order: ${N(PRODUCTS.find(p => p.id === x.pid).n)} → lv ${x.need}`, modMegaOk: x => `📦 Mega order: ${N(PRODUCTS.find(p => p.id === x.pid).n)} ×3`,
+    fefoT: 'FEFO picking', fefoHelp: 'First expired, first out: tap the box that expires first. 6 s per round.', fefoRound: n => `Round ${n} / 5`,
+    fefoEnd: (n, v) => `Right picks: ${n} / 5 · reward ${v}`, fefoCard: 'Mini-game: FEFO picking',
+    layoutT: 'Warehouse layout', layoutN: { abc: 'ABC zones', fast: 'Fast movers at the desk', cold: 'Cold zone' },
+    layoutD: { abc: 'pickers +25 %', fast: 'taps +30 %, urgent orders +15 %', cold: 'cold lines +25 %, expiry losses −50 %' }, layoutSet: 'rebuild', layoutDone: n => `🧭 New layout: ${n}`,
+    energyT: 'Team energy', enOk: 'The team is fresh', enLow: '😓 Tired: income ×0.9, pickers slower, more inspection mistakes', enLow2: '😵 Exhausted: income ×0.8',
+    trainLv: (l, m) => `training ${l} / ${m}`, tbBtn: 'team-building', vacBtn: 'vacation', trBtn: 'training course',
+    tbDone: '🎳 Team-building: energy +30', vacDone: '🏖️ Team on vacation for 60 s. Back fresh!', trainDone: l => `🎓 Training done: level ${l} (taps, inspections, research)`, modVac: '🏖️ Vacation: no pickers',
+    mgrT: 'Branch managers', mgrNone: 'No managers yet.', mgrHint: 'One per opened branch. Each has a trait.', mgrHire: 'hire', mgrNeed: 'open a branch',
+    mgrHired: (n, tr) => `🧑‍💼 ${n} leads a branch: ${tr}`,
+    mgrTrait: { fast: 'fast (+10 % pickers and urgent orders)', careful: 'careful (inspections +5 %, costs −2 %)', greedy: 'greedy (income +10 %, reputation falls)', charm: 'charming (customers leave 10 % slower)' },
+    ironChk: 'Next company in Ironman mode', ironHelp: 'No loans, taxes 40 %, one failed inspection closes the company. Each Ironman sale: +10 % to everything forever.',
+    ironClosed: '⚔️ Ironman: the inspection failed. The company is closed!',
+    boardT: 'Best days', boardNone: 'Play today to start the board.', today: 'today',
+    insT: 'Health insurers', insHint: 'Prescription lines are paid by insurers, later. Factoring = money now, −8 %.', factBtn: 'factoring',
+    insLine: (v, d) => `Waiting: ${v} · next payment in ${d}`, insPaid: v => `🏥 Insurers paid ${v}`, factDone: v => `🏥 Factoring: +${v}`,
+    plT: 'Monthly report', plLast: 'Last report', plRev: 'Revenue', plCosts: 'Running costs', plTax: 'Taxes', plGrowth: 'Growth', plBest: 'Best line',
+    plNone: 'The first report comes after 10 minutes.', plNext: d => `Next report in ${d}`, plReady: g => `📊 New report: grade ${g}`,
+    conT: 'Supplier contracts', conHint: 'Contract = these lines earn ×1.3, but you must buy them for the minimum every 10 min. Miss it = fine.',
+    conOffer: ic => `${ic} · ×1.3 income`, conState: (sp, mn, d) => `bought ${sp} / ${mn} · ${d}`, conSign: 'sign', conCancelB: 'cancel',
+    conSigned: n => `✍️ Contract with ${n} signed`, conCancel: (n, f) => `✂️ Contract with ${n} cancelled · −${f}`,
+    conMet: n => `🤝 ${n}: minimum met`, conMissed: (n, f) => `⚠️ ${n}: minimum missed, fine ${f}`,
+    ipoT: 'Stock exchange', ipoClosed: 'Not listed yet', ipoValue: v => `Company value ${v}`, ipoSold: n => `${n} % sold`,
+    ipoInfo: d => `Price moves with income, stars and the market. Dividends: −${d} % income.`, ipoLocked: v => `🔒 Opens at ${v} earned in this company`,
+    ipoReady: 'Ready to list! Then sell parts (max 40 %) for cash.', ipoGo: 'go public', ipoDone: '🔔 Pharmacopola is on the stock exchange!',
+    stakeSell: 'sell 10 %', stakeBuy: 'buy back 10 %', stakeSold: v => `📈 10 % sold for ${v}`, stakeBought: '📈 10 % bought back',
+    repT: 'Reputation', rdGen: 'Own generics',
+    priceTipT: 'How prices work', staffT: 'Staff', gamesT: 'Mini-games',
     finT: 'Finances', finLine: (g, c, tin, tb) => `Sales ${g}/s · running costs −${c} % · tax in ${tin}: ${tb}`, finDebt: d => `debt ${d} (−25 % income)`,
     loanTake: 'bank loan', debtPay: 'pay debt', loanGot: (v, d) => `🏦 Loan ${v}. You pay back ${d} from 25 % of income.`, debtDone: '🏦 All debts paid back!',
-    taxD: b => `The tax office sends the bill: 20 % of what you earned in the last 10 minutes, ${b}. Pay now, or pay later with a 50 % penalty?`,
+    taxD: (b, r) => `The tax office sends the bill: ${r} % of what you earned in the last 10 minutes, ${b}. Pay now, or pay later with a 50 % penalty?`,
     evTaxPay: 'Pay now', evTaxPaid: '🧾 Tax paid on time. Reputation up!', evTaxLate: 'Pay later', evTaxLateSub: v => `debt ${v} · reputation −`,
     evTaxLateDone: '🧾 Tax debt with penalty. The bank takes 25 % of income until it is paid.',
     evRaise: 'Give a raise', evRaiseSub: 'pickers stay happy', evRaiseDone: '🤝 Raise agreed. Back to work!',
@@ -466,8 +528,8 @@ const TXT = {
     calmT: 'Calm mode', calmHelp: '🧘 Calm mode: no random events, urgent orders or alarms. Golden boxes still come.',
     notifT: 'Notifications', notifHelp: '🔔 Tells you about the daily reward, full warehouse and trucks back home, when the game is in the background.',
     nightChip: 'Night: deliveries ×2, pickers slower',
-    tabProducts: 'Products', tabUpgrades: 'Upgrades', tabRegions: 'Map', tabTeam: 'Team', tabAwards: 'Awards', tabInvestors: 'Investors',
-    tProducts: 'Product lines', tUpgrades: 'Upgrades', tRegions: 'Map and market', tTeam: 'Your team', tAwards: 'Achievements', tInvestors: 'Investors',
+    tabProducts: 'Products', tabUpgrades: 'Upgrades', tabRegions: 'Map', tabTeam: 'Team', tabAwards: 'Awards', tabInvestors: 'Office',
+    tProducts: 'Product lines', tUpgrades: 'Upgrades', tRegions: 'Map and market', tTeam: 'Your team', tAwards: 'Achievements', tInvestors: 'Office & finance',
     perSec: '/ sec', perTap: '/ tap', pickers: 'pickers', tapHint: 'Tap the warehouse', packLabel: 'Pack order',
     lv: 'Lv', buy: 'buy', owned: 'Owned', hq: 'HQ', open: 'Open',
     prodMeta: (tot, each, ms) => `${tot}/s · +${each}/s each` + (ms ? ` · ×2 at ${ms}` : ''),
@@ -567,11 +629,50 @@ const TXT = {
     saved: s => `💾 Saved automatically ${s} ago`,
   },
   sk: {
+    styleN: { cheap: 'lacný', aggressive: 'žralok', premium: 'prémiový' }, styleD: { cheap: '🏷️ Lacný konkurent: tvoje prémiové ceny bolia viac, zákazníci odchádzajú rýchlejšie.', aggressive: '🦈 Agresívny konkurent: chce ťa kúpiť skôr (pod 30 % podielu).', premium: '💎 Prémiový konkurent: rastie rýchlejšie.' },
+    dis_floodA: 'Odčerpať', dis_floodB: 'Počkať', dis_floodSub: '2 rady stoja 90 s', dis_hackA: 'IT experti', dis_hackB: 'Obnoviť zo záloh', dis_hackSub: 'príjem ×0,5 na 2 min',
+    dis_crashA: 'Opraviť', dis_crashB: 'Odpísať', dis_crashSub: 'prídeš o vozidlo', disSaved: '🛟 Kríza zvládnutá!', disHit: '💥 To bolelo. Reputácia klesá.',
+    modFlood: x => `🌊 Zaplavené: ${N(PRODUCTS.find(p => p.id === x.pid).n)}`, modHack: '💻 Systémy stoja: ×0,5',
+    farmD: dz => `Farmy hlásia: ${dz}. Veterinári potrebujú lieky, dezinfekciu a vakcíny. Pošleš veterinárny tím s plným autom?`,
+    farmA: 'Poslať veterinárny tím', farmASub: 'veterinárne rady ×3 na 2 min', farmADone: '🐖 Veterinárny tím je na ceste! Farmy ďakujú.', farmB: 'Len predávať', farmBSub: 'veterina ×1,5 · farmári nespokojní', farmBDone: '🐖 Farmy museli čakať…',
+    modFarm: x => `🐖 Nákaza: ${N(LINES.find(p => p.id === x.pid).n)} ×${String(x.pmult).replace('.', ',')}`,
+    htD: (n, l) => `Nemocnica hľadá dodávateľa: ${n}. O zákazku súperí aj {R}. Kto vyhrá, dostane peniaze hneď, ale do 10 minút musí mať tento rad na úrovni ${l}.`,
+    htHigh: 'Vysoká ponuka', htLow: 'Nízka ponuka', htWon: (v, n, l) => `🏥 Tender vyhraný: +${v}! Teraz zvýš ${n} na úroveň ${l} do 10 min.`, htLost: '🏥 Tender získala firma {R}.',
+    modDuty: x => `🏥 Dodať: ${N(PRODUCTS.find(p => p.id === x.pid).n)} → úr. ${x.need}`, dutyOk: (n, v) => `🏥 Dodávka pre nemocnicu splnená (${n}): bonus +${v}`, dutyFail: (n, f) => `🏥 Dodávka nesplnená (${n}): pokuta ${f}`,
+    megaNew: (n, l) => `📦 Veľká objednávka o 3 min: ${n}! Dosiahni úroveň ${l}.`, megaOk: n => `📦 Veľká objednávka vybavená: ${n} ×3 na 3 min!`, megaFail: n => `📦 Nedostatok: ${n}. Lekárne sú nahnevané.`,
+    modMega: x => `📦 Veľká objednávka: ${N(PRODUCTS.find(p => p.id === x.pid).n)} → úr. ${x.need}`, modMegaOk: x => `📦 Veľká objednávka: ${N(PRODUCTS.find(p => p.id === x.pid).n)} ×3`,
+    fefoT: 'Vychystávanie FEFO', fefoHelp: 'Prvé exspiruje, prvé ide von: ťukni na balenie, ktoré exspiruje najskôr. 6 s na kolo.', fefoRound: n => `Kolo ${n} / 5`,
+    fefoEnd: (n, v) => `Správne výbery: ${n} / 5 · odmena ${v}`, fefoCard: 'Mini-hra: vychystávanie FEFO',
+    layoutT: 'Rozloženie skladu', layoutN: { abc: 'Zóny ABC', fast: 'Rýchloobrátkový tovar pri baliacom stole', cold: 'Chladená zóna' },
+    layoutD: { abc: 'skladníci +25 %', fast: 'ťuknutia +30 %, urgentné objednávky +15 %', cold: 'chladené rady +25 %, straty z exspirácie −50 %' }, layoutSet: 'prestavať', layoutDone: n => `🧭 Nové rozloženie: ${n}`,
+    energyT: 'Energia tímu', enOk: 'Tím je svieži', enLow: '😓 Únava: príjem ×0,9, skladníci pomalší, viac chýb pri inšpekciách', enLow2: '😵 Vyčerpanie: príjem ×0,8',
+    trainLv: (l, m) => `školenia ${l} / ${m}`, tbBtn: 'teambuilding', vacBtn: 'dovolenka', trBtn: 'školenie',
+    tbDone: '🎳 Teambuilding: energia +30', vacDone: '🏖️ Tím je 60 s na dovolenke. Vráti sa svieži!', trainDone: l => `🎓 Školenie hotové: úroveň ${l} (ťuknutia, inšpekcie, vývoj)`, modVac: '🏖️ Dovolenka: bez skladníkov',
+    mgrT: 'Vedenie pobočiek', mgrNone: 'Pobočky zatiaľ nikto nevedie.', mgrHint: 'Jeden človek na každú otvorenú pobočku. Každý má inú povahu.', mgrHire: 'zamestnať', mgrNeed: 'otvor pobočku',
+    mgrHired: (n, tr) => `🧑‍💼 ${n} vedie pobočku: ${tr}`,
+    mgrTrait: { fast: 'rýchlosť (+10 % skladníci a urgentné objednávky)', careful: 'dôkladnosť (inšpekcie +5 %, náklady −2 %)', greedy: 'chamtivosť (príjem +10 %, reputácia klesá)', charm: 'šarm (zákazníci odchádzajú o 10 % pomalšie)' },
+    ironChk: 'Ďalšia firma v režime Ironman', ironHelp: 'Žiadne úvery, dane 40 %, jedna neúspešná inšpekcia firmu zatvorí. Každý predaj v režime Ironman: +10 % ku všetkému navždy.',
+    ironClosed: '⚔️ Ironman: firma neprešla inšpekciou. Je zatvorená!',
+    boardT: 'Najlepšie dni', boardNone: 'Zahraj si dnes a rebríček sa začne plniť.', today: 'dnes',
+    insT: 'Zdravotné poisťovne', insHint: 'Lieky na predpis platia poisťovne, ale neskôr. Faktoring = peniaze hneď, −8 %.', factBtn: 'faktoring',
+    insLine: (v, d) => `Pohľadávky: ${v} · ďalšia platba o ${d}`, insPaid: v => `🏥 Poisťovne zaplatili ${v}`, factDone: v => `🏥 Faktoring: +${v}`,
+    plT: 'Mesačná správa', plLast: 'Posledná správa', plRev: 'Tržby', plCosts: 'Prevádzkové náklady', plTax: 'Dane', plGrowth: 'Rast', plBest: 'Najlepší rad',
+    plNone: 'Prvá správa príde o 10 minút.', plNext: d => `Ďalšia správa o ${d}`, plReady: g => `📊 Nová správa: známka ${g}`,
+    conT: 'Dodávateľské zmluvy', conHint: 'Zmluva = tieto rady zarábajú ×1,3, ale každých 10 min ich musíš nakúpiť aspoň minimálny objem. Inak pokuta.',
+    conOffer: ic => `${ic} · príjem ×1,3`, conState: (sp, mn, d) => `nakúpené ${sp} / ${mn} · ${d}`, conSign: 'podpísať', conCancelB: 'zrušiť',
+    conSigned: n => `✍️ Zmluva s firmou ${n} je podpísaná`, conCancel: (n, f) => `✂️ Zmluva s firmou ${n} je zrušená · −${f}`,
+    conMet: n => `🤝 ${n}: minimum splnené`, conMissed: (n, f) => `⚠️ ${n}: minimum nesplnené, pokuta ${f}`,
+    ipoT: 'Burza', ipoClosed: 'Firma zatiaľ nie je na burze', ipoValue: v => `Hodnota firmy ${v}`, ipoSold: n => `predané ${n} %`,
+    ipoInfo: d => `Cena sa hýbe podľa príjmu, hviezdičiek a trhu. Dividendy: −${d} % príjmu.`, ipoLocked: v => `🔒 Otvorí sa, keď firma zarobí ${v}`,
+    ipoReady: 'Firma môže ísť na burzu! Potom predávaj podiely (max 40 %) za hotovosť.', ipoGo: 'ísť na burzu', ipoDone: '🔔 Pharmacopola je na burze!',
+    stakeSell: 'predať 10 %', stakeBuy: 'odkúpiť 10 %', stakeSold: v => `📈 10 % predaných za ${v}`, stakeBought: '📈 10 % odkúpených späť',
+    repT: 'Reputácia', rdGen: 'Vlastné generiká',
+    priceTipT: 'Ako fungujú ceny', staffT: 'Zamestnanci', gamesT: 'Mini-hry',
     finT: 'Financie', finLine: (g, c, tin, tb) => `Tržby ${g}/s · prevádzkové náklady −${c} % · daň o ${tin}: ${tb}`, finDebt: d => `dlh ${d} (−25 % príjmu)`,
-    loanTake: 'úver z banky', debtPay: 'splatiť dlh', loanGot: (v, d) => `🏦 Úver ${v}. Splácaš ${d} z 25 % príjmu.`, debtDone: '🏦 Všetky dlhy sú splatené!',
-    taxD: b => `Daňový úrad posiela výmer: 20 % z toho, čo firma zarobila za posledných 10 minút, teda ${b}. Zaplatíš hneď, alebo neskôr s pokutou 50 %?`,
+    loanTake: 'úver z banky', debtPay: 'splatiť dlh', loanGot: (v, d) => `🏦 Úver ${v}. Na splátku ${d} ide 25 % príjmu.`, debtDone: '🏦 Všetky dlhy sú splatené!',
+    taxD: (b, r) => `Daňový úrad posiela výmer: ${r} % z toho, čo firma zarobila za posledných 10 minút, teda ${b}. Zaplatíš hneď, alebo neskôr s pokutou 50 %?`,
     evTaxPay: 'Zaplatiť hneď', evTaxPaid: '🧾 Daň je zaplatená načas. Reputácia stúpa!', evTaxLate: 'Zaplatiť neskôr', evTaxLateSub: v => `dlh ${v} · reputácia −`,
-    evTaxLateDone: '🧾 Daňový dlh s pokutou. Banka berie 25 % príjmu, kým nie je splatený.',
+    evTaxLateDone: '🧾 Daňový dlh s pokutou. Kým ho nesplatíš, ide naň 25 % príjmu.',
     evRaise: 'Pridať na platoch', evRaiseSub: 'skladníci budú spokojní', evRaiseDone: '🤝 Dohoda o platoch. Späť do práce!',
     evStrike: 'Odmietnuť', evStrikeSub: 'skladníci stoja 90 s', evStrikeDone: '🪧 Štrajk! Skladníci stoja 90 s.', modStrike: '🪧 Štrajk: bez skladníkov, ×0,85',
     rdT: 'Vývojové laboratórium', rdHint: 'Každé vlastné generikum: +20 % ku všetkým príjmom v tejto firme.', rdGo: 'vyvíjať',
@@ -606,8 +707,8 @@ const TXT = {
     calmT: 'Pokojný režim', calmHelp: '🧘 Pokojný režim: žiadne náhodné udalosti, súrne objednávky ani alarmy. Zlaté balíky sa objavujú aj naďalej.',
     notifT: 'Upozornenia', notifHelp: '🔔 Upozorní na dennú odmenu, plný sklad a návrat vozidiel z trás, keď je hra na pozadí.',
     nightChip: 'Noc: rozvoz ×2, skladníci pomalší',
-    tabProducts: 'Produkty', tabUpgrades: 'Vylepšenia', tabRegions: 'Mapa', tabTeam: 'Tím', tabAwards: 'Úspechy', tabInvestors: 'Investori',
-    tProducts: 'Produktové rady', tUpgrades: 'Vylepšenia', tRegions: 'Mapa a trh', tTeam: 'Tvoj tím', tAwards: 'Úspechy', tInvestors: 'Investori',
+    tabProducts: 'Produkty', tabUpgrades: 'Vylepšenia', tabRegions: 'Mapa', tabTeam: 'Tím', tabAwards: 'Úspechy', tabInvestors: 'Kancelária',
+    tProducts: 'Produktové rady', tUpgrades: 'Vylepšenia', tRegions: 'Mapa a trh', tTeam: 'Tvoj tím', tAwards: 'Úspechy', tInvestors: 'Kancelária a financie',
     perSec: '/ s', perTap: '/ ťuk', pickers: 'skladníkov', tapHint: 'Ťukaj na sklad', packLabel: 'Zabaliť',
     lv: 'Úr.', buy: 'kúpiť', owned: 'Kúpené', hq: 'Centrála', open: 'Otvorené',
     prodMeta: (tot, each, ms) => `${tot}/s · +${each}/s za kus` + (ms ? ` · ×2 pri ${ms}` : ''),
@@ -817,6 +918,7 @@ UPGRADES.push(
   { id: 'licimp',  icon: '📜', cost: 1e10, fx: { lic: 1 }, n: { en: 'Parallel import licence', sk: 'Povolenie na paralelný dovoz' }, d: { en: 'Unlocks parallel import', sk: 'Odomkne paralelný dovoz' } },
 );
 UPGRADES.push(
+  { id: 'fefo',   icon: '📅', cost: 3e5,  fx: {}, n: { en: 'FEFO batch scanning', sk: 'Skenovanie šarží (FEFO)' }, d: { en: 'Expiring stock alarms come 60 % less often', sk: 'Alarmy exspirácie sú o 60 % zriedkavejšie' } },
   { id: 'solar',  icon: '☀️', cost: 2e5,  fx: { costCut: 0.15 }, n: { en: 'Solar panels', sk: 'Solárne panely' }, d: { en: 'Running costs −15 %', sk: 'Prevádzkové náklady −15 %' } },
   { id: 'routes', icon: '🗺️', cost: 5e7,  fx: { costCut: 0.15 }, n: { en: 'Route optimisation', sk: 'Optimalizácia trás' }, d: { en: 'Running costs −15 % (less fuel)', sk: 'Prevádzkové náklady −15 % (menej paliva)' } },
   { id: 'led',    icon: '♻️', cost: 2e10, fx: { costCut: 0.2 },  n: { en: 'Heat recovery & LED', sk: 'Rekuperácia a LED osvetlenie' }, d: { en: 'Running costs −20 %', sk: 'Prevádzkové náklady −20 %' } },
@@ -906,10 +1008,21 @@ const ACHIEVEMENTS = [
   { id: 'gold10', icon: '✨', ok: () => S.stat.gold >= 10, n: { en: 'Gold rush', sk: 'Zlatá horúčka' }, d: { en: 'Open 10 golden boxes', sk: 'Otvor 10 zlatých balíkov' } },
   { id: 'mg20', icon: '🎮', ok: () => S.stat.mgBest >= 20, n: { en: 'Fast hands', sk: 'Rýchle ruky' }, d: { en: 'Score 20 in the pharmacy mini-game', sk: 'Získaj 20 bodov v mini-hre s lekárňami' } },
   { id: 'loan1', icon: '🏦', ok: () => S.stat.loans >= 1, n: { en: 'Debt free', sk: 'Bez dlhov' }, d: { en: 'Pay back a loan or tax debt', sk: 'Splať úver alebo daňový dlh' } },
-  { id: 'tax5', icon: '🧾', ok: () => S.stat.taxOk >= 5, n: { en: 'Model taxpayer', sk: 'Vzorný daňový subjekt' }, d: { en: 'Pay 5 tax bills on time', sk: 'Zaplať 5 daní načas' } },
+  { id: 'tax5', icon: '🧾', ok: () => S.stat.taxOk >= 5, n: { en: 'Model taxpayer', sk: 'Dane vždy načas' }, d: { en: 'Pay 5 tax bills on time', sk: 'Zaplať 5 daní načas' } },
   { id: 'rep90', icon: '⭐', ok: () => (S.rep || 0) >= 90, n: { en: 'Five stars', sk: 'Päť hviezdičiek' }, d: { en: 'Reach 4.5 stars of reputation', sk: 'Dosiahni reputáciu 4,5 hviezdičky' } },
-  { id: 'gen3', icon: '🧪', ok: () => (S.generics || 0) >= 3, n: { en: 'Own research', sk: 'Vlastný výskum' }, d: { en: 'Develop 3 generics', sk: 'Vyvíň 3 generiká' } },
-  { id: 'gen6', icon: '🧬', ok: () => (S.generics || 0) >= 6, n: { en: 'Own production', sk: 'Vlastná výroba liekov' }, d: { en: 'Develop all 6 generics', sk: 'Vyvíň všetkých 6 generík' } },
+  { id: 'gen3', icon: '🧪', ok: () => (S.generics || 0) >= 3, n: { en: 'Own research', sk: 'Vlastný výskum' }, d: { en: 'Develop 3 generics', sk: 'Vyviň 3 generiká' } },
+  { id: 'gen6', icon: '🧬', ok: () => (S.generics || 0) >= 6, n: { en: 'Own production', sk: 'Vlastná výroba liekov' }, d: { en: 'Develop all 6 generics', sk: 'Vyviň všetkých 6 generík' } },
+  { id: 'con5', icon: '🤝', ok: () => S.stat.conOk >= 5, n: { en: 'Reliable partner', sk: 'Spoľahlivé partnerstvo' }, d: { en: 'Meet 5 supplier contract minimums', sk: 'Splň 5 minimálnych odberov z dodávateľských zmlúv' } },
+  { id: 'ipo1', icon: '🔔', ok: () => S.stat.ipos >= 1, n: { en: 'Ring the bell', sk: 'Zvonec na burze' }, d: { en: 'List the company on the stock exchange', sk: 'Uveď firmu na burzu' } },
+  { id: 'plA5', icon: '📊', ok: () => S.stat.plA >= 5, n: { en: 'Straight A', sk: 'Samé áčka' }, d: { en: 'Get 5 A grades in reports', sk: 'Získaj 5-krát známku A v správe' } },
+  { id: 'iron1', icon: '⚔️', ok: () => S.stat.ironSold >= 1, n: { en: 'Iron will', sk: 'Železná vôľa' }, d: { en: 'Sell a company in Ironman mode', sk: 'Predaj firmu v režime Ironman' } },
+  { id: 'train5', icon: '🎓', ok: () => (S.train || 0) >= 5, n: { en: 'Learning company', sk: 'Učiaca sa firma' }, d: { en: 'Train the team to level 5', sk: 'Vyškoľ tím na úroveň 5' } },
+  { id: 'mgr5', icon: '🧑‍💼', ok: () => (S.mgr || []).length >= 5, n: { en: 'Middle management', sk: 'Stredný manažment' }, d: { en: 'Hire 5 branch managers', sk: 'Zamestnaj 5 vedúcich pobočiek' } },
+  { id: 'day1', icon: '📅', ok: () => Object.keys(S.days || {}).length >= 7, n: { en: 'Seven days', sk: 'Sedem dní' }, d: { en: 'Play on 7 different days', sk: 'Hraj v 7 rôznych dňoch' } },
+  { id: 'dis3', icon: '🛟', ok: () => S.stat.disOk >= 3, n: { en: 'Crisis manager', sk: 'Krízový manažment' }, d: { en: 'Handle 3 disasters the safe way', sk: 'Zvládni 3 katastrofy bezpečnou cestou' } },
+  { id: 'mega3', icon: '📦', ok: () => S.stat.megaOk >= 3, n: { en: 'Ready for anything', sk: 'Pripravenosť na všetko' }, d: { en: 'Fulfil 3 mega orders', sk: 'Vybav 3 veľké objednávky' } },
+  { id: 'ht3', icon: '🏥', ok: () => S.stat.htWon >= 3, n: { en: 'Hospital supplier', sk: 'Dodávky pre nemocnice' }, d: { en: 'Deliver 3 hospital tenders', sk: 'Splň 3 nemocničné tendre' } },
+  { id: 'fefo20', icon: '📅', ok: () => S.stat.fefo >= 20, n: { en: 'First expired, first out', sk: 'Prvé exspiruje, prvé ide von' }, d: { en: 'Pick 20 right boxes in the FEFO game', sk: 'Vyber 20 správnych balení v hre FEFO' } },
   { id: 'med1',   icon: '🏅', ok: () => S.medals >= 1, n: { en: 'Weekly winner', sk: 'Víťaz týždňa' }, d: { en: 'Finish a weekly challenge', sk: 'Splň týždennú výzvu' } },
   { id: 'chal7',  icon: '⚡', ok: () => S.stat.dchal >= 7, n: { en: 'Challenge accepted', sk: 'Výzva prijatá' }, d: { en: 'Finish 7 daily challenges', sk: 'Splň 7 denných výziev' } },
   { id: 'regde',  icon: '🇩🇪', ok: () => S.reg.de, n: { en: 'Going west', sk: 'Na západ' }, d: { en: 'Open Germany', sk: 'Otvor Nemecko' } },
@@ -925,7 +1038,7 @@ const EVENTS = [
     d: { en: 'Veterinary medicines inspectors check how you store and record vet products.', sk: 'Inšpektori pre veterinárne liečivá kontrolujú skladovanie a evidenciu veterinárnych produktov.' } },
   { id: 'tax',    icon: '🧾', kind: 'insp', prep: ['erp', 'scan'], when: () => true,
     n: { en: 'Tax office audit', sk: 'Kontrola finančnej správy' },
-    d: { en: 'The Financial Administration wants to see your invoices and VAT returns.', sk: 'Finančná správa chce vidieť vaše faktúry a priznania k DPH.' } },
+    d: { en: 'The Financial Administration wants to see your invoices and VAT returns.', sk: 'Finančná správa chce vidieť tvoje faktúry a daňové priznania k DPH.' } },
   { id: 'ruvz',   icon: '🧼', kind: 'insp', prep: ['gloves', 'line'], when: () => true,
     n: { en: 'Public health check (RÚVZ)', sk: 'Hygienická kontrola RÚVZ' },
     d: { en: 'The regional public health office checks cleanliness and pest control in the warehouse.', sk: 'Regionálny úrad verejného zdravotníctva kontroluje čistotu a deratizáciu skladu.' } },
@@ -950,7 +1063,7 @@ const EVENTS = [
   { id: 'rival',  icon: '🥊', kind: 'rival', when: () => S.runEarned >= 20000,
     n: { en: 'Price attack: {R}', sk: 'Cenový útok: {R}' },
     d: { en: '{R} offers your customers lower prices. Match them?', sk: '{R} ponúka tvojim zákazníkom nižšie ceny. Vyrovnáš ich?' } },
-  { id: 'takeover', icon: '🦈', kind: 'takeover', when: () => S.runEarned >= 1e5 && marketShare() < 0.3,
+  { id: 'takeover', icon: '🦈', kind: 'takeover', when: () => S.runEarned >= 1e5 && marketShare() < (rivalStyle() === 'aggressive' ? 0.3 : 0.2),
     n: { en: 'Takeover bid: {R}', sk: 'Ponuka na prevzatie: {R}' },
     d: { en: '{R} is much bigger than you and wants to buy your company. If you sell, you get only half of the investor shares.', sk: '{R} je oveľa väčší a chce kúpiť tvoju firmu. Ak predáš, dostaneš len polovicu investorských akcií.' } },
   { id: 'short',  icon: '📉', kind: 'shortage', when: () => S.runEarned >= 3000 && PRODUCTS.filter(p => S.lv[p.id] > 0).length >= 2,
@@ -958,11 +1071,21 @@ const EVENTS = [
   { id: 'narcaud', icon: '🔐', kind: 'insp', prep: ['licnarc', 'qp', 'iso'], when: () => S.lv.narc > 0,
     n: { en: 'Narcotics audit (ŠÚKL)', sk: 'Audit omamných látok (ŠÚKL)' },
     d: { en: 'Inspectors count every box of controlled medicines and check the safe and the records.', sk: 'Inšpektori prepočítajú každú škatuľku liekov s omamnými látkami a skontrolujú trezor aj evidenciu.' } },
-  { id: 'tax', icon: '🧾', kind: 'tax', when: () => taxDue(),
+  { id: 'taxbill', icon: '🧾', kind: 'tax', when: () => taxDue(),
     n: { en: 'Tax bill', sk: 'Daňový výmer' }, d: { en: 'Tax.', sk: 'Daň.' } },
   { id: 'strike', icon: '🪧', kind: 'strike', when: () => Object.values(S.staff || {}).reduce((a, b) => a + b, 0) >= 3 && autoTaps() > 0,
     n: { en: 'Pickers want a raise', sk: 'Skladníci chcú vyššie platy' },
     d: { en: 'The pickers say the work is too hard for the money. Give them a raise, or they stop working for a while.', sk: 'Skladníci tvrdia, že za tie peniaze je práca príliš ťažká. Pridaj im, inak na chvíľu prestanú pracovať.' } },
+  { id: 'flood', icon: '🌊', kind: 'flood', when: () => disOk() && PRODUCTS.filter(p => S.lv[p.id] > 0).length >= 3,
+    n: { en: 'Flood in the warehouse', sk: 'Povodeň v sklade' }, d: { en: 'Heavy rain! Water is coming into the hall. Pump it out now, or lose two product lines for a while?', sk: 'Silný dážď! Voda tečie do haly. Odčerpáš ju hneď, alebo prídeš na chvíľu o dva produktové rady?' } },
+  { id: 'hack', icon: '💻', kind: 'hack', when: () => disOk() && S.up.erp,
+    n: { en: 'Hacker attack', sk: 'Hackerský útok' }, d: { en: 'Ransomware locked the ERP system. Orders stopped. Call IT experts, or restore from backups (slow)?', sk: 'Ransomvér zamkol ERP systém. Objednávky stoja. Zavoláš IT expertov, alebo obnovíš zálohy (pomaly)?' } },
+  { id: 'crash', icon: '💥', kind: 'crash', when: () => disOk() && S.fleet.length > 0,
+    n: { en: 'Truck accident', sk: 'Nehoda nákladného auta' }, d: { en: 'One of your vehicles crashed. Nobody is hurt. Repair it, or write it off?', sk: 'Jedno z tvojich vozidiel havarovalo. Nikomu sa nič nestalo. Opravíš ho, alebo ho odpíšeš?' } },
+  { id: 'farm', icon: '🐖', kind: 'farm', when: () => VET_LINES.some(id => S.lv[id] > 0),
+    n: { en: 'Outbreak on farms', sk: 'Nákaza na farmách' }, d: { en: 'Outbreak.', sk: 'Nákaza.' } },
+  { id: 'htender', icon: '🏥', kind: 'htender', when: () => htLines().length > 0 && !S.duty,
+    n: { en: 'Hospital tender', sk: 'Nemocničný tender' }, d: { en: 'Tender.', sk: 'Tender.' } },
   { id: 'delay',  icon: '🚧', kind: 'delay', when: () => true,
     n: { en: 'Supplier delay', sk: 'Meškanie dodávateľa' },
     d: { en: 'A manufacturer is late with a big delivery. Pharmacies are waiting.', sk: 'Výrobca mešká s veľkou dodávkou. Lekárne čakajú.' } },
@@ -980,7 +1103,7 @@ const OFFLINE_RATE = 0.5;
 // State
 // =====================================================================
 function freshRun(home) {
-  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.concat(EXTRA).map(p => [p.id, 0])), price: {}, fleet: [], rep: 60, debt: 0, generics: 0, rd: null, taxNext: 0, taxBase: 0, up: {}, reg: { [home || 'ba']: true }, wh: 0, staff: {}, cust: {}, rival: { earned: 0 }, hist: [], runStarted: Date.now() };
+  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.concat(EXTRA).map(p => [p.id, 0])), price: {}, fleet: [], rep: 60, debt: 0, generics: 0, rd: null, taxNext: 0, taxBase: 0, recv: 0, recvNext: 0, con: {}, ipo: null, pl: null, energy: 100, train: 0, tbNext: 0, mgr: [], iron: false, disNext: 0, mega: null, megaNext: 0, duty: null, fefoNext: 0, layout: '', up: {}, reg: { [home || 'ba']: true }, wh: 0, staff: {}, cust: {}, rival: { earned: 0 }, hist: [], runStarted: Date.now() };
 }
 // warehouse size: how many product lines fit and how many product levels (places) in total
 const WH = [
@@ -1007,9 +1130,9 @@ const regBonus = r => r.id === homeId() || (r.flag !== 'sk' && wfx().border) ? 0
 function regOpenable(i) { return (i > 0 && S.reg[REGIONS[i - 1].id]) || (i < REGIONS.length - 1 && S.reg[REGIONS[i + 1].id]); }
 function fresh(lang) {
   return Object.assign(freshRun(), {
-    home: 'ba', v2: true, hq: 0, story: 0, calm: false, autoBuy: false, notif: false, wev: null, wevNext: 0, mgNext: 0, medals: 0, runs: [], chal: {}, earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
+    home: 'ba', v2: true, ironWins: 0, ironNext: false, days: {}, dayKey: '', dayBase: 0, hq: 0, story: 0, calm: false, autoBuy: false, notif: false, wev: null, wevNext: 0, mgNext: 0, medals: 0, runs: [], chal: {}, earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
     daily: { last: '', streak: 0, best: 0 }, insp: { pass: 0, fail: 0, tender: 0 }, mods: [],
-    stat: { lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
+    stat: { lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0, conOk: 0, ipos: 0, plA: 0, ironSold: 0, ironLost: 0, disOk: 0, megaOk: 0, htWon: 0, fefo: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
     lang: lang || ((navigator.language || '').toLowerCase().startsWith('sk') ? 'sk' : 'en'),
     started: Date.now(), last: Date.now(),
   });
@@ -1024,7 +1147,7 @@ try {
     if (d.runEarned == null) S.runEarned = d.earned || 0;
     S.daily = Object.assign({ last: '', streak: 0, best: 0 }, d.daily || {});
     S.insp = Object.assign({ pass: 0, fail: 0, tender: 0 }, d.insp || {});
-    S.stat = Object.assign({ lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0 }, d.stat || {});
+    S.stat = Object.assign({ lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0, conOk: 0, ipos: 0, plA: 0, ironSold: 0, ironLost: 0, disOk: 0, megaOk: 0, htWon: 0, fefo: 0 }, d.stat || {});
     S.rival = d.rival || { earned: S.runEarned * (0.55 + 0.1 * Math.min(S.prestiges || 0, 6)) }; // older save: rival starts level
     if (d.wh == null) { // older save: give the smallest warehouse that fits what is already owned
       const lines = PRODUCTS.reduce((a, p, i) => S.lv[p.id] > 0 ? i + 1 : a, 0), used = whUsed();
@@ -1071,12 +1194,12 @@ function nextMilestone(level) { for (const t of MILESTONES) if (level < t) retur
 function prevMilestone(level) { let p = 0; for (const t of MILESTONES) if (level >= t) p = t; return p; }
 
 function achCount() { return Object.keys(S.ach).length; }
-function metaMult() { return (1 + SHARE_BONUS * S.shares) * (1 + ACH_BONUS * achCount()) * (1 + 0.05 * S.medals); }
+function metaMult() { return (1 + SHARE_BONUS * S.shares) * (1 + ACH_BONUS * achCount()) * (1 + 0.05 * S.medals) * ironMult(); }
 function allMult() {
   let m = metaMult();
   for (const u of UPGRADES) if (S.up[u.id] && u.fx.all) m *= u.fx.all;
   for (const r of REGIONS) if (S.reg[r.id]) m *= 1 + regBonus(r);
-  m *= (1 + 0.1 * staffLv('pharm')) * custMult() * rivalMult() * (wfx().all || 1) * (hqLv() >= 5 ? 1.5 : 1) * (hqLv() >= 6 ? 2 : 1) * repMult() * genMult();
+  m *= (1 + 0.1 * staffLv('pharm')) * custMult() * rivalMult() * (wfx().all || 1) * (hqLv() >= 5 ? 1.5 : 1) * (hqLv() >= 6 ? 2 : 1) * repMult() * genMult() * energyMult() * (1 + 0.1 * mgrN('greedy'));
   if (buff && buff.kind === 'all') m *= buff.mult;
   const now = Date.now();
   for (const x of S.mods) if (x.until > now) m *= x.mult;
@@ -1092,24 +1215,24 @@ function prodMult(id) {
   for (const u of UPGRADES) if (S.up[u.id] && u.fx.prod && u.fx.prod[0] === id) m *= u.fx.prod[1];
   const now = Date.now();
   for (const x of S.mods) if (x.pid === id && x.pmult != null && x.until > now) m *= x.pmult;
-  return m * (season().fx[id] || 1) * ((wfx().prod || {})[id] || 1);
+  return m * (season().fx[id] || 1) * ((wfx().prod || {})[id] || 1) * conMult(id) * (S.layout === 'cold' && ['cold', 'vacc'].includes(id) ? 1.25 : 1);
 }
 function productIncome(p) { const lv = S.lv[p.id]; if (recalled(p.id)) return 0; return lv * p.income * milestoneMult(lv) * prodMult(p.id) * priceMult(p.id); }
 function incomePerSec() { return grossPerSec() * netFactor(); }
 function tapValue() {
   let base = 1, pct = 0;
   for (const u of UPGRADES) if (S.up[u.id]) { if (u.fx.tap) base *= u.fx.tap; if (u.fx.tapPct) pct += u.fx.tapPct; }
-  let v = base * (1 + 0.5 * staffLv('lead')) * metaMult() + incomePerSec() * pct;
+  let v = base * (1 + 0.5 * staffLv('lead')) * (1 + 0.15 * (S.train || 0)) * (S.layout === 'fast' ? 1.3 : 1) * metaMult() + incomePerSec() * pct;
   if (buff && buff.kind === 'tap') v *= buff.mult;
   return v;
 }
 function autoTaps() {
   let a = 0; for (const u of UPGRADES) if (S.up[u.id] && u.fx.auto) a += u.fx.auto;
-  const f = (wfx().auto || 1) * (isNight() ? 0.7 : 1); // fewer pickers at night or when sick
-  if (S.mods.some(x => x.id === 'strike' && x.until > Date.now())) return 0; // pickers on strike
-  return a ? Math.max(1, Math.round(a * f)) : 0;
+  const f = (wfx().auto || 1) * (isNight() ? 0.7 : 1) * (1 + 0.1 * mgrN('fast')) * (energy() < 40 ? 0.8 : 1) * (S.layout === 'abc' ? 1.25 : 1); // fewer pickers at night, when sick or tired
+  if (staffOff()) return 0; // pickers on strike or on vacation
+  return a ? Math.max(1, Math.round(a * f * 10) / 10) : 0;
 }
-function urgentRate() { let r = 1; for (const u of UPGRADES) if (S.up[u.id] && u.fx.urgent) r *= u.fx.urgent; return r; }
+function urgentRate() { let r = (1 + 0.1 * mgrN('fast')) * (S.layout === 'fast' ? 1.15 : 1); for (const u of UPGRADES) if (S.up[u.id] && u.fx.urgent) r *= u.fx.urgent; return r; }
 
 function costFor(p, n) { return p.cost * difficulty() * Math.pow(GROWTH, S.lv[p.id]) * (Math.pow(GROWTH, n) - 1) / (GROWTH - 1); }
 function maxAfford(p) {
@@ -1686,7 +1809,7 @@ function makeWorld(host) {
       const n = boxCount(lv);
       if (n !== r.shown) { r.boxes.forEach((b, k) => { b.visible = k < n; }); r.shown = n; }
     });
-    const np = Math.min(10, autoTaps() + (autoTaps() ? 0 : 0));
+    const np = Math.min(10, Math.round(autoTaps()));
     while (pickers.length < np) addPicker();
     while (pickers.length > np) scene.remove(pickers.pop());
     const regionsOwned = REGIONS.filter(r => S.reg[r.id]).length;
@@ -2096,7 +2219,7 @@ function hostileSale() { // a rival buys your company: like selling, but you get
   prestige(true, half);
   toast(T().takenOver(by, fmt(half)), true);
 }
-const rivalFactor = () => 0.65 + 0.1 * Math.min(S.prestiges, 6) + 0.25 * (S.rival.bought || 0) + 0.03 * priceHigh();
+const rivalFactor = () => 0.65 + 0.1 * Math.min(S.prestiges, 6) + 0.25 * (S.rival.bought || 0) + 0.03 * priceHigh() * (rivalStyle() === 'cheap' ? 2 : 1) + (rivalStyle() === 'premium' ? 0.15 : 0);
 function marketShare() { const a = S.runEarned, b = S.rival.earned; return a + b > 0 ? a / (a + b) : 0.5; }
 function rivalMult() { const s = marketShare(); return (s >= 0.6 ? 1.1 : s < 0.4 ? 0.85 : 1) * (1 + 0.3 * (S.rival.bought || 0)); }
 
@@ -2124,7 +2247,7 @@ function businessTick(dt) {
   // competitor grows with your base income
   S.rival.earned += incomePerSec() / rivalMult() * rivalFactor() * dt;
   // customers slowly lose patience
-  const decay = 0.05 * (1 - 0.08 * staffLv('sales')) * priceDecay() * (hqLv() >= 1 ? 0.85 : 1) * dt;
+  const decay = 0.05 * (1 - 0.08 * staffLv('sales')) * priceDecay() * (hqLv() >= 1 ? 0.85 : 1) * (1 - 0.1 * mgrN('charm')) * (rivalStyle() === 'cheap' ? 1.15 : 1) * dt;
   for (const id of Object.keys(S.cust)) custAdd(id, -decay);
   // delivery requests on the map
   if (now > nextPin && S.runEarned >= 300) {
@@ -2140,9 +2263,10 @@ function businessTick(dt) {
   pins = pins.filter(p => { if (p.until > now) return true; if (p.cust) custAdd(p.cust, -4); return false; });
   if (pins.length !== before) pinsVer++;
   // far behind: the rival tries to buy you
-  if (!S.calm && marketShare() < 0.2 && S.runEarned >= 1e5 && now > nextTakeover && !eventEl && !modalOpen()) { nextTakeover = now + 300000; spawnEvent('takeover'); }
+  const agg = rivalStyle() === 'aggressive';
+  if (!S.calm && marketShare() < (agg ? 0.3 : 0.2) && S.runEarned >= 1e5 && now > nextTakeover && !eventEl && !modalOpen()) { nextTakeover = now + (agg ? 180000 : 300000); spawnEvent('takeover'); }
   // expiring stock
-  chipsTick(now); fleetTick(now); worldEventTick(now); hardTick(now, dt);
+  chipsTick(now); fleetTick(now); worldEventTick(now); hardTick(now, dt); financeTick(now, dt); peopleTick(dt); eventsTick(now);
   if (now > nextExp && !expEl && !modalOpen() && !S.calm && S.runEarned >= 1000 && PRODUCTS.some(p => S.lv[p.id] > 0)) spawnExpiry();
 }
 
@@ -2163,13 +2287,13 @@ function spawnExpiry() {
     endExpiry(); afterChange();
   });
   expTimer = setTimeout(() => {
-    const loss = Math.min(S.cash * 0.03, eventScale() * 30) * (1 - 0.08 * staffLv('qa'));
+    const loss = Math.min(S.cash * 0.03, eventScale() * 30) * (1 - 0.08 * staffLv('qa')) * (S.layout === 'cold' ? 0.5 : 1);
     S.cash -= loss; S.stat.expLost++; custAll(-5); repAdd(-3);
     toast(T().expLost(N(p.n), eur(loss))); Sound.play('fail');
     endExpiry(); afterChange();
   }, 15000);
 }
-function endExpiry() { clearTimeout(expTimer); if (expEl) expEl.remove(); expEl = null; nextExp = Date.now() + (150 + Math.random() * 120) * 1000; }
+function endExpiry() { clearTimeout(expTimer); if (expEl) expEl.remove(); expEl = null; nextExp = Date.now() + (150 + Math.random() * 120) * 1000 * (S.up.fefo ? 2.5 : 1); }
 
 function deliver(pin) {
   if (vanBusy) return;
@@ -2616,12 +2740,12 @@ function autoBuyTick(dt) {
 // running costs: rent, salaries, fuel and energy eat part of the gross income
 function costRate() {
   const staff = Object.values(S.staff || {}).reduce((a, b) => a + b, 0);
-  const base = 0.05 + 0.04 * S.wh + 0.008 * staff + 0.012 * (S.fleet || []).length + 0.01 * (Object.keys(S.reg).length - 1)
+  const base = Math.max(0, 0.05 - 0.02 * mgrN('careful')) + 0.04 * S.wh + 0.008 * staff + 0.012 * (S.fleet || []).length + 0.01 * (Object.keys(S.reg).length - 1)
     + 0.025 * Math.min(S.prestiges, 10) + (wev() && wev().id === 'energy' ? 0.08 : 0);
   return Math.min(0.65, base * Math.max(0.2, 1 - upSum('costCut') - (hqLv() >= 4 ? 0.1 : 0)));
 }
 const debtCut = () => (S.debt > 0 ? 0.25 : 0); // a quarter of income goes to the bank while you owe money
-const netFactor = () => (1 - costRate()) * (1 - debtCut());
+const netFactor = () => (1 - costRate()) * (1 - debtCut()) * (1 - divCut());
 function grossPerSec() { let s = 0; for (const p of LINES) s += productIncome(p); return s * allMult(); }
 
 // reputation 0–100: shown as 0–5 stars, income ×0.75 … ×1.2
@@ -2633,31 +2757,31 @@ const stars = () => { const v = ((S.rep == null ? 60 : S.rep) / 20).toFixed(1); 
 function repayTick(ipsNet, dt) {
   if (!(S.debt > 0)) return;
   S.debt = Math.max(0, S.debt - ipsNet / 3 * dt); // 25 % of (net before debt) = net / 3
-  if (S.debt <= 0) { S.debt = 0; S.stat.loans = (S.stat.loans || 0) + 1; toast(T().debtDone, true); Sound.play('success'); }
+  if (S.debt <= 0) { S.debt = 0; if (S.loanOwed) { S.stat.loans = (S.stat.loans || 0) + 1; S.loanOwed = false; } toast(T().debtDone, true); Sound.play('success'); }
 }
 const loanSize = () => Math.max(5000, grossPerSec() * (1 - costRate()) * 600);
 function takeLoan() {
-  if (S.debt > 0 || S.runEarned < 1000) return;
+  if (S.iron || S.debt > 0 || S.runEarned < 1000) return;
   const v = loanSize();
-  S.cash += v; S.debt = v * 1.3;
+  S.cash += v; S.debt = v * 1.3; S.loanOwed = true;
   toast(T().loanGot(eur(v), eur(S.debt))); Sound.play('coin'); render(); save();
 }
 function payDebt() {
   if (!(S.debt > 0)) return;
   const p = Math.min(S.cash, S.debt);
   S.cash -= p; S.debt -= p;
-  if (S.debt <= 0.5) { S.debt = 0; S.stat.loans = (S.stat.loans || 0) + 1; toast(T().debtDone, true); }
+  if (S.debt <= 0.5) { S.debt = 0; if (S.loanOwed) { S.stat.loans = (S.stat.loans || 0) + 1; S.loanOwed = false; } toast(T().debtDone, true); }
   Sound.play('click'); render(); save();
 }
 
 // taxes: every 10 minutes the tax office wants 20 % of what you earned since the last bill
 const TAX_RATE = 0.2, TAX_EVERY = 600;
-const taxBill = () => Math.max(0, (S.runEarned - (S.taxBase || 0)) * TAX_RATE);
+const taxBill = () => Math.max(0, (S.runEarned - (S.taxBase || 0)) * taxRate());
 function taxDue() { return S.runEarned >= 2e4 && Date.now() > (S.taxNext || 0) && taxBill() > 0; }
 function taxDone() { S.taxBase = S.runEarned; S.taxNext = Date.now() + TAX_EVERY * 1000; }
 function taxTick(now) {
   if (!S.taxNext) { S.taxNext = now + TAX_EVERY * 1000; S.taxBase = S.runEarned; return; }
-  if (taxDue() && !eventEl && !modalOpen()) spawnEvent('tax');
+  if (taxDue() && !eventEl && !modalOpen()) spawnEvent('taxbill');
 }
 
 // R&D lab: develop your own generic medicines (each one: +20 % all income in this company)
@@ -2665,7 +2789,7 @@ const GENERICS = ['Pharmacopol 500', 'Vetamox Forte', 'Dermacopol Krém', 'Kardi
 const genMult = () => 1 + 0.2 * (S.generics || 0);
 const rdCost = () => Math.max(2e4, grossPerSec() * (1 - costRate()) * 400) * (1 + (S.generics || 0));
 const rdSecs = () => Math.round(300 * (1 + 0.5 * (S.generics || 0)));
-const rdChance = () => Math.min(0.9, 0.5 + 0.05 * staffLv('qa') + (S.up.iso ? 0.1 : 0));
+const rdChance = () => Math.min(0.9, 0.5 + 0.05 * staffLv('qa') + (S.up.iso ? 0.1 : 0) + 0.03 * (S.train || 0));
 function startRD() {
   if (S.rd || (S.generics || 0) >= GENERICS.length || S.runEarned < 5e4) return;
   const c = rdCost(); if (S.cash < c) return;
@@ -2685,6 +2809,264 @@ function hardTick(now, dt) {
   const r = S.rep == null ? 60 : S.rep;
   S.rep = r + (50 - r) * 0.0002 * dt; // reputation slowly fades back to average
 }
+
+// =====================================================================
+// Group 1: insurers, supplier contracts, stock exchange (IPO), P&L report
+// =====================================================================
+// health insurers pay prescription lines late: that money waits as receivables
+const INS_LINES = ['rx', 'diag', 'cold', 'dev', 'vacc', 'narc', 'pimp'];
+function insShare() {
+  let a = 0, b = 0;
+  for (const p of LINES) { const v = productIncome(p); b += v; if (INS_LINES.includes(p.id)) a += v; }
+  return b > 0 ? Math.min(0.5, a / b) : 0; // part of the patient pays at once
+}
+function insTick(now) {
+  if (!S.recvNext) S.recvNext = now + 180000;
+  if (now < S.recvNext) return;
+  S.recvNext = now + (120 + Math.random() * 120) * 1000;
+  if (S.recv > 1) { const v = S.recv; S.recv = 0; earn(v); toast(T().insPaid(eur(v))); Sound.play('coin'); }
+}
+function factoring() {
+  if (!(S.recv > 1)) return;
+  const v = S.recv * 0.92; S.recv = 0; earn(v);
+  toast(T().factDone(eur(v))); Sound.play('coin'); render(); save();
+}
+
+// supplier contracts: better margin on some lines, but a minimum purchase every 10 minutes
+const CONTRACTS = [
+  { id: 'danubia', icon: '🌿', name: 'Danubia Generics', lines: ['otc', 'supp', 'derm', 'bvit', 'bderm'] },
+  { id: 'vetabo',  icon: '🐾', name: 'VetaPharm Bohemia', lines: ['vet', 'pet', 'feed', 'vmf', 'bvet'] },
+  { id: 'nordmed', icon: '❄️', name: 'NordMed Biologics', lines: ['rx', 'diag', 'cold', 'dev', 'vacc'] },
+];
+const CON_EVERY = 600;
+const conOn = id => S.con && S.con[id];
+const conMult = pid => CONTRACTS.some(c => conOn(c.id) && c.lines.includes(pid)) ? 1.3 : 1;
+const conMin = c => Math.max(5000, eventScale() * 100) * (c.lines.filter(id => S.lv[id] > 0).length || 1) / 3;
+const conOk = c => S.runEarned >= 2e5 && c.lines.some(id => S.lv[id] > 0);
+function signContract(c) {
+  S.con = S.con || {};
+  if (conOn(c.id)) { // cancel costs half of the minimum
+    const fee = S.con[c.id].min * 0.5;
+    if (S.cash < fee) return;
+    S.cash -= fee; delete S.con[c.id]; toast(T().conCancel(c.name, eur(fee))); Sound.play('click'); buildList(); save(); return;
+  }
+  if (!conOk(c)) return;
+  S.con[c.id] = { min: conMin(c), spent: 0, due: Date.now() + CON_EVERY * 1000 };
+  toast(T().conSigned(c.name)); Sound.play('success'); buildList(); save();
+}
+function conSpend(pid, v) { for (const c of CONTRACTS) if (conOn(c.id) && c.lines.includes(pid)) S.con[c.id].spent += v; }
+function conTick(now) {
+  for (const c of CONTRACTS) {
+    const k = conOn(c.id); if (!k || now < k.due) continue;
+    if (k.spent >= k.min) { repAdd(1); S.stat.conOk = (S.stat.conOk || 0) + 1; toast(T().conMet(c.name)); }
+    else {
+      const fine = (k.min - k.spent) * 0.5, pay = Math.min(S.cash, fine);
+      S.cash -= pay; if (fine > pay) S.debt = (S.debt || 0) + (fine - pay);
+      repAdd(-4); toast(T().conMissed(c.name, eur(fine)), true); Sound.play('fail');
+    }
+    k.spent = 0; k.due = now + CON_EVERY * 1000; k.min = conMin(c);
+  }
+}
+
+// stock exchange: list the company, then sell parts of it (max 40 %); every 10 % sold costs 5 % of income as dividends
+const IPO_AT = 5e8;
+const ipoValue = () => grossPerSec() * (1 - costRate()) * 3600 * ((S.rep == null ? 60 : S.rep) / 60) * (S.ipo ? S.ipo.noise : 1);
+const ipoFee = () => Math.max(1e6, eventScale() * 600);
+const divCut = () => S.ipo ? 0.05 * S.ipo.sold : 0;
+function goPublic() {
+  if (S.ipo || S.runEarned < IPO_AT || S.cash < ipoFee()) return;
+  S.cash -= ipoFee(); S.ipo = { sold: 0, noise: 1, hist: [] };
+  S.stat.ipos = (S.stat.ipos || 0) + 1;
+  toast(T().ipoDone, true); Sound.play('fanfare'); buildList(); save();
+}
+function sellStake() {
+  if (!S.ipo || S.ipo.sold >= 4) return;
+  const v = ipoValue() * 0.1;
+  S.ipo.sold++; S.cash += v;
+  toast(T().stakeSold(eur(v))); Sound.play('coin'); render(); save();
+}
+function buyStake() {
+  if (!S.ipo || S.ipo.sold < 1) return;
+  const c = ipoValue() * 0.12; if (S.cash < c) return;
+  S.cash -= c; S.ipo.sold--;
+  toast(T().stakeBought); Sound.play('click'); render(); save();
+}
+function ipoTick(now) {
+  if (!S.ipo || now < (S.ipo.next || 0)) return;
+  S.ipo.next = now + 60000;
+  S.ipo.noise = Math.max(0.6, Math.min(1.5, S.ipo.noise * (0.9 + Math.random() * 0.2) + (1 - S.ipo.noise) * 0.1));
+  S.ipo.hist.push(ipoValue()); if (S.ipo.hist.length > 30) S.ipo.hist.shift();
+}
+function spark(arr) {
+  if (!arr || arr.length < 2) return '';
+  const mx = Math.max(...arr), mn = Math.min(...arr), w = 200, h = 36;
+  const pts = arr.map((v, i) => `${(i / (arr.length - 1) * w).toFixed(1)},${(h - (mx > mn ? (v - mn) / (mx - mn) : 0.5) * h).toFixed(1)}`).join(' ');
+  const up = arr[arr.length - 1] >= arr[0];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${up ? '#00A78F' : '#C0342A'}" stroke-width="2.5"/></svg>`;
+}
+
+// P&L report every 10 minutes, with a grade A–F
+const PL_EVERY = 600;
+function plTick(now, dt, gross) {
+  S.pl = S.pl || { start: now, rev0: S.runEarned, costs: 0, tax: 0, grades: [], last: null, prevRev: 0 };
+  S.pl.costs += gross * costRate() * dt;
+  if (now - S.pl.start < PL_EVERY * 1000) return;
+  const rev = S.runEarned - S.pl.rev0, prev = S.pl.prevRev;
+  const ratio = prev > 0 ? rev / prev : 1.2;
+  const g = ratio >= 1.5 ? 'A' : ratio >= 1.15 ? 'B' : ratio >= 0.95 ? 'C' : ratio >= 0.7 ? 'D' : 'F';
+  let best = null, bv = 0; for (const p of LINES) { const v = productIncome(p); if (v > bv) { bv = v; best = p; } }
+  S.pl.last = { rev, costs: S.pl.costs, tax: S.pl.tax, profit: rev - S.pl.tax, grade: g, best: best ? best.id : null, ratio };
+  S.pl.grades = S.pl.grades.concat(g).slice(-8);
+  if (g === 'A') { repAdd(3); S.stat.plA = (S.stat.plA || 0) + 1; } else if (g === 'F') repAdd(-3);
+  toast(T().plReady(g), g === 'A');
+  Object.assign(S.pl, { start: now, rev0: S.runEarned, costs: 0, tax: 0, prevRev: rev });
+}
+function financeTick(now, dt) { insTick(now); conTick(now); ipoTick(now); }
+
+// =====================================================================
+// Group 2: tired staff & training, branch managers, Ironman, best days
+// =====================================================================
+const energy = () => (S.energy == null ? 100 : S.energy);
+const energyMult = () => energy() < 15 ? 0.8 : energy() < 40 ? 0.9 : 1;
+const vacCost = () => Math.max(2000, eventScale() * 30);
+const tbCost = () => Math.max(700, eventScale() * 10);
+const trainCost = () => Math.max(5000, eventScale() * 80) * (1 + (S.train || 0));
+const TRAIN_MAX = 5;
+function teamVacation() {
+  const c = vacCost(); if (S.cash < c || energy() > 95) return;
+  S.cash -= c; S.energy = 100; addMod('vac', 1, 60, 'modVac', 'bad');
+  toast(T().vacDone); Sound.play('success'); render(); save();
+}
+function teamBuilding() {
+  const c = tbCost(); if (S.cash < c || Date.now() < (S.tbNext || 0) || energy() > 95) return;
+  S.cash -= c; S.energy = Math.min(100, energy() + 30); S.tbNext = Date.now() + 300000;
+  toast(T().tbDone); Sound.play('success'); render(); save();
+}
+function trainTeam() {
+  const c = trainCost(); if (S.cash < c || (S.train || 0) >= TRAIN_MAX) return;
+  S.cash -= c; S.train = (S.train || 0) + 1; S.energy = Math.max(0, energy() - 10);
+  toast(T().trainDone(S.train)); Sound.play('success'); render(); save();
+}
+const staffOff = () => S.mods.some(x => (x.id === 'strike' || x.id === 'vac') && x.until > Date.now());
+
+// branch managers: one per opened branch, each with a trait
+const MGR_TRAITS = { fast: '⚡', careful: '🛡️', greedy: '💰', charm: '😊' };
+const MGR_NAMES = ['Zuzana Hricová', 'Tomáš Šimko', 'Eva Lukáčová', 'Marek Kollár', 'Petra Bieliková', 'Ján Ďurica', 'Lenka Vargová', 'Róbert Mikuš', 'Alžbeta Kráľová', 'Dávid Krajčí'];
+const mgrN = tr => (S.mgr || []).filter(m => m.trait === tr).length;
+const mgrMax = () => Math.max(0, Object.keys(S.reg).length - 1);
+const mgrCost = () => Math.max(1e4, eventScale() * 60) * (1 + (S.mgr || []).length);
+function hireManager() {
+  S.mgr = S.mgr || [];
+  const c = mgrCost(); if (S.mgr.length >= mgrMax() || S.cash < c) return;
+  const tr = Object.keys(MGR_TRAITS)[Math.floor(Math.random() * 4)];
+  const name = MGR_NAMES.filter(n => !S.mgr.some(m => m.name === n))[0] || 'Manažment';
+  S.cash -= c; S.mgr.push({ name, trait: tr });
+  toast(T().mgrHired(name, T().mgrTrait[tr])); Sound.play('success'); buildList(); save();
+}
+
+// Ironman: no loans, 40 % taxes, one failed inspection closes the company; each Ironman sale: +10 % forever
+const taxRate = () => S.iron ? 0.4 : TAX_RATE;
+const ironMult = () => 1 + 0.1 * (S.ironWins || 0);
+
+// best days: money earned per calendar day
+function dayTick() {
+  const k = todayKey();
+  if (S.dayKey !== k) { S.dayKey = k; S.dayBase = S.earned; }
+  S.days = S.days || {};
+  S.days[k] = Math.max(S.days[k] || 0, S.earned - S.dayBase);
+  const ks = Object.keys(S.days);
+  if (ks.length > 40) { ks.sort((a, b) => S.days[a] - S.days[b]); delete S.days[ks[0] === k ? ks[1] : ks[0]]; }
+}
+function peopleTick(dt) {
+  const staff = Object.values(S.staff || {}).reduce((a, b) => a + b, 0);
+  if (staff > 0 && !staffOff()) S.energy = Math.max(0, energy() - dt / 40 * (isNight() ? 1.5 : 1));
+  if (mgrN('greedy')) repAdd(-0.002 * mgrN('greedy') * dt);
+}
+
+// =====================================================================
+// Group 3: rival styles, disasters, mega orders, farms, hospital tenders, FEFO, layout
+// =====================================================================
+const RIVAL_STYLE = ['cheap', 'aggressive', 'premium', 'aggressive'];
+const rivalStyle = () => RIVAL_STYLE[(S.rival.bought || 0) % RIVAL_STYLE.length];
+
+// disasters: rare, one every 15 minutes at most
+const disOk = () => S.runEarned >= 5e4 && Date.now() > (S.disNext || 0);
+const DISEASES = [{ en: 'African swine fever', sk: 'africký mor ošípaných' }, { en: 'bird flu', sk: 'vtáčia chrípka' }, { en: 'foot-and-mouth disease', sk: 'slintačka a krívačka' }];
+const VET_LINES = ['vet', 'feed', 'vmf', 'bvet'];
+
+// mega orders: announced 3 minutes ahead – grow the line in time
+function megaTick(now) {
+  if (!S.megaNext) { S.megaNext = now + (600 + Math.random() * 300) * 1000; return; }
+  if (S.mega && now >= S.mega.at) {
+    const m = S.mega, p = PRODUCTS.find(x => x.id === m.pid); S.mega = null;
+    if (S.lv[m.pid] >= m.need) {
+      addMod('megaok', 1, 180, 'modMegaOk', 'good'); Object.assign(S.mods[S.mods.length - 1], { pid: m.pid, pmult: 3 });
+      repAdd(3); S.stat.megaOk = (S.stat.megaOk || 0) + 1; toast(T().megaOk(N(p.n)), true); Sound.play('fanfare');
+    } else { repAdd(-4); custAll(-5); toast(T().megaFail(N(p.n)), true); Sound.play('fail'); }
+    S.megaNext = now + (600 + Math.random() * 300) * 1000;
+  }
+  if (!S.mega && now > S.megaNext && !S.calm && S.runEarned >= 1e4) {
+    const owned = PRODUCTS.filter(p => S.lv[p.id] > 0); if (!owned.length) return;
+    const p = owned[Math.floor(Math.random() * owned.length)], lv = S.lv[p.id];
+    S.mega = { pid: p.id, need: lv + Math.max(5, Math.ceil(lv * 0.15)), at: now + 180000 };
+    addMod('mega', 1, 180, 'modMega', 'warn'); Object.assign(S.mods[S.mods.length - 1], { pid: p.id, need: S.mega.need });
+    toast(T().megaNew(N(p.n), S.mega.need), true); Sound.play('alert');
+  }
+}
+
+// hospital tenders: win money now, then you must deliver (grow a line) within 10 minutes
+function dutyTick(now) {
+  const d = S.duty; if (!d || now < d.until) return;
+  const p = PRODUCTS.find(x => x.id === d.pid); S.duty = null; S.mods = S.mods.filter(x => x.id !== 'duty');
+  if (S.lv[d.pid] >= d.need) { earn(d.bonus); repAdd(3); S.stat.htWon = (S.stat.htWon || 0) + 1; toast(T().dutyOk(N(p.n), eur(d.bonus)), true); Sound.play('success'); }
+  else {
+    const fine = d.bonus * 2.5, pay = Math.min(S.cash, fine); // more than the prize: a broken promise costs money
+    S.cash -= pay; if (fine > pay) S.debt = (S.debt || 0) + fine - pay;
+    repAdd(-8); toast(T().dutyFail(N(p.n), eur(fine)), true); Sound.play('fail');
+  }
+}
+const htLines = () => PRODUCTS.filter(p => INS_LINES.includes(p.id) && S.lv[p.id] > 0);
+
+// FEFO mini-game: pick the box that expires first
+function fefoGame() {
+  if (Date.now() < (S.fefoNext || 0) || modalOpen()) return;
+  const t = T(); let round = 0, right = 0, end = 0, best = 0;
+  const next = () => {
+    round++;
+    if (round > 5) {
+      stopGame(); const v = Math.max(500, eventScale() * 15 * right); earn(v); S.stat.fefo = (S.stat.fefo || 0) + right;
+      S.fefoNext = Date.now() + 360000; if (right >= 4) repAdd(1);
+      setHTML($('modalCard'), `<h3>📅 ${t.fefoT}</h3><p>${t.fefoEnd(right, eur(v))}</p><div class="btns"><button id="closeBtn">OK</button></div>`);
+      $('closeBtn').onclick = closeModal; Sound.play(right >= 4 ? 'fanfare' : 'success'); return;
+    }
+    const base = new Date(); const ds = [];
+    for (let g = 0; ds.length < 4 && g < 200; g++) { const m = 1 + Math.floor(Math.random() * 30); if (!ds.includes(m)) ds.push(m); }
+    for (let m = 1; ds.length < 4; m++) if (!ds.includes(m)) ds.push(m);
+    best = ds.indexOf(Math.min(...ds));
+    const fmtD = m => { const x = new Date(base.getFullYear(), base.getMonth() + m, 1); return String(x.getMonth() + 1).padStart(2, '0') + '/' + x.getFullYear(); };
+    setText($('fefoRound'), t.fefoRound(round));
+    $('fefoGrid').innerHTML = ds.map((m, i) => `<button data-i="${i}">📦<b>EXP ${fmtD(m)}</b></button>`).join('');
+    $('fefoGrid').querySelectorAll('button').forEach(b => b.onclick = () => { if (+b.dataset.i === best) { right++; Sound.play('coin'); } else Sound.play('fail'); next(); });
+    end = Date.now() + 6000;
+  };
+  openModal(`<h3>📅 ${t.fefoT}</h3><p class="small">${t.fefoHelp}</p><div class="sub" id="fefoRound"></div><div class="fefo-grid" id="fefoGrid"></div><div class="prog"><i id="fefoBar"></i></div>`, () => {
+    next();
+    gameIv = setInterval(() => {
+      const left = Math.max(0, end - Date.now()), bar = $('fefoBar'); if (bar) bar.style.width = (left / 60) + '%';
+      if (!left && $('fefoGrid')) { Sound.play('fail'); next(); }
+    }, 100);
+  });
+}
+
+// warehouse layout presets
+const LAYOUTS = { abc: '🔤', fast: '⚡', cold: '❄️' };
+const layoutCost = () => Math.max(5000, eventScale() * 120);
+function setLayout(k) {
+  if (S.layout === k) return;
+  const c = layoutCost(); if (S.cash < c) return;
+  S.cash -= c; S.layout = k; toast(T().layoutDone(T().layoutN[k])); Sound.play('success'); render(); save();
+}
+function eventsTick(now) { megaTick(now); dutyTick(now); }
 
 function checkMissions() {
   ensureMissions();
@@ -2727,9 +3109,20 @@ function applyLang() {
   buildList();
 }
 
+const FOLD_DEF = { ach: true, reg: true };
+const folded = k => (S.fold && k in S.fold) ? S.fold[k] : !!FOLD_DEF[k];
 function buildList() {
-  const list = $('list');
-  list.innerHTML = '';
+  const root = $('list');
+  let list = root;
+  root.innerHTML = '';
+  // a foldable section: everything appended after this goes into its body
+  const sec = (key, title, extra) => {
+    const h = document.createElement('button'); h.className = 'sec fold' + (folded(key) ? ' shut' : '');
+    h.innerHTML = `<span>${title}</span>${extra ? `<em>${extra}</em>` : ''}<i>▾</i>`;
+    const body = document.createElement('div'); body.className = 'fold-body'; body.style.display = folded(key) ? 'none' : '';
+    h.onclick = () => { S.fold = S.fold || {}; S.fold[key] = !folded(key); h.classList.toggle('shut', S.fold[key]); body.style.display = S.fold[key] ? 'none' : ''; Sound.play('click'); save(); };
+    root.appendChild(h); root.appendChild(body); list = body;
+  };
   for (const k in rows) delete rows[k];
   $('qty').style.display = tab === 'products' ? '' : 'none';
   $('autoBtn').style.display = tab === 'products' ? '' : 'none';
@@ -2739,17 +3132,12 @@ function buildList() {
   $('panelSub').textContent = '';
 
   if (tab === 'products') {
-    const fc = document.createElement('div'); fc.className = 'rivalcard fin';
-    fc.innerHTML = `<div class="rv-top"><b>💼 ${T().finT}</b><span id="finStars"></span></div><div class="sub" id="finLine"></div>
-      <div class="rv-row"><button class="buy" id="loanBtn"></button><button class="buy ghost-btn" id="payBtn"></button></div>`;
-    list.appendChild(fc);
-    $('loanBtn').addEventListener('click', takeLoan); $('payBtn').addEventListener('click', payDebt);
     whRow = row('🏗️');
     whRow.root.classList.add('wh');
     whRow.btn.addEventListener('click', expandWarehouse);
     list.appendChild(whRow.root);
     LINES.forEach((p, i) => {
-      if (i === PRODUCTS.length) { const h = document.createElement('h3'); h.className = 'sec'; h.textContent = '🏷️ ' + T().extraT; list.appendChild(h); }
+      if (i === PRODUCTS.length) sec('extra', '🏷️ ' + T().extraT);
       const el = row(p.icon);
       el.btn.addEventListener('click', () => buyProduct(p));
       const ico = el.root.querySelector('.ico');
@@ -2758,16 +3146,16 @@ function buildList() {
       rows[p.id] = el; el.data = { p, i };
       list.appendChild(el.root);
     });
-    const ph = document.createElement('p'); ph.className = 'hint'; ph.textContent = T().priceHint; list.appendChild(ph);
+    sec('layout', '🧭 ' + T().layoutT, S.layout ? T().layoutN[S.layout] : '');
+    const lc = document.createElement('div'); lc.className = 'rivalcard';
+    lc.innerHTML = Object.keys(LAYOUTS).map(k => `<div class="rv-row lay"><span class="sub"><b>${LAYOUTS[k]} ${T().layoutN[k]}</b> · ${T().layoutD[k]}</span><button class="buy" data-lay="${k}"></button></div>`).join('');
+    list.appendChild(lc);
+    lc.querySelectorAll('[data-lay]').forEach(b => b.addEventListener('click', () => setLayout(b.dataset.lay)));
+    const ph = document.createElement('details'); ph.className = 'tip'; ph.innerHTML = `<summary>ⓘ ${T().priceTipT}</summary>${T().priceHint}`; root.appendChild(ph);
   } else if (tab === 'upgrades') {
     const ownedN = UPGRADES.filter(u => S.up[u.id]).length;
     $('upf').children[0].textContent = T().fTodo + ' ' + (UPGRADES.length - ownedN);
     $('upf').children[1].textContent = T().owned + ' ' + ownedN;
-    const rc = document.createElement('div'); rc.className = 'rivalcard';
-    rc.innerHTML = `<div class="rv-top"><b>🧪 ${T().rdT}</b><span id="rdN"></span></div><div class="sub" id="rdLine"></div>
-      <div class="prog"><i id="rdBar"></i></div><div class="rv-row"><span class="sub">${T().rdHint}</span><button class="buy gold" id="rdBtn"></button></div>`;
-    list.appendChild(rc);
-    $('rdBtn').addEventListener('click', startRD);
     UPGRADES.filter(u => upFilter === 'owned' ? S.up[u.id] : !S.up[u.id])
       .sort((a, b) => (upgradeReady(b) - upgradeReady(a)) || a.cost - b.cost).forEach(u => {
       const el = row(u.icon);
@@ -2777,6 +3165,7 @@ function buildList() {
       list.appendChild(el.root);
     });
   } else if (tab === 'team') {
+    sec('staff', '👥 ' + T().staffT);
     STAFF.forEach(st => {
       const el = row(st.icon);
       el.btn.addEventListener('click', () => hireStaff(st));
@@ -2786,13 +3175,24 @@ function buildList() {
     const h = document.createElement('p');
     h.className = 'hint'; h.textContent = T().teamHint;
     list.appendChild(h);
+    const ec = document.createElement('div'); ec.className = 'rivalcard';
+    ec.innerHTML = `<div class="rv-top"><b>💪 ${T().energyT}</b><span id="enVal"></span></div><div class="rv-bar"><i id="enBar"></i></div><div class="sub" id="enLine"></div>
+      <div class="rv-row"><button class="buy" id="tbBtn"></button><button class="buy" id="vacBtn"></button><button class="buy gold" id="trBtn"></button></div>`;
+    list.appendChild(ec);
+    $('tbBtn').addEventListener('click', teamBuilding); $('vacBtn').addEventListener('click', teamVacation); $('trBtn').addEventListener('click', trainTeam);
+    sec('mgr', '🧑‍💼 ' + T().mgrT, (S.mgr || []).length + ' / ' + mgrMax());
+    const mc2 = document.createElement('div'); mc2.className = 'rivalcard';
+    mc2.innerHTML = ((S.mgr || []).map(m => `<div class="mgr">${MGR_TRAITS[m.trait]} <b>${m.name}</b> · ${T().mgrTrait[m.trait]}</div>`).join('') || `<div class="sub">${T().mgrNone}</div>`)
+      + `<div class="rv-row"><span class="sub">${T().mgrHint}</span><button class="buy gold" id="mgrBtn"></button></div>`;
+    list.appendChild(mc2); $('mgrBtn').addEventListener('click', hireManager);
+    sec('hq', '🏢 ' + T().hqT);
     const hq = document.createElement('div');
     hq.className = 'rivalcard';
     hq.innerHTML = `<div class="rv-top"><b>🏢 ${T().hqT}</b><span id="hqLv"></span></div><div class="sub" id="hqNext"></div>
       <div class="rv-row"><button class="buy ghost-btn" id="hqView">👀 ${T().hqLook}</button><button class="buy gold" id="hqBtn"></button></div>`;
     list.appendChild(hq);
     $('hqBtn').addEventListener('click', buildFloor); $('hqView').addEventListener('click', showHQ);
-    const hf = document.createElement('h3'); hf.className = 'sec'; hf.textContent = '🚚 ' + T().fleetT; list.appendChild(hf);
+    sec('fleet', '🚚 ' + T().fleetT, S.fleet.length + ' / ' + FLEET_MAX);
     const af = document.createElement('div'); af.className = 'rv-row fleet-auto';
     af.innerHTML = `<span class="sub">${T().fleetHint}</span><button class="buy" id="sendAll"></button>`;
     list.appendChild(af);
@@ -2816,26 +3216,33 @@ function buildList() {
     mc.className = 'mapcard';
     mc.innerHTML = mapSVG() + `<div class="sub">${T().mapHint}</div>`;
     list.appendChild(mc);
+    sec('games', '🎮 ' + T().gamesT);
     const gm = document.createElement('div'); gm.className = 'rv-row rivalcard';
     gm.innerHTML = `<span class="sub">🏪 ${T().lgCard}</span><button class="buy gold" id="lgBtn"></button>`;
     list.appendChild(gm);
     $('lgBtn').addEventListener('click', loyaltyGame);
+    const fg = document.createElement('div'); fg.className = 'rv-row rivalcard';
+    fg.innerHTML = `<span class="sub">📅 ${T().fefoCard}</span><button class="buy gold" id="fefoBtn"></button>`;
+    list.appendChild(fg); $('fefoBtn').addEventListener('click', fefoGame);
+    sec('rival', '🥊 ' + T().rivalT);
+    const sd = document.createElement('p'); sd.className = 'hint'; sd.textContent = T().styleD[rivalStyle()];
     const rc = document.createElement('div');
     rc.className = 'rivalcard';
-    rc.innerHTML = `<div class="rv-top"><b>🥊 ${T().rivalT}: ${rivalName()}</b><span id="rvTxt"></span></div><div class="rv-bar"><i id="rvBar"></i></div>
+    rc.innerHTML = `<div class="rv-top"><b>${rivalName()} <span class="style-tag">${T().styleN[rivalStyle()]}</span></b><span id="rvTxt"></span></div><div class="rv-bar"><i id="rvBar"></i></div>
       <div class="rv-row"><span class="sub" id="rvSub"></span><button class="buy" id="rvBtn"></button></div>
       <div class="rv-row"><span class="sub">${T().buyRivalTxt}</span><button class="buy gold" id="rvBuy"></button></div>`;
     list.appendChild(rc);
+    list.appendChild(sd);
     $('rvBtn').addEventListener('click', rivalCampaign);
     $('rvBuy').addEventListener('click', buyRival);
-    const hc = document.createElement('h3'); hc.className = 'sec'; hc.textContent = '🤝 ' + T().custT; list.appendChild(hc);
+    sec('cust', '🤝 ' + T().custT);
     CUSTOMERS.forEach(c => {
       const el = row(c.icon);
       el.btn.addEventListener('click', () => custAction(c));
       rows['c_' + c.id] = el; el.data = { c };
       list.appendChild(el.root);
     });
-    const hr = document.createElement('h3'); hr.className = 'sec'; hr.textContent = '📍 ' + T().regT; list.appendChild(hr);
+    sec('reg', '📍 ' + T().regT, Object.keys(S.reg).length + ' / ' + REGIONS.length);
     REGIONS.forEach((r, i) => {
       const el = row(FLAG_EMOJI[r.flag]);
       el.btn.addEventListener('click', () => buyRegion(r, i));
@@ -2867,6 +3274,12 @@ function buildList() {
       ['d', 'w'].map(k => `<div class="mis" id="chal${k}"><div class="mis-top"><span></span><span></span></div><div class="prog"><i></i></div></div>`).join('') +
       `<div class="sub">🏅 ${T().medalsTxt(S.medals, S.medals * 5)}</div>`;
     list.appendChild(cc);
+    sec('board', '📅 ' + T().boardT);
+    const bc = document.createElement('div'); bc.className = 'rivalcard';
+    const days = Object.entries(S.days || {}).sort((a, b) => b[1] - a[1]).slice(0, 7);
+    bc.innerHTML = days.length ? `<ol class="fame board">${days.map(([k, v], i) => `<li class="${k === todayKey() ? 'today' : ''}">${['🥇', '🥈', '🥉'][i] || ''} <b>${k.split('-').reverse().join('. ')}</b>${k === todayKey() ? ' · ' + T().today : ''} · ${eur(v)}</li>`).join('')}</ol>` : `<div class="sub">${T().boardNone}</div>`;
+    list.appendChild(bc);
+    sec('ach', '🏆 ' + T().tAwards, achCount() + ' / ' + ACHIEVEMENTS.length);
     ACHIEVEMENTS.forEach(a => {
       const el = row(a.icon);
       el.prog.parentElement.remove();
@@ -2877,6 +3290,37 @@ function buildList() {
       list.appendChild(el.root);
     });
   } else {
+    sec('fin', '💼 ' + T().finT);
+    const fc = document.createElement('div'); fc.className = 'rivalcard fin';
+    fc.innerHTML = `<div class="rv-top"><b>${T().repT}</b><span id="finStars"></span></div><div class="sub" id="finLine"></div>
+      <div class="rv-row"><button class="buy" id="loanBtn"></button><button class="buy ghost-btn" id="payBtn"></button></div>`;
+    list.appendChild(fc);
+    $('loanBtn').addEventListener('click', takeLoan); $('payBtn').addEventListener('click', payDebt);
+    const ic = document.createElement('div'); ic.className = 'rivalcard';
+    ic.innerHTML = `<div class="rv-top"><b>🏥 ${T().insT}</b><span id="insShare"></span></div><div class="sub" id="insLine"></div>
+      <div class="rv-row"><span class="sub">${T().insHint}</span><button class="buy" id="factBtn"></button></div>`;
+    list.appendChild(ic); $('factBtn').addEventListener('click', factoring);
+    sec('pl', '📊 ' + T().plT, (S.pl && S.pl.grades.length) ? S.pl.grades.join(' ') : '');
+    const pc = document.createElement('div'); pc.className = 'rivalcard'; pc.id = 'plCard'; list.appendChild(pc);
+    sec('con', '🤝 ' + T().conT, CONTRACTS.filter(c => conOn(c.id)).length + ' / ' + CONTRACTS.length);
+    CONTRACTS.forEach(c => {
+      const el = row(c.icon); el.btn.addEventListener('click', () => signContract(c));
+      rows['k_' + c.id] = el; el.data = { k: c }; list.appendChild(el.root);
+    });
+    const ch = document.createElement('p'); ch.className = 'hint'; ch.textContent = T().conHint; list.appendChild(ch);
+    sec('ipo', '📈 ' + T().ipoT);
+    const xc = document.createElement('div'); xc.className = 'rivalcard';
+    xc.innerHTML = `<div class="rv-top"><b id="ipoVal"></b><span id="ipoSold"></span></div><div id="ipoSpark"></div><div class="sub" id="ipoLine"></div>
+      <div class="rv-row"><button class="buy gold" id="ipoBtn"></button><button class="buy" id="sellSt"></button><button class="buy ghost-btn" id="buySt"></button></div>`;
+    list.appendChild(xc);
+    $('ipoBtn').addEventListener('click', goPublic); $('sellSt').addEventListener('click', sellStake); $('buySt').addEventListener('click', buyStake);
+    sec('rd', '🧪 ' + T().rdT);
+    const rc = document.createElement('div'); rc.className = 'rivalcard';
+    rc.innerHTML = `<div class="rv-top"><b>${T().rdGen}</b><span id="rdN"></span></div><div class="sub" id="rdLine"></div>
+      <div class="prog"><i id="rdBar"></i></div><div class="rv-row"><span class="sub">${T().rdHint}</span><button class="buy gold" id="rdBtn"></button></div>`;
+    list.appendChild(rc);
+    $('rdBtn').addEventListener('click', startRD);
+    sec('inv', '📈 ' + T().invTitle);
     const card = document.createElement('div');
     card.className = 'inv';
     card.innerHTML = `<h3>${T().invTitle}</h3><p>${T().invText}</p>
@@ -2914,20 +3358,13 @@ function render() {
   setText($('cash'), eur(S.cash));
   setText($('ips'), eur(ips));
   const tv = tapValue(), a = autoTaps();
-  setText($('tapInfo'), eur(tv) + ' ' + t.perTap + (a ? ` · ${a} ${t.pickers}` : ''));
+  setText($('tapInfo'), eur(tv) + ' ' + t.perTap + (a ? ` · ${Math.round(a)} ${t.pickers}` : ''));
   setText($('packSub'), '+' + eur(tv));
+  setText($('hdrInfo'), (S.iron ? '⚔️ ' : '') + `⭐ ${stars()} · 💪 ${Math.round(energy())}` + (S.debt > 0 ? ` · 🏦 −${eur(S.debt)}` : ''));
 
   if (tab === 'products') {
     const allM = allMult();
-    const tl = Math.max(0, Math.ceil(((S.taxNext || 0) - Date.now()) / 1000));
-    setText($('finStars'), `⭐ ${stars()} / 5`);
-    setText($('finLine'), t.finLine(eur(grossPerSec()), Math.round(costRate() * 100), S.runEarned >= 2e4 ? dur(tl) : '–', eur(taxBill())) + (S.debt > 0 ? ' · ' + t.finDebt(eur(S.debt)) : ''));
-    $('loanBtn').style.display = S.debt > 0 ? 'none' : '';
-    setHTML($('loanBtn'), `${eur(loanSize())}<small>${t.loanTake}</small>`);
-    $('loanBtn').disabled = S.runEarned < 1000;
-    $('payBtn').style.display = S.debt > 0 ? '' : 'none';
-    setHTML($('payBtn'), `${eur(Math.min(S.cash, S.debt || 0))}<small>${t.debtPay}</small>`);
-    $('payBtn').disabled = S.cash < 1;
+    document.querySelectorAll('[data-lay]').forEach(b => { const on = S.layout === b.dataset.lay; setHTML(b, on ? '✔' : `${eur(layoutCost())}<small>${t.layoutSet}</small>`); b.disabled = on || S.cash < layoutCost(); });
     if (whRow) {
       const w = WH[S.wh], nx = WH[S.wh + 1], used = whUsed(), c = whCost();
       setHTML(whRow.name, `${t.whTitle(N(w.n))}`);
@@ -2956,18 +3393,6 @@ function render() {
       el.btn.disabled = !unlocked || full || S.cash < c;
     }
   } else if (tab === 'upgrades') {
-    const g = S.generics || 0, done = g >= GENERICS.length;
-    setText($('rdN'), `${g} / ${GENERICS.length}`);
-    if (S.rd) {
-      const left = Math.max(0, Math.ceil((S.rd.until - Date.now()) / 1000));
-      setText($('rdLine'), t.rdBusy(GENERICS[g], dur(left), Math.round(S.rd.chance * 100)));
-      $('rdBar').style.width = (100 - left / rdSecs() * 100).toFixed(1) + '%';
-    } else {
-      setText($('rdLine'), done ? t.rdAll : S.runEarned < 5e4 ? t.rdLocked : t.rdNext(GENERICS[g], dur(rdSecs()), Math.round(rdChance() * 100)));
-      $('rdBar').style.width = '0%';
-    }
-    setHTML($('rdBtn'), S.rd ? '⏳' : done ? '✔' : `${eur(rdCost())}<small>${t.rdGo}</small>`);
-    $('rdBtn').disabled = !!S.rd || done || S.runEarned < 5e4 || S.cash < rdCost();
     for (const id in rows) {
       const { u } = rows[id].data, el = rows[id];
       const owned = !!S.up[u.id], ready = upgradeReady(u);
@@ -2985,6 +3410,14 @@ function render() {
       el.btn.disabled = owned || !ready || S.cash < upCost(u);
     }
   } else if (tab === 'team') {
+    const en = Math.round(energy());
+    setText($('enVal'), en + ' %'); $('enBar').style.width = en + '%'; $('enBar').style.background = en < 15 ? '#C0342A' : en < 40 ? '#E67E22' : '#00A78F';
+    setText($('enLine'), (en < 15 ? t.enLow2 : en < 40 ? t.enLow : t.enOk) + ' · ' + t.trainLv(S.train || 0, TRAIN_MAX));
+    const tbc = Math.max(0, Math.ceil(((S.tbNext || 0) - Date.now()) / 1000));
+    setHTML($('tbBtn'), tbc ? `⏳<small>${dur(tbc)}</small>` : `${eur(tbCost())}<small>${t.tbBtn}</small>`); $('tbBtn').disabled = tbc > 0 || S.cash < tbCost() || en > 95;
+    setHTML($('vacBtn'), `${eur(vacCost())}<small>${t.vacBtn}</small>`); $('vacBtn').disabled = S.cash < vacCost() || en > 95;
+    setHTML($('trBtn'), (S.train || 0) >= TRAIN_MAX ? '✔' : `${eur(trainCost())}<small>${t.trBtn}</small>`); $('trBtn').disabled = (S.train || 0) >= TRAIN_MAX || S.cash < trainCost();
+    setHTML($('mgrBtn'), (S.mgr || []).length >= mgrMax() ? `🔒<small>${t.mgrNeed}</small>` : `${eur(mgrCost())}<small>${t.mgrHire}</small>`); $('mgrBtn').disabled = (S.mgr || []).length >= mgrMax() || S.cash < mgrCost();
     const hn = HQ[hqLv()];
     setText($('hqLv'), t.hqFloors(hqLv(), HQ.length));
     setText($('hqNext'), hn ? `${hn.icon} ${N(hn.n)}: ${N(hn.d)}` : t.hqDone);
@@ -3027,6 +3460,8 @@ function render() {
     const cd = Math.max(0, Math.ceil(((S.mgNext || 0) - Date.now()) / 1000));
     setHTML($('lgBtn'), cd ? `⏳<small>${dur(cd)}</small>` : `🎮<small>${t.lgPlay}</small>`);
     $('lgBtn').disabled = cd > 0;
+    const fd = Math.max(0, Math.ceil(((S.fefoNext || 0) - Date.now()) / 1000));
+    setHTML($('fefoBtn'), fd ? `⏳<small>${dur(fd)}</small>` : `🎮<small>${t.lgPlay}</small>`); $('fefoBtn').disabled = fd > 0;
     document.querySelectorAll('.map .city').forEach(g => g.classList.toggle('own', !!S.reg[g.dataset.r]));
     const sh = marketShare(), pct = S.lang === 'sk' ? ' %' : '%';
     setText($('rvTxt'), R(t.youVs(Math.round(sh * 100) + pct, Math.round((1 - sh) * 100) + pct)));
@@ -3093,6 +3528,53 @@ function render() {
       setText(el.btn, got ? '✅' : '🔒');
     }
   } else if (tab === 'investors') {
+    setText($('insShare'), Math.round(insShare() * 100) + (S.lang === 'sk' ? ' %' : '%'));
+    setText($('insLine'), t.insLine(eur(S.recv || 0), dur(Math.max(0, Math.ceil(((S.recvNext || 0) - Date.now()) / 1000)))));
+    setHTML($('factBtn'), `${eur((S.recv || 0) * 0.92)}<small>${t.factBtn}</small>`); $('factBtn').disabled = !(S.recv > 1);
+    const pl = S.pl, pls = pl ? Math.max(0, Math.ceil((pl.start + PL_EVERY * 1000 - Date.now()) / 1000)) : PL_EVERY;
+    setHTML($('plCard'), (pl && pl.last ? `<div class="rv-top"><b>${t.plLast}</b><span class="grade g${pl.last.grade}">${pl.last.grade}</span></div>
+      <dl class="pl"><dt>${t.plRev}</dt><dd>${eur(pl.last.rev)}</dd><dt>${t.plCosts}</dt><dd>−${eur(pl.last.costs)}</dd><dt>${t.plTax}</dt><dd>−${eur(pl.last.tax)}</dd>
+      <dt>${t.plGrowth}</dt><dd>${Math.round((pl.last.ratio - 1) * 100)} %</dd><dt>${t.plBest}</dt><dd>${pl.last.best ? N(LINES.find(x => x.id === pl.last.best).n) : '–'}</dd></dl>` : `<div class="sub">${t.plNone}</div>`)
+      + `<div class="sub">${t.plNext(dur(pls))}</div>`);
+    for (const c of CONTRACTS) {
+      const el = rows['k_' + c.id], k = conOn(c.id), ok = conOk(c);
+      el.root.classList.toggle('locked', !ok && !k);
+      setHTML(el.name, `${c.name}<span class="lvl">${k ? '✅' : ''}</span>`);
+      setText(el.meta, k ? t.conState(eur(k.spent), eur(k.min), dur(Math.max(0, Math.ceil((k.due - Date.now()) / 1000)))) : t.conOffer(c.lines.map(id => (LINES.find(x => x.id === id) || {}).icon).join('')));
+      el.prog.style.width = k ? Math.min(100, k.spent / k.min * 100).toFixed(1) + '%' : '0%';
+      setHTML(el.btn, k ? `${eur(k.min * 0.5)}<small>${t.conCancelB}</small>` : `✍️<small>${t.conSign}</small>`);
+      el.btn.disabled = k ? S.cash < k.min * 0.5 : !ok;
+    }
+    const pv = ipoValue();
+    setText($('ipoVal'), S.ipo ? t.ipoValue(eur(pv)) : t.ipoClosed);
+    setText($('ipoSold'), S.ipo ? t.ipoSold(S.ipo.sold * 10) : '');
+    setHTML($('ipoSpark'), S.ipo ? spark(S.ipo.hist) : '');
+    setText($('ipoLine'), S.ipo ? t.ipoInfo(Math.round(divCut() * 100)) : S.runEarned < IPO_AT ? t.ipoLocked(eur(IPO_AT)) : t.ipoReady);
+    $('ipoBtn').style.display = S.ipo ? 'none' : ''; $('sellSt').style.display = $('buySt').style.display = S.ipo ? '' : 'none';
+    setHTML($('ipoBtn'), `${eur(ipoFee())}<small>${t.ipoGo}</small>`); $('ipoBtn').disabled = S.runEarned < IPO_AT || S.cash < ipoFee();
+    setHTML($('sellSt'), `+${eur(pv * 0.1)}<small>${t.stakeSell}</small>`); $('sellSt').disabled = !S.ipo || S.ipo.sold >= 4;
+    setHTML($('buySt'), `${eur(pv * 0.12)}<small>${t.stakeBuy}</small>`); $('buySt').disabled = !S.ipo || S.ipo.sold < 1 || S.cash < pv * 0.12;
+    const tl = Math.max(0, Math.ceil(((S.taxNext || 0) - Date.now()) / 1000));
+    setText($('finStars'), `⭐ ${stars()} / 5`);
+    setText($('finLine'), t.finLine(eur(grossPerSec()), Math.round(costRate() * 100), S.runEarned >= 2e4 ? dur(tl) : '–', eur(taxBill())) + (S.debt > 0 ? ' · ' + t.finDebt(eur(S.debt)) : ''));
+    $('loanBtn').style.display = S.debt > 0 ? 'none' : '';
+    setHTML($('loanBtn'), `${eur(loanSize())}<small>${t.loanTake}</small>`);
+    $('loanBtn').disabled = S.runEarned < 1000;
+    $('payBtn').style.display = S.debt > 0 ? '' : 'none';
+    setHTML($('payBtn'), `${eur(Math.min(S.cash, S.debt || 0))}<small>${t.debtPay}</small>`);
+    $('payBtn').disabled = S.cash < 1;
+    const g = S.generics || 0, done = g >= GENERICS.length;
+    setText($('rdN'), `${g} / ${GENERICS.length}`);
+    if (S.rd) {
+      const left = Math.max(0, Math.ceil((S.rd.until - Date.now()) / 1000));
+      setText($('rdLine'), t.rdBusy(GENERICS[g], dur(left), Math.round(S.rd.chance * 100)));
+      $('rdBar').style.width = (100 - left / rdSecs() * 100).toFixed(1) + '%';
+    } else {
+      setText($('rdLine'), done ? t.rdAll : S.runEarned < 5e4 ? t.rdLocked : t.rdNext(GENERICS[g], dur(rdSecs()), Math.round(rdChance() * 100)));
+      $('rdBar').style.width = '0%';
+    }
+    setHTML($('rdBtn'), S.rd ? '⏳' : done ? '✔' : `${eur(rdCost())}<small>${t.rdGo}</small>`);
+    $('rdBtn').disabled = !!S.rd || done || S.runEarned < 5e4 || S.cash < rdCost();
     const pct = S.lang === 'sk' ? ' %' : '%';
     setText($('invOwned'), fmt(S.shares));
     setText($('invBonus'), '+' + fmt(Math.round(S.shares * SHARE_BONUS * 100)) + pct);
@@ -3117,12 +3599,15 @@ function render() {
   if (S.mods.some(x => x.until <= now)) S.mods = S.mods.filter(x => x.until > now);
   const se = season();
   const we = wev();
-  setHTML($('mods'), `<div class="mod season">${se.icon} ${N(se.n)}</div><div class="mod season">⭐ ${stars()}</div>` + (S.debt > 0 ? `<div class="mod bad">🏦 ${eur(S.debt)}</div>` : '') + (isNight() ? `<div class="mod season">🌙 ${t.nightChip}</div>` : '') +
-    (we ? `<div class="mod season">${we.icon} ${N(we.n)} · ${Math.ceil((S.wev.until - now) / 3600e3)} h</div>` : '') + S.mods.map(x => {
+  const amb = [se.icon + ' ' + N(se.n)];
+  if (isNight()) amb.push('🌙 ' + t.nightChip.split(':')[0]);
+  if (we) amb.push(`${we.icon} ${N(we.n)} · ${Math.ceil((S.wev.until - now) / 3600e3)} h`);
+  const ms = S.mods.slice().sort((a, b) => (b.kind === 'warn') - (a.kind === 'warn')).map(x => {
     const sec = Math.ceil((x.until - now) / 1000);
     const left = sec >= 60 ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : sec + 's';
     return `<div class="mod ${x.kind}">${typeof t[x.label] === 'function' ? t[x.label](x) : (t[x.label] || '')} · ${left}</div>`;
-  }).join(''));
+  });
+  setHTML($('mods'), `<div class="mod season">${amb.join(' · ')}</div>` + ms.slice(0, 3).join('') + (ms.length > 3 ? `<div class="mod season">+${ms.length - 3}</div>` : ''));
   if (buff) setText(buffEl, `${buff.label} · ${Math.max(0, Math.ceil((buff.until - Date.now()) / 1000))}s`);
 }
 
@@ -3137,7 +3622,7 @@ function buyProduct(p) {
   const c = costFor(p, n);
   if (S.cash < c) return;
   const before = S.lv[p.id];
-  S.cash -= c; S.lv[p.id] += n; S.stat.lv += n;
+  S.cash -= c; S.lv[p.id] += n; S.stat.lv += n; conSpend(p.id, c);
   Sound.play('buy');
   const nm = nextMilestone(before);
   if (nm && S.lv[p.id] >= nm) { toast(T().milestone(N(p.n), prevMilestone(S.lv[p.id]))); Sound.play('milestone'); }
@@ -3210,9 +3695,10 @@ function confirmPrestige() {
   if (n < 1) return;
   openModal(`<h3>${T().invConfirmT}</h3><p>${T().invConfirm(fmt(n))}</p><p>${T().invMove(N(REGIONS.find(r => r.id === homeFor(S.prestiges + 1)).n), fmtX(difficulty(S.prestiges + 1)))}</p>
     <label class="name-in">${T().coName}<input id="coName" maxlength="30" value="Pharmacopola ${N(REGIONS.find(r => r.id === homeId()).n)} #${S.prestiges + 1}"></label>
+    <label class="iron-in"><input type="checkbox" id="ironChk"> ⚔️ ${T().ironChk}</label><p class="small">${T().ironHelp}</p>
     <div class="btns"><button class="ghost" id="cancelBtn">${T().cancel}</button><button id="okBtn">${T().sell}</button></div>`, () => {
     $('cancelBtn').onclick = closeModal;
-    $('okBtn').onclick = () => { coName = $('coName').value.trim(); closeModal(); prestige(); };
+    $('okBtn').onclick = () => { S.ironNext = $('ironChk').checked; coName = $('coName').value.trim(); closeModal(); prestige(); };
   });
 }
 function prestige(forced, give) {
@@ -3224,7 +3710,10 @@ function prestige(forced, give) {
   S.shares += n; S.prestiges++;
   S.home = homeFor(S.prestiges);
   pins = []; pinsVer++; endExpiry();
+  if (S.recv > 0) { earn(S.recv); S.recv = 0; }
+  if (S.iron && !forced) { S.ironWins = (S.ironWins || 0) + 1; S.stat.ironSold = (S.stat.ironSold || 0) + 1; }
   Object.assign(S, freshRun(S.home));
+  S.iron = !!S.ironNext; S.ironNext = false;
   endBuff(); removeUrgent(); endEvent();
   if (world) world.reset();
   checkAchievements();
@@ -3336,17 +3825,18 @@ function frame(t) {
   const dt = Math.min(0.25, (t - lastT) / 1000);
   lastT = t;
   if (buff && Date.now() > buff.until) endBuff();
-  const ips = incomePerSec();
-  earn(ips * dt);
+  const ips = incomePerSec(), ins = insShare();
+  earn(ips * dt * (1 - ins)); S.recv = (S.recv || 0) + ips * dt * ins; // insurers pay later
+  plTick(Date.now(), dt, grossPerSec());
   const a = autoTaps();
   if (a) earn(a * tapValue() * dt);
   repayTick(ips, dt);
-  if (Date.now() > nextUrgent && !S.calm) spawnUrgent();
+  if (Date.now() > nextUrgent && !S.calm && !modalOpen()) spawnUrgent();
   if (Date.now() > nextEvent && !eventEl && !modalOpen() && S.runEarned >= 2000 && !S.calm) spawnEvent();
   autoBuyTick(dt);
   if (world) world.tick(dt, ips, !!buff);
   businessTick(dt);
-  if (t - lastAch > 1000) { checkAchievements(); checkMissions(); checkChal(); checkStory(); sampleHist(); lastAch = t; }
+  if (t - lastAch > 1000) { checkAchievements(); checkMissions(); checkChal(); checkStory(); dayTick(); sampleHist(); lastAch = t; }
   if (t - lastRender > 100) { render(); if (world) world.update(); lastRender = t; }
   if (Date.now() - lastSave > 5000) { save(); lastSave = Date.now(); }
   requestAnimationFrame(frame);
@@ -3528,6 +4018,7 @@ function offlineCheck() {
   const ips = incomePerSec(), a = autoTaps();
   const fromSales = ips * away * rate;
   const fromPickers = a * tapValue() * away * rate;
+  for (const k of Object.values(S.con || {})) k.due += away * 1000; // contracts pause while you are away
   if (fromSales + fromPickers < 1) return;
   if (S.debt > 0) S.debt = Math.max(0, S.debt - fromSales / 3);
   earn(fromSales + fromPickers);
@@ -3546,13 +4037,14 @@ function offlineCheck() {
     const nEvents = Math.min(6, Math.floor(away / 225));
     const base = Math.max(ips, tapValue() * 2, 5);
     for (let i = 0; i < nEvents; i++) {
-      const pool = EVENTS.filter(e => e.when());
+      const pool = EVENTS.filter(e => e.when() && ['insp', 'recall', 'boom', 'delay', 'rival', 'tender', 'shortage'].includes(e.kind));
       const ev = pool[Math.floor(Math.random() * pool.length)];
       if (ev.kind === 'insp') {
         if (Math.random() < inspChance(ev)) {
           const r = base * 30; earn(r); S.insp.pass++;
           lines.push(t.awayPass(N(ev.n), eur(r)));
         } else {
+          if (S.iron) { lines.push(t.ironClosed); S.stat.ironLost = (S.stat.ironLost || 0) + 1; setTimeout(() => prestige(true, 0), 1500); break; }
           const f = Math.min(S.cash * 0.05, base * 40); S.cash -= f; S.insp.fail++;
           lines.push(t.awayFail(N(ev.n), eur(f)));
         }
@@ -3656,11 +4148,46 @@ function spawnEvent(forceId) {
       if (Math.random() < 0.4) { const f = Math.min(S.cash * 0.05, base * 20); S.cash -= f; toast(t.evRecallFine(eur(f))); Sound.play('fail'); }
       else toast(t.evRecallDone(N(p.n)));
     }];
+  } else if (['flood', 'hack', 'crash'].includes(ev.kind)) {
+    S.disNext = Date.now() + 900000;
+    const cost = base * (ev.kind === 'hack' ? 40 : ev.kind === 'flood' ? 35 : 20);
+    a = [t['dis_' + ev.kind + 'A'], eur(cost), S.cash < (needCash = cost), () => { S.cash -= cost; S.stat.disOk = (S.stat.disOk || 0) + 1; toast(t.disSaved); Sound.play('success'); }];
+    b = [t['dis_' + ev.kind + 'B'], t['dis_' + ev.kind + 'Sub'], false, () => {
+      if (ev.kind === 'flood') {
+        const owned = PRODUCTS.filter(x => S.lv[x.id] > 0).sort(() => Math.random() - 0.5).slice(0, 2);
+        for (const x of owned) { addMod('flood_' + x.id, 1, 90, 'modFlood', 'bad'); Object.assign(S.mods[S.mods.length - 1], { pid: x.id, pmult: 0 }); }
+        repAdd(-3);
+      } else if (ev.kind === 'hack') { addMod('hack', 0.5, 120, 'modHack', 'bad'); repAdd(-5); }
+      else { S.fleet.splice(Math.floor(Math.random() * S.fleet.length), 1); repAdd(-2); if (tab === 'team') buildList(); }
+      toast(t.disHit); Sound.play('fail');
+    }];
+  } else if (ev.kind === 'farm') {
+    const dz = DISEASES[Math.floor(Math.random() * DISEASES.length)];
+    desc = t.farmD(N(dz));
+    const cost = base * 25;
+    a = [t.farmA, eur(cost) + ' · ' + t.farmASub, S.cash < (needCash = cost), () => {
+      S.cash -= cost; repAdd(2);
+      for (const id of VET_LINES) if (S.lv[id] > 0) { addMod('farm_' + id, 1, 120, 'modFarm', 'good'); Object.assign(S.mods[S.mods.length - 1], { pid: id, pmult: 3 }); }
+      toast(t.farmADone); Sound.play('success'); if (world) world.sendVan();
+    }];
+    b = [t.farmB, t.farmBSub, false, () => { const vid = VET_LINES.find(id => S.lv[id] > 0) || 'vet'; addMod('farm_' + vid, 1, 60, 'modFarm', 'good'); Object.assign(S.mods[S.mods.length - 1], { pid: vid, pmult: 1.5 }); repAdd(-3); toast(t.farmBDone); }];
+  } else if (ev.kind === 'htender') {
+    const ls = htLines(), p = ls[Math.floor(Math.random() * ls.length)], need = S.lv[p.id] + 5;
+    desc = R(t.htD(N(p.n), need));
+    const bid = (chance, reward) => () => {
+      if (Math.random() < chance) {
+        earn(reward); S.duty = { pid: p.id, need, until: Date.now() + 600000, bonus: reward * 0.5 };
+        addMod('duty', 1, 600, 'modDuty', 'warn'); Object.assign(S.mods[S.mods.length - 1], { pid: p.id, need });
+        toast(t.htWon(eur(reward), N(p.n), need), true); Sound.play('fanfare');
+      } else { S.rival.earned += reward; toast(R(t.htLost)); Sound.play('fail'); }
+    };
+    a = [t.htHigh, eur(base * 140) + ' · ' + t.evBidSub(35), false, bid(0.35, base * 140)];
+    b = [t.htLow, eur(base * 50) + ' · ' + t.evBidSub(80), false, bid(0.8, base * 50)];
   } else if (ev.kind === 'tax') {
     const bill = taxBill();
-    desc = t.taxD(eur(bill));
-    a = [t.evTaxPay, eur(bill), S.cash < (needCash = bill), () => { S.cash -= bill; taxDone(); repAdd(3); S.stat.taxOk++; toast(t.evTaxPaid); Sound.play('success'); }];
-    b = [t.evTaxLate, t.evTaxLateSub(eur(bill * 1.5)), false, () => { S.debt = (S.debt || 0) + bill * 1.5; taxDone(); repAdd(-10); toast(t.evTaxLateDone); Sound.play('fail'); }];
+    desc = t.taxD(eur(bill), Math.round(taxRate() * 100));
+    a = [t.evTaxPay, eur(bill), S.cash < (needCash = bill), () => { S.cash -= bill; if (S.pl) S.pl.tax += bill; taxDone(); repAdd(3); S.stat.taxOk++; toast(t.evTaxPaid); Sound.play('success'); }];
+    b = [t.evTaxLate, t.evTaxLateSub(eur(bill * 1.5)), false, () => { S.debt = (S.debt || 0) + bill * 1.5; if (S.pl) S.pl.tax += bill; taxDone(); repAdd(-10); toast(t.evTaxLateDone); Sound.play('fail'); }];
   } else if (ev.kind === 'strike') {
     const cost = base * 20;
     a = [t.evRaise, eur(cost) + ' · ' + t.evRaiseSub, S.cash < (needCash = cost), () => { S.cash -= cost; repAdd(1); toast(t.evRaiseDone); Sound.play('success'); }];
@@ -3730,7 +4257,7 @@ function spawnEvent(forceId) {
   requestAnimationFrame(() => { bar.style.width = '96%'; });
   eventTimer = setTimeout(() => choose(b, true), EVENT_SECS * 1000);
 }
-function inspChance(ev) { return Math.min(0.95, 0.45 + 0.17 * ev.prep.filter(id => S.up[id]).length + upSum('insp') + 0.04 * staffLv('qa') + (wfx().insp || 0) + (hqLv() >= 3 ? 0.1 : 0)); }
+function inspChance(ev) { return Math.min(0.95, 0.45 + 0.17 * ev.prep.filter(id => S.up[id]).length + upSum('insp') + 0.04 * staffLv('qa') + (wfx().insp || 0) + (hqLv() >= 3 ? 0.1 : 0) + 0.05 * mgrN('careful') + 0.03 * (S.train || 0) - (energy() < 40 ? 0.1 : 0)); }
 function inspPass(ev, reward) {
   S.insp.pass++;
   custAll(3);
@@ -3741,6 +4268,7 @@ function inspPass(ev, reward) {
 }
 function inspFail(ev, base) {
   S.insp.fail++;
+  if (S.iron) { toast(T().ironClosed, true); Sound.play('fail'); S.stat.ironLost = (S.stat.ironLost || 0) + 1; setTimeout(() => prestige(true, 0), 300); return; }
   const fine = Math.min(S.cash * 0.15, base * 120);
   S.cash -= fine;
   addMod('insp', 0.5, 60, 'modFail', 'bad');
@@ -3754,6 +4282,7 @@ if (!world) $('app').classList.add('flat');
 
 applyLang();
 applySound(false);
+dayTick();
 offlineCheck();
 dailyCheck();
 ensureMissions();
