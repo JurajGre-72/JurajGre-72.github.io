@@ -335,6 +335,14 @@
   .buy.gold { background: linear-gradient(180deg, #F7C948, #E6B422); color: #3A2A00; box-shadow: 0 4px 0 #B8891A; }
   .rv-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   h3.sec { margin: 14px 4px 8px; font-size: 15px; color: var(--heading); }
+  button.sec.fold { display: flex; align-items: center; gap: 8px; width: 100%; margin: 12px 0 8px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--line); color: var(--heading); font: 800 15px 'Manrope', sans-serif; cursor: pointer; text-align: left; }
+  button.sec.fold span { flex: 1; }
+  button.sec.fold em { font-style: normal; font-size: 12px; font-weight: 700; opacity: .7; }
+  button.sec.fold i { font-style: normal; transition: transform .2s; }
+  button.sec.fold.shut i { transform: rotate(-90deg); }
+  details.tip { margin: 8px 4px; font-size: 12px; color: var(--muted); }
+  details.tip summary { cursor: pointer; font-weight: 700; }
+  #hdrInfo { font-size: 12px; }
   .chart-h { font-size: 12px; font-weight: 800; color: var(--muted); margin: 6px 0 2px; }
   svg.line { width: 100%; height: 90px; background: var(--off); border-radius: 10px; }
   svg.line polyline { fill: none; stroke: #00A78F; stroke-width: 2.5; stroke-linejoin: round; }
@@ -383,7 +391,7 @@
     </div>
     <div class="cash">
       <div class="cash-val" id="cash">€0</div>
-      <div class="cash-sub"><b id="ips">€0</b> <span id="perSec">/ sec</span><br><span id="tapInfo">€1 / tap</span></div>
+      <div class="cash-sub"><b id="ips">€0</b> <span id="perSec">/ sec</span><br><span id="tapInfo">€1 / tap</span><br><span id="hdrInfo"></span></div>
     </div>
   </header>
 
@@ -411,7 +419,7 @@
     <button data-tab="team"><span>👥</span><em data-t="tabTeam">Team</em><i class="dot"></i></button>
     <button data-tab="regions"><span>🗺️</span><em data-t="tabRegions">Map</em><i class="dot"></i></button>
     <button data-tab="awards"><span>🏆</span><em data-t="tabAwards">Awards</em><i class="dot"></i></button>
-    <button data-tab="investors"><span>💼</span><em data-t="tabInvestors">Investors</em><i class="dot"></i></button>
+    <button data-tab="investors"><span>💼</span><em data-t="tabInvestors">Office</em><i class="dot"></i></button>
   </nav>
 </div>
 
@@ -427,6 +435,8 @@
 // =====================================================================
 const TXT = {
   en: {
+    repT: 'Reputation', rdGen: 'Own generics',
+    priceTipT: 'How prices work', staffT: 'Staff', gamesT: 'Mini-games',
     finT: 'Finances', finLine: (g, c, tin, tb) => `Sales ${g}/s · running costs −${c} % · tax in ${tin}: ${tb}`, finDebt: d => `debt ${d} (−25 % income)`,
     loanTake: 'bank loan', debtPay: 'pay debt', loanGot: (v, d) => `🏦 Loan ${v}. You pay back ${d} from 25 % of income.`, debtDone: '🏦 All debts paid back!',
     taxD: b => `The tax office sends the bill: 20 % of what you earned in the last 10 minutes, ${b}. Pay now, or pay later with a 50 % penalty?`,
@@ -466,8 +476,8 @@ const TXT = {
     calmT: 'Calm mode', calmHelp: '🧘 Calm mode: no random events, urgent orders or alarms. Golden boxes still come.',
     notifT: 'Notifications', notifHelp: '🔔 Tells you about the daily reward, full warehouse and trucks back home, when the game is in the background.',
     nightChip: 'Night: deliveries ×2, pickers slower',
-    tabProducts: 'Products', tabUpgrades: 'Upgrades', tabRegions: 'Map', tabTeam: 'Team', tabAwards: 'Awards', tabInvestors: 'Investors',
-    tProducts: 'Product lines', tUpgrades: 'Upgrades', tRegions: 'Map and market', tTeam: 'Your team', tAwards: 'Achievements', tInvestors: 'Investors',
+    tabProducts: 'Products', tabUpgrades: 'Upgrades', tabRegions: 'Map', tabTeam: 'Team', tabAwards: 'Awards', tabInvestors: 'Office',
+    tProducts: 'Product lines', tUpgrades: 'Upgrades', tRegions: 'Map and market', tTeam: 'Your team', tAwards: 'Achievements', tInvestors: 'Office & finance',
     perSec: '/ sec', perTap: '/ tap', pickers: 'pickers', tapHint: 'Tap the warehouse', packLabel: 'Pack order',
     lv: 'Lv', buy: 'buy', owned: 'Owned', hq: 'HQ', open: 'Open',
     prodMeta: (tot, each, ms) => `${tot}/s · +${each}/s each` + (ms ? ` · ×2 at ${ms}` : ''),
@@ -567,6 +577,8 @@ const TXT = {
     saved: s => `💾 Saved automatically ${s} ago`,
   },
   sk: {
+    repT: 'Reputácia', rdGen: 'Vlastné generiká',
+    priceTipT: 'Ako fungujú ceny', staffT: 'Zamestnanci', gamesT: 'Mini-hry',
     finT: 'Financie', finLine: (g, c, tin, tb) => `Tržby ${g}/s · prevádzkové náklady −${c} % · daň o ${tin}: ${tb}`, finDebt: d => `dlh ${d} (−25 % príjmu)`,
     loanTake: 'úver z banky', debtPay: 'splatiť dlh', loanGot: (v, d) => `🏦 Úver ${v}. Splácaš ${d} z 25 % príjmu.`, debtDone: '🏦 Všetky dlhy sú splatené!',
     taxD: b => `Daňový úrad posiela výmer: 20 % z toho, čo firma zarobila za posledných 10 minút, teda ${b}. Zaplatíš hneď, alebo neskôr s pokutou 50 %?`,
@@ -606,8 +618,8 @@ const TXT = {
     calmT: 'Pokojný režim', calmHelp: '🧘 Pokojný režim: žiadne náhodné udalosti, súrne objednávky ani alarmy. Zlaté balíky sa objavujú aj naďalej.',
     notifT: 'Upozornenia', notifHelp: '🔔 Upozorní na dennú odmenu, plný sklad a návrat vozidiel z trás, keď je hra na pozadí.',
     nightChip: 'Noc: rozvoz ×2, skladníci pomalší',
-    tabProducts: 'Produkty', tabUpgrades: 'Vylepšenia', tabRegions: 'Mapa', tabTeam: 'Tím', tabAwards: 'Úspechy', tabInvestors: 'Investori',
-    tProducts: 'Produktové rady', tUpgrades: 'Vylepšenia', tRegions: 'Mapa a trh', tTeam: 'Tvoj tím', tAwards: 'Úspechy', tInvestors: 'Investori',
+    tabProducts: 'Produkty', tabUpgrades: 'Vylepšenia', tabRegions: 'Mapa', tabTeam: 'Tím', tabAwards: 'Úspechy', tabInvestors: 'Kancelária',
+    tProducts: 'Produktové rady', tUpgrades: 'Vylepšenia', tRegions: 'Mapa a trh', tTeam: 'Tvoj tím', tAwards: 'Úspechy', tInvestors: 'Kancelária a financie',
     perSec: '/ s', perTap: '/ ťuk', pickers: 'skladníkov', tapHint: 'Ťukaj na sklad', packLabel: 'Zabaliť',
     lv: 'Úr.', buy: 'kúpiť', owned: 'Kúpené', hq: 'Centrála', open: 'Otvorené',
     prodMeta: (tot, each, ms) => `${tot}/s · +${each}/s za kus` + (ms ? ` · ×2 pri ${ms}` : ''),
@@ -2727,9 +2739,20 @@ function applyLang() {
   buildList();
 }
 
+const FOLD_DEF = { ach: true, reg: true };
+const folded = k => (S.fold && k in S.fold) ? S.fold[k] : !!FOLD_DEF[k];
 function buildList() {
-  const list = $('list');
-  list.innerHTML = '';
+  const root = $('list');
+  let list = root;
+  root.innerHTML = '';
+  // a foldable section: everything appended after this goes into its body
+  const sec = (key, title, extra) => {
+    const h = document.createElement('button'); h.className = 'sec fold' + (folded(key) ? ' shut' : '');
+    h.innerHTML = `<span>${title}</span>${extra ? `<em>${extra}</em>` : ''}<i>▾</i>`;
+    const body = document.createElement('div'); body.className = 'fold-body'; body.style.display = folded(key) ? 'none' : '';
+    h.onclick = () => { S.fold = S.fold || {}; S.fold[key] = !folded(key); h.classList.toggle('shut', S.fold[key]); body.style.display = S.fold[key] ? 'none' : ''; Sound.play('click'); save(); };
+    root.appendChild(h); root.appendChild(body); list = body;
+  };
   for (const k in rows) delete rows[k];
   $('qty').style.display = tab === 'products' ? '' : 'none';
   $('autoBtn').style.display = tab === 'products' ? '' : 'none';
@@ -2739,17 +2762,12 @@ function buildList() {
   $('panelSub').textContent = '';
 
   if (tab === 'products') {
-    const fc = document.createElement('div'); fc.className = 'rivalcard fin';
-    fc.innerHTML = `<div class="rv-top"><b>💼 ${T().finT}</b><span id="finStars"></span></div><div class="sub" id="finLine"></div>
-      <div class="rv-row"><button class="buy" id="loanBtn"></button><button class="buy ghost-btn" id="payBtn"></button></div>`;
-    list.appendChild(fc);
-    $('loanBtn').addEventListener('click', takeLoan); $('payBtn').addEventListener('click', payDebt);
     whRow = row('🏗️');
     whRow.root.classList.add('wh');
     whRow.btn.addEventListener('click', expandWarehouse);
     list.appendChild(whRow.root);
     LINES.forEach((p, i) => {
-      if (i === PRODUCTS.length) { const h = document.createElement('h3'); h.className = 'sec'; h.textContent = '🏷️ ' + T().extraT; list.appendChild(h); }
+      if (i === PRODUCTS.length) sec('extra', '🏷️ ' + T().extraT);
       const el = row(p.icon);
       el.btn.addEventListener('click', () => buyProduct(p));
       const ico = el.root.querySelector('.ico');
@@ -2758,16 +2776,11 @@ function buildList() {
       rows[p.id] = el; el.data = { p, i };
       list.appendChild(el.root);
     });
-    const ph = document.createElement('p'); ph.className = 'hint'; ph.textContent = T().priceHint; list.appendChild(ph);
+    const ph = document.createElement('details'); ph.className = 'tip'; ph.innerHTML = `<summary>ⓘ ${T().priceTipT}</summary>${T().priceHint}`; root.appendChild(ph);
   } else if (tab === 'upgrades') {
     const ownedN = UPGRADES.filter(u => S.up[u.id]).length;
     $('upf').children[0].textContent = T().fTodo + ' ' + (UPGRADES.length - ownedN);
     $('upf').children[1].textContent = T().owned + ' ' + ownedN;
-    const rc = document.createElement('div'); rc.className = 'rivalcard';
-    rc.innerHTML = `<div class="rv-top"><b>🧪 ${T().rdT}</b><span id="rdN"></span></div><div class="sub" id="rdLine"></div>
-      <div class="prog"><i id="rdBar"></i></div><div class="rv-row"><span class="sub">${T().rdHint}</span><button class="buy gold" id="rdBtn"></button></div>`;
-    list.appendChild(rc);
-    $('rdBtn').addEventListener('click', startRD);
     UPGRADES.filter(u => upFilter === 'owned' ? S.up[u.id] : !S.up[u.id])
       .sort((a, b) => (upgradeReady(b) - upgradeReady(a)) || a.cost - b.cost).forEach(u => {
       const el = row(u.icon);
@@ -2777,6 +2790,7 @@ function buildList() {
       list.appendChild(el.root);
     });
   } else if (tab === 'team') {
+    sec('staff', '👥 ' + T().staffT);
     STAFF.forEach(st => {
       const el = row(st.icon);
       el.btn.addEventListener('click', () => hireStaff(st));
@@ -2786,13 +2800,14 @@ function buildList() {
     const h = document.createElement('p');
     h.className = 'hint'; h.textContent = T().teamHint;
     list.appendChild(h);
+    sec('hq', '🏢 ' + T().hqT);
     const hq = document.createElement('div');
     hq.className = 'rivalcard';
     hq.innerHTML = `<div class="rv-top"><b>🏢 ${T().hqT}</b><span id="hqLv"></span></div><div class="sub" id="hqNext"></div>
       <div class="rv-row"><button class="buy ghost-btn" id="hqView">👀 ${T().hqLook}</button><button class="buy gold" id="hqBtn"></button></div>`;
     list.appendChild(hq);
     $('hqBtn').addEventListener('click', buildFloor); $('hqView').addEventListener('click', showHQ);
-    const hf = document.createElement('h3'); hf.className = 'sec'; hf.textContent = '🚚 ' + T().fleetT; list.appendChild(hf);
+    sec('fleet', '🚚 ' + T().fleetT, S.fleet.length + ' / ' + FLEET_MAX);
     const af = document.createElement('div'); af.className = 'rv-row fleet-auto';
     af.innerHTML = `<span class="sub">${T().fleetHint}</span><button class="buy" id="sendAll"></button>`;
     list.appendChild(af);
@@ -2816,10 +2831,12 @@ function buildList() {
     mc.className = 'mapcard';
     mc.innerHTML = mapSVG() + `<div class="sub">${T().mapHint}</div>`;
     list.appendChild(mc);
+    sec('games', '🎮 ' + T().gamesT);
     const gm = document.createElement('div'); gm.className = 'rv-row rivalcard';
     gm.innerHTML = `<span class="sub">🏪 ${T().lgCard}</span><button class="buy gold" id="lgBtn"></button>`;
     list.appendChild(gm);
     $('lgBtn').addEventListener('click', loyaltyGame);
+    sec('rival', '🥊 ' + T().rivalT);
     const rc = document.createElement('div');
     rc.className = 'rivalcard';
     rc.innerHTML = `<div class="rv-top"><b>🥊 ${T().rivalT}: ${rivalName()}</b><span id="rvTxt"></span></div><div class="rv-bar"><i id="rvBar"></i></div>
@@ -2828,14 +2845,14 @@ function buildList() {
     list.appendChild(rc);
     $('rvBtn').addEventListener('click', rivalCampaign);
     $('rvBuy').addEventListener('click', buyRival);
-    const hc = document.createElement('h3'); hc.className = 'sec'; hc.textContent = '🤝 ' + T().custT; list.appendChild(hc);
+    sec('cust', '🤝 ' + T().custT);
     CUSTOMERS.forEach(c => {
       const el = row(c.icon);
       el.btn.addEventListener('click', () => custAction(c));
       rows['c_' + c.id] = el; el.data = { c };
       list.appendChild(el.root);
     });
-    const hr = document.createElement('h3'); hr.className = 'sec'; hr.textContent = '📍 ' + T().regT; list.appendChild(hr);
+    sec('reg', '📍 ' + T().regT, Object.keys(S.reg).length + ' / ' + REGIONS.length);
     REGIONS.forEach((r, i) => {
       const el = row(FLAG_EMOJI[r.flag]);
       el.btn.addEventListener('click', () => buyRegion(r, i));
@@ -2867,6 +2884,7 @@ function buildList() {
       ['d', 'w'].map(k => `<div class="mis" id="chal${k}"><div class="mis-top"><span></span><span></span></div><div class="prog"><i></i></div></div>`).join('') +
       `<div class="sub">🏅 ${T().medalsTxt(S.medals, S.medals * 5)}</div>`;
     list.appendChild(cc);
+    sec('ach', '🏆 ' + T().tAwards, achCount() + ' / ' + ACHIEVEMENTS.length);
     ACHIEVEMENTS.forEach(a => {
       const el = row(a.icon);
       el.prog.parentElement.remove();
@@ -2877,6 +2895,19 @@ function buildList() {
       list.appendChild(el.root);
     });
   } else {
+    sec('fin', '💼 ' + T().finT);
+    const fc = document.createElement('div'); fc.className = 'rivalcard fin';
+    fc.innerHTML = `<div class="rv-top"><b>${T().repT}</b><span id="finStars"></span></div><div class="sub" id="finLine"></div>
+      <div class="rv-row"><button class="buy" id="loanBtn"></button><button class="buy ghost-btn" id="payBtn"></button></div>`;
+    list.appendChild(fc);
+    $('loanBtn').addEventListener('click', takeLoan); $('payBtn').addEventListener('click', payDebt);
+    sec('rd', '🧪 ' + T().rdT);
+    const rc = document.createElement('div'); rc.className = 'rivalcard';
+    rc.innerHTML = `<div class="rv-top"><b>${T().rdGen}</b><span id="rdN"></span></div><div class="sub" id="rdLine"></div>
+      <div class="prog"><i id="rdBar"></i></div><div class="rv-row"><span class="sub">${T().rdHint}</span><button class="buy gold" id="rdBtn"></button></div>`;
+    list.appendChild(rc);
+    $('rdBtn').addEventListener('click', startRD);
+    sec('inv', '📈 ' + T().invTitle);
     const card = document.createElement('div');
     card.className = 'inv';
     card.innerHTML = `<h3>${T().invTitle}</h3><p>${T().invText}</p>
@@ -2916,18 +2947,10 @@ function render() {
   const tv = tapValue(), a = autoTaps();
   setText($('tapInfo'), eur(tv) + ' ' + t.perTap + (a ? ` · ${a} ${t.pickers}` : ''));
   setText($('packSub'), '+' + eur(tv));
+  setText($('hdrInfo'), `⭐ ${stars()}` + (S.debt > 0 ? ` · 🏦 −${eur(S.debt)}` : ''));
 
   if (tab === 'products') {
     const allM = allMult();
-    const tl = Math.max(0, Math.ceil(((S.taxNext || 0) - Date.now()) / 1000));
-    setText($('finStars'), `⭐ ${stars()} / 5`);
-    setText($('finLine'), t.finLine(eur(grossPerSec()), Math.round(costRate() * 100), S.runEarned >= 2e4 ? dur(tl) : '–', eur(taxBill())) + (S.debt > 0 ? ' · ' + t.finDebt(eur(S.debt)) : ''));
-    $('loanBtn').style.display = S.debt > 0 ? 'none' : '';
-    setHTML($('loanBtn'), `${eur(loanSize())}<small>${t.loanTake}</small>`);
-    $('loanBtn').disabled = S.runEarned < 1000;
-    $('payBtn').style.display = S.debt > 0 ? '' : 'none';
-    setHTML($('payBtn'), `${eur(Math.min(S.cash, S.debt || 0))}<small>${t.debtPay}</small>`);
-    $('payBtn').disabled = S.cash < 1;
     if (whRow) {
       const w = WH[S.wh], nx = WH[S.wh + 1], used = whUsed(), c = whCost();
       setHTML(whRow.name, `${t.whTitle(N(w.n))}`);
@@ -2956,18 +2979,6 @@ function render() {
       el.btn.disabled = !unlocked || full || S.cash < c;
     }
   } else if (tab === 'upgrades') {
-    const g = S.generics || 0, done = g >= GENERICS.length;
-    setText($('rdN'), `${g} / ${GENERICS.length}`);
-    if (S.rd) {
-      const left = Math.max(0, Math.ceil((S.rd.until - Date.now()) / 1000));
-      setText($('rdLine'), t.rdBusy(GENERICS[g], dur(left), Math.round(S.rd.chance * 100)));
-      $('rdBar').style.width = (100 - left / rdSecs() * 100).toFixed(1) + '%';
-    } else {
-      setText($('rdLine'), done ? t.rdAll : S.runEarned < 5e4 ? t.rdLocked : t.rdNext(GENERICS[g], dur(rdSecs()), Math.round(rdChance() * 100)));
-      $('rdBar').style.width = '0%';
-    }
-    setHTML($('rdBtn'), S.rd ? '⏳' : done ? '✔' : `${eur(rdCost())}<small>${t.rdGo}</small>`);
-    $('rdBtn').disabled = !!S.rd || done || S.runEarned < 5e4 || S.cash < rdCost();
     for (const id in rows) {
       const { u } = rows[id].data, el = rows[id];
       const owned = !!S.up[u.id], ready = upgradeReady(u);
@@ -3093,6 +3104,27 @@ function render() {
       setText(el.btn, got ? '✅' : '🔒');
     }
   } else if (tab === 'investors') {
+    const tl = Math.max(0, Math.ceil(((S.taxNext || 0) - Date.now()) / 1000));
+    setText($('finStars'), `⭐ ${stars()} / 5`);
+    setText($('finLine'), t.finLine(eur(grossPerSec()), Math.round(costRate() * 100), S.runEarned >= 2e4 ? dur(tl) : '–', eur(taxBill())) + (S.debt > 0 ? ' · ' + t.finDebt(eur(S.debt)) : ''));
+    $('loanBtn').style.display = S.debt > 0 ? 'none' : '';
+    setHTML($('loanBtn'), `${eur(loanSize())}<small>${t.loanTake}</small>`);
+    $('loanBtn').disabled = S.runEarned < 1000;
+    $('payBtn').style.display = S.debt > 0 ? '' : 'none';
+    setHTML($('payBtn'), `${eur(Math.min(S.cash, S.debt || 0))}<small>${t.debtPay}</small>`);
+    $('payBtn').disabled = S.cash < 1;
+    const g = S.generics || 0, done = g >= GENERICS.length;
+    setText($('rdN'), `${g} / ${GENERICS.length}`);
+    if (S.rd) {
+      const left = Math.max(0, Math.ceil((S.rd.until - Date.now()) / 1000));
+      setText($('rdLine'), t.rdBusy(GENERICS[g], dur(left), Math.round(S.rd.chance * 100)));
+      $('rdBar').style.width = (100 - left / rdSecs() * 100).toFixed(1) + '%';
+    } else {
+      setText($('rdLine'), done ? t.rdAll : S.runEarned < 5e4 ? t.rdLocked : t.rdNext(GENERICS[g], dur(rdSecs()), Math.round(rdChance() * 100)));
+      $('rdBar').style.width = '0%';
+    }
+    setHTML($('rdBtn'), S.rd ? '⏳' : done ? '✔' : `${eur(rdCost())}<small>${t.rdGo}</small>`);
+    $('rdBtn').disabled = !!S.rd || done || S.runEarned < 5e4 || S.cash < rdCost();
     const pct = S.lang === 'sk' ? ' %' : '%';
     setText($('invOwned'), fmt(S.shares));
     setText($('invBonus'), '+' + fmt(Math.round(S.shares * SHARE_BONUS * 100)) + pct);
@@ -3117,12 +3149,15 @@ function render() {
   if (S.mods.some(x => x.until <= now)) S.mods = S.mods.filter(x => x.until > now);
   const se = season();
   const we = wev();
-  setHTML($('mods'), `<div class="mod season">${se.icon} ${N(se.n)}</div><div class="mod season">⭐ ${stars()}</div>` + (S.debt > 0 ? `<div class="mod bad">🏦 ${eur(S.debt)}</div>` : '') + (isNight() ? `<div class="mod season">🌙 ${t.nightChip}</div>` : '') +
-    (we ? `<div class="mod season">${we.icon} ${N(we.n)} · ${Math.ceil((S.wev.until - now) / 3600e3)} h</div>` : '') + S.mods.map(x => {
+  const amb = [se.icon + ' ' + N(se.n)];
+  if (isNight()) amb.push('🌙 ' + t.nightChip.split(':')[0]);
+  if (we) amb.push(`${we.icon} ${N(we.n)} · ${Math.ceil((S.wev.until - now) / 3600e3)} h`);
+  const ms = S.mods.map(x => {
     const sec = Math.ceil((x.until - now) / 1000);
     const left = sec >= 60 ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : sec + 's';
     return `<div class="mod ${x.kind}">${typeof t[x.label] === 'function' ? t[x.label](x) : (t[x.label] || '')} · ${left}</div>`;
-  }).join(''));
+  });
+  setHTML($('mods'), `<div class="mod season">${amb.join(' · ')}</div>` + ms.slice(0, 3).join('') + (ms.length > 3 ? `<div class="mod season">+${ms.length - 3}</div>` : ''));
   if (buff) setText(buffEl, `${buff.label} · ${Math.max(0, Math.ceil((buff.until - Date.now()) / 1000))}s`);
 }
 
