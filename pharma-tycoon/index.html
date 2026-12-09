@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pharmacopola Tycoon</title>
+<meta name="description" content="Idle and tap game: grow a pharma and veterinary distribution company from one warehouse in Bratislava.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#003A5B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tycoon">
+<link rel="icon" href="../pharma-monitor/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../pharma-monitor/assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* PHARMACOPOLA brand: navy #003A5B, teal #00A78F */
+  :root {
+    --navy: #003A5B;
+    --teal: #00A78F;
+    --bar: #003A5B;
+    --bar-ink: #ffffff;
+    --bar-muted: #A9C3D1;
+    --bg: #EAF0F3;
+    --surface: #ffffff;
+    --surface-2: #F4F8FA;
+    --ink: #0E2244;
+    --heading: #003A5B;
+    --muted: #546778;
+    --line: #D3DEE3;
+    --accent: #007C6B;
+    --fill: #00A78F;
+    --fill-ink: #ffffff;
+    --off: #C9D5DC;
+    --gold: #E0A100;
+    --gold-bg: #FFF4D6;
+    --shadow: 0 1px 2px rgba(0,58,91,.08), 0 4px 14px rgba(0,58,91,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bar: #00283F; --bar-muted: #8FB0C2;
+      --bg: #061722; --surface: #0B2433; --surface-2: #0F2C3D;
+      --ink: #E3EDF2; --heading: #ffffff; --muted: #91A9B7; --line: #1D4053;
+      --accent: #3FD3B9; --off: #23495E; --gold: #F2C14E; --gold-bg: #2E2413;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bar: #00283F; --bar-muted: #8FB0C2;
+    --bg: #061722; --surface: #0B2433; --surface-2: #0F2C3D;
+    --ink: #E3EDF2; --heading: #ffffff; --muted: #91A9B7; --line: #1D4053;
+    --accent: #3FD3B9; --off: #23495E; --gold: #F2C14E; --gold-bg: #2E2413;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none; user-select: none; -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  .app { display: flex; flex-direction: column; height: 100dvh; max-width: 560px; margin: 0 auto; }
+
+  /* top bar */
+  .bar {
+    background: var(--bar); color: var(--bar-ink);
+    padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+  }
+  .bar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { height: 22px; width: auto; display: block; }
+  .icon-btn {
+    background: rgba(255,255,255,.1); border: 0; color: var(--bar-ink);
+    width: 34px; height: 34px; border-radius: 10px; font-size: 17px; cursor: pointer;
+  }
+  .cash { margin-top: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .cash-val { font-size: 30px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .cash-sub { color: var(--bar-muted); font-size: 13px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .cash-sub b { color: #3FD3B9; font-weight: 700; }
+
+  /* warehouse / tap zone */
+  .floor {
+    position: relative; flex: 0 0 auto; height: 37dvh; min-height: 220px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .belt {
+    position: absolute; left: 0; right: 0; bottom: 18px; height: 26px;
+    background: repeating-linear-gradient(90deg, var(--off) 0 18px, transparent 18px 26px);
+    opacity: .55; animation: belt var(--belt, 2s) linear infinite;
+  }
+  @keyframes belt { from { background-position: 0 0; } to { background-position: 52px 0; } }
+  .belt-box {
+    position: absolute; bottom: 30px; left: -30px; font-size: 22px;
+    animation: ride var(--ride, 4s) linear forwards; pointer-events: none;
+  }
+  @keyframes ride { to { transform: translateX(calc(min(560px, 100vw) + 60px)); } }
+
+  .pack {
+    position: relative; z-index: 2;
+    width: 168px; height: 168px; border-radius: 50%; border: 0; cursor: pointer;
+    background: radial-gradient(circle at 35% 30%, #19C4A8, var(--fill) 55%, #007C6B);
+    color: #fff; box-shadow: 0 10px 30px rgba(0,167,143,.35), inset 0 -6px 0 rgba(0,0,0,.12);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    font: 800 15px 'Manrope', sans-serif; letter-spacing: .04em; text-transform: uppercase;
+    transition: transform .06s ease;
+  }
+  .pack:active, .pack.hit { transform: scale(.94); }
+  .pack svg { width: 64px; height: 64px; }
+  .pack small { font-size: 12px; font-weight: 700; opacity: .9; letter-spacing: 0; text-transform: none; }
+  .rush .pack { background: radial-gradient(circle at 35% 30%, #FFD86B, #E0A100 60%, #B07B00); box-shadow: 0 10px 30px rgba(224,161,0,.45); }
+
+  .pop {
+    position: absolute; z-index: 3; pointer-events: none;
+    font-weight: 800; font-size: 18px; color: var(--accent);
+    animation: pop .9s ease-out forwards; text-shadow: 0 1px 0 var(--bg);
+  }
+  @keyframes pop { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -70px); } }
+
+  .buff {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 3;
+    background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold);
+    border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 800; white-space: nowrap;
+  }
+  .urgent {
+    position: absolute; z-index: 4; border: 2px solid var(--gold); background: var(--gold-bg); color: var(--ink);
+    border-radius: 14px; padding: 8px 12px; font: 800 13px 'Manrope', sans-serif; cursor: pointer;
+    box-shadow: var(--shadow); animation: wobble 1s ease-in-out infinite;
+  }
+  .urgent span { display: block; font-size: 22px; line-height: 1; }
+  @keyframes wobble { 0%,100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(4deg) scale(1.06); } }
+
+  /* panel */
+  .panel {
+    flex: 1 1 auto; min-height: 0; background: var(--surface);
+    border-radius: 20px 20px 0 0; box-shadow: 0 -2px 16px rgba(0,58,91,.08);
+    display: flex; flex-direction: column;
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 6px; }
+  .panel-head h2 { margin: 0; font-size: 17px; color: var(--heading); font-weight: 800; }
+  .seg { display: flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 2px; }
+  .seg button {
+    border: 0; background: none; color: var(--muted); font: 700 13px 'Manrope', sans-serif;
+    padding: 5px 10px; border-radius: 8px; cursor: pointer;
+  }
+  .seg button.on { background: var(--navy); color: #fff; }
+  .list { flex: 1 1 auto; overflow-y: auto; padding: 4px 12px 12px; -webkit-overflow-scrolling: touch; }
+  .row {
+    display: flex; align-items: center; gap: 12px; padding: 10px;
+    border: 1px solid var(--line); border-radius: 14px; margin-bottom: 8px; background: var(--surface);
+  }
+  .row.locked { opacity: .5; }
+  .row.done { opacity: .55; }
+  .ico {
+    flex: 0 0 44px; height: 44px; border-radius: 12px; background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .info { flex: 1 1 auto; min-width: 0; }
+  .name { font-weight: 800; font-size: 14px; color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .name .lvl { color: var(--muted); font-weight: 700; font-size: 12px; margin-left: 4px; }
+  .meta { color: var(--muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .prog { height: 5px; background: var(--surface-2); border-radius: 99px; margin-top: 5px; overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 0; background: var(--fill); border-radius: 99px; transition: width .25s; }
+  .buy {
+    flex: 0 0 auto; min-width: 86px; border: 0; border-radius: 12px; cursor: pointer;
+    background: var(--fill); color: var(--fill-ink); padding: 8px 10px;
+    font: 800 13px 'Manrope', sans-serif; font-variant-numeric: tabular-nums; line-height: 1.2;
+  }
+  .buy small { display: block; font-size: 11px; font-weight: 700; opacity: .85; }
+  .buy:disabled { background: var(--off); color: var(--muted); cursor: default; }
+  .hint { color: var(--muted); font-size: 13px; text-align: center; padding: 6px 12px 2px; }
+
+  /* tabs */
+  .tabs {
+    display: flex; background: var(--surface); border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tabs button {
+    flex: 1; border: 0; background: none; color: var(--muted); cursor: pointer;
+    padding: 9px 4px 10px; font: 700 12px 'Manrope', sans-serif; position: relative;
+  }
+  .tabs button span { display: block; font-size: 20px; line-height: 1.2; }
+  .tabs button.on { color: var(--accent); }
+  .tabs button .dot {
+    position: absolute; top: 6px; left: calc(50% + 10px); width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); display: none;
+  }
+  .tabs button.has .dot { display: block; }
+
+  /* modal */
+  .modal { position: fixed; inset: 0; background: rgba(0,20,32,.55); display: none; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
+  .modal.open { display: flex; }
+  .card { background: var(--surface); border-radius: 18px; padding: 20px; max-width: 380px; width: 100%; box-shadow: var(--shadow); }
+  .card h3 { margin: 0 0 8px; color: var(--heading); font-size: 19px; }
+  .card p { margin: 0 0 14px; color: var(--muted); }
+  .card .big { font-size: 26px; font-weight: 800; color: var(--accent); margin: 4px 0 14px; }
+  .card .btns { display: flex; gap: 8px; }
+  .card .btns button { flex: 1; border: 0; border-radius: 12px; padding: 11px; font: 800 14px 'Manrope', sans-serif; cursor: pointer; background: var(--fill); color: #fff; }
+  .card .btns button.ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+  .stats { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 14px; margin-bottom: 16px; }
+  .stats dt { color: var(--muted); } .stats dd { margin: 0; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    background: var(--navy); color: #fff; padding: 9px 16px; border-radius: 99px; font-weight: 700; font-size: 13px;
+    z-index: 9; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <div class="bar-row">
+      <img class="logo" src="../pharma-monitor/assets/pharmacopola-logo-white.svg" alt="PHARMACOPOLA" width="134" height="22">
+      <button class="icon-btn" id="statsBtn" aria-label="Stats and settings">☰</button>
+    </div>
+    <div class="cash">
+      <div class="cash-val" id="cash">€0</div>
+      <div class="cash-sub"><b id="ips">€0</b> / sec<br><span id="tapInfo">€1 / tap</span></div>
+    </div>
+  </header>
+
+  <section class="floor" id="floor">
+    <div class="belt" id="belt"></div>
+    <button class="pack" id="pack" aria-label="Pack an order">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 6 56 18v28L32 58 8 46V18L32 6Z" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M8 18l24 12 24-12M32 30v28" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M28 38h8M32 34v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      Pack order
+      <small id="packSub">+€1</small>
+    </button>
+  </section>
+
+  <main class="panel">
+    <div class="panel-head">
+      <h2 id="panelTitle">Product lines</h2>
+      <div class="seg" id="qty">
+        <button data-q="1" class="on">×1</button><button data-q="10">×10</button><button data-q="max">Max</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </main>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="products" class="on"><span>📦</span>Products<i class="dot"></i></button>
+    <button data-tab="upgrades"><span>⚙️</span>Upgrades<i class="dot"></i></button>
+    <button data-tab="regions"><span>🗺️</span>Regions<i class="dot"></i></button>
+  </nav>
+</div>
+
+<div class="modal" id="modal"><div class="card" id="modalCard"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+// ---------- game data ----------
+const PRODUCTS = [
+  { id: 'otc',  icon: '💊', name: 'OTC medicines',        cost: 15,     income: 0.5 },
+  { id: 'vet',  icon: '🐾', name: 'Veterinary medicines', cost: 140,    income: 4 },
+  { id: 'supp', icon: '🌿', name: 'Food supplements',     cost: 1500,   income: 32 },
+  { id: 'derm', icon: '🧴', name: 'Dermocosmetics',       cost: 16000,  income: 240 },
+  { id: 'rx',   icon: '⚕️', name: 'Rx medicines',         cost: 180000, income: 1800 },
+  { id: 'cold', icon: '❄️', name: 'Cold-chain biologics', cost: 2.2e6,  income: 14000 },
+  { id: 'dev',  icon: '🩺', name: 'Medical devices',      cost: 3e7,    income: 110000 },
+  { id: 'feed', icon: '🐄', name: 'Farm animal health',   cost: 4.5e8,  income: 900000 },
+];
+const GROWTH = 1.15;
+const MILESTONES = [10, 25, 50, 100, 150, 200, 300, 400, 500]; // each reached = product income ×2
+
+// effect: tap (×tap), prod (×product), all (×everything), auto (+pickers), tapPct (+% of €/s per tap), urgent (more urgent orders)
+const UPGRADES = [
+  { id: 'scan',   icon: '📟', name: 'Barcode scanner',        desc: 'Taps ×2',                   cost: 60,     fx: { tap: 2 } },
+  { id: 'pick1',  icon: '🧑‍🔧', name: 'Hire a picker',          desc: 'Packs 1 order / sec',        cost: 400,    fx: { auto: 1 } },
+  { id: 'shelf',  icon: '🗄️', name: 'OTC shelving',           desc: 'OTC ×3',                    cost: 1200,   req: ['otc', 10],  fx: { prod: ['otc', 3] } },
+  { id: 'gloves', icon: '🧤', name: 'Ergonomic gloves',       desc: 'Taps ×3',                   cost: 5000,   fx: { tap: 3 } },
+  { id: 'vetfr',  icon: '🧊', name: 'Vet fridge',             desc: 'Veterinary ×3',             cost: 9000,   req: ['vet', 10],  fx: { prod: ['vet', 3] } },
+  { id: 'van',    icon: '🚐', name: 'Delivery van',           desc: 'Everything ×1.5',           cost: 30000,  fx: { all: 1.5 } },
+  { id: 'phone',  icon: '☎️', name: 'Pharmacy hotline',       desc: 'Urgent orders come 2× more', cost: 60000, fx: { urgent: 2 } },
+  { id: 'line',   icon: '🏭', name: 'Express packing line',   desc: 'Each tap +2% of €/sec',     cost: 100000, fx: { tapPct: 0.02 } },
+  { id: 'suppm',  icon: '📣', name: 'Supplement marketing',   desc: 'Supplements ×3',            cost: 120000, req: ['supp', 10], fx: { prod: ['supp', 3] } },
+  { id: 'pick2',  icon: '👥', name: 'Picker team',            desc: '+4 orders / sec',           cost: 400000, fx: { auto: 4 } },
+  { id: 'gdp',    icon: '📜', name: 'GDP certification',      desc: 'Everything ×2',             cost: 1e6,    fx: { all: 2 } },
+  { id: 'dermb',  icon: '💄', name: 'Beauty-chain contract',  desc: 'Dermocosmetics ×3',         cost: 1.5e6,  req: ['derm', 10], fx: { prod: ['derm', 3] } },
+  { id: 'erp',    icon: '🖥️', name: 'ERP system',             desc: 'Everything ×2',             cost: 2.5e7,  fx: { all: 2 } },
+  { id: 'rxlic',  icon: '🏛️', name: 'ŠÚKL wholesale licence', desc: 'Rx ×3',                     cost: 2e7,    req: ['rx', 10],   fx: { prod: ['rx', 3] } },
+  { id: 'line2',  icon: '🤖', name: 'Robot picking',          desc: 'Each tap +5% of €/sec',     cost: 5e7,    fx: { tapPct: 0.05 } },
+  { id: 'coldt',  icon: '🚚', name: 'Refrigerated trucks',    desc: 'Cold-chain ×3',             cost: 2.5e8,  req: ['cold', 10], fx: { prod: ['cold', 3] } },
+  { id: 'net',    icon: '🤝', name: 'Pharmacy network deal',  desc: 'Everything ×3',             cost: 1e9,    fx: { all: 3 } },
+  { id: 'devce',  icon: '✅', name: 'CE/MDR expert team',     desc: 'Medical devices ×3',        cost: 3e9,    req: ['dev', 10],  fx: { prod: ['dev', 3] } },
+  { id: 'feedv',  icon: '🚜', name: 'Farm vet partnership',   desc: 'Farm animal health ×3',     cost: 5e10,   req: ['feed', 10], fx: { prod: ['feed', 3] } },
+  { id: 'auto',   icon: '🏗️', name: 'Automated warehouse',    desc: 'Everything ×4',             cost: 2e11,   fx: { all: 4 } },
+];
+
+const REGIONS = [
+  { id: 'ba', name: 'Bratislava',       flag: '🇸🇰', cost: 0,      bonus: 0 },
+  { id: 'tt', name: 'Trnava',           flag: '🇸🇰', cost: 8000,   bonus: 0.10 },
+  { id: 'nr', name: 'Nitra',            flag: '🇸🇰', cost: 90000,  bonus: 0.15 },
+  { id: 'tn', name: 'Trenčín',          flag: '🇸🇰', cost: 8e5,    bonus: 0.15 },
+  { id: 'za', name: 'Žilina',           flag: '🇸🇰', cost: 7e6,    bonus: 0.20 },
+  { id: 'bb', name: 'Banská Bystrica',  flag: '🇸🇰', cost: 6e7,    bonus: 0.20 },
+  { id: 'po', name: 'Prešov',           flag: '🇸🇰', cost: 5e8,    bonus: 0.25 },
+  { id: 'ke', name: 'Košice',           flag: '🇸🇰', cost: 4e9,    bonus: 0.30 },
+  { id: 'cz', name: 'Czechia',          flag: '🇨🇿', cost: 5e10,   bonus: 0.50 },
+  { id: 'at', name: 'Austria',          flag: '🇦🇹', cost: 6e11,   bonus: 0.50 },
+  { id: 'hu', name: 'Hungary',          flag: '🇭🇺', cost: 7e12,   bonus: 0.60 },
+  { id: 'pl', name: 'Poland',           flag: '🇵🇱', cost: 9e13,   bonus: 0.80 },
+];
+
+const SAVE_KEY = 'pharmacopola-tycoon-v1';
+const OFFLINE_CAP = 8 * 3600; // seconds
+const OFFLINE_RATE = 0.5;
+
+// ---------- state ----------
+function fresh() {
+  return {
+    cash: 0, earned: 0, taps: 0, urgentHit: 0,
+    lv: Object.fromEntries(PRODUCTS.map(p => [p.id, 0])),
+    up: {}, reg: { ba: true },
+    started: Date.now(), last: Date.now(),
+  };
+}
+let S = fresh();
+try {
+  const raw = localStorage.getItem(SAVE_KEY);
+  if (raw) {
+    const d = JSON.parse(raw);
+    S = Object.assign(fresh(), d);
+    S.lv = Object.assign(fresh().lv, d.lv || {});
+  }
+} catch (e) { /* storage unavailable: play without saving */ }
+
+function save() {
+  S.last = Date.now();
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {}
+}
+
+// buffs are not saved
+let buff = null; // { kind: 'tap'|'all', mult, until, label }
+
+// ---------- math ----------
+const $ = id => document.getElementById(id);
+
+function fmt(n) {
+  if (!isFinite(n)) return '∞';
+  if (n < 1000) return n < 10 && n % 1 ? n.toFixed(1) : Math.floor(n).toString();
+  const units = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
+  const i = Math.min(units.length - 1, Math.floor(Math.log10(n) / 3));
+  const v = n / Math.pow(1000, i);
+  return (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + units[i];
+}
+const eur = n => '€' + fmt(n);
+
+function milestoneMult(level) {
+  let m = 1;
+  for (const t of MILESTONES) if (level >= t) m *= 2;
+  return m;
+}
+function nextMilestone(level) {
+  for (const t of MILESTONES) if (level < t) return t;
+  return null;
+}
+function prevMilestone(level) {
+  let p = 0;
+  for (const t of MILESTONES) if (level >= t) p = t;
+  return p;
+}
+
+function allMult() {
+  let m = 1;
+  for (const u of UPGRADES) if (S.up[u.id] && u.fx.all) m *= u.fx.all;
+  for (const r of REGIONS) if (S.reg[r.id]) m *= 1 + r.bonus;
+  if (buff && buff.kind === 'all') m *= buff.mult;
+  return m;
+}
+function prodMult(id) {
+  let m = 1;
+  for (const u of UPGRADES) if (S.up[u.id] && u.fx.prod && u.fx.prod[0] === id) m *= u.fx.prod[1];
+  return m;
+}
+function productIncome(p) {
+  const lv = S.lv[p.id];
+  return lv * p.income * milestoneMult(lv) * prodMult(p.id);
+}
+function incomePerSec() {
+  let s = 0;
+  for (const p of PRODUCTS) s += productIncome(p);
+  return s * allMult();
+}
+function tapValue() {
+  let base = 1, pct = 0;
+  for (const u of UPGRADES) if (S.up[u.id]) {
+    if (u.fx.tap) base *= u.fx.tap;
+    if (u.fx.tapPct) pct += u.fx.tapPct;
+  }
+  let v = base + incomePerSec() * pct;
+  if (buff && buff.kind === 'tap') v *= buff.mult;
+  return v;
+}
+function autoTaps() {
+  let a = 0;
+  for (const u of UPGRADES) if (S.up[u.id] && u.fx.auto) a += u.fx.auto;
+  return a;
+}
+function urgentRate() {
+  let r = 1;
+  for (const u of UPGRADES) if (S.up[u.id] && u.fx.urgent) r *= u.fx.urgent;
+  return r;
+}
+
+function costFor(p, n) {
+  const lv = S.lv[p.id];
+  return p.cost * Math.pow(GROWTH, lv) * (Math.pow(GROWTH, n) - 1) / (GROWTH - 1);
+}
+function maxAfford(p) {
+  const first = p.cost * Math.pow(GROWTH, S.lv[p.id]);
+  return Math.max(0, Math.floor(Math.log(S.cash * (GROWTH - 1) / first + 1) / Math.log(GROWTH)));
+}
+function productUnlocked(i) {
+  return i === 0 || S.lv[PRODUCTS[i - 1].id] > 0 || S.lv[PRODUCTS[i].id] > 0;
+}
+function upgradeReady(u) {
+  return !u.req || S.lv[u.req[0]] >= u.req[1];
+}
+
+function earn(n) { S.cash += n; S.earned += n; }
+
+// ---------- UI: tabs + lists ----------
+let tab = 'products';
+let qty = 1;
+const rows = {}; // id -> element refs
+
+function buildList() {
+  const list = $('list');
+  list.innerHTML = '';
+  for (const k in rows) delete rows[k];
+  $('qty').style.visibility = tab === 'products' ? 'visible' : 'hidden';
+  $('panelTitle').textContent = { products: 'Product lines', upgrades: 'Upgrades', regions: 'Expand to new regions' }[tab];
+
+  if (tab === 'products') {
+    PRODUCTS.forEach((p, i) => {
+      const el = row(p.icon, 'buy');
+      el.btn.addEventListener('click', () => buyProduct(p));
+      rows[p.id] = el; el.data = { p, i };
+      list.appendChild(el.root);
+    });
+  } else if (tab === 'upgrades') {
+    UPGRADES.forEach(u => {
+      const el = row(u.icon, 'buy');
+      el.btn.addEventListener('click', () => buyUpgrade(u));
+      el.prog.parentElement.remove();
+      rows[u.id] = el; el.data = { u };
+      list.appendChild(el.root);
+    });
+  } else {
+    REGIONS.forEach((r, i) => {
+      const el = row(r.flag, 'open');
+      el.btn.addEventListener('click', () => buyRegion(r, i));
+      el.prog.parentElement.remove();
+      rows[r.id] = el; el.data = { r, i };
+      list.appendChild(el.root);
+    });
+    const h = document.createElement('p');
+    h.className = 'hint';
+    h.textContent = 'Each region adds a permanent bonus to all income.';
+    list.appendChild(h);
+  }
+  render(true);
+}
+
+function row(icon) {
+  const root = document.createElement('div');
+  root.className = 'row';
+  root.innerHTML = `<div class="ico">${icon}</div>
+    <div class="info"><div class="name"></div><div class="meta"></div><div class="prog"><i></i></div></div>
+    <button class="buy"></button>`;
+  return {
+    root, name: root.querySelector('.name'), meta: root.querySelector('.meta'),
+    prog: root.querySelector('.prog i'), btn: root.querySelector('.buy'),
+  };
+}
+
+function setText(el, s) { if (el.textContent !== s) el.textContent = s; }
+function setHTML(el, s) { if (el._h !== s) { el.innerHTML = s; el._h = s; } }
+
+function render(force) {
+  const ips = incomePerSec();
+  setText($('cash'), eur(S.cash));
+  setText($('ips'), eur(ips));
+  const tv = tapValue();
+  setText($('tapInfo'), eur(tv) + ' / tap' + (autoTaps() ? ` · ${autoTaps()} pickers` : ''));
+  setText($('packSub'), '+' + eur(tv));
+
+  // belt speed follows income
+  const speed = Math.max(0.35, 2.4 - Math.log10(ips + 1) * 0.3);
+  $('belt').style.setProperty('--belt', speed.toFixed(2) + 's');
+
+  if (tab === 'products') {
+    for (const id in rows) {
+      const { p, i } = rows[id].data, el = rows[id];
+      const unlocked = productUnlocked(i);
+      el.root.classList.toggle('locked', !unlocked);
+      const lv = S.lv[p.id];
+      setHTML(el.name, unlocked ? `${p.name}<span class="lvl">Lv ${lv}</span>` : '??? ' + `<span class="lvl">buy ${PRODUCTS[i - 1].name} first</span>`);
+      const each = p.income * milestoneMult(lv) * prodMult(p.id) * allMult();
+      const nm = nextMilestone(lv);
+      setText(el.meta, `${eur(productIncome(p) * allMult())}/s · +${eur(each)}/s each` + (nm ? ` · ×2 at ${nm}` : ''));
+      const pm = prevMilestone(lv);
+      el.prog.style.width = nm ? ((lv - pm) / (nm - pm) * 100).toFixed(1) + '%' : '100%';
+      let n = qty === 'max' ? Math.max(1, maxAfford(p)) : qty;
+      const c = costFor(p, n);
+      setHTML(el.btn, `${eur(c)}<small>buy ×${n}</small>`);
+      el.btn.disabled = !unlocked || S.cash < c;
+    }
+  } else if (tab === 'upgrades') {
+    for (const id in rows) {
+      const { u } = rows[id].data, el = rows[id];
+      const owned = !!S.up[u.id], ready = upgradeReady(u);
+      el.root.classList.toggle('done', owned);
+      el.root.classList.toggle('locked', !owned && !ready);
+      setText(el.name, u.name);
+      const need = u.req && !ready ? ` · needs ${PRODUCTS.find(p => p.id === u.req[0]).name} Lv ${u.req[1]}` : '';
+      setText(el.meta, u.desc + need);
+      setHTML(el.btn, owned ? 'Owned' : eur(u.cost));
+      el.btn.disabled = owned || !ready || S.cash < u.cost;
+    }
+  } else {
+    for (const id in rows) {
+      const { r, i } = rows[id].data, el = rows[id];
+      const owned = !!S.reg[r.id], prevOwned = i === 0 || S.reg[REGIONS[i - 1].id];
+      el.root.classList.toggle('done', owned && i > 0);
+      el.root.classList.toggle('locked', !owned && !prevOwned);
+      setText(el.name, r.name);
+      setText(el.meta, i === 0 ? 'Home warehouse' : `+${Math.round(r.bonus * 100)}% all income` + (!prevOwned ? ` · open ${REGIONS[i - 1].name} first` : ''));
+      setHTML(el.btn, owned ? (i === 0 ? 'HQ' : 'Open') : eur(r.cost));
+      el.btn.disabled = owned || !prevOwned || S.cash < r.cost;
+    }
+  }
+
+  // gold dots on tabs where something is affordable
+  const canProd = PRODUCTS.some((p, i) => productUnlocked(i) && S.cash >= costFor(p, 1));
+  const canUp = UPGRADES.some(u => !S.up[u.id] && upgradeReady(u) && S.cash >= u.cost);
+  const canReg = REGIONS.some((r, i) => !S.reg[r.id] && S.reg[REGIONS[i - 1].id] && S.cash >= r.cost);
+  document.querySelectorAll('#tabs button').forEach(b => {
+    const t = b.dataset.tab;
+    b.classList.toggle('has', t !== tab && ({ products: canProd, upgrades: canUp, regions: canReg })[t]);
+  });
+
+  if (buff) {
+    const left = Math.ceil((buff.until - Date.now()) / 1000);
+    setText(buffEl, `${buff.label} · ${left}s`);
+  }
+}
+
+// ---------- actions ----------
+function buyProduct(p) {
+  const n = qty === 'max' ? maxAfford(p) : qty;
+  if (n < 1) return;
+  const c = costFor(p, n);
+  if (S.cash < c) return;
+  const before = S.lv[p.id];
+  S.cash -= c;
+  S.lv[p.id] += n;
+  const nm = nextMilestone(before);
+  if (nm && S.lv[p.id] >= nm) toast(`🎉 ${p.name} Lv ${nm}: income ×2`);
+  render();
+}
+function buyUpgrade(u) {
+  if (S.up[u.id] || !upgradeReady(u) || S.cash < u.cost) return;
+  S.cash -= u.cost; S.up[u.id] = true;
+  toast(`${u.icon} ${u.name}: ${u.desc}`);
+  render();
+}
+function buyRegion(r, i) {
+  if (S.reg[r.id] || !S.reg[REGIONS[i - 1].id] || S.cash < r.cost) return;
+  S.cash -= r.cost; S.reg[r.id] = true;
+  toast(`${r.flag} Now delivering in ${r.name}`);
+  render();
+}
+
+// ---------- tapping ----------
+const floor = $('floor'), pack = $('pack');
+let lastBox = 0;
+
+function doTap(x, y) {
+  const v = tapValue();
+  earn(v); S.taps++;
+  popText('+' + eur(v), x, y);
+  pack.classList.add('hit');
+  setTimeout(() => pack.classList.remove('hit'), 70);
+  spawnBox();
+  try { navigator.vibrate && navigator.vibrate(6); } catch (e) {}
+}
+pack.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const r = floor.getBoundingClientRect();
+  doTap(e.clientX - r.left + (Math.random() * 30 - 15), e.clientY - r.top - 20);
+  render();
+});
+
+function popText(text, x, y) {
+  const el = document.createElement('div');
+  el.className = 'pop';
+  el.textContent = text;
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  floor.appendChild(el);
+  setTimeout(() => el.remove(), 900);
+}
+const BOX_ICONS = PRODUCTS.map(p => p.icon);
+function spawnBox() {
+  const now = performance.now();
+  if (now - lastBox < 180 || floor.querySelectorAll('.belt-box').length > 14) return;
+  lastBox = now;
+  const owned = PRODUCTS.filter(p => S.lv[p.id] > 0).map(p => p.icon);
+  const pool = owned.length ? owned : ['📦'];
+  const el = document.createElement('div');
+  el.className = 'belt-box';
+  el.textContent = Math.random() < 0.5 ? '📦' : pool[Math.floor(Math.random() * pool.length)];
+  const ride = parseFloat(getComputedStyle($('belt')).getPropertyValue('--belt')) * 2.2 || 4;
+  el.style.setProperty('--ride', ride + 's');
+  floor.appendChild(el);
+  setTimeout(() => el.remove(), ride * 1000 + 50);
+}
+
+// ---------- urgent orders (golden events) ----------
+let nextUrgent = Date.now() + 25000;
+let urgentEl = null;
+const buffEl = document.createElement('div');
+buffEl.className = 'buff';
+
+const URGENT_KINDS = [
+  { w: 4, label: 'Hospital rush order', run() { const v = Math.max(incomePerSec() * 45, tapValue() * 40); earn(v); return '+' + eur(v); } },
+  { w: 3, label: 'Tap frenzy', run() { startBuff('tap', 7, 15, '⚡ Taps ×7'); return 'Taps ×7 for 15s'; } },
+  { w: 3, label: 'Flu season', run() { startBuff('all', 3, 25, '🤧 Flu season: income ×3'); return 'Income ×3 for 25s'; } },
+];
+
+function scheduleUrgent() {
+  const base = (45 + Math.random() * 60) * 1000 / urgentRate();
+  nextUrgent = Date.now() + base;
+}
+function spawnUrgent() {
+  if (urgentEl) return;
+  urgentEl = document.createElement('button');
+  urgentEl.className = 'urgent';
+  urgentEl.innerHTML = '<span>🚨</span>Urgent order!';
+  floor.appendChild(urgentEl);
+  // place it left or right of the pack button, fully on screen
+  const w = floor.clientWidth, h = floor.clientHeight;
+  const cw = urgentEl.offsetWidth, ch = urgentEl.offsetHeight;
+  const side = Math.random() < 0.5;
+  const left = side ? 8 + Math.random() * 12 : w - cw - 8 - Math.random() * 12;
+  urgentEl.style.left = Math.max(8, left) + 'px';
+  urgentEl.style.top = (12 + Math.random() * Math.max(0, h - ch - 60)) + 'px';
+  urgentEl.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation();
+    const total = URGENT_KINDS.reduce((a, k) => a + k.w, 0);
+    let roll = Math.random() * total, kind = URGENT_KINDS[0];
+    for (const k of URGENT_KINDS) { roll -= k.w; if (roll < 0) { kind = k; break; } }
+    const res = kind.run();
+    S.urgentHit++;
+    toast(`🚨 ${kind.label}: ${res}`);
+    removeUrgent();
+    render();
+  });
+  setTimeout(() => { if (urgentEl) removeUrgent(); }, 11000);
+}
+function removeUrgent() {
+  if (urgentEl) urgentEl.remove();
+  urgentEl = null;
+  scheduleUrgent();
+}
+function startBuff(kind, mult, secs, label) {
+  buff = { kind, mult, until: Date.now() + secs * 1000, label };
+  document.getElementById('app').classList.toggle('rush', kind === 'tap');
+  floor.appendChild(buffEl);
+}
+function endBuff() {
+  buff = null;
+  document.getElementById('app').classList.remove('rush');
+  buffEl.remove();
+}
+
+// ---------- loop ----------
+let lastT = performance.now(), lastRender = 0, lastSave = Date.now(), autoAcc = 0;
+function frame(t) {
+  const dt = Math.min(1, (t - lastT) / 1000);
+  lastT = t;
+  if (buff && Date.now() > buff.until) endBuff();
+  earn(incomePerSec() * dt);
+  const a = autoTaps();
+  if (a) {
+    earn(a * tapValue() * dt);
+    autoAcc += a * dt;
+    if (autoAcc >= 1) { autoAcc = 0; spawnBox(); }
+  }
+  if (Date.now() > nextUrgent) spawnUrgent();
+  if (t - lastRender > 100) { render(); lastRender = t; }
+  if (Date.now() - lastSave > 5000) { save(); lastSave = Date.now(); }
+  requestAnimationFrame(frame);
+}
+
+// ---------- modal / toast ----------
+let toastTimer;
+function toast(s) {
+  const el = $('toast');
+  el.textContent = s; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function openModal(html) {
+  $('modalCard').innerHTML = html;
+  $('modal').classList.add('open');
+}
+function closeModal() { $('modal').classList.remove('open'); }
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+function dur(sec) {
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60);
+  return h ? `${h} h ${m} min` : m ? `${m} min` : `${Math.floor(sec)} s`;
+}
+
+$('statsBtn').addEventListener('click', () => {
+  const regions = REGIONS.filter(r => S.reg[r.id]).length;
+  const items = PRODUCTS.reduce((a, p) => a + S.lv[p.id], 0);
+  openModal(`<h3>Company report</h3>
+    <dl class="stats">
+      <dt>Company value (score)</dt><dd>${eur(S.earned)}</dd>
+      <dt>Income</dt><dd>${eur(incomePerSec())}/s</dd>
+      <dt>Orders packed by hand</dt><dd>${fmt(S.taps)}</dd>
+      <dt>Urgent orders caught</dt><dd>${fmt(S.urgentHit)}</dd>
+      <dt>Product stock levels</dt><dd>${fmt(items)}</dd>
+      <dt>Regions served</dt><dd>${regions} / ${REGIONS.length}</dd>
+      <dt>Upgrades</dt><dd>${Object.keys(S.up).length} / ${UPGRADES.length}</dd>
+      <dt>Playing for</dt><dd>${dur((Date.now() - S.started) / 1000)}</dd>
+    </dl>
+    <div class="btns"><button class="ghost" id="resetBtn">Reset game</button><button id="closeBtn">Close</button></div>`);
+  $('closeBtn').onclick = closeModal;
+  $('resetBtn').onclick = () => {
+    if (!confirm('Start over from zero? This deletes your save.')) return;
+    S = fresh(); endBuff(); save(); closeModal(); buildList();
+  };
+});
+
+// ---------- wiring ----------
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  buildList();
+  $('list').scrollTop = 0;
+}));
+document.querySelectorAll('#qty button').forEach(b => b.addEventListener('click', () => {
+  qty = b.dataset.q === 'max' ? 'max' : +b.dataset.q;
+  document.querySelectorAll('#qty button').forEach(x => x.classList.toggle('on', x === b));
+  render();
+}));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) save();
+  else offlineCheck();
+});
+window.addEventListener('pagehide', save);
+
+// offline earnings
+function offlineCheck() {
+  const away = Math.min(OFFLINE_CAP, (Date.now() - S.last) / 1000);
+  S.last = Date.now();
+  if (away < 60) return;
+  const gain = incomePerSec() * away * OFFLINE_RATE;
+  if (gain < 1) return;
+  earn(gain);
+  openModal(`<h3>Welcome back</h3>
+    <p>Your team kept shipping for ${dur(away)} while you were away.</p>
+    <div class="big">+${eur(gain)}</div>
+    <div class="btns"><button id="closeBtn">Collect</button></div>`);
+  $('closeBtn').onclick = closeModal;
+  render();
+}
+
+buildList();
+offlineCheck();
+scheduleUrgent();
+nextUrgent = Date.now() + 25000;
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
