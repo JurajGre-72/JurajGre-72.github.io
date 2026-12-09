@@ -298,6 +298,50 @@
   .away-list li { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; font-size: 13px; font-weight: 600; line-height: 1.35; }
   .card h4 { margin: 0 0 8px; font-size: 14px; color: var(--heading); }
   .card .small { font-size: 12px; margin: -6px 0 14px; }
+  .icon-btn.off { opacity: .45; }
+  .vol { width: 120px; accent-color: #00A78F; }
+  .missions {
+    border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin: 4px 0 14px;
+    background: linear-gradient(160deg, var(--surface), var(--surface-2)); box-shadow: 0 3px 0 var(--line);
+  }
+  .missions h3 { margin: 0 0 2px; font-size: 15px; color: var(--heading); }
+  .missions .sub { color: var(--muted); font-size: 12px; font-weight: 600; margin: 0 0 10px; }
+  .mis { margin-bottom: 10px; }
+  .mis:last-child { margin-bottom: 0; }
+  .mis-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; }
+  .mis-top span:last-child { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mis.done .mis-top span:first-child { text-decoration: line-through; color: var(--muted); }
+  .mis .prog { margin-top: 4px; }
+  .prog i.full { background: linear-gradient(90deg, #F2B92E, #E8463A); }
+  .row.wh { border: 2px dashed #F2B92E; }
+  .urgent.expiry { background: #FDE2E0; border-color: #E8463A; box-shadow: 0 4px 0 #E8463A, 0 10px 20px rgba(0,0,0,.25); max-width: 170px; }
+  .mod.season { background: rgba(0,58,91,.78); color: #fff; }
+  .mapcard, .rivalcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; margin-bottom: 10px; }
+  .mapcard .sub, .rivalcard .sub { color: var(--muted); font-size: 12px; font-weight: 600; }
+  .map { width: 100%; display: block; }
+  .map .land { fill: #CFEDE6; stroke: #00A78F; stroke-width: 2; }
+  .map .city circle { fill: #9FB3BF; stroke: #fff; stroke-width: 2; }
+  .map .city circle.abroad { fill: #EAF0F3; stroke: #9FB3BF; }
+  .map .city.own circle { fill: #00A78F; }
+  .map .city.own circle.abroad { fill: #CFEDE6; stroke: #00A78F; stroke-width: 3; }
+  .map .city text { font: 700 10px 'Manrope', sans-serif; fill: var(--heading); }
+  .map .pin { cursor: pointer; animation: pinbob 1s ease-in-out infinite; }
+  .map .pin circle { fill: #F2B92E; stroke: #fff; stroke-width: 2; }
+  @keyframes pinbob { 0%,100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+  #mapVan rect { fill: #00A78F; }
+  .rv-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--heading); flex-wrap: wrap; }
+  .rv-bar { height: 10px; border-radius: 99px; background: #E8463A; overflow: hidden; margin: 6px 0; }
+  .rv-bar i { display: block; height: 100%; background: linear-gradient(90deg, #19C4A8, #00A78F); transition: width .4s; }
+  .buy.gold { background: linear-gradient(180deg, #F7C948, #E6B422); color: #3A2A00; box-shadow: 0 4px 0 #B8891A; }
+  .rv-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  h3.sec { margin: 14px 4px 8px; font-size: 15px; color: var(--heading); }
+  .chart-h { font-size: 12px; font-weight: 800; color: var(--muted); margin: 6px 0 2px; }
+  svg.line { width: 100%; height: 90px; background: var(--off); border-radius: 10px; }
+  svg.line polyline { fill: none; stroke: #00A78F; stroke-width: 2.5; stroke-linejoin: round; }
+  svg.runs { width: 100%; height: 90px; }
+  svg.runs rect { fill: #E6B422; }
+  svg.runs text { font: 700 8px 'Manrope', sans-serif; fill: var(--muted); }
+  .mis.done .prog i { background: linear-gradient(90deg, #FFD15C, var(--gold-fill)); }
   .card .note { font-size: 13px; color: var(--accent); font-weight: 700; margin: -6px 0 14px; }
   .toast.ach { background: linear-gradient(180deg, #FFD15C, var(--gold-fill)); color: #3A2A00; box-shadow: 0 4px 0 var(--gold-edge), 0 8px 20px rgba(0,0,0,.25); }
 </style>
@@ -308,6 +352,8 @@
     <div class="bar-row">
       <img class="logo" src="../pharma-monitor/assets/pharmacopola-logo-white.svg" alt="PHARMACOPOLA" width="134" height="22">
       <div class="bar-btns">
+        <button class="icon-btn" id="sndBtn" aria-label="Sounds">🔊</button>
+        <button class="icon-btn" id="musBtn" aria-label="Music">🎵</button>
         <button class="icon-btn" id="langBtn" aria-label="Language">SK</button>
         <button class="icon-btn menu" id="statsBtn" aria-label="Menu">☰</button>
       </div>
@@ -327,6 +373,7 @@
   <main class="panel">
     <div class="panel-head">
       <div><h2 id="panelTitle">Product lines</h2><div class="sub" id="panelSub"></div></div>
+      <div class="seg" id="upf" style="display:none"><button data-f="todo" class="on"></button><button data-f="owned"></button></div>
       <div class="seg" id="qty">
         <button data-q="1" class="on">×1</button><button data-q="10">×10</button><button data-q="max">Max</button>
       </div>
@@ -337,7 +384,8 @@
   <nav class="tabs" id="tabs">
     <button data-tab="products" class="on"><span>📦</span><em data-t="tabProducts">Products</em><i class="dot"></i></button>
     <button data-tab="upgrades"><span>⚙️</span><em data-t="tabUpgrades">Upgrades</em><i class="dot"></i></button>
-    <button data-tab="regions"><span>🗺️</span><em data-t="tabRegions">Regions</em><i class="dot"></i></button>
+    <button data-tab="team"><span>👥</span><em data-t="tabTeam">Team</em><i class="dot"></i></button>
+    <button data-tab="regions"><span>🗺️</span><em data-t="tabRegions">Map</em><i class="dot"></i></button>
     <button data-tab="awards"><span>🏆</span><em data-t="tabAwards">Awards</em><i class="dot"></i></button>
     <button data-tab="investors"><span>💼</span><em data-t="tabInvestors">Investors</em><i class="dot"></i></button>
   </nav>
@@ -355,14 +403,15 @@
 // =====================================================================
 const TXT = {
   en: {
-    tabProducts: 'Products', tabUpgrades: 'Upgrades', tabRegions: 'Regions', tabAwards: 'Awards', tabInvestors: 'Investors',
-    tProducts: 'Product lines', tUpgrades: 'Upgrades', tRegions: 'Expand to new regions', tAwards: 'Achievements', tInvestors: 'Investors',
+    tabProducts: 'Products', tabUpgrades: 'Upgrades', tabRegions: 'Map', tabTeam: 'Team', tabAwards: 'Awards', tabInvestors: 'Investors',
+    tProducts: 'Product lines', tUpgrades: 'Upgrades', tRegions: 'Map and market', tTeam: 'Your team', tAwards: 'Achievements', tInvestors: 'Investors',
     perSec: '/ sec', perTap: '/ tap', pickers: 'pickers', tapHint: 'Tap the warehouse', packLabel: 'Pack order',
     lv: 'Lv', buy: 'buy', owned: 'Owned', hq: 'HQ', open: 'Open',
     prodMeta: (tot, each, ms) => `${tot}/s · +${each}/s each` + (ms ? ` · ×2 at ${ms}` : ''),
     prodLocked: p => `buy ${p} first`,
     needs: (p, n) => ` · needs ${p} Lv ${n}`,
-    home: 'Home warehouse', regBonus: n => `+${n}% all income`, openFirst: r => ` · open ${r} first`,
+    home: 'Home warehouse', regBonus: n => `+${n}% all income`, openFirst: r => ` · open ${r} first`, openNear: ' · open a neighbour first',
+    invStart: 'Next start', prices: 'prices', invMove: (c, x) => `Your next company starts in ${c}. Prices there are ${x} higher.`, newStart: (c, x) => `📦 New start in ${c} · prices ${x}`,
     regHint: 'Each region adds a permanent bonus to all income.',
     milestone: (p, n) => `🎉 ${p} Lv ${n}: income ×2`,
     nowIn: r => `Now delivering in ${r}`,
@@ -370,7 +419,7 @@ const TXT = {
     achSub: (n, t, b) => `${n} / ${t} · +${b}% income`,
     achToast: n => `🏆 Achievement: ${n}`,
     invTitle: 'Sell the company to investors',
-    invText: 'You start again from one warehouse in Bratislava. Every investor share adds +5% to all income and taps, forever. You keep shares, achievements and stats.',
+    invText: 'You start again from one warehouse in another Slovak city, where prices are higher. Every investor share adds +5% to all income and taps, forever. You keep shares, achievements and stats.',
     invOwned: 'Shares you own', invBonus: 'Bonus now', invNew: 'New shares if you sell now', invNext: 'Next share at company value',
     invBtn: n => `Sell company (+${n} shares)`, invBtnNone: 'Not enough company value yet',
     invTip: 'Tip: selling pays off most when you at least double your shares.',
@@ -395,29 +444,75 @@ const TXT = {
     evWaitDone: '🚧 Waiting for the supplier: income ×0.7 for 90 s',
     evBid: 'Place a bid', evSkip: 'Skip', evBidSub: n => `${n}% chance to win`, evWin: r => `🏆 Tender won: +${r}`, evLose: '📉 Tender lost to a competitor', evSkipDone: 'You skipped the tender',
     evAuto: 'No answer in time: ',
-    awayFor: d => `You were away for ${d}.`, awayCap: 'Your team works up to 8 hours without you.',
-    awayRate: 'While you are away, the team earns 50% of normal income.',
+    awayFor: d => `You were away for ${d}.`, awayCap: h => `Your team works up to ${h} hours without you.`,
+    awayRate: n => `While you are away, the team earns ${n}% of normal income.`,
     awaySales: 'Product sales', awayPickers: 'Packed by pickers', awayHappened: 'While you were away',
     awayOrders: n => `📦 Your pickers packed ${n} orders`,
     awayUrgent: n => `🚨 You missed ${n} urgent orders. Stay in the game to catch them.`,
     awayPass: (n, r) => `✅ ${n}: your team passed (+${r})`, awayFail: (n, f) => `❌ ${n}: failed, fine ${f}`,
     awayDelay: '🚧 Supplier delay: the team waited it out',
     awayTender: '📑 A pharmacy chain tender went to a competitor',
+    awayFlu: '🤧 A flu season came and went',
+    teamHint: 'Each person gives a bonus. Promote them up to Lv 10. The team resets when you sell the company.',
+    notHired: 'not hired', hire: 'hire', promote: 'promote',
+    mapHint: 'Tap 📦 on the map to deliver an order. Missed deliveries make customers unhappy.',
+    rivalT: 'Market race', buyRival: 'buy {R}', buyRivalNeed: 'need 65%', boughtN: n => `bought rivals: ${n} (income ×${(1 + 0.3 * n).toFixed(1)})`,
+    buyRivalTxt: 'Lead with 65% and buy the rival: income +30% for this company, its customers like you. A stronger rival comes next.',
+    rivalBought: (a, b) => `🏢 You bought ${a}! New rival: ${b}`, takenOver: (by, n) => `🦈 ${by} bought your company. You got only ${n} shares.`,
+    evSellOut: 'Sell to them', evSellOutSub: n => `+${n} shares, new start`, evDefend: 'Fight back', evDefendSub: 'costs 15% of cash',
+    evDefendDone: '🛡️ You stopped the takeover. {R} lost ground.', awayTakeover: '🦈 {R} tried to buy you. The team said no.', youVs: (a, b) => `You ${a} · {R} ${b}`, campaign: 'campaign',
+    rivalLead: 'You lead the market: income ×1.1', rivalBehind: '{R} leads: income ×0.85', rivalEven: 'Close race. Reach 60% for income ×1.1.',
+    campaignDone: '📣 Marketing campaign: {R} lost customers', custT: 'Customers', regT: 'Regions',
+    custOffer: b => `Sign a contract: up to +${b} income`, custNeeds: n => `Needs: ${n}`,
+    custSat: (s, b) => `Happiness ${s} · income +${b}`, sign: 'sign', care: 'visit',
+    custSigned: n => `🤝 New customer: ${n}`, custCared: n => `💐 ${n}: customers are happier`, custLost: n => `💔 Contract lost: ${n}. Keep customers happy!`,
+    expiring: 'expires soon!', expSaved: (n, v) => `⏳ ${n}: sold before expiry +${v}`, expLost: (n, v) => `🗑️ ${n}: stock expired, disposal -${v}`,
+    delivered: (c, v) => `🚐 Delivered to ${c}: +${v}`,
+    evMatch: 'Match prices', evMatchDone: '🥊 Customers stay with you', evIgnore: 'Ignore', evIgnoreSub: 'a customer may leave', evIgnoreDone: '😬 {R} took some orders',
+    awayRival: '🥊 {R} attacked your prices', awayCust: n => `💔 You lost ${n} customer contract(s)`,
+    chalT: 'Challenges', chalSub: 'Daily challenge: income ×3 for 5 min. Weekly challenge: a medal worth +5% forever.',
+    chalDay: 'Today', chalWeek: 'This week', chalDayReward: 'income ×3', chalWeekReward: '🏅 medal',
+    medalsTxt: (n, b) => `Medals: ${n} (+${b}% to everything, kept after selling)`,
+    chalDone: v => `⚡ Daily challenge done! +${v} and income ×3`, medalDone: v => `🏅 Weekly challenge done! Medal +5% forever, +${v}`, modChal: '⚡ Challenge: ×3',
+    cUrgent: n => `Catch ${n} urgent orders`, cDeliv: n => `Make ${n} deliveries on the map`, cExp: n => `Save ${n} expiring stocks`,
+    cInsp: n => `Pass ${n} inspections`, cTaps: n => `Pack ${n} orders by hand`, cLv: n => `Buy ${n} product levels`,
+    chartRun: 'This run (money, log scale)', chartRuns: 'Your companies (money when sold)', chartWait: 'Graph appears after 2 minutes.',
+    bestRun: 'Best company', fastRun: 'Fastest sale', share: 'Market share', delivStat: 'Deliveries', expStat: 'Expiry saved / lost',
+    recallStat: 'Recalls handled', custStat: 'Customers', staffStat: 'Staff', chalStat: 'Daily challenges',
+    whTitle: n => `Warehouse: ${n}`, whMeta: (u, c) => `${u} / ${c} places used`, whNext: (n, l, c) => ` · next: ${n} (${l} lines, ${c} places)`,
+    whMax: 'biggest warehouse', whFull: '📦 Warehouse full! Expand it first (top of the list).', whToast: n => `🏗️ Warehouse expanded: ${n}`,
+    whLocked: '🚧 expand the warehouse first', whBtnFull: 'full', whExpand: 'expand',
+    recallD: n => `A manufacturer recalls a batch of ${n}. Pharmacies must send it back and you must block it in stock. Sales of this line stop.`,
+    evRecallFast: 'Fast recall', evRecallSub: s => `sales stop ${s} s`, evRecallSlow: 'Slow recall', evRecallSlowSub: 'sales stop 2 min · risk of a fine',
+    evRecallDone: n => `⛔ ${n}: batch blocked and sent back`, evRecallFine: f => `⚠️ ŠÚKL fine for a slow recall: -${f}`,
+    modRecall: x => `⛔ Recall: ${N(PRODUCTS.find(p => p.id === x.pid).n)}`, recalled: '⛔ recalled', awayRecall: '⛔ The team handled a product recall',
+    evStock: 'Stock up', evStockSub: 'income ×2 for 2 min', evNormal: 'Normal stock', evNormalSub: 'income ×1.3 for 1 min', evStockDone: '🤧 Pharmacies are happy, vans are rolling!',
+    modFlu: '🤧 Flu season: ×2', modFlu2: '🤧 Flu season: ×1.3',
     awayAch: n => `🏆 New achievements: ${n}`,
     awayBuy: n => `🛒 You can now afford ${n} new purchases`,
     awayDaily: '🎁 Your daily bonus is waiting',
     awayQuiet: '😴 Quiet time: nothing special happened.',
+    sounds: 'Sounds', music: 'Music', volume: 'Volume',
+    needsUp: n => ` · first buy ${n}`, needsEarn: x => ` · unlocks at ${x} earned this run`, modToast: n => `🏗️ Hall modernized: ${n}`,
+    trophy: '🏆 trophy in the hall', rewardWord: 'Reward', fTodo: 'To buy',
+    missionsT: "Today's tasks", missionsSub: 'New tasks every day. Finish all 3 for income ×2 for 10 min.',
+    mTaps: n => `Pack ${n} orders by hand`, mUrgent: n => `Catch ${n} urgent orders`, mReg: () => 'Open a new region',
+    mInsp: n => `Pass ${n} ${n == 1 ? 'inspection' : 'inspections'}`, mLv: n => `Buy ${n} product levels`,
+    mUp: n => `Buy ${n} ${n == 1 ? 'upgrade' : 'upgrades'}`, mEarn: x => `Earn ${x}`,
+    missionDone: (n, r) => `✅ Task done: ${n} (+${r})`, missionAll: '🎯 All tasks done: income ×2 for 10 min',
+    modMission: '🎯 Tasks: ×2', reward: 'reward',
     saved: s => `💾 Saved automatically ${s} ago`,
   },
   sk: {
-    tabProducts: 'Produkty', tabUpgrades: 'Vylepšenia', tabRegions: 'Regióny', tabAwards: 'Úspechy', tabInvestors: 'Investori',
-    tProducts: 'Produktové rady', tUpgrades: 'Vylepšenia', tRegions: 'Expanzia do regiónov', tAwards: 'Úspechy', tInvestors: 'Investori',
+    tabProducts: 'Produkty', tabUpgrades: 'Vylepšenia', tabRegions: 'Mapa', tabTeam: 'Tím', tabAwards: 'Úspechy', tabInvestors: 'Investori',
+    tProducts: 'Produktové rady', tUpgrades: 'Vylepšenia', tRegions: 'Mapa a trh', tTeam: 'Tvoj tím', tAwards: 'Úspechy', tInvestors: 'Investori',
     perSec: '/ s', perTap: '/ ťuk', pickers: 'skladníkov', tapHint: 'Ťukaj na sklad', packLabel: 'Zabaliť',
     lv: 'Úr.', buy: 'kúpiť', owned: 'Kúpené', hq: 'Centrála', open: 'Otvorené',
     prodMeta: (tot, each, ms) => `${tot}/s · +${each}/s za kus` + (ms ? ` · ×2 pri ${ms}` : ''),
     prodLocked: p => `najprv kúp: ${p}`,
     needs: (p, n) => ` · treba ${p} úr. ${n}`,
-    home: 'Domovský sklad', regBonus: n => `+${n} % ku všetkým príjmom`, openFirst: r => ` · najprv otvor ${r}`,
+    home: 'Domovský sklad', regBonus: n => `+${n} % ku všetkým príjmom`, openFirst: r => ` · najprv otvor ${r}`, openNear: ' · najprv otvor susedný región',
+    invStart: 'Ďalší štart', prices: 'ceny', invMove: (c, x) => `Ďalšia firma začne v meste ${c}. Ceny tam sú ${x} vyššie.`, newStart: (c, x) => `📦 Nový štart: ${c} · ceny ${x}`,
     regHint: 'Každý región natrvalo zvýši všetky príjmy.',
     milestone: (p, n) => `🎉 ${p} úr. ${n}: príjem ×2`,
     nowIn: r => `Dodávame aj do: ${r}`,
@@ -425,7 +520,7 @@ const TXT = {
     achSub: (n, t, b) => `${n} / ${t} · +${b} % k príjmom`,
     achToast: n => `🏆 Úspech: ${n}`,
     invTitle: 'Predaj firmu investorom',
-    invText: 'Začneš odznova s jedným skladom v Bratislave. Každá investorská akcia natrvalo pridá +5 % ku všetkým príjmom aj ťuknutiam. Akcie, úspechy a štatistiky ostanú.',
+    invText: 'Začneš odznova s jedným skladom v inom slovenskom meste, kde sú vyššie ceny. Každá investorská akcia natrvalo pridá +5 % ku všetkým príjmom aj ťuknutiam. Akcie, úspechy a štatistiky ostanú.',
     invOwned: 'Tvoje akcie', invBonus: 'Bonus teraz', invNew: 'Nové akcie pri predaji teraz', invNext: 'Ďalšia akcia pri hodnote firmy',
     invBtn: n => `Predať firmu (+${n} akcií)`, invBtnNone: 'Firma má zatiaľ malú hodnotu',
     invTip: 'Tip: predaj sa najviac oplatí, keď aspoň zdvojnásobíš počet akcií.',
@@ -450,18 +545,63 @@ const TXT = {
     evWaitDone: '🚧 Čakáme na dodávateľa: príjem ×0,7 na 90 s',
     evBid: 'Podať ponuku', evSkip: 'Vynechať', evBidSub: n => `šanca ${n} % na výhru`, evWin: r => `🏆 Tender vyhraný: +${r}`, evLose: '📉 Tender vyhral konkurent', evSkipDone: 'Tender si vynechal',
     evAuto: 'Bez odpovede: ',
-    awayFor: d => `Nebolo ťa tu ${d}.`, awayCap: 'Tvoj tím pracuje bez teba najviac 8 hodín.',
-    awayRate: 'Kým si preč, tím zarába 50 % bežného príjmu.',
+    awayFor: d => `Nebolo ťa tu ${d}.`, awayCap: h => `Tvoj tím pracuje bez teba najviac ${h} hodín.`,
+    awayRate: n => `Kým nie si v hre, tím zarába ${n} % bežného príjmu.`,
     awaySales: 'Predaj produktov', awayPickers: 'Zabalili skladníci', awayHappened: 'Čo sa stalo, kým ťa nebolo',
     awayOrders: n => `📦 Skladníci zabalili ${n} objednávok`,
     awayUrgent: n => `🚨 Ušlo ti ${n} urgentných objednávok. Ostaň v hre a chytaj ich.`,
     awayPass: (n, r) => `✅ ${n}: tím ju zvládol (+${r})`, awayFail: (n, f) => `❌ ${n}: neúspech, pokuta ${f}`,
     awayDelay: '🚧 Meškanie dodávateľa: tím počkal',
     awayTender: '📑 Tender siete lekární vyhral konkurent',
+    awayFlu: '🤧 Prešla chrípková sezóna',
+    teamHint: 'Každý človek dáva bonus. Povýš ich až na úr. 10. Pri predaji firmy sa tím vynuluje.',
+    notHired: 'neprijatý', hire: 'prijať', promote: 'povýšiť',
+    mapHint: 'Ťukni na 📦 na mape a doruč objednávku. Zmeškané rozvozy zákazníkov nahnevajú.',
+    rivalT: 'Boj o trh', buyRival: 'kúpiť {R}', buyRivalNeed: 'treba 65 %', boughtN: n => `kúpení konkurenti: ${n} (príjem ×${(1 + 0.3 * n).toFixed(1).replace('.', ',')})`,
+    buyRivalTxt: 'Veď trh so 65 % a kúp konkurenta: príjem +30 % pre túto firmu, jeho zákazníci ťa majú radi. Potom príde silnejší konkurent.',
+    rivalBought: (a, b) => `🏢 ${a} je teraz tvoja firma! Nový konkurent: ${b}`, takenOver: (by, n) => `🦈 ${by} kúpil tvoju firmu. Dostávaš len ${n} akcií.`,
+    evSellOut: 'Predať im', evSellOutSub: n => `+${n} akcií, nový štart`, evDefend: 'Brániť sa', evDefendSub: 'stojí 15 % hotovosti',
+    evDefendDone: '🛡️ Prevzatie je odvrátené. {R} stratil pozície.', awayTakeover: '🦈 {R} ťa chcel kúpiť. Tím odmietol.', youVs: (a, b) => `Ty ${a} · {R} ${b}`, campaign: 'kampaň',
+    rivalLead: 'Vedieš trh: príjem ×1,1', rivalBehind: 'Vedie {R}: príjem ×0,85', rivalEven: 'Tesný boj. Pri 60 % získaš príjem ×1,1.',
+    campaignDone: '📣 Marketingová kampaň: {R} stratil zákazníkov', custT: 'Zákazníci', regT: 'Regióny',
+    custOffer: b => `Podpíš zmluvu: až +${b} príjmu`, custNeeds: n => `Treba: ${n}`,
+    custSat: (s, b) => `Spokojnosť ${s} · príjem +${b}`, sign: 'podpísať', care: 'návšteva',
+    custSigned: n => `🤝 Nový zákazník: ${n}`, custCared: n => `💐 ${n}: zákazníci sú spokojnejší`, custLost: n => `💔 Stratená zmluva: ${n}. Staraj sa o zákazníkov!`,
+    expiring: 'čoskoro exspiruje!', expSaved: (n, v) => `⏳ ${n}: predané pred exspiráciou +${v}`, expLost: (n, v) => `🗑️ ${n}: tovar exspiroval, likvidácia -${v}`,
+    delivered: (c, v) => `🚐 Doručené: ${c} +${v}`,
+    evMatch: 'Vyrovnať ceny', evMatchDone: '🥊 Zákazníci ostávajú u teba', evIgnore: 'Ignorovať', evIgnoreSub: 'zákazník môže odísť', evIgnoreDone: '😬 {R} zobral časť objednávok',
+    awayRival: '🥊 {R} útočil na tvoje ceny', awayCust: n => `💔 Stratené zmluvy so zákazníkmi: ${n}`,
+    chalT: 'Výzvy', chalSub: 'Denná výzva: príjem ×3 na 5 min. Týždenná výzva: medaila s bonusom +5 % navždy.',
+    chalDay: 'Dnes', chalWeek: 'Tento týždeň', chalDayReward: 'príjem ×3', chalWeekReward: '🏅 medaila',
+    medalsTxt: (n, b) => `Medaily: ${n} (+${b} % ku všetkému, ostávajú aj po predaji)`,
+    chalDone: v => `⚡ Denná výzva splnená! +${v} a príjem ×3`, medalDone: v => `🏅 Týždenná výzva splnená! Medaila +5 % navždy, +${v}`, modChal: '⚡ Výzva: ×3',
+    cUrgent: n => `Chyť ${n} urgentných objednávok`, cDeliv: n => `Urob ${n} rozvozov na mape`, cExp: n => `Zachráň ${n} zásob pred exspiráciou`,
+    cInsp: n => `Prejdi ${n} inšpekciami`, cTaps: n => `Ručne zabaľ ${n} objednávok`, cLv: n => `Kúp ${n} úrovní produktov`,
+    chartRun: 'Táto firma (peniaze, log. mierka)', chartRuns: 'Tvoje firmy (peniaze pri predaji)', chartWait: 'Graf sa ukáže po 2 minútach.',
+    bestRun: 'Najlepšia firma', fastRun: 'Najrýchlejší predaj', share: 'Podiel na trhu', delivStat: 'Rozvozy', expStat: 'Exspirácie zachránené / stratené',
+    recallStat: 'Zvládnuté stiahnutia', custStat: 'Zákazníci', staffStat: 'Zamestnanci', chalStat: 'Denné výzvy',
+    whTitle: n => `Sklad: ${n}`, whMeta: (u, c) => `obsadené ${u} / ${c} miest`, whNext: (n, l, c) => ` · ďalej: ${n} (${l} radov, ${c} miest)`,
+    whMax: 'najväčší sklad', whFull: '📦 Sklad je plný! Najprv ho rozšír (hore v zozname).', whToast: n => `🏗️ Sklad rozšírený: ${n}`,
+    whLocked: '🚧 najprv rozšír sklad', whBtnFull: 'plný', whExpand: 'rozšíriť',
+    recallD: n => `Výrobca sťahuje šaržu: ${n}. Lekárne ju musia vrátiť a ty ju musíš v sklade zablokovať. Predaj tohto radu stojí.`,
+    evRecallFast: 'Rýchle stiahnutie', evRecallSub: s => `predaj stojí ${s} s`, evRecallSlow: 'Pomalé stiahnutie', evRecallSlowSub: 'predaj stojí 2 min · riziko pokuty',
+    evRecallDone: n => `⛔ ${n}: šarža zablokovaná a vrátená`, evRecallFine: f => `⚠️ Pokuta ŠÚKL za pomalé stiahnutie: -${f}`,
+    modRecall: x => `⛔ Stiahnutie: ${N(PRODUCTS.find(p => p.id === x.pid).n)}`, recalled: '⛔ stiahnuté', awayRecall: '⛔ Tím zvládol stiahnutie šarže z trhu',
+    evStock: 'Naskladniť', evStockSub: 'príjem ×2 na 2 min', evNormal: 'Bežné zásoby', evNormalSub: 'príjem ×1,3 na 1 min', evStockDone: '🤧 Lekárne sú spokojné, dodávky idú!',
+    modFlu: '🤧 Chrípková sezóna: ×2', modFlu2: '🤧 Chrípková sezóna: ×1,3',
     awayAch: n => `🏆 Nové úspechy: ${n}`,
     awayBuy: n => `🛒 Teraz si môžeš kúpiť ${n} nových vecí`,
     awayDaily: '🎁 Čaká ťa denná odmena',
     awayQuiet: '😴 Pokojný čas: nič zvláštne sa nestalo.',
+    sounds: 'Zvuky', music: 'Hudba', volume: 'Hlasitosť',
+    needsUp: n => ` · najprv kúp: ${n}`, needsEarn: x => ` · odomkne sa pri ${x} zarobených v tomto behu`, modToast: n => `🏗️ Hala zmodernizovaná: ${n}`,
+    trophy: '🏆 trofej v hale', rewardWord: 'Odmena', fTodo: 'Na kúpu',
+    missionsT: 'Dnešné úlohy', missionsSub: 'Nové úlohy každý deň. Splň všetky 3 a získaš príjem ×2 na 10 min.',
+    mTaps: n => `Ručne zabaľ ${n} objednávok`, mUrgent: n => `Chyť ${n} urgentné objednávky`, mReg: () => 'Otvor nový región',
+    mInsp: n => `Prejdi ${n} ${n == 1 ? 'inšpekciou' : 'inšpekciami'}`, mLv: n => `Kúp ${n} úrovní produktov`,
+    mUp: n => `Kúp ${n} ${n == 1 ? 'vylepšenie' : 'vylepšenia'}`, mEarn: x => `Zarob ${x}`,
+    missionDone: (n, r) => `✅ Úloha splnená: ${n} (+${r})`, missionAll: '🎯 Všetky úlohy splnené: príjem ×2 na 10 min',
+    modMission: '🎯 Úlohy: ×2', reward: 'odmena',
     saved: s => `💾 Automaticky uložené pred ${s}`,
   },
 };
@@ -472,14 +612,18 @@ const TXT = {
 const PRODUCTS = [
   { id: 'otc',  icon: '💊', color: 0xE8463A, cost: 15,     income: 0.5,    n: { en: 'OTC medicines',        sk: 'Voľnopredajné lieky' } },
   { id: 'vet',  icon: '🐾', color: 0x2F6FDE, cost: 140,    income: 4,      n: { en: 'Veterinary medicines', sk: 'Veterinárne lieky' } },
+  { id: 'pet', icon: '🦴', color: 0xF28C28, cost: 600, income: 14, n: { en: 'Pet food & care', sk: 'Krmivá a potreby pre zvieratá' } },
   { id: 'supp', icon: '🌿', color: 0x3FA34D, cost: 1500,   income: 32,     n: { en: 'Food supplements',     sk: 'Výživové doplnky' } },
   { id: 'derm', icon: '🧴', color: 0xE27BB1, cost: 16000,  income: 240,    n: { en: 'Dermocosmetics',       sk: 'Dermokozmetika' } },
+  { id: 'baby', icon: '🍼', color: 0x8FB8E3, cost: 60000, income: 700, n: { en: 'Mother & baby care', sk: 'Starostlivosť o matku a dieťa' } },
   { id: 'rx',   icon: '⚕️', color: 0x00A78F, cost: 180000, income: 1800,   n: { en: 'Rx medicines',         sk: 'Lieky na predpis' } },
+  { id: 'diag', icon: '🧪', color: 0x9B59B6, cost: 7e5, income: 5000, n: { en: 'Diagnostics & lab', sk: 'Diagnostika a laboratórium' } },
   { id: 'cold', icon: '❄️', color: 0x7FD0F0, cost: 2.2e6,  income: 14000,  n: { en: 'Cold-chain biologics', sk: 'Biologiká (chladový reťazec)' } },
   { id: 'dev',  icon: '🩺', color: 0x8A99A6, cost: 3e7,    income: 110000, n: { en: 'Medical devices',      sk: 'Zdravotnícke pomôcky' } },
+  { id: 'vacc', icon: '💉', color: 0xF4D03F, cost: 1.2e8, income: 350000, n: { en: 'Vaccines', sk: 'Vakcíny' } },
   { id: 'feed', icon: '🐄', color: 0xA0703C, cost: 4.5e8,  income: 900000, n: { en: 'Farm animal health',   sk: 'Zdravie hospodárskych zvierat' } },
 ];
-const GROWTH = 1.15;
+const GROWTH = 1.16;
 const MILESTONES = [10, 25, 50, 100, 150, 200, 300, 400, 500];
 
 // fx: tap (×tap), prod (×product), all (×everything), auto (+pickers), tapPct (+% of €/s per tap), urgent (more urgent orders)
@@ -487,22 +631,31 @@ const UPGRADES = [
   { id: 'scan',   icon: '📟', cost: 60,     fx: { tap: 2 },           n: { en: 'Barcode scanner', sk: 'Čítačka čiarových kódov' }, d: { en: 'Taps ×2', sk: 'Ťuknutia ×2' } },
   { id: 'pick1',  icon: '🧑‍🔧', cost: 400,    fx: { auto: 1 },          n: { en: 'Hire a picker', sk: 'Prijať skladníka' }, d: { en: 'Packs 1 order / sec', sk: 'Zabalí 1 objednávku / s' } },
   { id: 'shelf',  icon: '🗄️', cost: 1200,   req: ['otc', 10],  fx: { prod: ['otc', 3] },  n: { en: 'OTC shelving', sk: 'Regály na voľnopredajné lieky' }, d: { en: 'OTC ×3', sk: 'Voľnopredajné ×3' } },
+  { id: 'mod1', icon: '🎨', cost: 2500, reqEarned: 5000, mod: 1, fx: { all: 1.2 }, n: { en: 'Hall makeover: paint & logo', sk: 'Modernizácia: farby a logo' }, d: { en: 'Everything ×1.2 · new hall look', sk: 'Všetko ×1,2 · nový vzhľad haly' } },
   { id: 'gloves', icon: '🧤', cost: 5000,   fx: { tap: 3 },           n: { en: 'Ergonomic gloves', sk: 'Ergonomické rukavice' }, d: { en: 'Taps ×3', sk: 'Ťuknutia ×3' } },
   { id: 'vetfr',  icon: '🧊', cost: 9000,   req: ['vet', 10],  fx: { prod: ['vet', 3] },  n: { en: 'Vet fridge', sk: 'Veterinárna chladnička' }, d: { en: 'Veterinary ×3', sk: 'Veterinárne ×3' } },
   { id: 'van',    icon: '🚐', cost: 30000,  fx: { all: 1.5 },         n: { en: 'Delivery van fleet', sk: 'Flotila dodávok' }, d: { en: 'Everything ×1.5', sk: 'Všetko ×1,5' } },
+  { id: 'petch', icon: '🛍️', cost: 45000, req: ['pet', 10], fx: { prod: ['pet', 3] }, n: { en: 'Pet shop chain deal', sk: 'Zmluva so sieťou chovateľských potrieb' }, d: { en: 'Pet food ×3', sk: 'Krmivá ×3' } },
   { id: 'phone',  icon: '☎️', cost: 60000,  fx: { urgent: 2 },        n: { en: 'Pharmacy hotline', sk: 'Linka pre lekárne' }, d: { en: 'Urgent orders 2× more often', sk: 'Urgentné objednávky 2× častejšie' } },
   { id: 'line',   icon: '🏭', cost: 100000, fx: { tapPct: 0.02 },     n: { en: 'Express packing line', sk: 'Expresná baliaca linka' }, d: { en: 'Each tap +2% of €/sec', sk: 'Každé ťuknutie +2 % z €/s' } },
   { id: 'suppm',  icon: '📣', cost: 120000, req: ['supp', 10], fx: { prod: ['supp', 3] }, n: { en: 'Supplement marketing', sk: 'Marketing doplnkov' }, d: { en: 'Supplements ×3', sk: 'Doplnky ×3' } },
+  { id: 'mod2', icon: '💡', cost: 250000, reqEarned: 500000, after: 'mod1', mod: 2, fx: { all: 1.3 }, n: { en: 'LED lights & epoxy floor', sk: 'LED svetlá a epoxidová podlaha' }, d: { en: 'Everything ×1.3 · new hall look', sk: 'Všetko ×1,3 · nový vzhľad haly' } },
   { id: 'pick2',  icon: '👥', cost: 400000, fx: { auto: 4 },          n: { en: 'Picker team', sk: 'Tím skladníkov' }, d: { en: '+4 orders / sec', sk: '+4 objednávky / s' } },
   { id: 'gdp',    icon: '📜', cost: 1e6,    fx: { all: 2 },           n: { en: 'GDP certification', sk: 'Certifikát SDP' }, d: { en: 'Everything ×2', sk: 'Všetko ×2' } },
   { id: 'dermb',  icon: '💄', cost: 1.5e6,  req: ['derm', 10], fx: { prod: ['derm', 3] }, n: { en: 'Beauty-chain contract', sk: 'Zmluva s drogériami' }, d: { en: 'Dermocosmetics ×3', sk: 'Dermokozmetika ×3' } },
+  { id: 'babym', icon: '🤱', cost: 5.5e6, req: ['baby', 10], fx: { prod: ['baby', 3] }, n: { en: 'Maternity ward partnership', sk: 'Partnerstvo s pôrodnicami' }, d: { en: 'Mother & baby ×3', sk: 'Matka a dieťa ×3' } },
   { id: 'rxlic',  icon: '🏛️', cost: 2e7,    req: ['rx', 10],   fx: { prod: ['rx', 3] },   n: { en: 'ŠÚKL wholesale licence', sk: 'Povolenie ŠÚKL na veľkodistribúciu' }, d: { en: 'Rx ×3', sk: 'Lieky na predpis ×3' } },
   { id: 'erp',    icon: '🖥️', cost: 2.5e7,  fx: { all: 2 },           n: { en: 'ERP system', sk: 'ERP systém' }, d: { en: 'Everything ×2', sk: 'Všetko ×2' } },
+  { id: 'mod3', icon: '🪟', cost: 2.5e7, reqEarned: 5e7, after: 'mod2', mod: 3, fx: { all: 1.3 }, n: { en: 'Windows & air conditioning', sk: 'Okná a klimatizácia' }, d: { en: 'Everything ×1.3 · new hall look', sk: 'Všetko ×1,3 · nový vzhľad haly' } },
   { id: 'line2',  icon: '🤖', cost: 5e7,    fx: { tapPct: 0.05 },     n: { en: 'Robot picking', sk: 'Robotické vychystávanie' }, d: { en: 'Each tap +5% of €/sec', sk: 'Každé ťuknutie +5 % z €/s' } },
+  { id: 'diagl', icon: '🔬', cost: 7e7, req: ['diag', 10], fx: { prod: ['diag', 3] }, n: { en: 'Hospital lab contracts', sk: 'Zmluvy s nemocničnými laboratóriami' }, d: { en: 'Diagnostics ×3', sk: 'Diagnostika ×3' } },
   { id: 'coldt',  icon: '🚚', cost: 2.5e8,  req: ['cold', 10], fx: { prod: ['cold', 3] }, n: { en: 'Refrigerated trucks', sk: 'Chladiarenské kamióny' }, d: { en: 'Cold-chain ×3', sk: 'Chladový reťazec ×3' } },
+  { id: 'mod4', icon: '📺', cost: 2.5e9, reqEarned: 5e9, after: 'mod3', mod: 4, fx: { all: 1.4 }, n: { en: 'Smart screens & plants', sk: 'Smart obrazovky a zeleň' }, d: { en: 'Everything ×1.4 · new hall look', sk: 'Všetko ×1,4 · nový vzhľad haly' } },
   { id: 'net',    icon: '🤝', cost: 1e9,    fx: { all: 3 },           n: { en: 'Pharmacy network deal', sk: 'Zmluva so sieťou lekární' }, d: { en: 'Everything ×3', sk: 'Všetko ×3' } },
   { id: 'devce',  icon: '✅', cost: 3e9,    req: ['dev', 10],  fx: { prod: ['dev', 3] },  n: { en: 'CE/MDR expert team', sk: 'Tím pre CE/MDR' }, d: { en: 'Medical devices ×3', sk: 'Zdravotnícke pomôcky ×3' } },
+  { id: 'vaccn', icon: '🏥', cost: 1.3e10, req: ['vacc', 10], fx: { prod: ['vacc', 3] }, n: { en: 'National vaccination programme', sk: 'Národný očkovací program' }, d: { en: 'Vaccines ×3', sk: 'Vakcíny ×3' } },
   { id: 'feedv',  icon: '🚜', cost: 5e10,   req: ['feed', 10], fx: { prod: ['feed', 3] }, n: { en: 'Farm vet partnership', sk: 'Partnerstvo s farmármi' }, d: { en: 'Farm animal health ×3', sk: 'Hospodárske zvieratá ×3' } },
+  { id: 'mod5', icon: '🚁', cost: 2.5e11, reqEarned: 5e11, after: 'mod4', mod: 5, fx: { all: 1.5 }, n: { en: 'Glass office & drones', sk: 'Presklená kancelária a drony' }, d: { en: 'Everything ×1.5 · new hall look', sk: 'Všetko ×1,5 · nový vzhľad haly' } },
   { id: 'auto',   icon: '🏗️', cost: 2e11,   fx: { all: 4 },           n: { en: 'Automated warehouse', sk: 'Automatizovaný sklad' }, d: { en: 'Everything ×4', sk: 'Všetko ×4' } },
 ];
 
@@ -519,10 +672,57 @@ const REGIONS = [
   { id: 'at', flag: 'at', cost: 6e11, bonus: 0.50, n: { en: 'Austria', sk: 'Rakúsko' } },
   { id: 'hu', flag: 'hu', cost: 7e12, bonus: 0.60, n: { en: 'Hungary', sk: 'Maďarsko' } },
   { id: 'pl', flag: 'pl', cost: 9e13, bonus: 0.80, n: { en: 'Poland', sk: 'Poľsko' } },
+  { id: 'de', flag: 'de', cost: 1.2e15, bonus: 1.00, n: { en: 'Germany', sk: 'Nemecko' } },
+  { id: 'ua', flag: 'ua', cost: 1.5e16, bonus: 1.00, n: { en: 'Ukraine', sk: 'Ukrajina' } },
+  { id: 'ro', flag: 'ro', cost: 2e17,  bonus: 1.20, n: { en: 'Romania', sk: 'Rumunsko' } },
+  { id: 'nl', flag: 'nl', cost: 3e18,  bonus: 1.50, n: { en: 'Benelux (Rotterdam port)', sk: 'Benelux (prístav Rotterdam)' } },
 ];
-const FLAG_EMOJI = { sk: '🇸🇰', cz: '🇨🇿', at: '🇦🇹', hu: '🇭🇺', pl: '🇵🇱' };
+const FLAG_EMOJI = { sk: '🇸🇰', cz: '🇨🇿', at: '🇦🇹', hu: '🇭🇺', pl: '🇵🇱', de: '🇩🇪', ua: '🇺🇦', ro: '🇷🇴', nl: '🇳🇱' };
 
-const ACH_BONUS = 0.02;
+
+// more upgrades: a second ×3 for every product line (needs Lv 50) ...
+const LINE_UP2 = {
+  otc:  ['🏷️', 'OTC private label', 'Vlastná značka voľnopredajných liekov'],
+  vet:  ['🐕', 'Vet clinic network', 'Sieť veterinárnych ambulancií'],
+  pet:  ['🛒', 'Online pet shop', 'E-shop pre chovateľov'],
+  supp: ['🏋️', 'Sports nutrition line', 'Rad športovej výživy'],
+  derm: ['💅', 'Dermatologist samples', 'Vzorky pre dermatológov'],
+  baby: ['👶', 'Baby formula contracts', 'Zmluvy na dojčenskú výživu'],
+  rx:   ['📋', 'Hospital pharmacy tenders', 'Tendre nemocničných lekární'],
+  diag: ['🩸', 'Point-of-care test kits', 'Rýchlotesty pre ambulancie'],
+  cold: ['🌨️', 'Cold-chain hub in Žilina', 'Chladiarenský hub v Žiline'],
+  dev:  ['🦽', 'Home care devices', 'Pomôcky pre domácu starostlivosť'],
+  vacc: ['🧫', 'Ultra-cold vaccine storage', 'Mraziaci sklad vakcín (-70 °C)'],
+  feed: ['🌾', 'Feed additive plant', 'Výroba kŕmnych doplnkov'],
+};
+for (const p of PRODUCTS) {
+  const [icon, en, sk] = LINE_UP2[p.id];
+  UPGRADES.push({ id: p.id + '2', icon, cost: p.cost * 5000, req: [p.id, 50], fx: { prod: [p.id, 3] },
+    n: { en, sk }, d: { en: p.n.en + ' ×3', sk: p.n.sk + ' ×3' } });
+}
+// ... and special upgrades for taps, pickers, inspections, time away and income
+UPGRADES.push(
+  { id: 'qp',      icon: '👩‍⚕️', cost: 2e6,   fx: { insp: 0.15 },   n: { en: 'Responsible person (QP)', sk: 'Odborný zástupca' }, d: { en: 'Inspections: +15% pass chance', sk: 'Inšpekcie: +15 % šanca na úspech' } },
+  { id: 'ptl',     icon: '🔦', cost: 5e6,   fx: { tap: 5 },       n: { en: 'Pick-to-light system', sk: 'Systém pick-to-light' }, d: { en: 'Taps ×5', sk: 'Ťuknutia ×5' } },
+  { id: 'night',   icon: '🌙', cost: 8e6,   fx: { offRate: 0.25 }, n: { en: 'Night shift', sk: 'Nočná zmena' }, d: { en: 'Earn +25% more while away', sk: 'Kým nie si v hre, zarábaš o 25 % viac' } },
+  { id: 'pick3',   icon: '🧑‍🤝‍🧑', cost: 2e7,   fx: { auto: 10 },     n: { en: 'Second-shift pickers', sk: 'Skladníci na druhú zmenu' }, d: { en: '+10 orders / sec', sk: '+10 objednávok / s' } },
+  { id: 'iso',     icon: '📘', cost: 2e8,   fx: { insp: 0.15 },   n: { en: 'ISO 9001 quality system', sk: 'Systém kvality ISO 9001' }, d: { en: 'Inspections: +15% pass chance', sk: 'Inšpekcie: +15 % šanca na úspech' } },
+  { id: 'courier', icon: '🛵', cost: 5e8,   fx: { urgent: 1.5 },  n: { en: 'Courier partnership', sk: 'Partnerstvo s kuriérmi' }, d: { en: 'Urgent orders 1.5× more often', sk: 'Urgentné objednávky 1,5× častejšie' } },
+  { id: 'remote',  icon: '📡', cost: 3e9,   fx: { offCap: 8 },    n: { en: 'Remote warehouse monitoring', sk: 'Vzdialený dohľad nad skladom' }, d: { en: 'Team works up to 16 h while away', sk: 'Tím pracuje bez teba až 16 h' } },
+  { id: 'voice',   icon: '🎧', cost: 5e9,   fx: { tap: 10 },      n: { en: 'Voice picking headsets', sk: 'Hlasové vychystávanie' }, d: { en: 'Taps ×10', sk: 'Ťuknutia ×10' } },
+  { id: 'agv',     icon: '🛻', cost: 2e10,  fx: { auto: 25 },     n: { en: 'Autonomous carts (AGV)', sk: 'Autonómne vozíky (AGV)' }, d: { en: '+25 orders / sec', sk: '+25 objednávok / s' } },
+  { id: 'wear',    icon: '⌚', cost: 5e10,  fx: { tapPct: 0.10 }, n: { en: 'Wearable scanners', sk: 'Nositeľné skenery' }, d: { en: 'Each tap +10% of €/sec', sk: 'Každé ťuknutie +10 % z €/s' } },
+  { id: 'night2',  icon: '🌃', cost: 5e11,  fx: { offRate: 0.25 }, n: { en: 'Fully automated night operation', sk: 'Plne automatická nočná prevádzka' }, d: { en: 'Earn +25% more while away', sk: 'Kým nie si v hre, zarábaš o 25 % viac' } },
+  { id: 'exo',     icon: '🦿', cost: 5e12,  fx: { tap: 25 },      n: { en: 'Exoskeleton suits', sk: 'Exoskeletony pre skladníkov' }, d: { en: 'Taps ×25', sk: 'Ťuknutia ×25' } },
+  { id: 'loyal',   icon: '💳', cost: 1e13,  fx: { all: 2 },       n: { en: 'Pharmacy loyalty programme', sk: 'Vernostný program pre lekárne' }, d: { en: 'Everything ×2', sk: 'Všetko ×2' } },
+  { id: 'euhub',   icon: '🇪🇺', cost: 1e15,  fx: { all: 3 },       n: { en: 'EU distribution hub', sk: 'Distribučné centrum pre EÚ' }, d: { en: 'Everything ×3', sk: 'Všetko ×3' } },
+  { id: 'ai',      icon: '🧠', cost: 1e17,  fx: { all: 5 },       n: { en: 'AI demand forecasting', sk: 'Predikcia dopytu pomocou AI' }, d: { en: 'Everything ×5', sk: 'Všetko ×5' } },
+);
+function upSum(k) { let a = 0; for (const u of UPGRADES) if (S.up[u.id] && u.fx[k]) a += u.fx[k]; return a; }
+function offRate() { return Math.min(1, OFFLINE_RATE + upSum('offRate')); }
+function offCap() { return OFFLINE_CAP + upSum('offCap') * 3600; }
+
+const ACH_BONUS = 0.01;
 const SHARE_BONUS = 0.05;
 const ACHIEVEMENTS = [
   { id: 'tap1',   icon: '👆', ok: () => S.taps >= 1,       n: { en: 'First order', sk: 'Prvá objednávka' }, d: { en: 'Pack 1 order by hand', sk: 'Ručne zabaľ 1 objednávku' } },
@@ -530,30 +730,53 @@ const ACHIEVEMENTS = [
   { id: 'tap1k',  icon: '💪', ok: () => S.taps >= 1000,    n: { en: 'Packing pro', sk: 'Baliaci profík' }, d: { en: 'Pack 1,000 orders by hand', sk: 'Ručne zabaľ 1 000 objednávok' } },
   { id: 'tap10k', icon: '🦾', ok: () => S.taps >= 10000,   n: { en: 'Iron thumb', sk: 'Železný palec' }, d: { en: 'Pack 10,000 orders by hand', sk: 'Ručne zabaľ 10 000 objednávok' } },
   { id: 'e1k',    icon: '💶', ok: () => S.earned >= 1e3,   n: { en: 'First thousand', sk: 'Prvá tisícka' }, d: { en: 'Company value €1K', sk: 'Hodnota firmy 1K €' } },
-  { id: 'e1m',    icon: '💰', ok: () => S.earned >= 1e6,   n: { en: 'Millionaire', sk: 'Milionár' }, d: { en: 'Company value €1M', sk: 'Hodnota firmy 1M €' } },
-  { id: 'e1b',    icon: '🏦', ok: () => S.earned >= 1e9,   n: { en: 'Billionaire', sk: 'Miliardár' }, d: { en: 'Company value €1B', sk: 'Hodnota firmy 1B €' } },
+  { id: 'e1m',    icon: '💰', ok: () => S.earned >= 1e6,   n: { en: 'Millionaire', sk: 'Milionár' }, d: { en: 'Company value €1M', sk: 'Hodnota firmy 1M €' }, gift: { en: '💰 coin tower in the hall', sk: '💰 veža z mincí v hale' } },
+  { id: 'e1b',    icon: '🏦', ok: () => S.earned >= 1e9,   n: { en: 'Billionaire', sk: 'Miliardár' }, d: { en: 'Company value €1B', sk: 'Hodnota firmy 1B €' }, gift: { en: '✨ golden logo statue', sk: '✨ zlatá socha loga' } },
   { id: 'e1t',    icon: '🏰', ok: () => S.earned >= 1e12,  n: { en: 'Pharma giant', sk: 'Farmaceutický gigant' }, d: { en: 'Company value €1T', sk: 'Hodnota firmy 1T €' } },
   { id: 'e1qa',   icon: '👑', ok: () => S.earned >= 1e15,  n: { en: 'Market leader', sk: 'Líder trhu' }, d: { en: 'Company value €1Qa', sk: 'Hodnota firmy 1Qa €' } },
   { id: 'ips1k',  icon: '⏱️', ok: () => incomePerSec() >= 1e3, n: { en: '€1K per second', sk: '1K € za sekundu' }, d: { en: 'Reach €1K/s income', sk: 'Dosiahni príjem 1K €/s' } },
   { id: 'ips1m',  icon: '🚀', ok: () => incomePerSec() >= 1e6, n: { en: '€1M per second', sk: '1M € za sekundu' }, d: { en: 'Reach €1M/s income', sk: 'Dosiahni príjem 1M €/s' } },
-  { id: 'allp',   icon: '🧺', ok: () => PRODUCTS.every(p => S.lv[p.id] > 0), n: { en: 'Full portfolio', sk: 'Plné portfólio' }, d: { en: 'Own every product line', sk: 'Maj všetky produktové rady' } },
+  { id: 'allp',   icon: '🧺', ok: () => PRODUCTS.every(p => S.lv[p.id] > 0), n: { en: 'Full portfolio', sk: 'Plné portfólio' }, d: { en: 'Own every product line', sk: 'Maj všetky produktové rady' }, gift: { en: '🧺 product showcase', sk: '🧺 vitrína produktov' } },
   { id: 'lv100',  icon: '💯', ok: () => PRODUCTS.some(p => S.lv[p.id] >= 100), n: { en: 'Century', sk: 'Stovka' }, d: { en: 'Any product at Lv 100', sk: 'Ľubovoľný produkt na úr. 100' } },
   { id: 'lv250',  icon: '📚', ok: () => PRODUCTS.some(p => S.lv[p.id] >= 250), n: { en: 'Fully stocked', sk: 'Plné sklady' }, d: { en: 'Any product at Lv 250', sk: 'Ľubovoľný produkt na úr. 250' } },
   { id: 'up5',    icon: '🔧', ok: () => Object.keys(S.up).length >= 5, n: { en: 'Modernizing', sk: 'Modernizácia' }, d: { en: 'Buy 5 upgrades', sk: 'Kúp 5 vylepšení' } },
   { id: 'upall',  icon: '⭐', ok: () => UPGRADES.every(u => S.up[u.id]), n: { en: 'State of the art', sk: 'Špička v obore' }, d: { en: 'Buy every upgrade', sk: 'Kúp všetky vylepšenia' } },
   { id: 'reg1',   icon: '📍', ok: () => S.reg.tt, n: { en: 'First branch', sk: 'Prvá pobočka' }, d: { en: 'Open Trnava', sk: 'Otvor Trnavu' } },
-  { id: 'regsk',  icon: '🇸🇰', ok: () => S.reg.ke, n: { en: 'All of Slovakia', sk: 'Celé Slovensko' }, d: { en: 'Reach Košice', sk: 'Dostaň sa do Košíc' } },
+  { id: 'regsk',  icon: '🇸🇰', ok: () => S.reg.ke, n: { en: 'All of Slovakia', sk: 'Celé Slovensko' }, d: { en: 'Reach Košice', sk: 'Dostaň sa do Košíc' }, gift: { en: '🇸🇰 big Slovak banner', sk: '🇸🇰 veľká slovenská zástava' } },
   { id: 'regcz',  icon: '🌍', ok: () => S.reg.cz, n: { en: 'Going abroad', sk: 'Za hranice' }, d: { en: 'Open Czechia', sk: 'Otvor Česko' } },
   { id: 'regall', icon: '🇪🇺', ok: () => REGIONS.every(r => S.reg[r.id]), n: { en: 'Central Europe', sk: 'Stredná Európa' }, d: { en: 'Open every region', sk: 'Otvor všetky regióny' } },
   { id: 'urg1',   icon: '🚨', ok: () => S.urgentHit >= 1,  n: { en: 'On call', sk: 'V pohotovosti' }, d: { en: 'Catch an urgent order', sk: 'Chyť urgentnú objednávku' } },
-  { id: 'urg25',  icon: '🦸', ok: () => S.urgentHit >= 25, n: { en: 'Emergency hero', sk: 'Hrdina pohotovosti' }, d: { en: 'Catch 25 urgent orders', sk: 'Chyť 25 urgentných objednávok' } },
-  { id: 'pr1',    icon: '💼', ok: () => S.prestiges >= 1,  n: { en: 'First exit', sk: 'Prvý exit' }, d: { en: 'Sell the company once', sk: 'Raz predaj firmu' } },
+  { id: 'urg25',  icon: '🦸', ok: () => S.urgentHit >= 25, n: { en: 'Emergency hero', sk: 'Hrdina pohotovosti' }, d: { en: 'Catch 25 urgent orders', sk: 'Chyť 25 urgentných objednávok' }, gift: { en: '🚑 ambulance at the dock', sk: '🚑 sanitka pri rampe' } },
+  { id: 'pr1',    icon: '💼', ok: () => S.prestiges >= 1,  n: { en: 'First exit', sk: 'Prvý exit' }, d: { en: 'Sell the company once', sk: 'Raz predaj firmu' }, gift: { en: '🚘 investor limousine', sk: '🚘 limuzína investora' } },
   { id: 'daily1', icon: '📅', ok: () => S.daily.streak >= 1, n: { en: 'Good morning', sk: 'Dobré ráno' }, d: { en: 'Claim a daily bonus', sk: 'Vyber dennú odmenu' } },
   { id: 'daily7', icon: '🗓️', ok: () => S.daily.best >= 7,  n: { en: 'Full week', sk: 'Celý týždeň' }, d: { en: 'Reach a 7-day streak', sk: 'Dosiahni 7-dňovú sériu' } },
-  { id: 'insp1',  icon: '🏅', ok: () => S.insp.pass >= 1,   n: { en: 'Clean record', sk: 'Čistý štít' }, d: { en: 'Pass an inspection', sk: 'Prejdi inšpekciou' } },
+  { id: 'insp1',  icon: '🏅', ok: () => S.insp.pass >= 1,   n: { en: 'Clean record', sk: 'Čistý štít' }, d: { en: 'Pass an inspection', sk: 'Prejdi inšpekciou' }, gift: { en: '📜 inspection certificate on the wall', sk: '📜 certifikát z inšpekcie na stene' } },
   { id: 'insp10', icon: '🎖️', ok: () => S.insp.pass >= 10,  n: { en: "Inspectors' favourite", sk: 'Miláčik inšpektorov' }, d: { en: 'Pass 10 inspections', sk: 'Prejdi 10 inšpekciami' } },
-  { id: 'tender', icon: '📈', ok: () => S.insp.tender >= 1, n: { en: 'Tender winner', sk: 'Víťaz tendra' }, d: { en: 'Win a pharmacy tender', sk: 'Vyhraj tender siete lekární' } },
+  { id: 'tender', icon: '📈', ok: () => S.insp.tender >= 1, n: { en: 'Tender winner', sk: 'Víťaz tendra' }, d: { en: 'Win a pharmacy tender', sk: 'Vyhraj tender siete lekární' }, gift: { en: '🏆 big tender cup', sk: '🏆 veľký pohár za tender' } },
   { id: 'pr5',    icon: '🎩', ok: () => S.prestiges >= 5,  n: { en: 'Serial founder', sk: 'Sériový zakladateľ' }, d: { en: 'Sell the company 5 times', sk: 'Predaj firmu 5-krát' } },
+  { id: 'tap100k', icon: '🖐️', ok: () => S.taps >= 1e5,    n: { en: 'Legendary thumb', sk: 'Legendárny palec' }, d: { en: 'Pack 100,000 orders by hand', sk: 'Ručne zabaľ 100 000 objednávok' } },
+  { id: 'e1qi',   icon: '🌌', ok: () => S.earned >= 1e18,  n: { en: 'Pharma empire', sk: 'Farmaceutické impérium' }, d: { en: 'Company value €1Qi', sk: 'Hodnota firmy 1Qi €' } },
+  { id: 'ips1b',  icon: '⚡', ok: () => incomePerSec() >= 1e9, n: { en: '€1B per second', sk: '1B € za sekundu' }, d: { en: 'Reach €1B/s income', sk: 'Dosiahni príjem 1B €/s' } },
+  { id: 'lv500',  icon: '🏗️', ok: () => PRODUCTS.some(p => S.lv[p.id] >= 500), n: { en: 'Mega warehouse', sk: 'Megasklad' }, d: { en: 'Any product at Lv 500', sk: 'Ľubovoľný produkt na úr. 500' } },
+  { id: 'allp50', icon: '🎯', ok: () => PRODUCTS.every(p => S.lv[p.id] >= 50), n: { en: 'Balanced portfolio', sk: 'Vyvážené portfólio' }, d: { en: 'Every product at Lv 50', sk: 'Všetky produkty na úr. 50' } },
+  { id: 'up25',   icon: '🛠️', ok: () => Object.keys(S.up).length >= 25, n: { en: 'Tech leader', sk: 'Technologický líder' }, d: { en: 'Buy 25 upgrades', sk: 'Kúp 25 vylepšení' } },
+  { id: 'urg100', icon: '🚑', ok: () => S.urgentHit >= 100, n: { en: 'Rapid response', sk: 'Rýchla reakcia' }, d: { en: 'Catch 100 urgent orders', sk: 'Chyť 100 urgentných objednávok' } },
+  { id: 'insp25', icon: '🛡️', ok: () => S.insp.pass >= 25,  n: { en: 'GDP champion', sk: 'Šampión správnej distribučnej praxe' }, d: { en: 'Pass 25 inspections', sk: 'Prejdi 25 inšpekciami' } },
+  { id: 'daily30', icon: '📆', ok: () => S.daily.best >= 30, n: { en: 'Loyal boss', sk: 'Verný šéf' }, d: { en: 'Reach a 30-day streak', sk: 'Dosiahni 30-dňovú sériu' } },
+  { id: 'pr10',   icon: '🧳', ok: () => S.prestiges >= 10, n: { en: 'Deal maker', sk: 'Majster obchodov' }, d: { en: 'Sell the company 10 times', sk: 'Predaj firmu 10-krát' } },
+  { id: 'wh2',    icon: '🏗️', ok: () => S.wh >= 2, n: { en: 'Room to grow', sk: 'Priestor na rast' }, d: { en: 'Expand to a full-size hall', sk: 'Rozšír sklad na veľkú halu' } },
+  { id: 'wh5',    icon: '🏙️', ok: () => S.wh >= 5, n: { en: 'Mega hub', sk: 'Megacentrum' }, d: { en: 'Build the mega distribution hub', sk: 'Postav megadistribučné centrum' } },
+  { id: 'recall1', icon: '⛔', ok: () => S.stat.recall >= 1, n: { en: 'Safety first', sk: 'Bezpečnosť na prvom mieste' }, d: { en: 'Handle a product recall', sk: 'Zvládni stiahnutie šarže' } },
+  { id: 'staff5', icon: '👥', ok: () => STAFF.every(st => staffLv(st.id) > 0), n: { en: 'Dream team', sk: 'Tím snov' }, d: { en: 'Hire all 5 staff members', sk: 'Zamestnaj všetkých 5 ľudí' } },
+  { id: 'staff10', icon: '🌟', ok: () => STAFF.some(st => staffLv(st.id) >= STAFF_MAX), n: { en: 'Employee of the year', sk: 'Zamestnanec roka' }, d: { en: 'Promote anyone to Lv 10', sk: 'Povýš niekoho na úr. 10' } },
+  { id: 'cust5',  icon: '🤝', ok: () => CUSTOMERS.every(c => S.cust[c.id] != null), n: { en: 'Everyone buys from us', sk: 'Všetci nakupujú u nás' }, d: { en: 'Have all 5 customer contracts', sk: 'Maj všetkých 5 zmlúv so zákazníkmi' } },
+  { id: 'deliv25', icon: '🚐', ok: () => S.stat.deliv >= 25, n: { en: 'On the road', sk: 'Na cestách' }, d: { en: 'Make 25 deliveries on the map', sk: 'Urob 25 rozvozov na mape' } },
+  { id: 'exp10',  icon: '⏳', ok: () => S.stat.expSaved >= 10, n: { en: 'Nothing wasted', sk: 'Nič nevyhodíme' }, d: { en: 'Sell 10 expiring stocks in time', sk: 'Predaj včas 10 zásob pred exspiráciou' } },
+  { id: 'riv60',  icon: '🥇', ok: () => S.runEarned > 1e4 && marketShare() >= 0.6, n: { en: 'Number one', sk: 'Jednotka na trhu' }, d: { en: 'Reach 60% market share', sk: 'Dosiahni 60 % podiel na trhu' } },
+  { id: 'rivbuy', icon: '🏢', ok: () => (S.stat.rivBought || 0) >= 1, n: { en: 'Market consolidation', sk: 'Konsolidácia trhu' }, d: { en: 'Buy a competitor', sk: 'Kúp konkurenta' } },
+  { id: 'med1',   icon: '🏅', ok: () => S.medals >= 1, n: { en: 'Weekly winner', sk: 'Víťaz týždňa' }, d: { en: 'Finish a weekly challenge', sk: 'Splň týždennú výzvu' } },
+  { id: 'chal7',  icon: '⚡', ok: () => S.stat.dchal >= 7, n: { en: 'Challenge accepted', sk: 'Výzva prijatá' }, d: { en: 'Finish 7 daily challenges', sk: 'Splň 7 denných výziev' } },
+  { id: 'regde',  icon: '🇩🇪', ok: () => S.reg.de, n: { en: 'Going west', sk: 'Na západ' }, d: { en: 'Open Germany', sk: 'Otvor Nemecko' } },
 ];
 
 // random events: inspections are helped by the upgrades listed in prep
@@ -573,6 +796,27 @@ const EVENTS = [
   { id: 'coldau', icon: '🌡️', kind: 'insp', prep: ['coldt', 'vetfr', 'erp'], when: () => S.lv.cold > 0,
     n: { en: 'Cold-chain audit', sk: 'Audit chladového reťazca' },
     d: { en: 'Auditors check the temperature logs of your 2–8 °C products.', sk: 'Audítori kontrolujú záznamy teplôt produktov skladovaných pri 2–8 °C.' } },
+  { id: 'fire',   icon: '🧯', kind: 'insp', prep: ['shelf', 'iso'], when: () => true,
+    n: { en: 'Fire safety inspection', sk: 'Požiarna kontrola' },
+    d: { en: 'Firefighters check extinguishers, escape routes and the racks.', sk: 'Hasiči kontrolujú hasiace prístroje, únikové cesty a regály.' } },
+  { id: 'labour', icon: '👷', kind: 'insp', prep: ['gloves', 'pick1', 'qp'], when: () => true,
+    n: { en: 'Labour inspection', sk: 'Kontrola inšpektorátu práce' },
+    d: { en: 'The labour inspectorate checks work safety, shifts and training records.', sk: 'Inšpektorát práce kontroluje BOZP, zmeny a záznamy o školeniach.' } },
+  { id: 'gdpr',   icon: '🔐', kind: 'insp', prep: ['erp', 'net'], when: () => S.runEarned >= 1e5,
+    n: { en: 'Data protection audit', sk: 'Kontrola ochrany osobných údajov' },
+    d: { en: 'The data protection office checks how you handle pharmacy and patient data.', sk: 'Úrad na ochranu osobných údajov kontroluje, ako narábaš s údajmi lekární a pacientov.' } },
+  { id: 'flu',    icon: '🤧', kind: 'boom', when: () => true,
+    n: { en: 'Flu season!', sk: 'Chrípková sezóna!' },
+    d: { en: 'Pharmacies are ordering a lot. Stock up for a bigger boost?', sk: 'Lekárne veľa objednávajú. Naskladníš viac pre väčší zisk?' } },
+  { id: 'recall', icon: '⛔', kind: 'recall', when: () => S.runEarned >= 5000 && PRODUCTS.filter(p => S.lv[p.id] > 0).length >= 2,
+    n: { en: 'Product recall', sk: 'Stiahnutie šarže z trhu' },
+    d: { en: 'A manufacturer recalls a batch.', sk: 'Výrobca sťahuje šaržu z trhu.' } },
+  { id: 'rival',  icon: '🥊', kind: 'rival', when: () => S.runEarned >= 20000,
+    n: { en: 'Price attack: {R}', sk: 'Cenový útok: {R}' },
+    d: { en: '{R} offers your customers lower prices. Match them?', sk: '{R} ponúka tvojim zákazníkom nižšie ceny. Vyrovnáš ich?' } },
+  { id: 'takeover', icon: '🦈', kind: 'takeover', when: () => S.runEarned >= 1e5 && marketShare() < 0.3,
+    n: { en: 'Takeover bid: {R}', sk: 'Ponuka na prevzatie: {R}' },
+    d: { en: '{R} is much bigger than you and wants to buy your company. If you sell, you get only half of the investor shares.', sk: '{R} je oveľa väčší a chce kúpiť tvoju firmu. Ak predáš, dostaneš len polovicu investorských akcií.' } },
   { id: 'delay',  icon: '🚧', kind: 'delay', when: () => true,
     n: { en: 'Supplier delay', sk: 'Meškanie dodávateľa' },
     d: { en: 'A manufacturer is late with a big delivery. Pharmacies are waiting.', sk: 'Výrobca mešká s veľkou dodávkou. Lekárne čakajú.' } },
@@ -589,13 +833,37 @@ const OFFLINE_RATE = 0.5;
 // =====================================================================
 // State
 // =====================================================================
-function freshRun() {
-  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.map(p => [p.id, 0])), up: {}, reg: { ba: true }, runStarted: Date.now() };
+function freshRun(home) {
+  return { cash: 0, runEarned: 0, lv: Object.fromEntries(PRODUCTS.map(p => [p.id, 0])), up: {}, reg: { [home || 'ba']: true }, wh: 0, staff: {}, cust: {}, rival: { earned: 0 }, hist: [], runStarted: Date.now() };
 }
+// warehouse size: how many product lines fit and how many product levels (places) in total
+const WH = [
+  { lines: 4,  cap: 100,   cost: 0,     ry: 1,    n: { en: 'Starter hall', sk: 'Malá hala' } },
+  { lines: 8,  cap: 350,   cost: 30000, ry: 1,    n: { en: 'Hall extension', sk: 'Prístavba haly' } },
+  { lines: 12, cap: 1000,  cost: 4e6,   ry: 1,    n: { en: 'Full-size hall', sk: 'Veľká hala' } },
+  { lines: 12, cap: 3000,  cost: 8e8,   ry: 1.2,  n: { en: 'High-bay racks', sk: 'Vysokoregálový sklad' } },
+  { lines: 12, cap: 10000, cost: 1e12,  ry: 1.35, n: { en: 'Automated high-bay', sk: 'Automatizovaný vysokoregálový sklad' } },
+  { lines: 12, cap: 40000, cost: 1e15,  ry: 1.5,  n: { en: 'Mega distribution hub', sk: 'Megadistribučné centrum' } },
+];
+const whUsed = () => PRODUCTS.reduce((a, p) => a + S.lv[p.id], 0);
+const whFree = () => Math.max(0, WH[S.wh].cap - whUsed());
+const whCost = () => S.wh + 1 < WH.length ? WH[S.wh + 1].cost * difficulty() : Infinity;
+const recalled = id => S.mods.some(x => x.pid === id && x.until > Date.now());
+// after each company sale the next run starts in another Slovak city, with higher prices
+const HOMES = ['ba', 'ke', 'za', 'bb', 'po', 'nr', 'tn', 'tt'];
+const homeId = () => S.home || 'ba';
+const homeFor = pr => HOMES[pr % HOMES.length];
+const difficulty = (pr = S.prestiges) => Math.pow(1.4, Math.min(pr, 12));
+const upCost = u => u.cost * difficulty();
+// the n-th branch you open costs the same in any city, so every start can grow
+const regCost = r => r.id === homeId() ? 0 : REGIONS[Math.min(REGIONS.length - 1, Object.keys(S.reg).length)].cost * difficulty();
+const regBonus = r => r.id === homeId() ? 0 : (r.bonus || 0.10);
+function regOpenable(i) { return (i > 0 && S.reg[REGIONS[i - 1].id]) || (i < REGIONS.length - 1 && S.reg[REGIONS[i + 1].id]); }
 function fresh(lang) {
   return Object.assign(freshRun(), {
-    earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
+    home: 'ba', v2: true, medals: 0, runs: [], chal: {}, earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
     daily: { last: '', streak: 0, best: 0 }, insp: { pass: 0, fail: 0, tender: 0 }, mods: [],
+    stat: { lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
     lang: lang || ((navigator.language || '').toLowerCase().startsWith('sk') ? 'sk' : 'en'),
     started: Date.now(), last: Date.now(),
   });
@@ -610,6 +878,15 @@ try {
     if (d.runEarned == null) S.runEarned = d.earned || 0;
     S.daily = Object.assign({ last: '', streak: 0, best: 0 }, d.daily || {});
     S.insp = Object.assign({ pass: 0, fail: 0, tender: 0 }, d.insp || {});
+    S.stat = Object.assign({ lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0 }, d.stat || {});
+    S.rival = d.rival || { earned: S.runEarned * (0.55 + 0.1 * Math.min(S.prestiges || 0, 6)) }; // older save: rival starts level
+    if (d.wh == null) { // older save: give the smallest warehouse that fits what is already owned
+      const lines = PRODUCTS.reduce((a, p, i) => S.lv[p.id] > 0 ? i + 1 : a, 0), used = whUsed();
+      S.wh = WH.findIndex(w => w.lines >= lines && w.cap >= used);
+      if (S.wh < 0) S.wh = WH.length - 1;
+    }
+    if (!d.v2) { S.shares = Math.min(S.shares, sharesTotal()); S.v2 = true; } // new, harder share formula
+    S.snd = Object.assign({ sound: true, music: false, vol: 0.7 }, d.snd || {});
     if (!Array.isArray(S.mods)) S.mods = [];
   }
 } catch (e) { /* storage unavailable: play without saving */ }
@@ -640,6 +917,7 @@ function fmt(n) {
   }
   return S.lang === 'sk' ? s.replace('.', ',') : s;
 }
+const fmtX = x => '×' + (S.lang === 'sk' ? String(+x.toFixed(2)).replace('.', ',') : String(+x.toFixed(2)));
 const eur = n => S.lang === 'sk' ? fmt(n) + ' €' : '€' + fmt(n);
 
 function milestoneMult(level) { let m = 1; for (const t of MILESTONES) if (level >= t) m *= 2; return m; }
@@ -647,11 +925,12 @@ function nextMilestone(level) { for (const t of MILESTONES) if (level < t) retur
 function prevMilestone(level) { let p = 0; for (const t of MILESTONES) if (level >= t) p = t; return p; }
 
 function achCount() { return Object.keys(S.ach).length; }
-function metaMult() { return (1 + SHARE_BONUS * S.shares) * (1 + ACH_BONUS * achCount()); }
+function metaMult() { return (1 + SHARE_BONUS * S.shares) * (1 + ACH_BONUS * achCount()) * (1 + 0.05 * S.medals); }
 function allMult() {
   let m = metaMult();
   for (const u of UPGRADES) if (S.up[u.id] && u.fx.all) m *= u.fx.all;
-  for (const r of REGIONS) if (S.reg[r.id]) m *= 1 + r.bonus;
+  for (const r of REGIONS) if (S.reg[r.id]) m *= 1 + regBonus(r);
+  m *= (1 + 0.1 * staffLv('pharm')) * custMult() * rivalMult();
   if (buff && buff.kind === 'all') m *= buff.mult;
   const now = Date.now();
   for (const x of S.mods) if (x.until > now) m *= x.mult;
@@ -664,32 +943,36 @@ function addMod(id, mult, secs, label, kind) {
 function prodMult(id) {
   let m = 1;
   for (const u of UPGRADES) if (S.up[u.id] && u.fx.prod && u.fx.prod[0] === id) m *= u.fx.prod[1];
-  return m;
+  return m * (season().fx[id] || 1);
 }
-function productIncome(p) { const lv = S.lv[p.id]; return lv * p.income * milestoneMult(lv) * prodMult(p.id); }
+function productIncome(p) { const lv = S.lv[p.id]; if (recalled(p.id)) return 0; return lv * p.income * milestoneMult(lv) * prodMult(p.id); }
 function incomePerSec() { let s = 0; for (const p of PRODUCTS) s += productIncome(p); return s * allMult(); }
 function tapValue() {
   let base = 1, pct = 0;
   for (const u of UPGRADES) if (S.up[u.id]) { if (u.fx.tap) base *= u.fx.tap; if (u.fx.tapPct) pct += u.fx.tapPct; }
-  let v = base * metaMult() + incomePerSec() * pct;
+  let v = base * (1 + 0.5 * staffLv('lead')) * metaMult() + incomePerSec() * pct;
   if (buff && buff.kind === 'tap') v *= buff.mult;
   return v;
 }
 function autoTaps() { let a = 0; for (const u of UPGRADES) if (S.up[u.id] && u.fx.auto) a += u.fx.auto; return a; }
 function urgentRate() { let r = 1; for (const u of UPGRADES) if (S.up[u.id] && u.fx.urgent) r *= u.fx.urgent; return r; }
 
-function costFor(p, n) { return p.cost * Math.pow(GROWTH, S.lv[p.id]) * (Math.pow(GROWTH, n) - 1) / (GROWTH - 1); }
+function costFor(p, n) { return p.cost * difficulty() * Math.pow(GROWTH, S.lv[p.id]) * (Math.pow(GROWTH, n) - 1) / (GROWTH - 1); }
 function maxAfford(p) {
-  const first = p.cost * Math.pow(GROWTH, S.lv[p.id]);
-  return Math.max(0, Math.floor(Math.log(S.cash * (GROWTH - 1) / first + 1) / Math.log(GROWTH)));
+  const first = p.cost * difficulty() * Math.pow(GROWTH, S.lv[p.id]);
+  return Math.min(whFree(), Math.max(0, Math.floor(Math.log(S.cash * (GROWTH - 1) / first + 1) / Math.log(GROWTH))));
 }
-function productUnlocked(i) { return i === 0 || S.lv[PRODUCTS[i - 1].id] > 0 || S.lv[PRODUCTS[i].id] > 0; }
-function upgradeReady(u) { return !u.req || S.lv[u.req[0]] >= u.req[1]; }
+function productFits(i) { return i < WH[S.wh].lines; }
+function productUnlocked(i) { return productFits(i) && (i === 0 || S.lv[PRODUCTS[i - 1].id] > 0 || S.lv[PRODUCTS[i].id] > 0); }
+function upgradeReady(u) {
+  return (!u.req || S.lv[u.req[0]] >= u.req[1]) && (!u.after || S.up[u.after]) && (!u.reqEarned || S.runEarned >= u.reqEarned);
+}
 
 // prestige: total shares come from all-time company value
-function sharesTotal() { return Math.floor(Math.sqrt(S.earned / 1e6)); }
+// investor shares grow with the cube root of all money ever earned (harder than before)
+function sharesTotal() { return Math.floor(Math.cbrt(S.earned / 1e8)); }
 function sharesClaimable() { return Math.max(0, sharesTotal() - S.shares); }
-function nextShareAt() { const n = Math.max(sharesTotal(), S.shares) + 1; return n * n * 1e6; }
+function nextShareAt() { const n = Math.max(sharesTotal(), S.shares) + 1; return n * n * n * 1e8; }
 
 function earn(n) { S.cash += n; S.earned += n; S.runEarned += n; }
 
@@ -764,6 +1047,7 @@ function makeWorld(host) {
     return m;
   }
 
+  const CARD_COLOR = 0xC89B62;
   // ---------- ground, floor, walls ----------
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshLambertMaterial({ color: 0xD3E0E6 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.31; ground.receiveShadow = true;
@@ -773,17 +1057,17 @@ function makeWorld(host) {
 
   const floorSlab = box(20, 0.6, 15, 0xE6EDF0, 0, -0.3, -0.5, scene, { noCast: true });
   // teal lane markings
-  box(17, 0.02, 0.12, 0x00A78F, 0, 0.01, 1.1, scene, { noCast: true });
+  box(17, 0.02, 0.12, 0x00A78F, 0, 0.01, 1.9, scene, { noCast: true });
   box(0.12, 0.02, 7.6, 0x00A78F, 7.6, 0.01, -2.8, scene, { noCast: true });
   // dock edge
   box(20, 0.25, 0.3, 0xF2B92E, 0, 0.12, 6.9, scene, { noCast: true });
 
   const WALL = 0x003A5B;
-  box(20, 5.2, 0.35, WALL, 0, 2.6, -8.1);
-  box(0.35, 5.2, 15.3, WALL, -10.1, 2.6, -0.5);
+  const wallMat = new THREE.MeshLambertMaterial({ color: WALL });
+  box(20, 5.2, 0.35, wallMat, 0, 2.6, -8.1);
+  box(0.35, 5.2, 15.3, wallMat, -10.1, 2.6, -0.5);
   // wall trim stripe
-  box(20, 0.25, 0.4, 0x00A78F, 0, 0.6, -8.05, scene, { noCast: true });
-  box(0.4, 0.25, 15.3, 0x00A78F, -10.05, 0.6, -0.5, scene, { noCast: true });
+  const trims = [box(20, 0.25, 0.4, 0x00A78F, 0, 0.6, -8.05, scene, { noCast: true }), box(0.4, 0.25, 15.3, 0x00A78F, -10.05, 0.6, -0.5, scene, { noCast: true })];
   // roof beams (light, no shadow so the floor stays bright)
 
   // logo sign on back wall
@@ -814,7 +1098,8 @@ function makeWorld(host) {
   }
 
   // ---------- racks ----------
-  const SLOTS = [[-6.4, -6.3], [-2.6, -6.3], [1.2, -6.3], [5.0, -6.3], [-6.4, -2.7], [-2.6, -2.7], [1.2, -2.7], [5.0, -2.7]];
+  const SLOTS = [];
+  for (const z of [-0.3, -3.3, -6.3]) for (const x of [-6.4, -2.6, 1.2, 5.0]) SLOTS.push([x, z]); // front row first: the hall grows backwards
   const racks = PRODUCTS.map((p, i) => {
     const [x, z] = SLOTS[i];
     const slot = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.3), new THREE.MeshBasicMaterial({ color: p.color, transparent: true, opacity: 0.18 }));
@@ -842,9 +1127,14 @@ function makeWorld(host) {
     });
     box(1.5, 0.62, 0.08, p.color, 0, 3.45, 0.42, g, { noCast: true });
     plane(1.4, 0.52, tex, 0, 3.45, 0.47, 0, g);
+    // red-white tape shown while the product is recalled
+    const tape = new THREE.Group();
+    const red = mat(0xE8463A), white = mat(0xF4F7F9);
+    for (const y of [0.9, 1.9]) for (let k = 0; k < 6; k++) box(0.5, 0.12, 0.04, k % 2 ? white : red, -1.25 + k * 0.5, y, 0.62, tape, { noCast: true });
+    tape.rotation.z = 0; tape.visible = false; g.add(tape);
     g.visible = false;
     scene.add(g);
-    return { g, boxes, shown: -1, pop: 0, front: new THREE.Vector3(x, 0, z + 1.1) };
+    return { g, boxes, tape, shown: -1, pop: 0, front: new THREE.Vector3(x, 0, z + 1.1) };
   });
 
   // ---------- packing table + conveyor ----------
@@ -978,7 +1268,8 @@ function makeWorld(host) {
   // ---------- region flags ----------
   function flagTex(code) {
     return canvasTex(96, 64, (g, w, h) => {
-      const stripes = { sk: ['#fff', '#0B4EA2', '#EE1C25'], at: ['#ED2939', '#fff', '#ED2939'], hu: ['#CE2939', '#fff', '#477050'], pl: ['#fff', '#DC143C'] }[code];
+      const stripes = { sk: ['#fff', '#0B4EA2', '#EE1C25'], at: ['#ED2939', '#fff', '#ED2939'], hu: ['#CE2939', '#fff', '#477050'], pl: ['#fff', '#DC143C'], de: ['#000', '#DD0000', '#FFCE00'], ua: ['#0057B7', '#FFD700'], nl: ['#AE1C28', '#fff', '#21468B'] }[code];
+      if (code === 'ro') { ['#002B7F', '#FCD116', '#CE1126'].forEach((c, i) => { g.fillStyle = c; g.fillRect(i * w / 3, 0, w / 3 + 1, h); }); return; }
       if (code === 'cz') {
         g.fillStyle = '#fff'; g.fillRect(0, 0, w, h / 2); g.fillStyle = '#D7141A'; g.fillRect(0, h / 2, w, h / 2);
         g.fillStyle = '#11457E'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w / 2, h / 2); g.lineTo(0, h); g.fill();
@@ -994,10 +1285,10 @@ function makeWorld(host) {
   }
   const flags = REGIONS.map((r, i) => {
     const g = new THREE.Group();
-    g.position.set(-9.4 + i * 0.95, 0, 6.35);
+    g.position.set(-9.4 + i * (10.45 / Math.max(1, REGIONS.length - 1)), 0, 6.35);
     cyl(0.045, 2.7, 0xDDE3E7, 0, 1.35, 0, g, 8);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.52), new THREE.MeshLambertMaterial({ map: flagTex(r.flag), side: THREE.DoubleSide }));
-    f.position.set(0.42, 2.38, 0); g.add(f);
+    f.position.set(0.36, 2.38, 0); f.scale.set(0.85, 0.85, 1); g.add(f);
     g.userData.cloth = f;
     g.visible = false;
     scene.add(g);
@@ -1057,13 +1348,157 @@ function makeWorld(host) {
   scene.add(props.phone);
   for (const k in props) props[k].visible = false;
 
+  // ---------- hall modernization (tiers 0-5) ----------
+  const basic = c => new THREE.MeshBasicMaterial({ color: c });
+  const tierGroups = {};
+  function tierGroup(n) { const g = new THREE.Group(); g.visible = false; scene.add(g); (tierGroups[n] = tierGroups[n] || []).push(g); return g; }
+  // tier 2: LED strips + floor glow line
+  const led = tierGroup(2);
+  box(19.6, 0.1, 0.1, basic(0xE8FFFB), 0, 5.0, -7.85, led, { noCast: true });
+  box(0.1, 0.1, 15, basic(0xE8FFFB), -9.85, 5.0, -0.5, led, { noCast: true });
+  box(19.6, 0.05, 0.06, basic(0x3FD3B9), 0, 0.05, -7.88, led, { noCast: true });
+  box(0.06, 0.05, 15, basic(0x3FD3B9), -9.88, 0.05, -0.5, led, { noCast: true });
+  // tier 3: windows + air conditioning
+  const win = tierGroup(3);
+  function windowAt(x, z, ry) {
+    const g = new THREE.Group(); g.position.set(x, 4.35, z); g.rotation.y = ry; win.add(g);
+    box(1.7, 0.95, 0.06, 0xF4F7F9, 0, 0, 0, g, { noCast: true });
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.75), basic(0xBFE6F5)); pane.position.z = 0.04; g.add(pane);
+    box(0.05, 0.75, 0.08, 0xF4F7F9, 0, 0, 0.02, g, { noCast: true });
+  }
+  for (const z of [-6.2, -3.1, 0, 3.1]) windowAt(-9.88, z, Math.PI / 2);
+  for (const x of [5.2, 7.8]) windowAt(x, -7.88, 0);
+  for (const x of [-8.2]) { box(1.3, 0.42, 0.3, 0xF4F7F9, x, 4.3, -7.75, win); box(1.1, 0.04, 0.02, 0x9FB3BF, x, 4.18, -7.59, win, { noCast: true }); }
+  // tier 4: wall screen + plants
+  const smart = tierGroup(4);
+  box(2.7, 1.6, 0.08, 0x1B2A33, -7.6, 2.6, -7.86, smart, { noCast: true });
+  const chart = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.4), new THREE.MeshBasicMaterial({ map: canvasTex(250, 140, (g, w, h) => {
+    g.fillStyle = '#0B2433'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#3FD3B9'; g.lineWidth = 5; g.beginPath(); g.moveTo(10, h - 20);
+    [30, 45, 40, 70, 65, 95, 110].forEach((v, i) => g.lineTo(10 + (i + 1) * 32, h - 20 - v)); g.stroke();
+    g.fillStyle = '#F2B92E'; g.font = 'bold 22px Manrope, sans-serif'; g.fillText('KPI ▲', 14, 30);
+  }) }));
+  chart.position.set(-7.6, 2.6, -7.8); smart.add(chart);
+  function plant(x, z) {
+    cyl(0.32, 0.5, 0xE6EDF0, x, 0.25, z, smart, 12);
+    const leaves = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 0), mat(0x3FA34D));
+    leaves.position.set(x, 0.95, z); leaves.castShadow = true; smart.add(leaves);
+  }
+  plant(-9.2, -7.3); plant(9.3, -7.3); plant(-9.2, 5.8);
+  // tier 5: glass office + drones
+  const office = tierGroup(5);
+  const glass = new THREE.MeshLambertMaterial({ color: 0xBFE6F5, transparent: true, opacity: 0.35 });
+  box(2.6, 2.4, 0.06, glass, 8.5, 1.2, -5.6, office, { noCast: true });
+  box(0.06, 2.4, 2.3, glass, 7.2, 1.2, -6.75, office, { noCast: true });
+  box(2.6, 0.08, 2.4, 0x003A5B, 8.5, 2.44, -6.75, office);
+  box(1.2, 0.08, 0.6, 0xF4F7F9, 8.6, 0.8, -6.9, office);
+  box(0.5, 0.35, 0.05, 0x1B2A33, 8.6, 1.05, -7.05, office);
+  const drones = [];
+  for (let i = 0; i < 3; i++) {
+    const d = new THREE.Group();
+    box(0.5, 0.12, 0.5, 0x1B2A33, 0, 0, 0, d);
+    for (const [dx, dz] of [[-0.35, -0.35], [0.35, -0.35], [-0.35, 0.35], [0.35, 0.35]]) cyl(0.16, 0.03, 0x3FD3B9, dx, 0.08, dz, d, 10);
+    box(0.3, 0.25, 0.3, CARD_COLOR, 0, -0.22, 0, d);
+    d.userData.phase = i * 2.1;
+    office.add(d); drones.push(d);
+  }
+
+  // ---------- trophy cabinet: one trophy per achievement ----------
+  const CAB_Z0 = -0.2, CAB_Z1 = 3.6;
+  box(0.08, 3.1, CAB_Z1 - CAB_Z0 + 0.2, 0x5C3B22, -9.88, 1.6, (CAB_Z0 + CAB_Z1) / 2);
+  for (const y of [0.05, 0.75, 1.45, 2.15, 2.85]) box(0.5, 0.06, CAB_Z1 - CAB_Z0 + 0.2, 0x7A5233, -9.62, y, (CAB_Z0 + CAB_Z1) / 2);
+  for (const z of [CAB_Z0 - 0.1, CAB_Z1 + 0.1]) box(0.5, 2.9, 0.06, 0x7A5233, -9.62, 1.45, z);
+  const CUP = { sta: 0x3FA34D, cus: 0x2F6FDE, del: 0xF28C28, exp: 0x9B59B6, riv: 0xE6B422, med: 0xE6B422, cha: 0x00A78F, wh: 0x8A6E4B, rec: 0xE8463A, tap: 0xCD7F32, e1: 0xE6B422, ips: 0xE6B422, all: 0xC0C7CE, lv1: 0xC0C7CE, lv2: 0xC0C7CE, up: 0x00A78F, reg: 0x2F6FDE, urg: 0xE8463A, pr: 0x8E5BD6, dai: 0x3FA34D, ins: 0x003A5B, ten: 0x003A5B };
+  const trophies = ACHIEVEMENTS.map((a, i) => {
+    const key = Object.keys(CUP).find(k => a.id.startsWith(k)) || 'all';
+    const c = CUP[key];
+    const g = new THREE.Group();
+    box(0.18, 0.06, 0.18, 0x1B2A33, 0, 0.03, 0, g);
+    cyl(0.025, 0.12, c, 0, 0.12, 0, g, 6);
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.05, 0.17, 10), mat(c));
+    cup.position.y = 0.26; cup.castShadow = true; g.add(cup);
+    const per = Math.ceil(ACHIEVEMENTS.length / 4), shelf = Math.min(3, Math.floor(i / per)), slot = i % per;
+    g.position.set(-9.55, [0.08, 0.78, 1.48, 2.18][shelf], CAB_Z0 + 0.25 + slot * ((CAB_Z1 - CAB_Z0 - 0.5) / (per - 1)));
+    g.visible = false; scene.add(g);
+    return g;
+  });
+
+  // ---------- special items for big achievements ----------
+  const specials = {};
+  const special = id => { const g = new THREE.Group(); g.visible = false; scene.add(g); specials[id] = g; return g; };
+  { // coin tower
+    const g = special('e1m'); g.position.set(8.8, 0, -1);
+    for (let i = 0; i < 9; i++) { const c = cyl(0.42, 0.12, 0xE6B422, Math.sin(i) * 0.04, 0.06 + i * 0.13, Math.cos(i) * 0.04, g, 16); }
+  }
+  { // golden logo statue (the cross)
+    const g = special('e1b'); g.position.set(8.7, 0, 2.0);
+    box(1.1, 0.5, 1.1, 0xF4F7F9, 0, 0.25, 0, g);
+    const gold = new THREE.MeshPhongMaterial({ color: 0xE6B422, shininess: 80 });
+    box(0.36, 1.5, 0.36, gold, 0, 1.3, 0, g); box(1.1, 0.36, 0.36, gold, 0, 1.4, 0, g);
+  }
+  { // product showcase
+    const g = special('allp'); g.position.set(8.7, 0, -3.7);
+    box(1.6, 0.8, 0.9, 0xF4F7F9, 0, 0.4, 0, g);
+    PRODUCTS.forEach((pr, k) => box(0.3, 0.3, 0.3, pr.color, -0.55 + (k % 4) * 0.37, 0.95, -0.18 + Math.floor(k / 4) * 0.38, g));
+    box(1.6, 0.6, 0.9, new THREE.MeshLambertMaterial({ color: 0xBFE6F5, transparent: true, opacity: 0.3 }), 0, 1.1, 0, g, { noCast: true });
+  }
+  { // Slovak banner on back wall
+    const g = special('regsk');
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.7), new THREE.MeshLambertMaterial({ map: flagTex('sk') }));
+    m.position.set(6.5, 2.4, -7.85); g.add(m);
+    box(2.8, 0.08, 0.1, 0xC9A227, 6.5, 3.3, -7.85, g, { noCast: true });
+  }
+  { // ambulance at the dock
+    const g = special('urg25'); g.position.set(6.6, 0, 5.55);
+    box(2.5, 1.3, 1.25, 0xF4F7F9, -0.2, 0.95, 0, g);
+    box(0.85, 1.0, 1.2, 0xF4F7F9, 1.45, 0.8, 0, g);
+    box(0.05, 0.45, 1.05, 0x1B2A33, 1.88, 1.0, 0, g, { noCast: true });
+    box(2.52, 0.22, 1.27, 0xE8463A, -0.2, 0.8, 0, g, { noCast: true });
+    box(0.7, 0.18, 0.3, basic(0x2F6FDE), 1.2, 1.38, 0, g, { noCast: true });
+    box(0.28, 0.08, 1.28, 0xE8463A, -0.2, 1.3, 0, g, { noCast: true });
+    for (const wx of [-0.95, 1.2]) for (const wz of [-0.62, 0.62]) { const w = cyl(0.3, 0.22, 0x1B1F23, wx, 0.3, wz, g, 14); w.rotation.x = Math.PI / 2; }
+  }
+  { // inspection certificate on left wall
+    const g = special('insp1');
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.9), new THREE.MeshLambertMaterial({ map: canvasTex(240, 180, (c, w, h) => {
+      c.fillStyle = '#00A78F'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.fillRect(10, 10, w - 20, h - 20);
+      c.fillStyle = '#00A78F'; c.font = 'bold 70px sans-serif'; c.textAlign = 'center'; c.fillText('✓', w / 2, 100);
+      c.fillStyle = '#003A5B'; c.font = 'bold 22px Manrope, sans-serif'; c.fillText('INSPECTION OK', w / 2, 145);
+    }) }));
+    m.position.set(-9.88, 2.9, -6.4); m.rotation.y = Math.PI / 2; g.add(m);
+  }
+  { // big tender cup
+    const g = special('tender'); g.position.set(4.3, 0, 5.6);
+    box(0.8, 0.5, 0.8, 0x003A5B, 0, 0.25, 0, g);
+    const gold = new THREE.MeshPhongMaterial({ color: 0xE6B422, shininess: 90 });
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.4, 10), gold); st.position.y = 0.7; g.add(st);
+    const cp = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.15, 0.6, 14), gold); cp.position.y = 1.2; cp.castShadow = true; g.add(cp);
+  }
+  { // investor limousine
+    const g = special('pr1'); g.position.set(1.3, 0, 5.55);
+    box(3.3, 0.55, 1.25, 0x111418, 0, 0.55, 0, g);
+    box(1.8, 0.45, 1.1, 0x111418, -0.2, 1.0, 0, g);
+    box(1.82, 0.3, 1.12, 0x2B3A44, -0.2, 1.02, 0, g, { noCast: true });
+    for (const wx of [-1.1, 1.1]) for (const wz of [-0.6, 0.6]) { const w = cyl(0.28, 0.2, 0x0A0A0A, wx, 0.28, wz, g, 14); w.rotation.x = Math.PI / 2; }
+  }
+
+  let tier = -1, darkMode = false;
+  function paintHall() {
+    const t0 = tier <= 0;
+    wallMat.color.setHex(t0 ? 0x77848C : 0x003A5B);
+    for (const tr of trims) tr.visible = !t0;
+    const fc = tier <= 0 ? [0xD4D6D3, 0x2A3237] : tier === 1 ? [0xE6EDF0, 0x183A4C] : [0xEFF8F6, 0x14404A];
+    floorSlab.material = tier >= 2 ? new THREE.MeshPhongMaterial({ color: fc[darkMode ? 1 : 0], shininess: 70, specular: 0x334444 }) : mat(fc[darkMode ? 1 : 0]);
+    for (const n in tierGroups) for (const g of tierGroups[n]) g.visible = tier >= +n;
+  }
+
   // ---------- theme ----------
   function applyTheme() {
     const dark = document.documentElement.dataset.theme === 'dark' ||
       (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
     scene.background = new THREE.Color(dark ? 0x061722 : 0xEAF0F3);
-    ground.material.color.setHex(dark ? 0x0B2433 : 0xD3E0E6);
-    floorSlab.material = mat(dark ? 0x183A4C : 0xE6EDF0);
+    ground.material.color.setHex(dark ? 0x0B2433 : season().ground);
+    darkMode = dark; paintHall();
     hemi.intensity = dark ? 0.42 : 0.75;
     sun.intensity = dark ? 0.32 : 0.7;
     for (const l of lamps) l.intensity = dark ? 0.9 : 0.15;
@@ -1111,6 +1546,12 @@ function makeWorld(host) {
     REGIONS.forEach((r, i) => { flags[i].visible = !!S.reg[r.id]; });
     for (const k in props) props[k].visible = !!S.up[k];
     truck.visible = !!S.up.coldt;
+    const tierNow = [1, 2, 3, 4, 5].filter(i => S.up['mod' + i]).length;
+    if (tierNow !== tier) { tier = tierNow; paintHall(); }
+    ACHIEVEMENTS.forEach((a, i) => { trophies[i].visible = !!S.ach[a.id]; });
+    for (const id in specials) specials[id].visible = !!S.ach[id];
+    PRODUCTS.forEach((p, i) => { racks[i].tape.visible = recalled(p.id); racks[i].g.scale.y = WH[S.wh].ry; });
+    applyHall();
   }
 
   // ---------- animation ----------
@@ -1198,6 +1639,11 @@ function makeWorld(host) {
     }
 
     moveInspector(dt);
+    if (tier >= 5) drones.forEach(d => {
+      const a = t * 0.5 + d.userData.phase;
+      d.position.set(-0.5 + Math.cos(a) * 6.5, 5.7 + Math.sin(t * 2 + d.userData.phase) * 0.25, -1 + Math.sin(a) * 4);
+      d.rotation.y = -a;
+    });
 
     // flags wave
     flags.forEach((f, i) => { if (f.visible) f.userData.cloth.rotation.y = Math.sin(t * 2.4 + i) * 0.25; });
@@ -1209,7 +1655,9 @@ function makeWorld(host) {
     // rush glow + tap punch
     rushLight.intensity += ((rush ? 2.2 : 0) - rushLight.intensity) * Math.min(1, dt * 4);
     punch = Math.max(0, punch - dt * 6);
-    cam.zoom = 1 + Math.sin(punch * Math.PI) * 0.025;
+    const hs = hallShift || 0;
+    LOOK.z += (1.2 + hs * 0.45 - LOOK.z) * Math.min(1, dt * 3);
+    cam.zoom = 1 + hs * 0.035 + Math.sin(punch * Math.PI) * 0.025;
     cam.position.x = LOOK.x + 26 + Math.sin(t * 0.25) * 0.6;
     cam.position.z = LOOK.z + 26 - Math.sin(t * 0.25) * 0.6;
     cam.lookAt(LOOK);
@@ -1230,8 +1678,8 @@ function makeWorld(host) {
   function moveInspector(dt) {
     if (!inspector.visible) return;
     inspT += dt * 0.35;
-    const x = -1 + Math.cos(inspT) * 4.2, z = -0.6 + Math.sin(inspT) * 1.6;
-    const dx = -Math.sin(inspT), dz = Math.cos(inspT) * 0.4;
+    const x = -1 + Math.cos(inspT) * 4.8, z = 1.6 + Math.sin(inspT) * 0.25;
+    const dx = -Math.sin(inspT) * 4.8, dz = Math.cos(inspT) * 0.25;
     inspector.position.set(x, Math.abs(Math.sin(t * 9)) * 0.04, z);
     inspector.rotation.y = Math.atan2(dx, dz);
     const sw = Math.sin(t * 9) * 0.45;
@@ -1240,14 +1688,453 @@ function makeWorld(host) {
   function tap() { punch = 1; workerHop = 1; addParcel(true); }
   function reset() { for (const r of racks) { r.g.visible = false; r.shown = -1; } update(); }
 
+  // ---------- warehouse size: the back wall moves out when the hall is expanded ----------
+  const BACK = -8.1, rackSet = new Set(racks.map(r => r.g));
+  const keepVis = new Set([...Object.values(specials), ...Object.values(props), inspector]);
+  const movers = [], spans = [], hideables = [];
+  const tierKids = [].concat(...Object.values(tierGroups)).reduce((a, g) => a.concat(g.children), []);
+  for (const o of [...scene.children, ...tierKids]) {
+    if (rackSet.has(o) || o === ground || o === road || (o.isLight && !o.isPointLight)) continue;
+    const d = o.geometry && o.geometry.parameters && o.geometry.parameters.depth;
+    if (d >= 3 && o.position.z - d / 2 < -6) spans.push({ o, near: o.position.z + d / 2, far: o.position.z - d / 2, d });
+    else if (o.position.z <= -7.3) movers.push({ o, z: o.position.z });
+    else if (o.position.z < -0.9 && !keepVis.has(o)) hideables.push(o);
+  }
+  let hallShift = null;
+  function applyHall() {
+    const shift = [6, 3][S.wh] || 0;
+    for (const o of keepVis) if (o !== inspector && o.position.z < BACK + shift + 0.3) o.visible = false;
+    if (shift === hallShift) return;
+    hallShift = shift;
+    movers.forEach(m => { m.o.position.z = m.z + shift; });
+    spans.forEach(sp => { const far = Math.min(sp.near - 0.2, sp.far + shift), d = sp.near - far; sp.o.scale.z = d / sp.d; sp.o.position.z = (sp.near + far) / 2; });
+    hideables.forEach(o => { o.visible = o.position.z > BACK + shift + 0.2; });
+  }
+
   update();
   return { update, tick, tap, sendVan, reset, visitor, addParcel: () => addParcel(false), applyTheme };
+}
+
+// =====================================================================
+// Sound: everything is synthesized with Web Audio (no audio files)
+// =====================================================================
+const Sound = (() => {
+  let ctx = null, master, sfx, mus, comp;
+  const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+  const hz = semis => 440 * Math.pow(2, (semis - 9) / 12); // 0 = C4 ... relative to A4
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { return null; }
+      comp = ctx.createDynamicsCompressor();
+      comp.connect(ctx.destination);
+      master = ctx.createGain(); master.connect(comp);
+      sfx = ctx.createGain(); sfx.connect(master);
+      mus = ctx.createGain(); mus.connect(master);
+      setVolume();
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function setVolume() {
+    if (!ctx) return;
+    master.gain.value = S.snd.vol;
+    sfx.gain.value = S.snd.sound ? 0.55 : 0;
+    mus.gain.value = S.snd.music ? 0.32 : 0;
+  }
+  function tone(freq, dur, opt) {
+    if (!S.snd.sound || !ensure()) return;
+    opt = opt || {};
+    const t0 = ctx.currentTime + (opt.at || 0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = opt.type || 'sine';
+    o.frequency.setValueAtTime(freq, t0);
+    if (opt.to) o.frequency.exponentialRampToValueAtTime(opt.to, t0 + dur);
+    const v = opt.vol == null ? 0.25 : opt.vol;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(v, t0 + (opt.attack || 0.008));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(opt.dest || sfx);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function noise(dur, opt) {
+    if (!ensure()) return;
+    opt = opt || {};
+    const t0 = ctx.currentTime + (opt.at || 0);
+    const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const f = ctx.createBiquadFilter(); f.type = opt.filter || 'highpass'; f.frequency.value = opt.freq || 6000;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(opt.vol || 0.05, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(opt.dest || sfx);
+    src.start(t0);
+  }
+  const chord = (notes, dur, opt) => notes.forEach((n, i) => tone(hz(n), dur, Object.assign({ at: (opt && opt.spread || 0) * i }, opt)));
+
+  // tap: rising pentatonic combo while you tap fast
+  let combo = 0, lastTap = 0;
+  const fx = {
+    tap() {
+      const now = performance.now();
+      combo = now - lastTap < 450 ? Math.min(PENTA.length - 1, combo + 1) : 0;
+      lastTap = now;
+      tone(hz(PENTA[combo] + 12), 0.12, { type: 'triangle', vol: 0.18 });
+      noise(0.03, { vol: 0.03, freq: 3000 });
+    },
+    buy() { tone(hz(19), 0.09, { type: 'square', vol: 0.06 }); tone(hz(24), 0.16, { type: 'square', vol: 0.06, at: 0.07 }); },
+    milestone() { chord([12, 16, 19, 24], 0.35, { type: 'triangle', vol: 0.12, spread: 0.06 }); },
+    upgrade() { [7, 12, 16, 19, 24].forEach((n, i) => tone(hz(n + 12), 0.18, { type: 'triangle', vol: 0.12, at: i * 0.05 })); },
+    region() { tone(hz(-5), 0.22, { type: 'sawtooth', vol: 0.06 }); tone(hz(-1), 0.3, { type: 'sawtooth', vol: 0.06, at: 0.2 }); chord([12, 16, 19], 0.5, { type: 'triangle', vol: 0.1, at: 0.45 }); },
+    achievement() { [12, 16, 19].forEach((n, i) => tone(hz(n + 12), 0.14, { type: 'square', vol: 0.06, at: i * 0.09 })); chord([24, 28, 31, 36], 0.6, { type: 'triangle', vol: 0.1, at: 0.27 }); },
+    alert() { tone(hz(28), 0.12, { type: 'square', vol: 0.06 }); tone(hz(31), 0.12, { type: 'square', vol: 0.06, at: 0.14 }); },
+    catch() { tone(hz(24), 0.08, { type: 'square', vol: 0.06 }); tone(hz(31), 0.2, { type: 'square', vol: 0.06, at: 0.06 }); noise(0.15, { vol: 0.04, at: 0.06 }); },
+    doorbell() { tone(hz(16), 0.5, { vol: 0.2 }); tone(hz(12), 0.7, { vol: 0.2, at: 0.35 }); },
+    success() { chord([12, 16, 19, 24], 0.5, { type: 'triangle', vol: 0.12, spread: 0.08 }); },
+    fail() { tone(hz(-5), 0.45, { type: 'sawtooth', vol: 0.06, to: hz(-12) }); tone(hz(-8), 0.5, { type: 'sawtooth', vol: 0.05, at: 0.05, to: hz(-15) }); },
+    gift() { [0, 4, 7, 12, 16, 19, 24].forEach((n, i) => tone(hz(n + 12), 0.2, { type: 'triangle', vol: 0.11, at: i * 0.06 })); noise(0.4, { vol: 0.03, at: 0.3 }); },
+    fanfare() { [[0, 0], [7, 0.15], [12, 0.3]].forEach(([n, at]) => tone(hz(n + 12), 0.18, { type: 'sawtooth', vol: 0.05, at })); chord([0, 4, 7, 12, 16], 1.2, { type: 'triangle', vol: 0.1, at: 0.45 }); },
+    coin() { tone(hz(31), 0.06, { type: 'square', vol: 0.05 }); tone(hz(36), 0.25, { type: 'square', vol: 0.05, at: 0.06 }); },
+    click() { tone(hz(24), 0.04, { type: 'triangle', vol: 0.08 }); },
+  };
+
+  // ---------- music: calm lo-fi loop ----------
+  const BPM = 78, BEAT = 60 / BPM;
+  const PROG = [[-3, [0, 3, 7, 10]], [-7, [0, 4, 7, 11]], [0, [0, 4, 7, 11]], [-5, [0, 4, 7, 10]]]; // Am7 Fmaj7 Cmaj7 G7 (roots relative to C4)
+  let timer = null, nextBeat = 0, beat = 0, lpf = null;
+  function musicNote(freq, at, dur, vol, type, dest) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol, at + Math.min(0.3, dur / 3));
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    o.connect(g); g.connect(dest);
+    o.start(at); o.stop(at + dur + 0.05);
+  }
+  function schedule() {
+    while (nextBeat < ctx.currentTime + 0.4) {
+      const bar = Math.floor(beat / 4) % PROG.length, inBar = beat % 4;
+      const [root, ivs] = PROG[bar];
+      const at = nextBeat;
+      if (inBar === 0) ivs.forEach(iv => musicNote(hz(root + iv), at, BEAT * 4.1, 0.05, 'triangle', lpf));
+      if (inBar === 0 || inBar === 2) musicNote(hz(root - 12), at, BEAT * 1.6, 0.16, 'sine', mus);
+      // soft hats on off-beats
+      noise(0.05, { at: at + BEAT / 2 - ctx.currentTime, vol: 0.012, freq: 8000, dest: mus });
+      // sparse melody from the chord
+      for (const half of [0, 0.5]) if (Math.random() < 0.32) {
+        const n = root + 12 + ivs[Math.floor(Math.random() * ivs.length)] + (Math.random() < 0.3 ? 12 : 0);
+        musicNote(hz(n), at + half * BEAT, BEAT * 1.2, 0.045, 'sine', mus);
+      }
+      nextBeat += BEAT; beat++;
+    }
+  }
+  function startMusic() {
+    if (timer || !S.snd.music || document.hidden || !ensure()) return;
+    if (!lpf) { lpf = ctx.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 1400; lpf.connect(mus); }
+    nextBeat = ctx.currentTime + 0.1;
+    timer = setInterval(schedule, 120);
+  }
+  function stopMusic() { clearInterval(timer); timer = null; }
+
+  let unlocked = false;
+  function unlock() { if (unlocked) return; unlocked = true; ensure(); startMusic(); }
+  document.addEventListener('pointerdown', unlock, { capture: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { stopMusic(); if (ctx) ctx.suspend().catch(() => {}); }
+    else if (unlocked) { ensure(); startMusic(); }
+  });
+
+  function play(name) { if (S.snd.sound && unlocked) try { fx[name](); } catch (e) {} }
+  function refresh() { setVolume(); if (S.snd.music && unlocked) startMusic(); else stopMusic(); }
+  return { play, refresh, unlock };
+})();
+
+// =====================================================================
+// Daily tasks (missions)
+// =====================================================================
+const MISSION_TYPES = {
+  taps:   { key: 'mTaps',   val: () => S.taps,      goal: () => 50 * (3 + Math.floor(Math.random() * 6)) },
+  urgent: { key: 'mUrgent', val: () => S.urgentHit, goal: () => 2 + Math.floor(Math.random() * 3) },
+  insp:   { key: 'mInsp',   val: () => S.insp.pass, goal: () => 1 + Math.floor(Math.random() * 2), ok: () => S.runEarned >= 2000 },
+  lv:     { key: 'mLv',     val: () => S.stat.lv,   goal: () => 10 * (2 + Math.floor(Math.random() * 5)) },
+  up:     { key: 'mUp',     val: () => S.stat.up,   goal: () => 1 + Math.floor(Math.random() * 2), ok: () => UPGRADES.filter(u => !S.up[u.id]).length >= 2 },
+  reg:    { key: 'mReg',    val: () => Object.keys(S.reg).length, goal: () => 1, ok: () => { const r = REGIONS.find(x => !S.reg[x.id]); return !!r && regCost(r) <= Math.max(S.cash, incomePerSec() * 1800); } },
+  earn:   { key: 'mEarn',   val: () => S.earned,    goal: () => Math.max(5000, incomePerSec() * 900), money: true },
+};
+function ensureMissions() {
+  const k = todayKey();
+  if (S.missions && S.missions.day === k) return;
+  const types = Object.keys(MISSION_TYPES).filter(id => !MISSION_TYPES[id].ok || MISSION_TYPES[id].ok());
+  const pick = [];
+  while (pick.length < 3 && types.length) pick.push(types.splice(Math.floor(Math.random() * types.length), 1)[0]);
+  const reward = Math.max(incomePerSec() * 300, 300 * metaMult());
+  S.missions = { day: k, all: false, list: pick.map(type => ({ type, goal: MISSION_TYPES[type].goal(), start: MISSION_TYPES[type].val(), done: false, reward })) };
+}
+function missionProgress(m) { return Math.max(0, Math.min(m.goal, MISSION_TYPES[m.type].val() - m.start)); }
+function missionText(m) { const d = MISSION_TYPES[m.type]; return T()[d.key](d.money ? eur(m.goal) : fmt(m.goal)); }
+// =====================================================================
+// Business: staff, customers, competitor, seasons, expiry, deliveries, challenges
+// =====================================================================
+const STAFF = [
+  { id: 'lead',   icon: '🧑‍🏭', base: 500,   who: 'Martin Baláž',        n: { en: 'Warehouse lead', sk: 'Vedúci skladu' },          d: { en: 'Taps ×{v}', sk: 'Ťuknutia ×{v}' }, v: lv => 1 + 0.5 * lv },
+  { id: 'pharm',  icon: '👩‍⚕️', base: 4000,  who: 'Mgr. Jana Kováčová',  n: { en: 'Responsible pharmacist', sk: 'Zodpovedná farmaceutka' }, d: { en: 'All income ×{v}', sk: 'Všetky príjmy ×{v}' }, v: lv => 1 + 0.1 * lv },
+  { id: 'driver', icon: '🚚', base: 15000, who: 'Peter Horváth',       n: { en: 'Head driver', sk: 'Hlavný vodič' },             d: { en: 'Urgent orders and deliveries ×{v}', sk: 'Urgentné objednávky a rozvozy ×{v}' }, v: lv => 1 + 0.25 * lv },
+  { id: 'qa',     icon: '🔬', base: 60000, who: 'Ing. Lucia Nováková', n: { en: 'Quality manager', sk: 'Manažérka kvality' },      d: { en: 'Inspections +{v}% · smaller losses', sk: 'Inšpekcie +{v} % · menšie straty' }, v: lv => 4 * lv },
+  { id: 'sales',  icon: '🤝', base: 2.5e5, who: 'Zuzana Tóthová',      n: { en: 'Sales manager', sk: 'Obchodná manažérka' },     d: { en: 'Customers stay happy {v}% longer', sk: 'Zákazníci sú spokojní o {v} % dlhšie' }, v: lv => 8 * lv },
+];
+const STAFF_MAX = 10;
+const staffLv = id => (S.staff && S.staff[id]) || 0;
+const staffCost = s => s.base * Math.pow(4, staffLv(s.id)) * difficulty();
+const driverMult = () => 1 + 0.25 * staffLv('driver');
+
+const CUSTOMERS = [
+  { id: 'village', icon: '🏡', cost: 3000,  bonus: 0.10, req: null,   n: { en: 'Village pharmacies', sk: 'Vidiecke lekárne' } },
+  { id: 'vetcl',   icon: '🐕', cost: 25000, bonus: 0.15, req: 'vet',  n: { en: 'Vet clinics', sk: 'Veterinárne ambulancie' } },
+  { id: 'petsh',   icon: '🐹', cost: 2e5,   bonus: 0.15, req: 'pet',  n: { en: 'Pet shops', sk: 'Chovateľské potreby' } },
+  { id: 'chain',   icon: '🏬', cost: 2e6,   bonus: 0.25, req: 'derm', n: { en: 'City pharmacy chain', sk: 'Mestská sieť lekární' } },
+  { id: 'hosp',    icon: '🏥', cost: 5e7,   bonus: 0.35, req: 'rx',   n: { en: 'Hospital pharmacies', sk: 'Nemocničné lekárne' } },
+];
+const custCost = c => c.cost * difficulty();
+const custOk = c => !c.req || S.lv[c.req] > 0;
+function custMult() { let m = 1; for (const c of CUSTOMERS) if (S.cust[c.id] != null) m *= 1 + c.bonus * S.cust[c.id] / 100; return m; }
+function custAdd(id, d) {
+  if (S.cust[id] == null) return;
+  S.cust[id] = Math.min(100, S.cust[id] + d);
+  if (S.cust[id] <= 0) {
+    delete S.cust[id];
+    const c = CUSTOMERS.find(x => x.id === id);
+    toast(T().custLost(N(c.n)), true); Sound.play('fail');
+    S.rival.earned += S.runEarned * 0.05;
+  }
+}
+const custAll = d => Object.keys(S.cust).forEach(id => custAdd(id, d));
+const custRandom = () => { const ids = Object.keys(S.cust); return ids.length ? ids[Math.floor(Math.random() * ids.length)] : null; };
+
+// competitor: a fictional rival distributor that grows with you
+const RIVALS = ['RivalPharm s.r.o.', 'NovaMed Distribúcia a.s.', 'EuroDistri GmbH', 'MegaPharm Holding'];
+const rivalName = () => RIVALS[(S.rival.bought || 0) % RIVALS.length];
+const R = str => String(str).replace(/\{R\}/g, rivalName());
+const buyRivalCost = () => S.rival.earned * 0.6;
+const canBuyRival = () => marketShare() >= 0.65 && S.runEarned >= 1e5;
+let nextTakeover = 0;
+function buyRival() {
+  const c = buyRivalCost();
+  if (!canBuyRival() || S.cash < c) return;
+  const old = rivalName();
+  S.cash -= c;
+  S.rival.bought = (S.rival.bought || 0) + 1; S.stat.rivBought = (S.stat.rivBought || 0) + 1;
+  S.rival.earned = S.runEarned * 0.6; // the next rival starts strong: no instant chain buying
+  Object.keys(S.cust).forEach(id => custAdd(id, 15));
+  toast(T().rivalBought(old, rivalName()), true); Sound.play('fanfare');
+  if (world) world.sendVan();
+  afterChange(); buildList();
+}
+function hostileSale() { // a rival buys your company: like selling, but you get only half the shares
+  const half = Math.floor(sharesClaimable() / 2);
+  const by = rivalName();
+  S.stat.takenOver = (S.stat.takenOver || 0) + 1;
+  prestige(true, half);
+  toast(T().takenOver(by, fmt(half)), true);
+}
+const rivalFactor = () => 0.55 + 0.1 * Math.min(S.prestiges, 6) + 0.25 * (S.rival.bought || 0);
+function marketShare() { const a = S.runEarned, b = S.rival.earned; return a + b > 0 ? a / (a + b) : 0.5; }
+function rivalMult() { const s = marketShare(); return (s >= 0.6 ? 1.1 : s < 0.4 ? 0.85 : 1) * (1 + 0.3 * (S.rival.bought || 0)); }
+
+// seasons follow the real calendar
+const SEASONS = [
+  { id: 'winter', icon: '❄️', months: [11, 0, 1], ground: 0xE9F1F6, fx: { otc: 1.5, supp: 1.3, vacc: 1.3 }, n: { en: 'Winter: flu season', sk: 'Zima: chrípková sezóna' } },
+  { id: 'spring', icon: '🌸', months: [2, 3, 4],  ground: 0xCFE3C6, fx: { derm: 1.3, pet: 1.2, diag: 1.2 }, n: { en: 'Spring: allergies', sk: 'Jar: alergie' } },
+  { id: 'summer', icon: '☀️', months: [5, 6, 7],  ground: 0xCBDDB3, fx: { derm: 1.5, pet: 1.3, vet: 1.2 }, n: { en: 'Summer: sun and travel', sk: 'Leto: slnko a cestovanie' } },
+  { id: 'autumn', icon: '🍂', months: [8, 9, 10], ground: 0xE4D2B0, fx: { vacc: 1.5, otc: 1.2, feed: 1.3 }, n: { en: 'Autumn: vaccinations', sk: 'Jeseň: očkovanie' } },
+];
+const season = () => SEASONS.find(s => s.months.includes(new Date().getMonth()));
+
+// map of Slovakia (lon/lat → map units)
+const geo = (lon, lat) => [Math.round((lon - 16.7) / 6.0 * 400 + 20), Math.round((49.75 - lat) / 2.15 * 210 + 15)];
+const CITY = { ba: [17.11, 48.15], tt: [17.59, 48.38], nr: [18.09, 48.31], tn: [18.04, 48.89], za: [18.74, 49.22], bb: [19.15, 48.74], po: [21.24, 49.0], ke: [21.26, 48.72] };
+const ABROAD = { cz: [40, 28], pl: [270, 14], de: [16, 78], nl: [16, 128], at: [34, 214], hu: [230, 228], ua: [424, 96], ro: [420, 200] };
+const SK_EDGE = [[16.95, 48.6], [17.2, 48.86], [17.65, 48.87], [18.1, 49.08], [18.55, 49.5], [19.1, 49.4], [19.45, 49.6], [19.9, 49.2], [20.6, 49.4], [21.3, 49.45], [22.0, 49.2], [22.56, 49.08], [22.15, 48.41], [21.7, 48.36], [21.0, 48.52], [20.5, 48.55], [20.0, 48.2], [19.5, 48.2], [19.0, 48.07], [18.8, 47.85], [18.0, 47.76], [17.3, 47.95], [17.05, 48.08]];
+const regPos = r => r.flag === 'sk' && CITY[r.id] ? geo(...CITY[r.id]) : ABROAD[r.flag] || ABROAD[r.id];
+
+let pins = [], nextPin = Date.now() + 20000, pinSeq = 0, pinsVer = 0, vanBusy = false;
+let expEl = null, expTimer = null, nextExp = Date.now() + 150000;
+
+function businessTick(dt) {
+  const now = Date.now();
+  // competitor grows with your base income
+  S.rival.earned += incomePerSec() / rivalMult() * rivalFactor() * dt;
+  // customers slowly lose patience
+  const decay = 0.05 * (1 - 0.08 * staffLv('sales')) * dt;
+  for (const id of Object.keys(S.cust)) custAdd(id, -decay);
+  // delivery requests on the map
+  if (now > nextPin && S.runEarned >= 300) {
+    nextPin = now + (25 + Math.random() * 20) * 1000;
+    const owned = REGIONS.filter(r => S.reg[r.id]);
+    if (pins.length < 3) {
+      const r = owned[Math.floor(Math.random() * owned.length)];
+      pins.push({ id: ++pinSeq, reg: r.id, cust: custRandom(), until: now + 40000 });
+      pinsVer++;
+    }
+  }
+  const before = pins.length;
+  pins = pins.filter(p => { if (p.until > now) return true; if (p.cust) custAdd(p.cust, -4); return false; });
+  if (pins.length !== before) pinsVer++;
+  // far behind: the rival tries to buy you
+  if (marketShare() < 0.2 && S.runEarned >= 1e5 && now > nextTakeover && !eventEl && !modalOpen()) { nextTakeover = now + 300000; spawnEvent('takeover'); }
+  // expiring stock
+  if (now > nextExp && !expEl && !modalOpen() && S.runEarned >= 1000 && PRODUCTS.some(p => S.lv[p.id] > 0)) spawnExpiry();
+}
+
+function spawnExpiry() {
+  const owned = PRODUCTS.filter(p => S.lv[p.id] > 0), p = owned[Math.floor(Math.random() * owned.length)];
+  expEl = document.createElement('button');
+  expEl.className = 'urgent expiry';
+  expEl.innerHTML = `<span>⏳</span>${p.icon} ${T().expiring}`;
+  floor.appendChild(expEl);
+  Sound.play('alert');
+  const w = floor.clientWidth, h = floor.clientHeight;
+  expEl.style.left = Math.max(8, (w - expEl.offsetWidth) / 2 + (Math.random() - 0.5) * 60) + 'px';
+  expEl.style.top = (h * 0.42 + Math.random() * h * 0.15) + 'px';
+  expEl.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation();
+    const v = eventScale() * 20; earn(v); S.stat.expSaved++;
+    toast(T().expSaved(N(p.n), eur(v))); Sound.play('catch');
+    endExpiry(); afterChange();
+  });
+  expTimer = setTimeout(() => {
+    const loss = Math.min(S.cash * 0.03, eventScale() * 30) * (1 - 0.08 * staffLv('qa'));
+    S.cash -= loss; S.stat.expLost++; custAll(-5);
+    toast(T().expLost(N(p.n), eur(loss))); Sound.play('fail');
+    endExpiry(); afterChange();
+  }, 15000);
+}
+function endExpiry() { clearTimeout(expTimer); if (expEl) expEl.remove(); expEl = null; nextExp = Date.now() + (150 + Math.random() * 120) * 1000; }
+
+function deliver(pin) {
+  if (vanBusy) return;
+  pins = pins.filter(x => x !== pin); pinsVer++;
+  const van = $('mapVan'), r = REGIONS.find(x => x.id === pin.reg), home = REGIONS.find(x => x.id === homeId());
+  const secs = 1.6 / (1 + 0.1 * staffLv('driver'));
+  const done = () => {
+    vanBusy = false;
+    const v = eventScale() * 10 * driverMult(); earn(v); S.stat.deliv++;
+    if (pin.cust) custAdd(pin.cust, 10);
+    toast(T().delivered(N(r.n), eur(v))); Sound.play('coin');
+    if (world) world.sendVan();
+    afterChange();
+  };
+  if (!van) return done();
+  vanBusy = true;
+  const [hx, hy] = regPos(home), [tx, ty] = regPos(r);
+  van.style.transition = 'none'; van.style.transform = `translate(${hx}px,${hy}px)`; van.style.opacity = 1;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    van.style.transition = `transform ${secs}s ease-in-out`; van.style.transform = `translate(${tx}px,${ty}px)`;
+  }));
+  Sound.play('click');
+  setTimeout(() => { if ($('mapVan')) $('mapVan').style.opacity = 0; done(); }, secs * 1000 + 80);
+}
+
+function mapSVG() {
+  const edge = SK_EDGE.map(([a, b]) => geo(a, b).join(',')).join(' ');
+  const dots = REGIONS.map(r => {
+    const [x, y] = regPos(r), sk = r.flag === 'sk';
+    return `<g class="city" data-r="${r.id}" transform="translate(${x},${y})">${sk ? '<circle r="6"/>' : `<circle r="13" class="abroad"/><text y="5" text-anchor="middle" font-size="14">${FLAG_EMOJI[r.flag]}</text>`}
+      ${sk ? `<text y="-10" text-anchor="middle">${N(r.n)}</text>` : ''}</g>`;
+  }).join('');
+  return `<svg viewBox="0 0 440 245" class="map"><polygon points="${edge}" class="land"/>${dots}<g id="mapPins"></g>
+    <g id="mapVan" style="opacity:0"><rect x="-9" y="-6" width="18" height="11" rx="2"/><text y="4" text-anchor="middle" font-size="10">🚐</text></g></svg>`;
+}
+function drawPins() {
+  const g = $('mapPins');
+  if (!g || g._v === pinsVer) return;
+  g._v = pinsVer;
+  g.innerHTML = pins.map(p => { const [x, y] = regPos(REGIONS.find(r => r.id === p.reg)); return `<g class="pin" data-p="${p.id}" transform="translate(${x},${y - 18})"><circle r="13"/><text y="5" text-anchor="middle" font-size="15">📦</text></g>`; }).join('');
+  g.querySelectorAll('.pin').forEach(el => el.addEventListener('click', () => { const p = pins.find(x => x.id === +el.dataset.p); if (p) deliver(p); }));
+}
+
+// challenges: one daily and one weekly, harder than daily tasks
+const CHAL_TYPES = {
+  urgent: { key: 'cUrgent', val: () => S.urgentHit,     goal: m => 8 * m },
+  deliv:  { key: 'cDeliv',  val: () => S.stat.deliv,    goal: m => 5 * m },
+  exp:    { key: 'cExp',    val: () => S.stat.expSaved, goal: m => 2 * m },
+  insp:   { key: 'cInsp',   val: () => S.insp.pass,     goal: m => 2 * m, ok: () => S.runEarned >= 2000 },
+  taps:   { key: 'cTaps',   val: () => S.taps,          goal: m => 400 * m },
+  lv:     { key: 'cLv',     val: () => S.stat.lv,       goal: m => 60 * m },
+};
+const weekKey = () => 'W' + Math.floor((Date.now() / 864e5 + 3) / 7);
+function newChal(key, m) {
+  const types = Object.keys(CHAL_TYPES).filter(id => !CHAL_TYPES[id].ok || CHAL_TYPES[id].ok());
+  const type = types[Math.floor(Math.random() * types.length)];
+  return { key, type, goal: CHAL_TYPES[type].goal(m), start: CHAL_TYPES[type].val(), done: false };
+}
+function ensureChal() {
+  if (!S.chal.d || S.chal.d.key !== todayKey()) S.chal.d = newChal(todayKey(), 1);
+  if (!S.chal.w || S.chal.w.key !== weekKey()) S.chal.w = newChal(weekKey(), 5);
+}
+const chalProgress = c => Math.max(0, Math.min(c.goal, CHAL_TYPES[c.type].val() - c.start));
+const chalText = c => T()[CHAL_TYPES[c.type].key](fmt(c.goal));
+function checkChal() {
+  ensureChal();
+  const d = S.chal.d, w = S.chal.w;
+  if (!d.done && chalProgress(d) >= d.goal) {
+    d.done = true; S.stat.dchal++;
+    const v = eventScale() * 600; earn(v);
+    addMod('chal', 3, 300, 'modChal', 'good');
+    toast(T().chalDone(eur(v)), true); Sound.play('fanfare'); newAch = true;
+  }
+  if (!w.done && chalProgress(w) >= w.goal) {
+    w.done = true; S.medals++;
+    const v = eventScale() * 3000; earn(v);
+    toast(T().medalDone(eur(v)), true); Sound.play('fanfare'); newAch = true;
+  }
+}
+
+// stats history for the graph
+function sampleHist() {
+  const m = Math.floor((Date.now() - S.runStarted) / 60000);
+  if (!S.hist.length || S.hist[S.hist.length - 1][0] !== m) { S.hist.push([m, S.runEarned]); if (S.hist.length > 240) S.hist = S.hist.filter((_, i) => i % 2 === 0); }
+}
+function chartSVG(points, w, h, cls) {
+  if (points.length < 2) return '';
+  const xs = points.map(p => p[0]), ys = points.map(p => Math.log10(Math.max(1, p[1])));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs) || 1, y1 = Math.max(...ys) || 1;
+  const pts = points.map((p, i) => `${((xs[i] - x0) / Math.max(1, x1 - x0) * (w - 10) + 5).toFixed(1)},${(h - 5 - ys[i] / y1 * (h - 12)).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" class="${cls}"><polyline points="${pts}"/></svg>`;
+}
+function runsSVG() {
+  if (!S.runs.length) return '';
+  const max = Math.max(...S.runs.map(r => Math.log10(Math.max(1, r.e)))) || 1, bw = 280 / S.runs.length;
+  return `<svg viewBox="0 0 300 90" class="runs">${S.runs.map((r, i) => { const hh = Math.log10(Math.max(1, r.e)) / max * 70; return `<rect x="${10 + i * bw + 2}" y="${80 - hh}" width="${bw - 4}" height="${hh}" rx="3"/><text x="${10 + i * bw + bw / 2}" y="88" text-anchor="middle">${i + 1}</text>`; }).join('')}</svg>`;
+}
+
+function checkMissions() {
+  ensureMissions();
+  let changed = false;
+  for (const m of S.missions.list) if (!m.done && missionProgress(m) >= m.goal) {
+    m.done = true; changed = true;
+    earn(m.reward);
+    toast(T().missionDone(missionText(m), eur(m.reward)), true);
+    Sound.play('success');
+    newAch = true;
+  }
+  if (!S.missions.all && S.missions.list.length && S.missions.list.every(m => m.done)) {
+    S.missions.all = true;
+    addMod('mission', 2, 600, 'modMission', 'good');
+    toast(T().missionAll, true);
+    Sound.play('fanfare');
+  }
+  return changed;
 }
 
 // =====================================================================
 // UI
 // =====================================================================
 let tab = 'products';
+let upFilter = 'todo';
+let whRow = null;
 let qty = 1;
 let newAch = false;
 const rows = {};
@@ -1269,10 +2156,15 @@ function buildList() {
   list.innerHTML = '';
   for (const k in rows) delete rows[k];
   $('qty').style.display = tab === 'products' ? '' : 'none';
+  $('upf').style.display = tab === 'upgrades' ? '' : 'none';
   $('panelTitle').textContent = T()['t' + tab[0].toUpperCase() + tab.slice(1)];
   $('panelSub').textContent = '';
 
   if (tab === 'products') {
+    whRow = row('🏗️');
+    whRow.root.classList.add('wh');
+    whRow.btn.addEventListener('click', expandWarehouse);
+    list.appendChild(whRow.root);
     PRODUCTS.forEach((p, i) => {
       const el = row(p.icon);
       el.btn.addEventListener('click', () => buyProduct(p));
@@ -1280,14 +2172,48 @@ function buildList() {
       list.appendChild(el.root);
     });
   } else if (tab === 'upgrades') {
-    UPGRADES.forEach(u => {
+    const ownedN = UPGRADES.filter(u => S.up[u.id]).length;
+    $('upf').children[0].textContent = T().fTodo + ' ' + (UPGRADES.length - ownedN);
+    $('upf').children[1].textContent = T().owned + ' ' + ownedN;
+    UPGRADES.filter(u => upFilter === 'owned' ? S.up[u.id] : !S.up[u.id])
+      .sort((a, b) => (upgradeReady(b) - upgradeReady(a)) || a.cost - b.cost).forEach(u => {
       const el = row(u.icon);
       el.btn.addEventListener('click', () => buyUpgrade(u));
       el.prog.parentElement.remove();
       rows[u.id] = el; el.data = { u };
       list.appendChild(el.root);
     });
+  } else if (tab === 'team') {
+    STAFF.forEach(st => {
+      const el = row(st.icon);
+      el.btn.addEventListener('click', () => hireStaff(st));
+      rows[st.id] = el; el.data = { st };
+      list.appendChild(el.root);
+    });
+    const h = document.createElement('p');
+    h.className = 'hint'; h.textContent = T().teamHint;
+    list.appendChild(h);
   } else if (tab === 'regions') {
+    const mc = document.createElement('div');
+    mc.className = 'mapcard';
+    mc.innerHTML = mapSVG() + `<div class="sub">${T().mapHint}</div>`;
+    list.appendChild(mc);
+    const rc = document.createElement('div');
+    rc.className = 'rivalcard';
+    rc.innerHTML = `<div class="rv-top"><b>🥊 ${T().rivalT}: ${rivalName()}</b><span id="rvTxt"></span></div><div class="rv-bar"><i id="rvBar"></i></div>
+      <div class="rv-row"><span class="sub" id="rvSub"></span><button class="buy" id="rvBtn"></button></div>
+      <div class="rv-row"><span class="sub">${T().buyRivalTxt}</span><button class="buy gold" id="rvBuy"></button></div>`;
+    list.appendChild(rc);
+    $('rvBtn').addEventListener('click', rivalCampaign);
+    $('rvBuy').addEventListener('click', buyRival);
+    const hc = document.createElement('h3'); hc.className = 'sec'; hc.textContent = '🤝 ' + T().custT; list.appendChild(hc);
+    CUSTOMERS.forEach(c => {
+      const el = row(c.icon);
+      el.btn.addEventListener('click', () => custAction(c));
+      rows['c_' + c.id] = el; el.data = { c };
+      list.appendChild(el.root);
+    });
+    const hr = document.createElement('h3'); hr.className = 'sec'; hr.textContent = '📍 ' + T().regT; list.appendChild(hr);
     REGIONS.forEach((r, i) => {
       const el = row(FLAG_EMOJI[r.flag]);
       el.btn.addEventListener('click', () => buyRegion(r, i));
@@ -1300,6 +2226,19 @@ function buildList() {
     list.appendChild(h);
   } else if (tab === 'awards') {
     newAch = false;
+    ensureMissions();
+    const mc = document.createElement('div');
+    mc.className = 'missions';
+    mc.innerHTML = `<h3>🎯 ${T().missionsT}</h3><div class="sub">${T().missionsSub}</div>` +
+      S.missions.list.map((m, i) => `<div class="mis" id="mis${i}"><div class="mis-top"><span></span><span></span></div><div class="prog"><i></i></div></div>`).join('');
+    list.appendChild(mc);
+    ensureChal();
+    const cc = document.createElement('div');
+    cc.className = 'missions chal';
+    cc.innerHTML = `<h3>⚡ ${T().chalT}</h3><div class="sub">${T().chalSub}</div>` +
+      ['d', 'w'].map(k => `<div class="mis" id="chal${k}"><div class="mis-top"><span></span><span></span></div><div class="prog"><i></i></div></div>`).join('') +
+      `<div class="sub">🏅 ${T().medalsTxt(S.medals, S.medals * 5)}</div>`;
+    list.appendChild(cc);
     ACHIEVEMENTS.forEach(a => {
       const el = row(a.icon);
       el.prog.parentElement.remove();
@@ -1318,6 +2257,7 @@ function buildList() {
         <dt>${T().invBonus}</dt><dd id="invBonus"></dd>
         <dt>${T().invNew}</dt><dd class="big" id="invNew"></dd>
         <dt>${T().invNext}</dt><dd id="invNext"></dd>
+        <dt>${T().invStart}</dt><dd id="invStart"></dd>
       </dl>
       <button class="gold-btn" id="sellBtn"></button>`;
     list.appendChild(card);
@@ -1351,21 +2291,31 @@ function render() {
 
   if (tab === 'products') {
     const allM = allMult();
+    if (whRow) {
+      const w = WH[S.wh], nx = WH[S.wh + 1], used = whUsed(), c = whCost();
+      setHTML(whRow.name, `${t.whTitle(N(w.n))}`);
+      setText(whRow.meta, t.whMeta(fmt(used), fmt(w.cap)) + (nx ? t.whNext(N(nx.n), nx.lines, fmt(nx.cap)) : ' · ' + t.whMax));
+      whRow.prog.style.width = Math.min(100, used / w.cap * 100).toFixed(1) + '%';
+      whRow.prog.classList.toggle('full', used >= w.cap * 0.9);
+      setHTML(whRow.btn, nx ? `${eur(c)}<small>${t.whExpand}</small>` : '✔');
+      whRow.btn.disabled = !nx || S.cash < c;
+    }
     for (const id in rows) {
       const { p, i } = rows[id].data, el = rows[id];
       const unlocked = productUnlocked(i);
       el.root.classList.toggle('locked', !unlocked);
       const lv = S.lv[p.id];
-      setHTML(el.name, unlocked ? `${N(p.n)}<span class="lvl">${t.lv} ${lv}</span>` : `???<span class="lvl">${t.prodLocked(N(PRODUCTS[i - 1].n))}</span>`);
+      setHTML(el.name, unlocked ? `${N(p.n)}<span class="lvl">${t.lv} ${lv}</span>` : `???<span class="lvl">${productFits(i) ? t.prodLocked(N(PRODUCTS[i - 1].n)) : t.whLocked}</span>`);
       const each = p.income * milestoneMult(lv) * prodMult(p.id) * allM;
       const nm = nextMilestone(lv);
-      setText(el.meta, t.prodMeta(eur(productIncome(p) * allM), eur(each), nm));
+      setText(el.meta, (recalled(p.id) ? t.recalled + ' · ' : '') + (season().fx[p.id] ? season().icon + ' ×' + season().fx[p.id] + ' · ' : '') + t.prodMeta(eur(productIncome(p) * allM), eur(each), nm));
       const pm = prevMilestone(lv);
       el.prog.style.width = nm ? ((lv - pm) / (nm - pm) * 100).toFixed(1) + '%' : '100%';
       const n = qty === 'max' ? Math.max(1, maxAfford(p)) : qty;
       const c = costFor(p, n);
-      setHTML(el.btn, `${eur(c)}<small>${t.buy} ×${n}</small>`);
-      el.btn.disabled = !unlocked || S.cash < c;
+      const full = unlocked && whFree() < 1;
+      setHTML(el.btn, full ? `🚧<small>${t.whBtnFull}</small>` : `${eur(c)}<small>${t.buy} ×${n}</small>`);
+      el.btn.disabled = !unlocked || full || S.cash < c;
     }
   } else if (tab === 'upgrades') {
     for (const id in rows) {
@@ -1374,31 +2324,92 @@ function render() {
       el.root.classList.toggle('done', owned);
       el.root.classList.toggle('locked', !owned && !ready);
       setText(el.name, N(u.n));
-      const need = u.req && !ready ? t.needs(N(PRODUCTS.find(p => p.id === u.req[0]).n), u.req[1]) : '';
+      let need = '';
+      if (!ready && !owned) {
+        if (u.req && S.lv[u.req[0]] < u.req[1]) need = t.needs(N(PRODUCTS.find(p => p.id === u.req[0]).n), u.req[1]);
+        else if (u.after && !S.up[u.after]) need = t.needsUp(N(UPGRADES.find(x => x.id === u.after).n));
+        else if (u.reqEarned) need = t.needsEarn(eur(u.reqEarned));
+      }
       setText(el.meta, N(u.d) + need);
-      setHTML(el.btn, owned ? t.owned : eur(u.cost));
-      el.btn.disabled = owned || !ready || S.cash < u.cost;
+      setHTML(el.btn, owned ? t.owned : eur(upCost(u)));
+      el.btn.disabled = owned || !ready || S.cash < upCost(u);
+    }
+  } else if (tab === 'team') {
+    for (const id in rows) {
+      const { st } = rows[id].data, el = rows[id], lv = staffLv(st.id), c = staffCost(st);
+      const fx = v => N(st.d).replace('{v}', S.lang === 'sk' ? String(+v.toFixed(2)).replace('.', ',') : String(+v.toFixed(2)));
+      el.root.classList.toggle('done', lv >= STAFF_MAX);
+      setHTML(el.name, `${N(st.n)}<span class="lvl">${lv ? t.lv + ' ' + lv : t.notHired}</span>`);
+      setText(el.meta, st.who + ' · ' + (lv ? fx(st.v(lv)) + (lv < STAFF_MAX ? ' → ' + fx(st.v(lv + 1)).replace(/^[^0-9×+]*/, '') : '') : fx(st.v(1))));
+      el.prog.style.width = (lv / STAFF_MAX * 100) + '%';
+      setHTML(el.btn, lv >= STAFF_MAX ? '⭐' : `${eur(c)}<small>${lv ? t.promote : t.hire}</small>`);
+      el.btn.disabled = lv >= STAFF_MAX || S.cash < c;
     }
   } else if (tab === 'regions') {
+    drawPins();
+    document.querySelectorAll('.map .city').forEach(g => g.classList.toggle('own', !!S.reg[g.dataset.r]));
+    const sh = marketShare(), pct = S.lang === 'sk' ? ' %' : '%';
+    setText($('rvTxt'), R(t.youVs(Math.round(sh * 100) + pct, Math.round((1 - sh) * 100) + pct)));
+    $('rvBar').style.width = (sh * 100).toFixed(1) + '%';
+    setText($('rvSub'), R(sh >= 0.6 ? t.rivalLead : sh < 0.4 ? t.rivalBehind : t.rivalEven) + (S.rival.bought ? ' · ' + t.boughtN(S.rival.bought) : ''));
+    const bc = buyRivalCost(), ok = canBuyRival();
+    setHTML($('rvBuy'), `${ok ? eur(bc) : t.buyRivalNeed}<small>${R(t.buyRival)}</small>`);
+    $('rvBuy').disabled = !ok || S.cash < bc;
+    const rc = rivalCost();
+    setHTML($('rvBtn'), `${eur(rc)}<small>${t.campaign}</small>`);
+    $('rvBtn').disabled = S.cash < rc;
     for (const id in rows) {
+      if (!rows[id].data.c) continue;
+      const { c } = rows[id].data, el = rows[id], sat = S.cust[c.id], ok = custOk(c);
+      el.root.classList.toggle('locked', !ok && sat == null);
+      setHTML(el.name, `${N(c.n)}<span class="lvl">+${Math.round(c.bonus * 100)}${pct}</span>`);
+      setText(el.meta, sat == null ? (ok ? t.custOffer(Math.round(c.bonus * 100) + pct) : t.custNeeds(N(PRODUCTS.find(p => p.id === c.req).n))) : t.custSat(Math.round(sat) + pct, Math.round(c.bonus * sat) + pct));
+      el.prog.style.width = (sat || 0) + '%';
+      el.prog.classList.toggle('full', sat != null && sat < 30);
+      const cost = sat == null ? custCost(c) : careCost();
+      setHTML(el.btn, `${eur(cost)}<small>${sat == null ? t.sign : t.care}</small>`);
+      el.btn.disabled = (!ok && sat == null) || S.cash < cost || (sat != null && sat >= 95);
+    }
+    for (const id in rows) {
+      if (!rows[id].data.r) continue;
       const { r, i } = rows[id].data, el = rows[id];
-      const owned = !!S.reg[r.id], prevOwned = i === 0 || S.reg[REGIONS[i - 1].id];
-      el.root.classList.toggle('done', owned && i > 0);
+      const isHome = r.id === homeId(), owned = !!S.reg[r.id], prevOwned = regOpenable(i);
+      el.root.classList.toggle('done', owned && !isHome);
       el.root.classList.toggle('locked', !owned && !prevOwned);
       setText(el.name, N(r.n));
-      setText(el.meta, i === 0 ? t.home : t.regBonus(Math.round(r.bonus * 100)) + (!prevOwned ? t.openFirst(N(REGIONS[i - 1].n)) : ''));
-      setHTML(el.btn, owned ? (i === 0 ? t.hq : t.open) : eur(r.cost));
-      el.btn.disabled = owned || !prevOwned || S.cash < r.cost;
+      setText(el.meta, isHome ? t.home : t.regBonus(Math.round(regBonus(r) * 100)) + (!prevOwned && !owned ? t.openNear : ''));
+      setHTML(el.btn, owned ? (isHome ? t.hq : t.open) : eur(regCost(r)));
+      el.btn.disabled = owned || !prevOwned || S.cash < regCost(r);
     }
   } else if (tab === 'awards') {
     setText($('panelSub'), t.achSub(achCount(), ACHIEVEMENTS.length, Math.round(achCount() * ACH_BONUS * 100)));
+    if (S.missions) S.missions.list.forEach((m, i) => {
+      const el = $('mis' + i);
+      if (!el) return;
+      const pr = missionProgress(m), money = MISSION_TYPES[m.type].money;
+      el.classList.toggle('done', m.done);
+      const sp = el.querySelectorAll('.mis-top span');
+      setText(sp[0], missionText(m));
+      setText(sp[1], m.done ? '✅' : (money ? eur(pr) : fmt(pr)) + ' / ' + (money ? eur(m.goal) : fmt(m.goal)) + ' · ' + t.reward + ' ' + eur(m.reward));
+      el.querySelector('.prog i').style.width = (pr / m.goal * 100).toFixed(1) + '%';
+    });
+    ['d', 'w'].forEach(k => {
+      const c = S.chal[k], el = $('chal' + k);
+      if (!c || !el) return;
+      const pr = chalProgress(c);
+      el.classList.toggle('done', c.done);
+      const sp = el.querySelectorAll('.mis-top span');
+      setText(sp[0], (k === 'd' ? t.chalDay : t.chalWeek) + ': ' + chalText(c));
+      setText(sp[1], c.done ? '✅' : fmt(pr) + ' / ' + fmt(c.goal) + ' · ' + (k === 'd' ? t.chalDayReward : t.chalWeekReward));
+      el.querySelector('.prog i').style.width = (pr / c.goal * 100).toFixed(1) + '%';
+    });
     for (const id in rows) {
       const { a } = rows[id].data, el = rows[id];
       const got = !!S.ach[a.id];
       el.root.classList.toggle('got', got);
       el.root.classList.toggle('locked', !got);
       setText(el.name, N(a.n));
-      setText(el.meta, N(a.d) + ' · +' + Math.round(ACH_BONUS * 100) + (S.lang === 'sk' ? ' %' : '%'));
+      setText(el.meta, N(a.d) + ' · ' + t.rewardWord + ': +' + Math.round(ACH_BONUS * 100) + (S.lang === 'sk' ? ' %' : '%') + ', ' + (a.gift ? N(a.gift) : t.trophy));
       setText(el.btn, got ? '✅' : '🔒');
     }
   } else if (tab === 'investors') {
@@ -1407,25 +2418,28 @@ function render() {
     setText($('invBonus'), '+' + fmt(Math.round(S.shares * SHARE_BONUS * 100)) + pct);
     setText($('invNew'), '+' + fmt(sharesClaimable()));
     setText($('invNext'), eur(nextShareAt()));
+    setText($('invStart'), N(REGIONS.find(r => r.id === homeFor(S.prestiges + 1)).n) + ' · ' + t.prices + ' ' + fmtX(difficulty(S.prestiges + 1)));
     const c = sharesClaimable();
     setText($('sellBtn'), c > 0 ? t.invBtn(fmt(c)) : t.invBtnNone);
     $('sellBtn').disabled = c < 1;
   }
 
   // gold dots
-  const canProd = PRODUCTS.some((p, i) => productUnlocked(i) && S.cash >= costFor(p, 1));
-  const canUp = UPGRADES.some(u => !S.up[u.id] && upgradeReady(u) && S.cash >= u.cost);
-  const canReg = REGIONS.some((r, i) => i > 0 && !S.reg[r.id] && S.reg[REGIONS[i - 1].id] && S.cash >= r.cost);
+  const canProd = (whFree() > 0 && PRODUCTS.some((p, i) => productUnlocked(i) && S.cash >= costFor(p, 1))) || S.cash >= whCost();
+  const canUp = UPGRADES.some(u => !S.up[u.id] && upgradeReady(u) && S.cash >= upCost(u));
+  const canReg = pins.length > 0 || REGIONS.some((r, i) => !S.reg[r.id] && regOpenable(i) && S.cash >= regCost(r)) || CUSTOMERS.some(c => S.cust[c.id] == null && custOk(c) && S.cash >= custCost(c));
+  const canTeam = STAFF.some(st => staffLv(st.id) < STAFF_MAX && S.cash >= staffCost(st));
   const canInv = sharesClaimable() >= Math.max(1, S.shares);
-  const dots = { products: canProd, upgrades: canUp, regions: canReg, awards: newAch, investors: canInv };
+  const dots = { products: canProd, upgrades: canUp, team: canTeam, regions: canReg, awards: newAch, investors: canInv };
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('has', b.dataset.tab !== tab && !!dots[b.dataset.tab]));
 
   const now = Date.now();
   if (S.mods.some(x => x.until <= now)) S.mods = S.mods.filter(x => x.until > now);
-  setHTML($('mods'), S.mods.map(x => {
+  const se = season();
+  setHTML($('mods'), `<div class="mod season">${se.icon} ${N(se.n)}</div>` + S.mods.map(x => {
     const sec = Math.ceil((x.until - now) / 1000);
     const left = sec >= 60 ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : sec + 's';
-    return `<div class="mod ${x.kind}">${t[x.label] || ''} · ${left}</div>`;
+    return `<div class="mod ${x.kind}">${typeof t[x.label] === 'function' ? t[x.label](x) : (t[x.label] || '')} · ${left}</div>`;
   }).join(''));
   if (buff) setText(buffEl, `${buff.label} · ${Math.max(0, Math.ceil((buff.until - Date.now()) / 1000))}s`);
 }
@@ -1435,24 +2449,66 @@ function render() {
 // =====================================================================
 function buyProduct(p) {
   const n = qty === 'max' ? maxAfford(p) : qty;
+  if (n > whFree()) { toast(T().whFull); Sound.play('fail'); return; }
   if (n < 1) return;
   const c = costFor(p, n);
   if (S.cash < c) return;
   const before = S.lv[p.id];
-  S.cash -= c; S.lv[p.id] += n;
+  S.cash -= c; S.lv[p.id] += n; S.stat.lv += n;
+  Sound.play('buy');
   const nm = nextMilestone(before);
-  if (nm && S.lv[p.id] >= nm) toast(T().milestone(N(p.n), prevMilestone(S.lv[p.id])));
+  if (nm && S.lv[p.id] >= nm) { toast(T().milestone(N(p.n), prevMilestone(S.lv[p.id]))); Sound.play('milestone'); }
   afterChange();
 }
+function hireStaff(st) {
+  const c = staffCost(st);
+  if (staffLv(st.id) >= STAFF_MAX || S.cash < c) return;
+  S.cash -= c; S.staff[st.id] = staffLv(st.id) + 1;
+  toast(`${st.icon} ${st.who}: ${N(st.n)} · ${T().lv} ${S.staff[st.id]}`); Sound.play('upgrade');
+  afterChange();
+}
+const careCost = () => eventScale() * 20;
+const rivalCost = () => eventScale() * 60;
+function custAction(c) {
+  if (S.cust[c.id] == null) {
+    if (!custOk(c) || S.cash < custCost(c)) return;
+    S.cash -= custCost(c); S.cust[c.id] = 70;
+    toast(T().custSigned(N(c.n)), true); Sound.play('fanfare');
+  } else {
+    if (S.cash < careCost()) return;
+    S.cash -= careCost(); custAdd(c.id, 25);
+    toast(T().custCared(N(c.n))); Sound.play('coin');
+  }
+  afterChange();
+}
+function rivalCampaign() {
+  const c = rivalCost();
+  if (S.cash < c) return;
+  S.cash -= c; S.rival.earned *= 0.7;
+  toast(R(T().campaignDone)); Sound.play('success');
+  afterChange();
+}
+function expandWarehouse() {
+  const c = whCost();
+  if (S.cash < c) return;
+  S.cash -= c; S.wh++;
+  toast(T().whToast(N(WH[S.wh].n)), true);
+  Sound.play('fanfare');
+  if (world) { world.update(); world.sendVan(); }
+  afterChange(); save();
+}
 function buyUpgrade(u) {
-  if (S.up[u.id] || !upgradeReady(u) || S.cash < u.cost) return;
-  S.cash -= u.cost; S.up[u.id] = true;
-  toast(`${u.icon} ${N(u.n)}: ${N(u.d)}`);
+  if (S.up[u.id] || !upgradeReady(u) || S.cash < upCost(u)) return;
+  S.cash -= upCost(u); S.up[u.id] = true; S.stat.up++;
+  if (u.mod) { toast(T().modToast(N(u.n))); Sound.play('fanfare'); if (world) world.tap(); }
+  else { toast(`${u.icon} ${N(u.n)}: ${N(u.d)}`); Sound.play('upgrade'); }
+  if (tab === 'upgrades') buildList();
   afterChange();
 }
 function buyRegion(r, i) {
-  if (S.reg[r.id] || !S.reg[REGIONS[i - 1].id] || S.cash < r.cost) return;
-  S.cash -= r.cost; S.reg[r.id] = true;
+  if (S.reg[r.id] || !regOpenable(i) || S.cash < regCost(r)) return;
+  S.cash -= regCost(r); S.reg[r.id] = true;
+  Sound.play('region');
   toast(`${FLAG_EMOJI[r.flag]} ${T().nowIn(N(r.n))}`);
   afterChange();
   if (world) world.sendVan();
@@ -1462,23 +2518,29 @@ function afterChange() { checkAchievements(); if (world) world.update(); render(
 function confirmPrestige() {
   const n = sharesClaimable();
   if (n < 1) return;
-  openModal(`<h3>${T().invConfirmT}</h3><p>${T().invConfirm(fmt(n))}</p>
+  openModal(`<h3>${T().invConfirmT}</h3><p>${T().invConfirm(fmt(n))}</p><p>${T().invMove(N(REGIONS.find(r => r.id === homeFor(S.prestiges + 1)).n), fmtX(difficulty(S.prestiges + 1)))}</p>
     <div class="btns"><button class="ghost" id="cancelBtn">${T().cancel}</button><button id="okBtn">${T().sell}</button></div>`, () => {
     $('cancelBtn').onclick = closeModal;
     $('okBtn').onclick = () => { closeModal(); prestige(); };
   });
 }
-function prestige() {
-  const n = sharesClaimable();
-  if (n < 1) return;
+function prestige(forced, give) {
+  const n = forced ? give : sharesClaimable();
+  if (n < 1 && !forced) return;
+  S.runs.push({ e: S.runEarned, s: Math.round((Date.now() - S.runStarted) / 1000), h: homeId() });
+  S.runs = S.runs.slice(-10);
   S.shares += n; S.prestiges++;
-  Object.assign(S, freshRun());
+  S.home = homeFor(S.prestiges);
+  pins = []; pinsVer++; endExpiry();
+  Object.assign(S, freshRun(S.home));
   endBuff(); removeUrgent(); endEvent();
   if (world) world.reset();
   checkAchievements();
   save();
   tab = 'products'; selectTab();
-  toast(T().sold(fmt(n)));
+  if (!forced) toast(T().sold(fmt(n)));
+  toast(T().newStart(N(REGIONS.find(r => r.id === S.home).n), fmtX(difficulty())), true);
+  Sound.play('fanfare');
 }
 
 function checkAchievements() {
@@ -1487,6 +2549,7 @@ function checkAchievements() {
       S.ach[a.id] = Date.now();
       newAch = true;
       toast(T().achToast(N(a.n)), true);
+      Sound.play('achievement');
     }
   }
 }
@@ -1498,6 +2561,7 @@ const floor = $('floor');
 function doTap(x, y) {
   const v = tapValue();
   earn(v); S.taps++;
+  Sound.play('tap');
   popText('+' + eur(v), x, y);
   if (world) world.tap();
   try { navigator.vibrate && navigator.vibrate(6); } catch (e) {}
@@ -1526,7 +2590,7 @@ const buffEl = document.createElement('div');
 buffEl.className = 'buff';
 
 const URGENT_KINDS = [
-  { w: 4, run() { const v = Math.max(incomePerSec() * 45, tapValue() * 40); earn(v); return '+' + eur(v); } },
+  { w: 4, run() { const v = Math.max(incomePerSec() * 45, tapValue() * 40) * driverMult(); earn(v); return '+' + eur(v); } },
   { w: 3, run() { startBuff('tap', 7, 15, T().buffTap); return T().tapsFor; } },
   { w: 3, run() { startBuff('all', 3, 25, T().buffFlu); return T().incFor; } },
 ];
@@ -1537,6 +2601,7 @@ function spawnUrgent() {
   urgentEl.className = 'urgent';
   urgentEl.innerHTML = '<span>🚨</span>' + T().urgent;
   floor.appendChild(urgentEl);
+  Sound.play('alert');
   const w = floor.clientWidth, h = floor.clientHeight;
   const cw = urgentEl.offsetWidth, ch = urgentEl.offsetHeight;
   const left = Math.random() < 0.5 ? 8 + Math.random() * 12 : w - cw - 8 - Math.random() * 12;
@@ -1549,6 +2614,8 @@ function spawnUrgent() {
     for (let i = 0; i < URGENT_KINDS.length; i++) { roll -= URGENT_KINDS[i].w; if (roll < 0) { idx = i; break; } }
     const res = URGENT_KINDS[idx].run();
     S.urgentHit++;
+    custAdd(custRandom(), 6);
+    Sound.play('catch');
     toast(`🚨 ${T().urgentNames[idx]}: ${res}`);
     removeUrgent();
     if (world) world.sendVan();
@@ -1584,7 +2651,8 @@ function frame(t) {
   if (Date.now() > nextUrgent) spawnUrgent();
   if (Date.now() > nextEvent && !eventEl && !modalOpen() && S.runEarned >= 2000) spawnEvent();
   if (world) world.tick(dt, ips, !!buff);
-  if (t - lastAch > 1000) { checkAchievements(); lastAch = t; }
+  businessTick(dt);
+  if (t - lastAch > 1000) { checkAchievements(); checkMissions(); checkChal(); sampleHist(); lastAch = t; }
   if (t - lastRender > 100) { render(); if (world) world.update(); lastRender = t; }
   if (Date.now() - lastSave > 5000) { save(); lastSave = Date.now(); }
   requestAnimationFrame(frame);
@@ -1635,8 +2703,21 @@ $('statsBtn').addEventListener('click', () => {
   const t = T();
   const regions = REGIONS.filter(r => S.reg[r.id]).length;
   const items = PRODUCTS.reduce((a, p) => a + S.lv[p.id], 0);
+  sampleHist();
+  const best = S.runs.reduce((a, r) => Math.max(a, r.e), 0), fast = S.runs.reduce((a, r) => Math.min(a, r.s), Infinity);
   openModal(`<h3>${t.report}</h3>
+    <div class="chart-h">📈 ${t.chartRun}</div>${chartSVG(S.hist.filter(h => h[0] <= (Date.now() - S.runStarted) / 60000).concat([[(Date.now() - S.runStarted) / 60000 + 0.5, S.runEarned]]), 300, 90, 'line') || `<p class="small">${t.chartWait}</p>`}
+    ${S.runs.length ? `<div class="chart-h">🏁 ${t.chartRuns}</div>${runsSVG()}` : ''}
     <dl class="stats">
+      <dt>${t.bestRun}</dt><dd>${best ? eur(best) : '–'}</dd>
+      <dt>${t.fastRun}</dt><dd>${isFinite(fast) ? dur(fast) : '–'}</dd>
+      <dt>${t.share}</dt><dd>${Math.round(marketShare() * 100)} %</dd>
+      <dt>${t.delivStat}</dt><dd>${fmt(S.stat.deliv)}</dd>
+      <dt>${t.expStat}</dt><dd>${S.stat.expSaved} / ${S.stat.expLost}</dd>
+      <dt>${t.recallStat}</dt><dd>${S.stat.recall}</dd>
+      <dt>${t.custStat}</dt><dd>${Object.keys(S.cust).length} / ${CUSTOMERS.length}</dd>
+      <dt>${t.staffStat}</dt><dd>${STAFF.filter(st => staffLv(st.id)).length} / ${STAFF.length}</dd>
+      <dt>${t.chalStat}</dt><dd>${S.stat.dchal} · 🏅 ${S.medals}</dd>
       <dt>${t.value}</dt><dd>${eur(S.earned)}</dd>
       <dt>${t.thisRun}</dt><dd>${eur(S.runEarned)}</dd>
       <dt>${t.income}</dt><dd>${eur(incomePerSec())}${t.perSec.replace(' ', '')}</dd>
@@ -1653,6 +2734,9 @@ $('statsBtn').addEventListener('click', () => {
       <dt>${t.nextDaily}</dt><dd>${S.daily.last === todayKey() ? t.tomorrow : '✅'}</dd>
       <dt>${t.playing}</dt><dd>${dur((Date.now() - S.started) / 1000)}</dd>
     </dl>
+    <div class="lang-row"><span>${t.sounds}</span><div class="seg"><button data-snd="1" class="${S.snd.sound ? 'on' : ''}">🔊</button><button data-snd="0" class="${S.snd.sound ? '' : 'on'}">🔇</button></div></div>
+    <div class="lang-row"><span>${t.music}</span><div class="seg"><button data-mus="1" class="${S.snd.music ? 'on' : ''}">🎵</button><button data-mus="0" class="${S.snd.music ? '' : 'on'}">🔇</button></div></div>
+    <div class="lang-row"><span>${t.volume}</span><input class="vol" id="volIn" type="range" min="0" max="1" step="0.05" value="${S.snd.vol}"></div>
     <p class="small">${t.saved(dur((Date.now() - lastSave) / 1000))}</p>
     <div class="lang-row"><span>${t.language}</span>
       <div class="seg"><button data-l="sk" class="${S.lang === 'sk' ? 'on' : ''}">Slovenčina</button><button data-l="en" class="${S.lang === 'en' ? 'on' : ''}">English</button></div>
@@ -1660,6 +2744,11 @@ $('statsBtn').addEventListener('click', () => {
     <div class="btns"><button class="ghost" id="resetBtn">${t.reset}</button><button id="closeBtn">${t.close}</button></div>`, () => {
     $('closeBtn').onclick = closeModal;
     $('modalCard').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { setLang(b.dataset.l); closeModal(); });
+    const segOn = (sel, el) => $('modalCard').querySelectorAll(sel).forEach(x => x.classList.toggle('on', x === el));
+    $('modalCard').querySelectorAll('[data-snd]').forEach(b => b.onclick = () => { S.snd.sound = b.dataset.snd === '1'; segOn('[data-snd]', b); applySound(); Sound.play('click'); });
+    $('modalCard').querySelectorAll('[data-mus]').forEach(b => b.onclick = () => { S.snd.music = b.dataset.mus === '1'; segOn('[data-mus]', b); applySound(); });
+    $('volIn').oninput = e => { S.snd.vol = +e.target.value; applySound(); };
+    $('volIn').onchange = () => Sound.play('click');
     $('resetBtn').onclick = () => {
       if (!confirm(t.resetQ)) return;
       S = fresh(S.lang); endBuff(); removeUrgent(); endEvent(); save(); closeModal();
@@ -1671,6 +2760,15 @@ $('statsBtn').addEventListener('click', () => {
 
 function setLang(l) { S.lang = l; save(); applyLang(); }
 $('langBtn').addEventListener('click', () => setLang(S.lang === 'sk' ? 'en' : 'sk'));
+function applySound(persist = true) {
+  $('sndBtn').classList.toggle('off', !S.snd.sound);
+  $('sndBtn').textContent = S.snd.sound ? '🔊' : '🔇';
+  $('musBtn').classList.toggle('off', !S.snd.music);
+  Sound.refresh();
+  if (persist) save(); // not at start-up: that would wipe the 'last seen' time before the away report
+}
+$('sndBtn').addEventListener('click', () => { S.snd.sound = !S.snd.sound; applySound(); Sound.play('click'); });
+$('musBtn').addEventListener('click', () => { S.snd.music = !S.snd.music; Sound.unlock(); applySound(); });
 
 // =====================================================================
 // Wiring
@@ -1681,6 +2779,11 @@ function selectTab() {
   $('list').scrollTop = 0;
 }
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; selectTab(); }));
+document.querySelectorAll('#upf button').forEach(b => b.addEventListener('click', () => {
+  upFilter = b.dataset.f;
+  document.querySelectorAll('#upf button').forEach(x => x.classList.toggle('on', x === b));
+  buildList(); $('list').scrollTop = 0;
+}));
 document.querySelectorAll('#qty button').forEach(b => b.addEventListener('click', () => {
   qty = b.dataset.q === 'max' ? 'max' : +b.dataset.q;
   document.querySelectorAll('#qty button').forEach(x => x.classList.toggle('on', x === b));
@@ -1692,9 +2795,10 @@ window.addEventListener('beforeunload', save);
 
 function countAffordable() {
   let n = 0;
-  PRODUCTS.forEach((p, i) => { if (productUnlocked(i) && S.cash >= costFor(p, 1)) n++; });
-  UPGRADES.forEach(u => { if (!S.up[u.id] && upgradeReady(u) && S.cash >= u.cost) n++; });
-  REGIONS.forEach((r, i) => { if (i > 0 && !S.reg[r.id] && S.reg[REGIONS[i - 1].id] && S.cash >= r.cost) n++; });
+  if (whFree() > 0) PRODUCTS.forEach((p, i) => { if (productUnlocked(i) && S.cash >= costFor(p, 1)) n++; });
+  if (S.cash >= whCost()) n++;
+  UPGRADES.forEach(u => { if (!S.up[u.id] && upgradeReady(u) && S.cash >= upCost(u)) n++; });
+  REGIONS.forEach((r, i) => { if (!S.reg[r.id] && regOpenable(i) && S.cash >= regCost(r)) n++; });
   return n;
 }
 function groupLines(lines) {
@@ -1706,7 +2810,8 @@ function offlineCheck() {
   const raw = (Date.now() - S.last) / 1000;
   S.last = Date.now();
   if (raw < 60) return;
-  const away = Math.min(OFFLINE_CAP, raw);
+  const cap = offCap(), rate = offRate();
+  const away = Math.min(cap, raw);
   const t = T();
   S.mods = S.mods.filter(x => x.until > Date.now());
   if (buff) endBuff();
@@ -1715,14 +2820,18 @@ function offlineCheck() {
 
   // money
   const ips = incomePerSec(), a = autoTaps();
-  const fromSales = ips * away * OFFLINE_RATE;
-  const fromPickers = a * tapValue() * away * OFFLINE_RATE;
+  const fromSales = ips * away * rate;
+  const fromPickers = a * tapValue() * away * rate;
   if (fromSales + fromPickers < 1) return;
   earn(fromSales + fromPickers);
 
   // what happened
   const lines = [];
-  const orders = Math.floor(a * away * OFFLINE_RATE);
+  S.rival.earned += ips / rivalMult() * rivalFactor() * away;
+  const custBefore = Object.keys(S.cust).length;
+  for (const id of Object.keys(S.cust)) custAdd(id, -Math.min(30, 0.05 * (1 - 0.08 * staffLv('sales')) * away));
+  if (Object.keys(S.cust).length < custBefore) lines.push(t.awayCust(custBefore - Object.keys(S.cust).length));
+  const orders = Math.floor(a * away * rate);
   if (orders > 0) lines.push(t.awayOrders(fmt(orders)));
   if (S.runEarned >= 2000) {
     const urgent = Math.floor(away / (75 / urgentRate()));
@@ -1740,7 +2849,7 @@ function offlineCheck() {
           const f = Math.min(S.cash * 0.05, base * 40); S.cash -= f; S.insp.fail++;
           lines.push(t.awayFail(N(ev.n), eur(f)));
         }
-      } else lines.push(ev.kind === 'delay' ? t.awayDelay : t.awayTender);
+      } else lines.push(ev.kind === 'delay' ? t.awayDelay : ev.kind === 'boom' ? t.awayFlu : ev.kind === 'recall' ? t.awayRecall : ev.kind === 'rival' ? R(t.awayRival) : ev.kind === 'takeover' ? R(t.awayTakeover) : t.awayTender);
     }
   }
   checkAchievements();
@@ -1753,7 +2862,7 @@ function offlineCheck() {
 
   const total = fromSales + fromPickers;
   openModal(`<h3>👋 ${t.welcome}</h3>
-    <p>${t.awayFor(dur(raw))}${raw > OFFLINE_CAP ? ' ' + t.awayCap : ''}</p>
+    <p>${t.awayFor(dur(raw))}${raw > cap ? ' ' + t.awayCap(Math.round(cap / 3600)) : ''}</p>
     <div class="big">+${eur(total)}</div>
     <dl class="away-split">
       <dt>${t.awaySales}</dt><dd>${eur(fromSales)}</dd>
@@ -1761,8 +2870,8 @@ function offlineCheck() {
     </dl>
     <h4>${t.awayHappened}</h4>
     <ul class="away-list">${groupLines(lines).map(l => `<li>${l}</li>`).join('')}</ul>
-    <p class="small">${t.awayRate}</p>
-    <div class="btns"><button id="closeBtn">${t.collect}</button></div>`, () => { $('closeBtn').onclick = closeModal; });
+    <p class="small">${t.awayRate(Math.round(rate * 100))}</p>
+    <div class="btns"><button id="closeBtn">${t.collect}</button></div>`, () => { $('closeBtn').onclick = () => { Sound.play('coin'); closeModal(); }; });
   if (world) world.update();
   save();
   render();
@@ -1793,6 +2902,7 @@ function dailyCheck() {
     $('claimBtn').onclick = () => {
       if (S.daily.last === todayKey()) { closeModal(); return; }
       earn(reward);
+      Sound.play('gift');
       S.daily = { last: todayKey(), streak, best: Math.max(S.daily.best, streak) };
       if (day === 7) addMod('daily', 2, 600, 'modBoost', 'good');
       if (world) world.sendVan();
@@ -1821,27 +2931,53 @@ function spawnEvent(forceId) {
   const ev = pool[Math.floor(Math.random() * pool.length)];
   const t = T(), base = eventScale();
   let a, b; // [label, sub, disabled?, action]
+  let desc = N(ev.d);
+  let needCash = 0; // money the first button needs; re-checked while the card is open
   if (ev.kind === 'insp') {
     const chance = inspChance(ev);
     const cost = base * 25;
-    a = [t.evConsult, eur(cost) + ' · ' + t.evSureBoost, S.cash < cost, () => { S.cash -= cost; inspPass(ev, 0); }];
+    a = [t.evConsult, eur(cost) + ' · ' + t.evSureBoost, S.cash < (needCash = cost), () => { S.cash -= cost; inspPass(ev, 0); }];
     b = [t.evDocs, t.evChance(Math.round(chance * 100)), false, () => Math.random() < chance ? inspPass(ev, base * 90) : inspFail(ev, base)];
+  } else if (ev.kind === 'recall') {
+    const owned = PRODUCTS.filter(x => S.lv[x.id] > 0), p = owned[Math.floor(Math.random() * owned.length)];
+    desc = t.recallD(N(p.n));
+    const cost = base * 15, fast = S.up.erp ? 15 : 30;
+    const stop = secs => { addMod('recall', 1, secs, 'modRecall', 'bad'); S.mods[S.mods.length - 1].pid = p.id; S.stat.recall++; if (world) world.update(); };
+    a = [t.evRecallFast, eur(cost) + ' · ' + t.evRecallSub(fast), S.cash < (needCash = cost), () => { S.cash -= cost; stop(fast); toast(t.evRecallDone(N(p.n))); }];
+    b = [t.evRecallSlow, t.evRecallSlowSub, false, () => {
+      stop(120); custAll(-10);
+      if (Math.random() < 0.4) { const f = Math.min(S.cash * 0.05, base * 20); S.cash -= f; toast(t.evRecallFine(eur(f))); Sound.play('fail'); }
+      else toast(t.evRecallDone(N(p.n)));
+    }];
+  } else if (ev.kind === 'takeover') {
+    desc = R(desc);
+    a = [t.evSellOut, t.evSellOutSub(fmt(Math.floor(sharesClaimable() / 2))), false, () => hostileSale()];
+    b = [t.evDefend, t.evDefendSub, false, () => { S.cash *= 0.85; S.rival.earned *= 0.75; toast(R(t.evDefendDone)); }];
+  } else if (ev.kind === 'rival') {
+    desc = R(desc);
+    const cost = base * 25;
+    a = [t.evMatch, eur(cost), S.cash < (needCash = cost), () => { S.cash -= cost; custAll(5); toast(t.evMatchDone); }];
+    b = [t.evIgnore, t.evIgnoreSub, false, () => { const id = custRandom(); if (id) custAdd(id, -25); S.rival.earned += incomePerSec() * 120; toast(R(t.evIgnoreDone)); }];
+  } else if (ev.kind === 'boom') {
+    const cost = base * 20;
+    a = [t.evStock, eur(cost) + ' · ' + t.evStockSub, S.cash < (needCash = cost), () => { S.cash -= cost; addMod('flu', 2, 120, 'modFlu', 'good'); toast(t.evStockDone); Sound.play('success'); if (world) world.sendVan(); }];
+    b = [t.evNormal, t.evNormalSub, false, () => { addMod('flu', 1.3, 60, 'modFlu2', 'good'); toast(t.evStockDone); }];
   } else if (ev.kind === 'delay') {
     const cost = base * 30;
-    a = [t.evExpress, eur(cost), S.cash < cost, () => { S.cash -= cost; toast(t.evExpressDone); if (world) world.sendVan(); }];
+    a = [t.evExpress, eur(cost), S.cash < (needCash = cost), () => { S.cash -= cost; toast(t.evExpressDone); if (world) world.sendVan(); }];
     b = [t.evWait, t.evWaitSub, false, () => { addMod('delay', 0.7, 90, 'modDelay', 'bad'); toast(t.evWaitDone); }];
   } else {
     const cost = base * 40, chance = 0.6;
-    a = [t.evBid, eur(cost) + ' · ' + t.evBidSub(Math.round(chance * 100)), S.cash < cost, () => {
+    a = [t.evBid, eur(cost) + ' · ' + t.evBidSub(Math.round(chance * 100)), S.cash < (needCash = cost), () => {
       S.cash -= cost;
-      if (Math.random() < chance) { const r = base * 150; earn(r); S.insp.tender++; toast(t.evWin(eur(r))); if (world) world.sendVan(); }
-      else toast(t.evLose);
+      if (Math.random() < chance) { const r = base * 150; earn(r); S.insp.tender++; toast(t.evWin(eur(r))); Sound.play('success'); if (world) world.sendVan(); }
+      else { toast(t.evLose); Sound.play('fail'); }
     }];
     b = [t.evSkip, '', false, () => toast(t.evSkipDone)];
   }
   eventEl = document.createElement('div');
   eventEl.className = 'event';
-  eventEl.innerHTML = `<h4><span>${ev.icon}</span>${N(ev.n)}</h4><p>${N(ev.d)}</p>
+  eventEl.innerHTML = `<h4><span>${ev.icon}</span>${R(N(ev.n))}</h4><p>${desc}</p>
     <div class="ev-btns">
       <button data-c="a" ${a[2] ? 'disabled' : ''}>${a[0]}<small>${a[1]}</small></button>
       <button data-c="b" class="alt">${b[0]}${b[1] ? `<small>${b[1]}</small>` : ''}</button>
@@ -1849,8 +2985,10 @@ function spawnEvent(forceId) {
     <div class="ev-timer"><i></i></div>`;
   floor.appendChild(eventEl);
   if (world) world.visitor(ev.kind === 'insp');
+  Sound.play(ev.kind === 'insp' ? 'doorbell' : 'alert');
   const choose = (opt, auto) => {
     if (!eventEl) return;
+    if (opt === a && S.cash < needCash) return;
     if (auto) toast(t.evAuto + opt[0]);
     endEvent();
     opt[3]();
@@ -1860,19 +2998,22 @@ function spawnEvent(forceId) {
   eventEl.querySelector('[data-c=a]').onclick = () => choose(a);
   eventEl.querySelector('[data-c=b]').onclick = () => choose(b);
   const start = Date.now(), bar = eventEl.querySelector('.ev-timer i');
+  let ticks = 0;
   eventTick = setInterval(() => {
-    bar.style.width = Math.max(0, 100 - (Date.now() - start) / (EVENT_SECS * 10)) + '%';
     const btnA = eventEl && eventEl.querySelector('[data-c=a]');
-    if (btnA && a[2] && ev.kind !== 'tender') { /* keep disabled */ }
-  }, 1000);
+    if (btnA) btnA.disabled = S.cash < needCash; // unlock as soon as you can pay
+    if (++ticks % 4 === 0) bar.style.width = Math.max(0, 100 - (Date.now() - start) / (EVENT_SECS * 10)) + '%';
+  }, 250);
   requestAnimationFrame(() => { bar.style.width = '96%'; });
   eventTimer = setTimeout(() => choose(b, true), EVENT_SECS * 1000);
 }
-function inspChance(ev) { return Math.min(0.95, 0.45 + 0.17 * ev.prep.filter(id => S.up[id]).length); }
+function inspChance(ev) { return Math.min(0.95, 0.45 + 0.17 * ev.prep.filter(id => S.up[id]).length + upSum('insp') + 0.04 * staffLv('qa')); }
 function inspPass(ev, reward) {
   S.insp.pass++;
+  custAll(3);
   if (reward) earn(reward);
   addMod('insp', 1.5, 120, 'modPass', 'good');
+  Sound.play('success');
   toast(T().evPass(N(ev.n), reward ? eur(reward) : ''));
 }
 function inspFail(ev, base) {
@@ -1880,6 +3021,7 @@ function inspFail(ev, base) {
   const fine = Math.min(S.cash * 0.15, base * 120);
   S.cash -= fine;
   addMod('insp', 0.5, 60, 'modFail', 'bad');
+  Sound.play('fail');
   toast(T().evFail(N(ev.n), eur(fine)));
 }
 
@@ -1888,8 +3030,10 @@ try { world = makeWorld(floor); } catch (e) { console.error(e); world = null; }
 if (!world) $('app').classList.add('flat');
 
 applyLang();
+applySound(false);
 offlineCheck();
 dailyCheck();
+ensureMissions();
 checkAchievements();
 newAch = false;
 scheduleUrgent();
