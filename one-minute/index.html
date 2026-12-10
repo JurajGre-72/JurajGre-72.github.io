@@ -145,16 +145,30 @@
   #keypad .grid button.k-clr { color: var(--muted); font-size: 16px; }
   .hint { font: 600 11px var(--mono); letter-spacing: 2px; color: var(--muted); margin-top: 14px; }
   #flash { position: fixed; inset: 0; pointer-events: none; background: #fff; opacity: 0; }
+  #hurt { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 2;
+    background: radial-gradient(ellipse at center, rgba(255,0,40,0) 40%, rgba(255,0,40,.75) 100%); }
+  #hp { position: absolute; top: calc(env(safe-area-inset-top) + 82px); left: 12px; width: 118px; }
+  .hrow { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font: 700 9px var(--mono); letter-spacing: 2px; color: var(--muted); }
+  .hrow span { width: 28px; }
+  .hrow i { flex: 1; height: 5px; background: rgba(255,255,255,.1); border-radius: 3px; overflow: hidden; }
+  .hrow b { display: block; height: 100%; width: 100%; transform-origin: left; transition: transform .2s, background .2s; }
+  #hpYou { background: #39ff88; } #hpCar { background: var(--cyan); }
+  #carRow { display: none; } #carRow.on { display: flex; }
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <canvas id="c"></canvas>
 <div id="flash"></div>
+<div id="hurt"></div>
 
 <div id="hud">
   <div id="clock"><span id="clockT">23:59:00</span><small id="clockSub">UNTIL ERASURE</small><div id="bar"><i id="barFill"></i></div></div>
   <div id="loopTag">LOOP 1</div>
+  <div id="hp">
+    <div class="hrow"><span>YOU</span><i><b id="hpYou"></b></i></div>
+    <div class="hrow" id="carRow"><span>CAR</span><i><b id="hpCar"></b></i></div>
+  </div>
   <button class="hbtn" id="pauseBtn" aria-label="Pause">II</button>
   <button class="hbtn" id="driftBtn">DRIFT</button>
   <button class="hbtn off" id="actBtn">—</button>
@@ -390,6 +404,7 @@ function newGame(free) {
     relays: RELAYS_DEF.map(([x, y, n]) => ({ x, y, n, alive: true, boom: 0 })),
     skids: [], sparks: [], ghostRec: [], ghostTimer: 0,
     traffic: TRAFFIC.map((f, i) => Object.assign(f(0), { col: TRAFFIC_COLS[i] })),
+    hp: 100, stun: 0, hitCD: 0, footCD: 0, beatT: 0, knocked: {}, alarm: false, smoke: [], deathT: 0,
     shake: 0, done: false, eraseT: 0, lastTick: -1,
     cam: { x: SPAWN.x, y: SPAWN.y, z: 1 }, camA: -Math.PI / 2, manualCam: 0, camFrac: 1,
   };
@@ -400,7 +415,7 @@ function newGame(free) {
 }
 function mkCar(x, y, a, kind, col) {
   const spec = kind === 'racer' ? { max: 640, acc: 620, turn: 3.5 } : { max: 430, acc: 430, turn: 3.1 };
-  return Object.assign({ x, y, a, vx: 0, vy: 0, kind, col, mode: 'parked' }, spec);
+  return Object.assign({ x, y, a, vx: 0, vy: 0, kind, col, mode: 'parked', hp: 100, dead: false, fireT: 0, exploded: false, pull: Math.random() < 0.5 ? -1 : 1 }, spec);
 }
 
 // ---------- Input ----------
@@ -417,9 +432,10 @@ window.addEventListener('resize', resize); resize();
 
 canvas.addEventListener('pointerdown', e => {
   ensureAudio();
-  if (state !== 'play') { if (state === 'erase' && G.eraseT > 0.9) finishErase(); return; }
+  if (state !== 'play') { if (state === 'erase' && G.eraseT > 0.9) finishErase(); if (state === 'death' && G.deathT > 1.2) startLoop(freeRoam); return; }
   if (input.joyId === null && e.clientX < W * 0.5) {
-    input.joyId = e.pointerId; input.jox = e.clientX; input.joy = e.clientY; input.jcx = e.clientX; input.jcy = e.clientY;
+    const jc = joyCenter(); input.joyId = e.pointerId; input.jox = jc.x; input.joy = jc.y;
+    joyMove(e.clientX, e.clientY);
     try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
   } else if (input.lookId === null && e.clientX >= W * 0.5) {
     input.lookId = e.pointerId; input.lookX = e.clientX;
@@ -429,11 +445,19 @@ canvas.addEventListener('pointerdown', e => {
 canvas.addEventListener('pointermove', e => {
   if (e.pointerId === input.lookId && G) { G.camA = wrap(G.camA + (e.clientX - input.lookX) * 0.009); input.lookX = e.clientX; G.manualCam = 1.6; return; }
   if (e.pointerId !== input.joyId) return;
-  input.jcx = e.clientX; input.jcy = e.clientY;
-  const R = 60; let dx = e.clientX - input.jox, dy = e.clientY - input.joy; const d = Math.hypot(dx, dy);
-  if (d > R) { input.jox += dx * (1 - R / d); input.joy += dy * (1 - R / d); dx = e.clientX - input.jox; dy = e.clientY - input.joy; }
-  input.jx = dx / R; input.jy = dy / R;
+  joyMove(e.clientX, e.clientY);
 });
+// Fixed joystick: the base never moves; the knob follows your thumb inside it
+const JOY_R = 62;
+function joyCenter() {
+  const land = W > H;
+  return { x: 26 + JOY_R + (land ? 30 : 6), y: H - (land ? 40 : 70) - JOY_R };
+}
+function joyMove(x, y) {
+  let dx = x - input.jox, dy = y - input.joy; const d = Math.hypot(dx, dy);
+  if (d > JOY_R) { dx *= JOY_R / d; dy *= JOY_R / d; }
+  input.jx = dx / JOY_R; input.jy = dy / JOY_R;
+}
 const endJoy = e => { if (e.pointerId === input.joyId) { input.joyId = null; input.jx = input.jy = 0; } if (e.pointerId === input.lookId) input.lookId = null; };
 canvas.addEventListener('pointerup', endJoy); canvas.addEventListener('pointercancel', endJoy);
 window.addEventListener('keydown', e => {
@@ -496,6 +520,7 @@ function sfx(kind) {
   else if (kind === 'door') { o.type = 'sine'; o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(500, t + 0.08); env(0.005, 0.12, 0.1); }
   else if (kind === 'deny') { o.type = 'square'; o.frequency.value = 140; env(0.005, 0.25, 0.08); }
   else if (kind === 'erase') { o.type = 'sine'; o.frequency.setValueAtTime(60, t); o.frequency.exponentialRampToValueAtTime(1800, t + 1.6); env(0.3, 1.5, 0.25); }
+  else if (kind === 'beat') { o.type = 'sine'; o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.15); env(0.01, 0.18, 0.35); }
   else if (kind === 'win') { o.type = 'triangle'; o.frequency.setValueAtTime(440, t); o.frequency.setValueAtTime(554, t + 0.15); o.frequency.setValueAtTime(659, t + 0.3); o.frequency.setValueAtTime(880, t + 0.45); env(0.02, 1.0, 0.18); }
   o.start(t); o.stop(t + 2);
 }
@@ -591,6 +616,7 @@ function npcs(t) {
     if (rc.racerDone) list.push({ id: 'racer', name: 'RACER', col: '#ffb020', x: 580, y: 770 });
     else list.push({ id: 'racer', name: 'RACER', col: '#ffb020', x: 2400, y: 2572 });
   }
+  for (const n of list) { const k = G.knocked[n.id]; if (k) { n.x = k.x; n.y = k.y; n.down = true; } }
   return list;
 }
 function talk(id) {
@@ -624,10 +650,12 @@ function findAction() {
   if (p.car) return { label: 'EXIT', fn: exitCar };
   let best = null, bd = 1e9;
   const consider = (d, r, act) => { if (d < r && d < bd) { bd = d; best = act; } };
-  for (const n of npcs(G.t)) consider(dist(p.x, p.y, n.x, n.y), 64, { label: 'TALK', fn: () => talk(n.id) });
+  for (const n of npcs(G.t)) consider(dist(p.x, p.y, n.x, n.y), 64, n.down
+    ? { label: 'CHECK', fn: () => say(n.name, 'Still breathing... but they won\'t be talking to anyone tonight.', 'var(--muted)') }
+    : { label: 'TALK', fn: () => talk(n.id) });
   if (G.van.mode === 'path' && G.t < 30) consider(dist(p.x, p.y, G.van.x, G.van.y), 70, { label: 'TALK', fn: () => talk('courier') });
   consider(dist(p.x, p.y, TERMINAL.x, TERMINAL.y), 50, { label: 'USE', fn: useTerminal });
-  for (const c of G.cars) if (c.mode === 'parked') consider(dist(p.x, p.y, c.x, c.y) - 6, 46, { label: 'ENTER', fn: () => enterCar(c) });
+  for (const c of G.cars) if (c.mode === 'parked' && !c.dead) consider(dist(p.x, p.y, c.x, c.y) - 6, 46, { label: 'ENTER', fn: () => enterCar(c) });
   for (const r of G.relays) if (r.alive) consider(dist(p.x, p.y, r.x, r.y), 60, { label: 'TOUCH', fn: () => { say('RELAY ' + r.n, 'It hums with enormous power. You\'d need something heavy... and fast.', 'var(--cyan)'); addClue('relay'); } });
   return best;
 }
@@ -638,12 +666,13 @@ function enterCar(c) {
 }
 function exitCar() {
   const p = G.player, c = p.car; if (!c) return;
-  c.mode = 'parked'; c.vx = c.vy = 0; p.car = null; sfx('door');
+  c.mode = 'parked'; c.vx *= 0.3; c.vy *= 0.3; c.exitT = G.t; p.car = null; sfx('door');
   const side = [Math.cos(c.a + Math.PI / 2), Math.sin(c.a + Math.PI / 2)];
   p.x = c.x + side[0] * 30; p.y = c.y + side[1] * 30;
   collideStatic(p, 10);
 }
 function useTerminal() {
+  if (G.alarm) { say('TERMINAL', 'ALARM ACTIVE. Terminal locked until reset. (You attacked the guard.)', '#ff3b5c'); sfx('deny'); return; }
   const gp = keyframes(GUARD_PATH, freeRoam ? G.t % 60 : G.t);
   if (dist(gp.x, gp.y, TERMINAL.x, TERMINAL.y) < 110) {
     say('GUARD', 'Hands off the terminal! Nobody touches it while I\'m here.', '#ff3b5c'); sfx('deny');
@@ -703,9 +732,12 @@ function updateCar(c, dt, jx, jy, drift) {
   c.a = wrap(c.a + steer * c.turn * 0.78 * sf * (drift ? 1.4 : 1) * dt);
   fx = Math.cos(c.a); fy = Math.sin(c.a);
   let vf = c.vx * fx + c.vy * fy, vl = -c.vx * fy + c.vy * fx;
-  if (thr) vf += thr * c.acc * dt * (vf < c.max * 0.5 ? 1 : 0.7);
+  const health = c.dead ? 0 : 0.5 + 0.5 * c.hp / 100, maxV = c.max * (0.55 + 0.45 * c.hp / 100);
+  if (thr && !c.dead) vf += thr * c.acc * health * dt * (vf < maxV * 0.5 ? 1 : 0.7);
+  if (vf > maxV) vf -= (vf - maxV) * Math.min(1, 2 * dt);
+  if (c.hp < 45 && !c.dead) c.a = wrap(c.a + c.pull * (45 - c.hp) / 45 * 0.25 * sf * dt);
   if (brk) vf -= (vf > 15 ? 950 : 300) * brk * dt;
-  if (!thr && !brk) vf *= Math.pow(0.3, dt);
+  if ((!thr || c.dead) && !brk) vf *= Math.pow(c.dead ? 0.2 : 0.3, dt);
   if (drift) vf *= Math.pow(0.6, dt);
   vf = clamp(vf, -170, c.max);
   vl *= Math.exp(-(drift ? 1.6 : 9) * dt);
@@ -715,6 +747,60 @@ function updateCar(c, dt, jx, jy, drift) {
   return { vf, vl };
 }
 function sparks(x, y, col, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = 60 + Math.random() * 260; G.sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 0.5 + Math.random() * 0.5, col }); } }
+
+// ---------- Damage ----------
+function damageCar(c, d) {
+  if (c.dead || d <= 0) return;
+  c.hp = Math.max(0, c.hp - d);
+  if (c.hp <= 0) {
+    c.dead = true; c.fireT = 0; sfx('boom'); sparks(c.x, c.y, '#ff7a1a', 30);
+    if (G.player.car === c) say('ENGINE', 'The engine is on fire. GET OUT — NOW!', '#ff7a1a');
+  } else if (c.hp < 30 && G.player.car === c && !c.warned) { c.warned = true; toast('CAR BADLY DAMAGED'); }
+}
+function hurtPlayer(d, why) {
+  if (d <= 0 || state !== 'play') return;
+  G.hp = Math.max(0, G.hp - d);
+  const el = $('hurt'); el.style.transition = 'none'; el.style.opacity = Math.min(1, 0.35 + d / 40);
+  requestAnimationFrame(() => { el.style.transition = 'opacity .9s'; el.style.opacity = 0; });
+  G.shake = Math.max(G.shake, Math.min(0.7, d / 50));
+  if (G.hp <= 0) die(why || 'Your body gave up.');
+}
+function knockNpc(n, c) {
+  G.knocked[n.id] = { x: n.x + c.vx * 0.06, y: n.y + c.vy * 0.06 };
+  sfx('hit'); sparks(n.x, n.y, '#ff3b5c', 10); G.shake = 0.3;
+  c.vx *= 0.75; c.vy *= 0.75; damageCar(c, 7);
+  if (n.id === 'guard') { G.alarm = true; toast('ALARM · TERMINAL LOCKED'); say('TOWER', 'SECURITY BREACH. TERMINAL LOCKED.', '#ff3b5c'); }
+  else toast('SOMEONE GOT HURT');
+}
+function die(why) {
+  if (state !== 'play') return;
+  state = 'death'; G.deathT = 0; G.deathWhy = why; G.deathAt = G.t;
+  hideDialog(); $('hud').classList.remove('on'); input.joyId = null; input.jx = input.jy = 0;
+  sfx('boom'); if (engineGain) engineGain.gain.setTargetAtTime(0, AC.currentTime, 0.1);
+}
+function updateWrecks(dt) {
+  const p = G.player;
+  for (const c of G.cars) {
+    if (c.hp < 60 && !c.exploded && Math.random() < (c.dead ? 0.9 : (60 - c.hp) / 60 * 0.6)) {
+      G.smoke.push({ x: c.x + (Math.random() - 0.5) * 16, y: c.y + (Math.random() - 0.5) * 10, h: 14, l: 1.6, dark: c.hp < 30 });
+    }
+    if (c.dead && !c.exploded) {
+      c.fireT += dt;
+      if (Math.random() < 0.7) G.sparks.push({ x: c.x + (Math.random() - 0.5) * 20, y: c.y + (Math.random() - 0.5) * 12, vx: 0, vy: 0, vh: 90 + Math.random() * 90, h: 10, l: 0.4 + Math.random() * 0.3, col: Math.random() < 0.5 ? '#ff7a1a' : '#ffd23f' });
+      if (c.fireT > 4) {
+        c.exploded = true; sfx('boom'); sparks(c.x, c.y, '#ff7a1a', 60); sparks(c.x, c.y, '#ffd23f', 30);
+        const d = p.car === c ? 0 : dist(p.x, p.y, c.x, c.y);
+        G.shake = Math.max(G.shake, 0.9 - Math.min(0.8, d / 400));
+        if (p.car === c) hurtPlayer(80, 'You stayed in a burning car.');
+        else if (d < 90) hurtPlayer(55 * (1 - d / 90) + 10, 'You stood too close to an explosion.');
+        for (const n of npcs(G.t)) if (!n.down && dist(n.x, n.y, c.x, c.y) < 80) G.knocked[n.id] = { x: n.x, y: n.y };
+      }
+    }
+  }
+  for (const s of G.smoke) { s.h += 30 * dt; s.x += 8 * dt; s.l -= dt; }
+  G.smoke = G.smoke.filter(s => s.l > 0);
+  if (G.smoke.length > 220) G.smoke.splice(0, G.smoke.length - 220);
+}
 
 // ---------- Update ----------
 function update(dt) {
@@ -760,26 +846,54 @@ function update(dt) {
       if (h) {
         if (speed > 220 || h > 220) {
           r.alive = false; r.boom = 1; sparks(r.x, r.y, '#00e5ff', 50); sfx('boom'); G.shake = 0.5; addClue('relay');
+          damageCar(c, 22); hurtPlayer(6, 'You died in a crash.'); if (state !== 'play') return;
           const left = G.relays.filter(x => x.alive).length;
           toast(left ? `RELAY ${r.n} DOWN · ${left} LEFT` : 'ALL RELAYS DOWN');
         } else if (h > 20) { say('RELAY ' + r.n, 'Too slow. It barely flickered. Hit it harder.', 'var(--cyan)'); addClue('relay'); }
       }
+    }
+    // people in the way
+    for (const n of npcs(t)) {
+      if (n.down || dist(c.x, c.y, n.x, n.y) > 26) continue;
+      if (speed > 70) knockNpc(n, c); else pushFrom(c, n.x, n.y, 26);
+    }
+    // crash damage: to the car and to you
+    G.hitCD -= dt;
+    if (impact > 90 && G.hitCD <= 0) {
+      G.hitCD = 0.3;
+      damageCar(c, (impact - 90) * 0.13);
+      if (impact > 260) { hurtPlayer((impact - 260) * 0.14, 'You died in a crash.'); if (state !== 'play') return; }
     }
     p.x = c.x; p.y = c.y; p.a = c.a;
     if (G.manualCam <= 0) G.camA = wrap(G.camA + wrap(c.a - G.camA) * Math.min(1, 4 * dt));
     if (impact > 120) { sfx('hit'); G.shake = Math.min(0.5, impact / 900); sparks(c.x, c.y, c.col, 8); }
     if (engine) { engine.frequency.setTargetAtTime(40 + speed * 0.22, AC.currentTime, 0.05); engineGain.gain.setTargetAtTime(save.sound ? 0.06 : 0, AC.currentTime, 0.1); }
   } else {
-    const m = Math.min(1, Math.hypot(jx, jy));
+    G.stun = Math.max(0, G.stun - dt);
+    const m = G.stun > 0 ? 0 : Math.min(1, Math.hypot(jx, jy));
     if (m > 0.12) {
       const fx = Math.cos(G.camA), fy = Math.sin(G.camA);
       const wx = fx * -jy - fy * jx, wy = fy * -jy + fx * jx;
-      const k = 175 * dt / Math.max(1, Math.hypot(wx, wy)); p.x += wx * k; p.y += wy * k; p.a = Math.atan2(wy, wx);
+      const k = 175 * (0.5 + 0.5 * G.hp / 100) * dt / Math.max(1, Math.hypot(wx, wy)); p.x += wx * k; p.y += wy * k; p.a = Math.atan2(wy, wx);
       if (G.manualCam <= 0) G.camA = wrap(G.camA + wrap(p.a - G.camA) * Math.min(1, 1.6 * Math.max(0, -jy) * dt));
     }
     collideStatic(p, 10);
     for (const c of G.cars) pushFrom(p, c.x, c.y, 28);
     for (const r of G.relays) if (r.alive) pushFrom(p, r.x, r.y, 30);
+    // getting hit by moving vehicles
+    G.footCD -= dt;
+    const movers = (G.traffic || []).map(tr => ({ x: tr.x, y: tr.y, a: tr.a, sp: 240 }));
+    if (G.racer.mode === 'path') movers.push({ x: G.racer.x, y: G.racer.y, a: G.racer.a, sp: 300 });
+    if (v.mode === 'path' && v.moving) movers.push({ x: v.x, y: v.y, a: v.a, sp: 200 });
+    for (const c of G.cars) { const s2 = Math.hypot(c.vx, c.vy); if (c.mode === 'parked' && s2 > 60 && !(G.t - (c.exitT || -9) < 1.2)) movers.push({ x: c.x, y: c.y, a: Math.atan2(c.vy, c.vx), sp: s2 }); }
+    for (const mv of movers) {
+      if (G.footCD > 0 || dist(p.x, p.y, mv.x, mv.y) > 30) continue;
+      G.footCD = 1.2; G.stun = 1.3;
+      p.x += Math.cos(mv.a) * 45; p.y += Math.sin(mv.a) * 45; collideStatic(p, 10);
+      sfx('hit'); sparks(p.x, p.y, '#ff3b5c', 12);
+      say('YOU', 'A car slammed into you. Everything spins.', '#ff3b5c');
+      hurtPlayer(mv.sp * 0.14, 'You were hit by a car.'); if (state !== 'play') return;
+    }
     if (engineGain) engineGain.gain.setTargetAtTime(0, AC.currentTime, 0.1);
   }
 
@@ -799,6 +913,10 @@ function update(dt) {
   // Ghost record
   G.ghostTimer += dt;
   if (G.ghostTimer >= 0.1 && G.ghostRec.length < 700) { G.ghostTimer = 0; G.ghostRec.push([Math.round(p.x), Math.round(p.y), p.car ? 1 : 0, +p.a.toFixed(2)]); }
+
+  updateWrecks(dt);
+  if (state !== 'play') return;
+  if (G.hp < 35) { G.beatT -= dt; if (G.beatT <= 0) { G.beatT = 0.55 + G.hp / 60; sfx('beat'); } }
 
   // Effects
   for (const s of G.sparks) { s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= 0.92; s.vy *= 0.92; s.l -= dt; }
@@ -1017,7 +1135,7 @@ function carMesh(color, L, Wd, kind) {
   const bodyH = kind === 'van' ? 26 : kind === 'racer' ? 8 : 10;
   const body = new T.Mesh(new T.BoxGeometry(L, bodyH, Wd), DARK); body.position.y = 4 + bodyH / 2; g.add(body);
   const be = new T.LineSegments(new T.EdgesGeometry(body.geometry), new T.LineBasicMaterial({ color: c })); be.position.copy(body.position); g.add(be);
-  g.userData.edges = be;
+  g.userData.edges = be; g.userData.base = c.clone();
   if (kind !== 'van') {
     const cl = L * (kind === 'racer' ? 0.38 : 0.46), ch = kind === 'racer' ? 6 : 8;
     const cab = new T.Mesh(new T.BoxGeometry(cl, ch, Wd * 0.8), new T.MeshBasicMaterial({ color: c.clone().multiplyScalar(0.25) }));
@@ -1088,6 +1206,11 @@ const SPK = 400, spkPos = new Float32Array(SPK * 3), spkCol = new Float32Array(S
 const spkGeo = new T.BufferGeometry(); spkGeo.setAttribute('position', new T.BufferAttribute(spkPos, 3)); spkGeo.setAttribute('color', new T.BufferAttribute(spkCol, 3));
 const sparkPts = new T.Points(spkGeo, new T.PointsMaterial({ size: 5, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
 sparkPts.frustumCulled = false; dyn.add(sparkPts);
+// smoke
+const SMK = 240, smkPos = new Float32Array(SMK * 3), smkCol = new Float32Array(SMK * 3);
+const smkGeo = new T.BufferGeometry(); smkGeo.setAttribute('position', new T.BufferAttribute(smkPos, 3)); smkGeo.setAttribute('color', new T.BufferAttribute(smkCol, 3));
+const smokePts = new T.Points(smkGeo, new T.PointsMaterial({ size: 22, vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false }));
+smokePts.frustumCulled = false; dyn.add(smokePts);
 // rain
 const RN = 700, rainPos = new Float32Array(RN * 6), rainD = [];
 for (let i = 0; i < RN; i++) rainD.push([Math.random() * 900 - 450, Math.random() * 500, Math.random() * 900 - 450, 0.7 + Math.random() * 0.6]);
@@ -1128,9 +1251,14 @@ function draw3d(now) {
   dyn.visible = true;
 
   // --- dynamic placement
+  const GREY = col3(0x2a2e3a), BURNT = col3(0x0f0f12);
   G.cars.forEach((c, i) => {
     const o = carObjs[i]; place(o, c.x, c.y, c.a);
-    o.userData.beam.visible = c.mode !== 'parked';
+    const flick = c.hp < 30 && Math.random() < 0.25;
+    o.userData.beam.visible = c.mode !== 'parked' && !c.dead && !flick;
+    o.userData.edges.material.color.copy(o.userData.base).lerp(c.exploded ? BURNT : GREY, c.exploded ? 1 : (1 - c.hp / 100) * 0.85);
+    o.rotation.z = c.exploded ? 0.18 : c.dead ? 0.06 : 0;
+    o.rotation.x = c.exploded ? 0.1 : 0;
   });
   (G.traffic || []).forEach((tr, i) => place(trafficObjs[i], tr.x, tr.y, tr.a));
   vanObj.visible = G.van.mode !== 'gone'; place(vanObj, G.van.x, G.van.y, G.van.a);
@@ -1141,7 +1269,11 @@ function draw3d(now) {
   courierLabel.visible = G.van.mode === 'path' && t < 30 && dist(G.van.x, G.van.y, p.x, p.y) < 260;
   courierLabel.position.set(G.van.x, 56, G.van.y);
   const list = npcs(t), shown = {};
-  for (const n of list) { shown[n.id] = 1; const o = npcObj[n.id]; o.visible = true; o.position.set(n.x, 0, n.y); o.rotation.y = -Math.atan2(p.y - n.y, p.x - n.x); o.userData.label.visible = dist(n.x, n.y, p.x, p.y) < 280; }
+  for (const n of list) {
+    shown[n.id] = 1; const o = npcObj[n.id]; o.visible = true;
+    if (n.down) { o.position.set(n.x, 6, n.y); o.rotation.set(0, 0, Math.PI / 2); o.userData.label.visible = false; }
+    else { o.position.set(n.x, 0, n.y); o.rotation.set(0, -Math.atan2(p.y - n.y, p.x - n.x), 0); o.userData.label.visible = dist(n.x, n.y, p.x, p.y) < 280; }
+  }
   for (const id in npcObj) if (!shown[id]) npcObj[id].visible = false;
   playerFig.visible = !car;
   if (!car) { place(playerFig, p.x, p.y, p.a); playerFig.position.y = Math.abs(Math.sin(now * 0.012)) * (Math.hypot(input.jx, input.jy) > 0.2 ? 1.5 : 0); }
@@ -1172,6 +1304,14 @@ function draw3d(now) {
   }
   for (let i = si; i < SPK; i++) { spkPos[i * 3 + 1] = -100; }
   spkGeo.attributes.position.needsUpdate = true; spkGeo.attributes.color.needsUpdate = true;
+  let mi = 0;
+  for (const m of G.smoke) {
+    if (mi >= SMK) break;
+    smkPos[mi * 3] = m.x; smkPos[mi * 3 + 1] = m.h; smkPos[mi * 3 + 2] = m.y;
+    const v = (m.dark ? 0.08 : 0.32) * clamp(m.l, 0, 1); smkCol[mi * 3] = v; smkCol[mi * 3 + 1] = v; smkCol[mi * 3 + 2] = v * 1.1; mi++;
+  }
+  for (let i = mi; i < SMK; i++) smkPos[i * 3 + 1] = -100;
+  smkGeo.attributes.position.needsUpdate = true; smkGeo.attributes.color.needsUpdate = true;
 
   // tower intensity
   const k = freeRoam ? 0.3 : clamp(t / 60, 0, 1), powered = G.relays.filter(r => r.alive).length / 3;
@@ -1253,7 +1393,7 @@ function drawUI(now) {
   const p = G.player, t = G.t;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, W, H);
-  const danger = !freeRoam && t > 55;
+  const danger = (!freeRoam && t > 55) || G.hp < 35;
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, danger ? `rgba(255,30,70,${0.25 + 0.15 * Math.sin(now * 0.015)})` : 'rgba(0,0,0,.5)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
@@ -1273,15 +1413,28 @@ function drawUI(now) {
   ctx.arc(pxm, pym, 16, G.camA - 0.55, G.camA + 0.55); ctx.closePath(); ctx.fill();
   dot(p.x, p.y, '#ff2bd6', 3.2);
 
-  if (input.joyId !== null) {
-    ctx.beginPath(); ctx.arc(input.jox, input.joy, 60, 0, 6.28); ctx.strokeStyle = 'rgba(0,229,255,.35)'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.beginPath(); ctx.arc(input.jox + input.jx * 60, input.joy + input.jy * 60, 24, 0, 6.28); ctx.fillStyle = 'rgba(0,229,255,.35)'; ctx.fill();
-  } else if (state === 'play' && G.t < 7 && save.loops <= 3) {
+  if (state === 'play' || state === 'keypad') {
+    const jc = joyCenter(), act = input.joyId !== null;
+    ctx.beginPath(); ctx.arc(jc.x, jc.y, JOY_R, 0, 6.28); ctx.fillStyle = 'rgba(5,6,13,.35)'; ctx.fill();
+    ctx.strokeStyle = act ? 'rgba(0,229,255,.6)' : 'rgba(0,229,255,.3)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(jc.x + input.jx * JOY_R, jc.y + input.jy * JOY_R, 26, 0, 6.28); ctx.fillStyle = act ? 'rgba(0,229,255,.5)' : 'rgba(0,229,255,.22)'; ctx.fill();
+  }
+  if (input.joyId === null && state === 'play' && G.t < 7 && save.loops <= 3) {
     ctx.fillStyle = 'rgba(0,229,255,.55)'; ctx.font = '700 11px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
-    ctx.fillText(p.car ? 'UP = GAS · DOWN = BRAKE · SIDES = STEER' : 'DRAG HERE TO MOVE', W * 0.25, H - 90);
+    const jc2 = joyCenter(); ctx.fillText(p.car ? 'UP GAS · DOWN BRAKE · SIDES STEER' : 'MOVE', jc2.x + (p.car ? 60 : 0), jc2.y - JOY_R - 14);
     ctx.fillStyle = 'rgba(255,43,214,.45)'; ctx.fillText('DRAG HERE TO LOOK', W * 0.62, H * 0.55);
   }
 
+  if (state === 'death') {
+    const a = clamp(G.deathT / 1.2, 0, 1);
+    ctx.fillStyle = `rgba(40,0,8,${a * 0.92})`; ctx.fillRect(0, 0, W, H);
+    const a2 = clamp((G.deathT - 0.6) / 0.5, 0, 1);
+    ctx.fillStyle = `rgba(255,59,92,${a2})`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 26px ui-monospace, Menlo, monospace'; ctx.fillText('YOU DIED AT 23:59:' + String(Math.floor(G.deathAt)).padStart(2, '0'), W / 2, H / 2 - 22);
+    ctx.fillStyle = `rgba(232,246,255,${a2})`; ctx.font = '600 14px system-ui, sans-serif'; ctx.fillText(G.deathWhy || '', W / 2, H / 2 + 12);
+    ctx.font = '700 12px ui-monospace, Menlo, monospace'; ctx.fillStyle = `rgba(125,138,168,${a2})`;
+    ctx.fillText('THE LOOP DOESN\'T CARE. TAP TO TRY AGAIN.', W / 2, H / 2 + 52);
+  }
   if (state === 'erase') {
     const a = clamp((G.eraseT - 1.2) / 0.6, 0, 1);
     ctx.fillStyle = `rgba(232,246,255,${a})`; ctx.fillRect(0, 0, W, H);
@@ -1308,6 +1461,9 @@ function updateHUD() {
   const btn = $('actBtn');
   btn.textContent = a ? a.label : '—'; btn.classList.toggle('off', !a);
   $('driftBtn').classList.toggle('on', !!G.player.car);
+  const hb = $('hpYou'); hb.style.transform = `scaleX(${G.hp / 100})`; hb.style.background = G.hp < 35 ? 'var(--red)' : G.hp < 65 ? 'var(--amber)' : '#39ff88';
+  const pc = G.player.car; $('carRow').classList.toggle('on', !!pc);
+  if (pc) { const cb = $('hpCar'); cb.style.transform = `scaleX(${pc.hp / 100})`; cb.style.background = pc.dead ? '#ff7a1a' : pc.hp < 30 ? 'var(--red)' : pc.hp < 60 ? 'var(--amber)' : 'var(--cyan)'; }
 }
 
 // ---------- Main loop ----------
@@ -1318,6 +1474,8 @@ function frame(now) {
     if (state === 'play' || state === 'keypad') {
       if (state === 'keypad') { G.t += dt; if (!freeRoam && G.t >= 60) { showOv(null); startErase(); } }
       else update(dt);
+    } else if (state === 'death') {
+      G.deathT += dt; updateWrecks(dt); if (G.deathT > 3.8) startLoop(freeRoam);
     } else if (state === 'erase') {
       G.eraseT += dt; if (G.eraseT > 3.6) finishErase();
     }
