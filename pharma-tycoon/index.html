@@ -349,6 +349,22 @@
   .fefo-grid button { padding: 12px 6px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-size: 26px; cursor: pointer; }
   .fefo-grid button b { display: block; font: 800 13px 'Manrope', sans-serif; margin-top: 4px; }
   .rv-row.lay { margin: 6px 0; }
+  #tut { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+  .tut-hole { position: fixed; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(0,20,32,.66); border: 3px solid #FFC300; transition: all .25s ease; }
+  .tut-bub { position: fixed; left: 12px; right: 12px; max-width: 420px; margin: 0 auto; background: var(--surface); color: var(--ink); border-radius: 18px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); pointer-events: auto; transition: top .25s ease; }
+  .tut-bub h3 { margin: 2px 0 6px; color: var(--heading); font-size: 17px; }
+  .tut-bub p { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+  .tut-n { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .tut-bub .btns { display: flex; gap: 8px; }
+  .tut-bub .btns button { border: 0; border-radius: 12px; padding: 10px 12px; font: 800 14px 'Manrope', sans-serif; cursor: pointer; background: linear-gradient(180deg, #14BBA0, var(--fill)); color: #fff; box-shadow: 0 4px 0 var(--fill-edge); }
+  .tut-bub .btns button.ghost { background: var(--surface-2); color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+  .tut-bub .btns button:last-child { flex: 1; }
+  .card .btns.help-row { position: static; margin: 4px 0 12px; padding: 0 0 4px; }
+  .tabtip { display: flex; gap: 8px; align-items: flex-start; background: #FFF6D6; color: #5C4A00; border: 1px solid #F0D98A; border-radius: 12px; padding: 8px 10px; margin: 0 0 10px; font-size: 13px; font-weight: 600; }
+  .tabtip span { flex: 1; } .tabtip button { border: 0; background: none; font-size: 15px; cursor: pointer; color: inherit; }
+  .guide details { border-bottom: 1px solid var(--line); padding: 8px 2px; }
+  .guide summary { font-weight: 800; cursor: pointer; color: var(--heading); }
+  .guide p { margin: 6px 0 2px; font-size: 13px; line-height: 1.45; }
   .mgr { padding: 4px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
   .iron-in { display: flex; gap: 8px; align-items: center; font-weight: 800; margin: 10px 0 2px; }
   .iron-in input { width: 20px; height: 20px; }
@@ -450,6 +466,55 @@
 // =====================================================================
 const TXT = {
   en: {
+    tutSkip: 'Skip', tutNext: 'Next', tutDone: "Let's go!", tutBtn: 'Tutorial', guideBtn: 'Guide', tutNew: '🎓 New: a tutorial and a guide. Open the menu ☰.',
+    tut: [
+      ['👋 Welcome to Pharmacopola!', 'You run a distributor of human and veterinary medicines. Start with one small warehouse and grow into the biggest distributor in Slovakia and abroad.'],
+      ['📦 Tap the warehouse', 'Every tap packs an order and earns money. At the start this is your main income, so tap a lot!'],
+      ['💶 Your money', 'Big number = cash. Below: income per second, money per tap, then ⭐ reputation, 💪 team energy and 🏦 debt.'],
+      ['🏗️ Warehouse', 'Every product level takes space. When it is full, expand the hall. A bigger hall also fits more product lines.'],
+      ['💊 Product lines', 'Buy product lines: they earn money every second, even when you do not tap. At levels 10, 25, 50… income doubles. Tap the icon to change the price.'],
+      ['×1 ×10 Max', 'Choose how many levels to buy at once. 🤖 Auto buys the cheapest line for you.'],
+      ['⚙️ Upgrades', 'One-time buys: faster pickers, bigger taps, licences, solar panels and more. Many need a product level first.'],
+      ['👥 Team', 'Hire and promote staff, keep the team rested, train them, hire branch managers, buy trucks and build the headquarters.'],
+      ['🗺️ Map', 'Tap 📦 pins to deliver, open branches in new cities and abroad, win customers, beat the competitor and play mini-games.'],
+      ['🏆 Awards', 'The story, daily tasks, challenges, best days and achievements. Every achievement adds +1 % income forever.'],
+      ['💼 Office', 'Finances: running costs, taxes every 10 min, bank loan, insurers, monthly report, supplier contracts, stock exchange, R&D and selling the company.'],
+      ['⚡ Events', 'Chips here show what is happening now. Catch urgent orders, golden boxes and alarms on the warehouse. Cards with 2 choices have a timer: decide fast!'],
+      ['☰ Menu', 'The report, language, sound, calm mode, notifications, this tutorial again and the full guide (Príručka).'],
+      ['🚀 Ready!', 'Goal: grow, then sell the company to investors. Shares give a bonus forever and you start again in a new city. Good luck!'],
+    ],
+    tabTips: {
+      products: 'Buy product lines to earn per second. Full warehouse? Expand it at the top.',
+      upgrades: 'Grey upgrades are locked: read what they need. "Owned" shows what you have.',
+      team: 'Tired team = less income. Teambuilding or vacation brings energy back.',
+      regions: 'Tap 📦 on the map to deliver. Open branches next to ones you already have.',
+      awards: 'Finish daily tasks for income ×2. Each achievement: +1 % forever.',
+      investors: 'Watch taxes and debt here. Sell the company when shares at least double.',
+    },
+    guideT: 'Guide', guideSub: 'Tap a topic to open it.',
+    guide: [
+      ['💶 Money and income', 'You earn by tapping the warehouse and from product lines every second. Income per second is shown after running costs, debt and dividends.'],
+      ['🏗️ Warehouse', 'Each product level needs one place. Expand the hall to get more places and more product lines. Layouts (ABC, fast movers, cold zone) give bonuses.'],
+      ['💊 Products and prices', 'Buy levels of each line. Milestones double income. Tap the icon: 🏷️ low price = more customers, 💎 premium = more money, customers leave faster.'],
+      ['⚙️ Upgrades and licences', 'One-time buys. Licences (vet, narcotics, parallel import) unlock special lines in the big hall.'],
+      ['👥 Team and energy', 'Staff give bonuses. Energy falls over time; below 40 % income drops. Teambuilding +30, vacation = full energy, training up to level 5.'],
+      ['🚚 Fleet and HQ', 'Buy vehicles, send them on routes (night routes pay ×2). Build HQ floors for permanent bonuses.'],
+      ['🗺️ Map and customers', 'Deliver 📦 pins, open branches (each +10 %), win customers. Branch managers have traits.'],
+      ['🥊 Competitor', 'The rival grows with you. Above 65 % market share you can buy it; below 20 % (shark: 30 %) it may buy you. Each rival has a style.'],
+      ['⚡ Events and disasters', 'Two choices and a timer. If you do nothing, the second choice happens. Disasters come at most once per 15 min.'],
+      ['🔬 Inspections', 'ŠÚKL, tax office and others check you. Upgrades like GDP, ISO and QA staff raise your chance.'],
+      ['🧾 Costs and taxes', 'Running costs eat part of sales and grow with size. Every 10 min the tax office wants 20 % of new earnings; paying late adds 50 % as debt.'],
+      ['🏦 Loans and debt', 'A loan gives money now; you pay back 130 % from 25 % of income. Pay early in the Office tab.'],
+      ['🏥 Insurers', 'Prescription lines are paid later by insurers. Factoring gets the money now for −8 %.'],
+      ['🤝 Supplier contracts', 'Lines of a supplier earn ×1.3, but you must buy them for a minimum every 10 min or pay a fine.'],
+      ['📈 Stock exchange', 'List the company, then sell up to 40 % for cash. Each 10 % sold costs 5 % of income as dividends.'],
+      ['🧪 R&D lab', 'Develop own generics: costs money and time, can fail. Each success +20 % income.'],
+      ['⭐ Reputation', 'Stars change income from ×0.75 to ×1.2. Good choices raise them, mistakes lower them; they slowly return to the middle.'],
+      ['🌦️ Seasons, night, world', 'Seasons change which lines sell. Night (22:00–6:00): deliveries ×2, pickers slower. Rare world events last a day.'],
+      ['🎮 Mini-games', 'Fake hunt (FMD), right pharmacy and FEFO picking give extra money. Each has a cooldown.'],
+      ['📈 Selling the company', 'Investor shares give +5 % each forever. After a sale you start in a new city with higher prices. Ironman mode is harder but gives +10 % forever per sale.'],
+      ['🧘 Calm mode', 'In the menu: no random events, alarms or urgent orders. Taxes still come.'],
+    ],
     styleN: { cheap: 'price fighter', aggressive: 'shark', premium: 'premium' }, styleD: { cheap: '🏷️ Cheap rival: your premium prices hurt more, customers leave faster.', aggressive: '🦈 Aggressive rival: tries to buy you sooner (below 30 % share).', premium: '💎 Premium rival: grows faster.' },
     dis_floodA: 'Pump it out', dis_floodB: 'Wait', dis_floodSub: '2 lines stop for 90 s', dis_hackA: 'IT experts', dis_hackB: 'Restore backups', dis_hackSub: 'income ×0.5 for 2 min',
     dis_crashA: 'Repair it', dis_crashB: 'Write it off', dis_crashSub: 'you lose the vehicle', disSaved: '🛟 Crisis handled!', disHit: '💥 That hurt. Reputation down.',
@@ -629,6 +694,55 @@ const TXT = {
     saved: s => `💾 Saved automatically ${s} ago`,
   },
   sk: {
+    tutSkip: 'Preskočiť', tutNext: 'Ďalej', tutDone: 'Poďme na to!', tutBtn: 'Návod', guideBtn: 'Príručka', tutNew: '🎓 Novinka: návod a príručka. Otvor menu ☰.',
+    tut: [
+      ['👋 Vitaj v Pharmacopole!', 'Vedieš distribúciu humánnych a veterinárnych liekov. Začneš s jedným malým skladom a môžeš vyrásť na najväčšieho distribútora na Slovensku aj v zahraničí.'],
+      ['📦 Ťukaj na sklad', 'Každé ťuknutie zabalí objednávku a prinesie peniaze. Na začiatku je to hlavný príjem, tak ťukaj!'],
+      ['💶 Tvoje peniaze', 'Veľké číslo = hotovosť. Pod ním: príjem za sekundu, peniaze za ťuknutie, potom ⭐ reputácia, 💪 energia tímu a 🏦 dlh.'],
+      ['🏗️ Sklad', 'Každá úroveň produktu zaberie miesto. Keď je sklad plný, rozšír halu. Väčšia hala unesie aj viac produktových radov.'],
+      ['💊 Produktové rady', 'Kupuj produktové rady: zarábajú každú sekundu, aj keď neťukáš. Na úrovniach 10, 25, 50… sa príjem zdvojnásobí. Ťuknutím na ikonu zmeníš cenu.'],
+      ['×1 ×10 Max', 'Vyber, koľko úrovní kúpiš naraz. 🤖 Auto kupuje najlacnejší rad za teba.'],
+      ['⚙️ Vylepšenia', 'Jednorazové nákupy: rýchlejší skladníci, silnejšie ťuknutia, povolenia, solárne panely a ďalšie. Mnohé najprv potrebujú úroveň produktu.'],
+      ['👥 Tím', 'Zamestnávaj a povyšuj ľudí, nechaj tím oddýchnuť, školenia, vedenie pobočiek, vozidlá a stavba centrály.'],
+      ['🗺️ Mapa', 'Ťukaj na 📦 a doručuj, otváraj pobočky v nových mestách aj v zahraničí, získavaj zákazníkov, poraz konkurenciu a hraj mini-hry.'],
+      ['🏆 Úspechy', 'Príbeh, denné úlohy, výzvy, najlepšie dni a úspechy. Každý úspech pridá +1 % k príjmu navždy.'],
+      ['💼 Kancelária', 'Financie: prevádzkové náklady, dane každých 10 min, úver, poisťovne, mesačná správa, dodávateľské zmluvy, burza, vývoj a predaj firmy.'],
+      ['⚡ Udalosti', 'Štítky tu ukazujú, čo sa práve deje. Chytaj na sklade urgentné objednávky, zlaté balíky a alarmy. Karty s dvoma voľbami majú časovač: rozhodni sa rýchlo!'],
+      ['☰ Menu', 'Výročná správa, jazyk, zvuk, pokojný režim, upozornenia, tento návod znova a celá príručka.'],
+      ['🚀 Pripravené!', 'Cieľ: rásť a potom predať firmu investorom. Akcie dávajú bonus navždy a začneš znova v novom meste. Veľa šťastia!'],
+    ],
+    tabTips: {
+      products: 'Kupuj produktové rady a zarábaj každú sekundu. Plný sklad? Rozšír ho hore.',
+      upgrades: 'Sivé vylepšenia sú zamknuté: prečítaj si, čo potrebujú. „Kúpené“ ukáže, čo už máš.',
+      team: 'Unavený tím = menší príjem. Teambuilding alebo dovolenka vráti energiu.',
+      regions: 'Ťukni na 📦 na mape a doruč. Pobočky otváraj vedľa tých, ktoré už máš.',
+      awards: 'Splň denné úlohy a získaš príjem ×2. Každý úspech: +1 % navždy.',
+      investors: 'Tu sleduj dane a dlh. Firmu predaj, keď sa akcie aspoň zdvojnásobia.',
+    },
+    guideT: 'Príručka', guideSub: 'Ťukni na tému a otvor ju.',
+    guide: [
+      ['💶 Peniaze a príjem', 'Zarábaš ťukaním na sklad a z produktových radov každú sekundu. Príjem za sekundu je už po prevádzkových nákladoch, splátkach dlhu a dividendách.'],
+      ['🏗️ Sklad', 'Každá úroveň produktu potrebuje jedno miesto. Rozšírením haly získaš viac miest aj radov. Rozloženia (ABC, rýchloobrátkový tovar, chladená zóna) dávajú bonusy.'],
+      ['💊 Produkty a ceny', 'Kupuj úrovne radov. Míľniky zdvojnásobia príjem. Ťukni na ikonu: 🏷️ nízka cena = viac zákazníkov, 💎 prémiová = viac peňazí, ale zákazníci odchádzajú rýchlejšie.'],
+      ['⚙️ Vylepšenia a povolenia', 'Jednorazové nákupy. Povolenia (veterinárne, omamné a psychotropné látky, paralelný dovoz) odomknú špeciálne rady vo veľkej hale.'],
+      ['👥 Tím a energia', 'Zamestnanci dávajú bonusy. Energia časom klesá, pod 40 % klesne príjem. Teambuilding +30, dovolenka = plná energia, školenia až do úrovne 5.'],
+      ['🚚 Vozový park a centrála', 'Kupuj vozidlá a posielaj ich na trasy (nočné trasy ×2). Poschodia centrály dávajú trvalé bonusy.'],
+      ['🗺️ Mapa a zákazníci', 'Doručuj 📦, otváraj pobočky (každá +10 %), získavaj zákazníkov. Vedenie pobočiek má rôzne povahy.'],
+      ['🥊 Konkurencia', 'Konkurent rastie s tebou. Nad 65 % trhu ho môžeš kúpiť, pod 20 % (žralok: 30 %) môže kúpiť on teba. Každý konkurent má iný štýl.'],
+      ['⚡ Udalosti a katastrofy', 'Dve voľby a časovač. Ak nič nevyberieš, stane sa druhá voľba. Katastrofa príde najviac raz za 15 min.'],
+      ['🔬 Inšpekcie', 'Kontroluje ťa ŠÚKL, finančná správa a ďalší. Vylepšenia ako GDP, ISO a manažérka kvality zvyšujú šancu na úspech.'],
+      ['🧾 Náklady a dane', 'Prevádzkové náklady berú časť tržieb a rastú s veľkosťou firmy. Každých 10 min chce daňový úrad 20 % z nových zárobkov; neskorá platba pridá 50 % ako dlh.'],
+      ['🏦 Úvery a dlh', 'Úver dá peniaze hneď; späť sa platí 130 % z 25 % príjmu. Splatiť sa dá skôr v Kancelárii.'],
+      ['🏥 Poisťovne', 'Lieky na predpis platia poisťovne neskôr. Faktoring dá peniaze hneď za −8 %.'],
+      ['🤝 Dodávateľské zmluvy', 'Rady dodávateľa zarábajú ×1,3, ale každých 10 min ich treba nakúpiť aspoň za minimum, inak príde pokuta.'],
+      ['📈 Burza', 'Uveď firmu na burzu a potom predaj až 40 % za hotovosť. Každých predaných 10 % stojí 5 % príjmu na dividendy.'],
+      ['🧪 Vývojové laboratórium', 'Vyvíjaj vlastné generiká: stojí to peniaze a čas a môže to zlyhať. Každý úspech +20 % príjmu.'],
+      ['⭐ Reputácia', 'Hviezdičky menia príjem od ×0,75 po ×1,2. Dobré rozhodnutia ich zvyšujú, chyby znižujú; pomaly sa vracajú do stredu.'],
+      ['🌦️ Sezóny, noc, svet', 'Sezóny menia, čo sa predáva. Noc (22:00 – 6:00): rozvoz ×2, skladníci pomalší. Zriedkavé svetové udalosti trvajú deň.'],
+      ['🎮 Mini-hry', 'Hon na falzifikáty (FMD), správna lekáreň a vychystávanie FEFO prinesú peniaze navyše. Každá má čakaciu dobu.'],
+      ['📈 Predaj firmy', 'Každá investorská akcia dáva +5 % navždy. Po predaji začneš v novom meste s vyššími cenami. Režim Ironman je ťažší, ale za každý predaj dá +10 % navždy.'],
+      ['🧘 Pokojný režim', 'V menu: žiadne náhodné udalosti, alarmy ani urgentné objednávky. Dane však chodia ďalej.'],
+    ],
     styleN: { cheap: 'lacný', aggressive: 'žralok', premium: 'prémiový' }, styleD: { cheap: '🏷️ Lacný konkurent: tvoje prémiové ceny bolia viac, zákazníci odchádzajú rýchlejšie.', aggressive: '🦈 Agresívny konkurent: chce ťa kúpiť skôr (pod 30 % podielu).', premium: '💎 Prémiový konkurent: rastie rýchlejšie.' },
     dis_floodA: 'Odčerpať', dis_floodB: 'Počkať', dis_floodSub: '2 rady stoja 90 s', dis_hackA: 'IT experti', dis_hackB: 'Obnoviť zo záloh', dis_hackSub: 'príjem ×0,5 na 2 min',
     dis_crashA: 'Opraviť', dis_crashB: 'Odpísať', dis_crashSub: 'prídeš o vozidlo', disSaved: '🛟 Kríza zvládnutá!', disHit: '💥 To bolelo. Reputácia klesá.',
@@ -1130,7 +1244,7 @@ const regBonus = r => r.id === homeId() || (r.flag !== 'sk' && wfx().border) ? 0
 function regOpenable(i) { return (i > 0 && S.reg[REGIONS[i - 1].id]) || (i < REGIONS.length - 1 && S.reg[REGIONS[i + 1].id]); }
 function fresh(lang) {
   return Object.assign(freshRun(), {
-    home: 'ba', v2: true, ironWins: 0, ironNext: false, days: {}, dayKey: '', dayBase: 0, hq: 0, story: 0, calm: false, autoBuy: false, notif: false, wev: null, wevNext: 0, mgNext: 0, medals: 0, runs: [], chal: {}, earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
+    home: 'ba', v2: true, tutDone: false, tutToast: false, tips: {}, ironWins: 0, ironNext: false, days: {}, dayKey: '', dayBase: 0, hq: 0, story: 0, calm: false, autoBuy: false, notif: false, wev: null, wevNext: 0, mgNext: 0, medals: 0, runs: [], chal: {}, earned: 0, taps: 0, urgentHit: 0, ach: {}, shares: 0, prestiges: 0,
     daily: { last: '', streak: 0, best: 0 }, insp: { pass: 0, fail: 0, tender: 0 }, mods: [],
     stat: { lv: 0, up: 0, recall: 0, deliv: 0, expSaved: 0, expLost: 0, dchal: 0, gold: 0, coldFix: 0, fmd: 0, routes: 0, nightRuns: 0, mgBest: 0, loans: 0, taxOk: 0, conOk: 0, ipos: 0, plA: 0, ironSold: 0, ironLost: 0, disOk: 0, megaOk: 0, htWon: 0, fefo: 0 }, missions: null, snd: { sound: true, music: false, vol: 0.7 },
     lang: lang || ((navigator.language || '').toLowerCase().startsWith('sk') ? 'sk' : 'en'),
@@ -3068,6 +3182,78 @@ function setLayout(k) {
 }
 function eventsTick(now) { megaTick(now); dutyTick(now); }
 
+// =====================================================================
+// Tutorial (step-by-step), tab tips and the player guide
+// =====================================================================
+let tutOn = false, tutStep = 0;
+// [selector of the thing to show, tab to open first or null]
+const TUT = [
+  [null, null], ['#floor', 'products'], ['header .cash', 'products'], ['#list .row.wh', 'products'], ['#list .row:not(.wh)', 'products'],
+  ['#qty', 'products'], ['[data-tab=upgrades]', null], ['[data-tab=team]', null], ['[data-tab=regions]', null],
+  ['[data-tab=awards]', null], ['[data-tab=investors]', null], ['#mods', null], ['#statsBtn', null], [null, null],
+];
+function startTutorial() {
+  if (modalOpen()) { setTimeout(startTutorial, 1000); return; }
+  tutOn = true; tutStep = 0;
+  let el = $('tut');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'tut';
+    el.innerHTML = '<div class="tut-hole" id="tutHole"></div><div class="tut-bub" id="tutBub"></div>';
+    document.body.appendChild(el);
+    window.addEventListener('resize', () => { if (tutOn) tutShow(); });
+  }
+  el.style.display = '';
+  tutShow();
+}
+function tutShow() {
+  const t = T(), [sel, tb] = TUT[tutStep], txt = t.tut[tutStep];
+  if (tb && tab !== tb) { tab = tb; selectTab(); }
+  const hole = $('tutHole'), bub = $('tutBub');
+  const target = sel && document.querySelector(sel);
+  if (target) target.scrollIntoView({ block: 'nearest' });
+  const r = target ? target.getBoundingClientRect() : null;
+  if (r) Object.assign(hole.style, { display: '', left: r.left - 6 + 'px', top: r.top - 6 + 'px', width: r.width + 12 + 'px', height: r.height + 12 + 'px' });
+  else Object.assign(hole.style, { display: '', left: '50%', top: '50%', width: '0px', height: '0px' });
+  const last = tutStep === TUT.length - 1;
+  bub.innerHTML = `<div class="tut-n">${tutStep + 1} / ${TUT.length}</div><h3>${txt[0]}</h3><p>${txt[1]}</p>
+    <div class="btns">${last ? '' : `<button class="ghost" id="tutSkip">${t.tutSkip}</button>`}${tutStep ? `<button class="ghost" id="tutBack">←</button>` : ''}<button id="tutNext">${last ? t.tutDone : t.tutNext}</button></div>`;
+  // put the bubble where it does not cover the highlighted thing
+  const H = window.innerHeight, bh = bub.offsetHeight;
+  let top = r ? (r.top + r.height / 2 > H / 2 ? r.top - bh - 18 : r.bottom + 18) : (H - bh) / 2;
+  bub.style.top = Math.max(10, Math.min(H - bh - 10, top)) + 'px';
+  $('tutNext').onclick = () => { Sound.play('click'); if (last) endTutorial(); else { tutStep++; tutShow(); } };
+  if ($('tutBack')) $('tutBack').onclick = () => { tutStep--; tutShow(); };
+  if ($('tutSkip')) $('tutSkip').onclick = endTutorial;
+}
+function endTutorial() {
+  tutOn = false; S.tutDone = true; save();
+  if ($('tut')) $('tut').style.display = 'none';
+  tab = 'products'; selectTab();
+  if (!$('modal').classList.contains('open')) { const n = modalQ.shift(); if (n) openModal(n[0], n[1]); }
+}
+
+// one-time tip at the top of each tab
+function tabTip(root) {
+  S.tips = S.tips || {};
+  const txt = T().tabTips[tab];
+  if (!txt || S.tips[tab]) return;
+  const d = document.createElement('div'); d.className = 'tabtip';
+  d.innerHTML = `<span>💡 ${txt}</span><button aria-label="OK">✕</button>`;
+  d.querySelector('button').onclick = () => { S.tips[tab] = true; d.remove(); save(); };
+  root.appendChild(d);
+}
+
+// the guide: every system in a few sentences
+function showGuide() {
+  const g = T().guide;
+  openModal(`<h3>📘 ${T().guideT}</h3><p class="small">${T().guideSub}</p><div class="guide">` +
+    g.map(([h, p]) => `<details><summary>${h}</summary><p>${p}</p></details>`).join('') +
+    `</div><div class="btns"><button class="ghost" id="tutAgain">🎓 ${T().tutBtn}</button><button id="closeBtn">OK</button></div>`, () => {
+    $('closeBtn').onclick = closeModal;
+    $('tutAgain').onclick = () => { closeModal(); startTutorial(); };
+  });
+}
+
 function checkMissions() {
   ensureMissions();
   let changed = false;
@@ -3116,6 +3302,7 @@ function buildList() {
   let list = root;
   root.innerHTML = '';
   // a foldable section: everything appended after this goes into its body
+  tabTip(root);
   const sec = (key, title, extra) => {
     const h = document.createElement('button'); h.className = 'sec fold' + (folded(key) ? ' shut' : '');
     h.innerHTML = `<span>${title}</span>${extra ? `<em>${extra}</em>` : ''}<i>▾</i>`;
@@ -3863,7 +4050,7 @@ function nextToast() {
   setTimeout(nextToast, 2300);
 }
 const modalQ = [];
-function modalOpen() { return $('modal').classList.contains('open'); }
+function modalOpen() { return tutOn || $('modal').classList.contains('open'); }
 function openModal(html, bind) {
   if (modalOpen()) { modalQ.push([html, bind]); return; }
   $('modalCard').innerHTML = html;
@@ -3891,6 +4078,7 @@ $('statsBtn').addEventListener('click', () => {
   sampleHist();
   const best = S.runs.reduce((a, r) => Math.max(a, r.e), 0), fast = S.runs.reduce((a, r) => Math.min(a, r.s), Infinity);
   openModal(`<h3>${t.report}</h3>
+    <div class="btns help-row"><button class="ghost" id="tutBtn">🎓 ${t.tutBtn}</button><button class="ghost" id="guideBtn">📘 ${t.guideBtn}</button></div>
     <div class="chart-h">📈 ${t.chartRun}</div>${chartSVG(S.hist.filter(h => h[0] <= (Date.now() - S.runStarted) / 60000).concat([[(Date.now() - S.runStarted) / 60000 + 0.5, S.runEarned]]), 300, 90, 'line') || `<p class="small">${t.chartWait}</p>`}
     ${S.runs.length ? `<div class="chart-h">🏁 ${t.chartRuns}</div>${runsSVG()}` : ''}
     <dl class="stats">
@@ -3941,6 +4129,8 @@ $('statsBtn').addEventListener('click', () => {
     $('modalCard').querySelectorAll('[data-mus]').forEach(b => b.onclick = () => { S.snd.music = b.dataset.mus === '1'; segOn('[data-mus]', b); applySound(); });
     $('volIn').oninput = e => { S.snd.vol = +e.target.value; applySound(); };
     $('volIn').onchange = () => Sound.play('click');
+    $('tutBtn').onclick = () => { closeModal(); startTutorial(); };
+    $('guideBtn').onclick = () => { closeModal(); showGuide(); };
     $('modalCard').querySelectorAll('[data-calm]').forEach(b => b.onclick = () => { S.calm = b.dataset.calm === '1'; segOn('[data-calm]', b); save(); });
     $('modalCard').querySelectorAll('[data-nt]').forEach(b => b.onclick = () => { segOn('[data-nt]', b); enableNotif(b.dataset.nt === '1'); });
     $('resetBtn').onclick = () => {
@@ -4283,8 +4473,10 @@ if (!world) $('app').classList.add('flat');
 applyLang();
 applySound(false);
 dayTick();
+if (!S.tutDone && S.earned < 100 && !S.prestiges) startTutorial(); // new player: tour first, other windows wait
 offlineCheck();
 dailyCheck();
+if (!S.tutDone) { if (tutOn) {} else if (!S.tutToast) { S.tutToast = true; setTimeout(() => toast(T().tutNew, true), 2500); } }
 ensureMissions();
 checkAchievements();
 newAch = false;
