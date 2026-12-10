@@ -138,6 +138,26 @@ body.isTouch .keyOnly{display:none}
   #rotateHint{display:block!important}
 }
 #rotateHint{display:none;font-size:12px;color:var(--amber);margin-top:8px}
+
+#tracker{position:absolute;left:16px;top:178px;font-size:12px;max-width:260px;text-shadow:0 1px 2px #000;line-height:1.45;color:#f2e6c0}
+#bossBar{position:absolute;left:50%;top:14px;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:700;color:#ffb0a0;text-shadow:0 1px 3px #000;display:none}
+#bossBar .bar{width:300px;height:10px;margin:4px auto 0}
+.quest{display:flex;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;align-items:flex-start}
+.quest .qi{font-size:26px;line-height:1}
+.quest .nm{font-weight:700;font-size:15px}
+.quest .ds{font-size:13px;color:#f2e6c0;margin-top:3px}
+.quest .rw{font-size:12px;color:var(--dim);margin-top:3px}
+.quest.active{border-color:var(--amber)}
+.quest.done{opacity:.6}
+.quest.hidden{opacity:.7}
+.chip{font-size:10px;background:var(--moss);color:#0d150b;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:middle}
+#bQuest{right:24px;top:264px;width:56px;height:56px;font-size:10px}
+body.touch #bQuest{right:10px;top:162px;width:60px;height:36px;border-radius:8px}
+body.touch #tracker{top:172px;left:12px;font-size:10px;max-width:200px}
+body.touch #bossBar{top:54px;font-size:11px}
+body.touch #bossBar .bar{width:200px}
+@media (orientation:portrait){ body.touch #bQuest{top:calc(162px + env(safe-area-inset-top))} body.touch #tracker{top:calc(172px + env(safe-area-inset-top))} body.touch #bossBar{top:calc(54px + env(safe-area-inset-top))} }
+@media (max-width:700px){ #tracker{display:none} body.touch #tracker{display:block} }
 </style>
 </head>
 <body>
@@ -159,6 +179,8 @@ body.isTouch .keyOnly{display:none}
     <div><b>Hunger</b><div class="bar"><i id="hunBar" style="background:#e0a84a"></i></div></div>
     <div><b>Stamina</b><div class="bar"><i id="stBar" style="background:#6fb3d9"></i></div></div>
   </div>
+  <div id="tracker"></div>
+  <div id="bossBar"><div>The Weeping Elder</div><div class="bar"><i id="bossFill" style="background:linear-gradient(90deg,#b83232,#f2a541)"></i></div></div>
   <div id="cross"></div>
   <div id="target"><span id="tName"></span><div class="bar"><i id="tBar" style="background:#d64545"></i></div></div>
   <div id="prompt"></div>
@@ -174,6 +196,7 @@ body.isTouch .keyOnly{display:none}
   <div class="tbtn" id="bUse">E</div>
   <div class="tbtn" id="bSprint">SPRINT</div>
   <div class="tbtn" id="bCraft">CRAFT</div>
+  <div class="tbtn" id="bQuest">QUESTS</div>
   <div class="tbtn" id="bPause">II</div>
 </div>
 
@@ -186,6 +209,7 @@ body.isTouch .keyOnly{display:none}
       <li><b>Chop</b> trees and break rocks to get wood and stone. Pick berries so you don't starve.</li>
       <li><b>Craft</b> axes, torches, campfires and spike traps. Treants are afraid of fire.</li>
       <li>Defeated <b>treants</b> drop <b>sap</b>. You need it for the best gear and for the raft.</li>
+      <li><b>Side quests:</b> explore the <b>?</b> marks on your map to find a hermit, a shipwreck, an old stone circle and an ancient Elder Tree.</li>
       <li><b>Escape:</b> build a raft on the sea shore at the island's edge.</li>
     </ul>
     <div class="keys keyOnly" id="keyHelp">
@@ -193,9 +217,9 @@ body.isTouch .keyOnly{display:none}
       <kbd>Mouse</kbd><span>Look &nbsp;·&nbsp; <kbd>Left click</kbd> swing / use selected item</span>
       <kbd>1–6 / wheel</kbd><span>Select hotbar item</span>
       <kbd>E</kbd><span>Pick berries / add wood to a campfire</span>
-      <kbd>F</kbd><span>Eat a berry &nbsp;·&nbsp; <kbd>C</kbd> or <kbd>Tab</kbd> crafting</span>
+      <kbd>F</kbd><span>Eat a berry &nbsp;·&nbsp; <kbd>C</kbd> or <kbd>Tab</kbd> crafting &nbsp;·&nbsp; <kbd>Q</kbd> side quests</span>
     </div>
-    <div class="touchOnly" style="font-size:13px;color:var(--dim);margin:10px 0;line-height:1.6"><b style="color:#eef3ea">Phone controls:</b> drag the left side to walk, drag the right side to look. <b>USE</b> swings or uses the selected item (hold it to keep chopping). <b>E</b> picks berries or feeds a fire. Tap the bar at the bottom to switch items.<div id="rotateHint">Tip: turn your phone sideways for a wider view. Add it to your Home Screen to play fullscreen and offline.</div></div>
+    <div class="touchOnly" style="font-size:13px;color:var(--dim);margin:10px 0;line-height:1.6"><b style="color:#eef3ea">Phone controls:</b> drag the left side to walk, drag the right side to look. <b>USE</b> swings or uses the selected item (hold it to keep chopping). <b>E</b> picks berries or feeds a fire. Tap the bar at the bottom to switch items. <b>QUESTS</b> opens your side quests.<div id="rotateHint">Tip: turn your phone sideways for a wider view. Add it to your Home Screen to play fullscreen and offline.</div></div>
     <div id="bestTxt" style="font-size:13px;color:var(--amber)"></div>
     <button class="big" id="playBtn">Enter the forest</button>
   </div>
@@ -220,6 +244,14 @@ body.isTouch .keyOnly{display:none}
     </div>
     <div id="recipes"></div>
     <div style="text-align:right"><button class="big" id="closeCraft" style="padding:8px 18px;font-size:14px">Close (C)</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="questScreen">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Side quests</h2><div id="questCount" style="font-size:14px;color:var(--amber)"></div></div>
+    <div id="questList"></div>
+    <div style="text-align:right"><button class="big" id="closeQuests" style="padding:8px 18px;font-size:14px">Close</button></div>
   </div>
 </div>
 
@@ -367,6 +399,36 @@ let SPAWN = { x: 0, z: 0 };
   if (best) SPAWN = best;
 }
 
+// ---------------- Points of interest (placed before trees so they sit in clearings) ----------------
+function findSpot(test, tries = 5000) { for (let i = 0; i < tries; i++) { const x = (wrand() - 0.5) * HALF * 1.9, z = (wrand() - 0.5) * HALF * 1.9, h = heightAt(x, z); if (test(x, z, h)) return { x, z }; } return null; }
+const dS = (x, z) => Math.hypot(x - SPAWN.x, z - SPAWN.z);
+const offLake = (x, z, m) => Math.hypot(x - LAKE.x, z - LAKE.z) > LAKE.r + m;
+const POI = {};
+POI.cabin = findSpot((x, z, h) => h > 3 && h < 12 && slopeAt(x, z) < 0.35 && dS(x, z) > 60 && dS(x, z) < 160 && offLake(x, z, 15))
+  || findSpot((x, z, h) => h > 2 && dS(x, z) > 40 && dS(x, z) < 200) || { x: SPAWN.x + 30, z: SPAWN.z + 30 };
+POI.elder = findSpot((x, z, h) => h > 6 && h < 26 && slopeAt(x, z) < 0.55 && dS(x, z) > 170 && Math.hypot(x - POI.cabin.x, z - POI.cabin.z) > 100)
+  || findSpot((x, z, h) => h > 3 && dS(x, z) > 100) || { x: SPAWN.x - 60, z: SPAWN.z - 60 };
+POI.shrine = findSpot((x, z, h) => h > 4 && h < 26 && slopeAt(x, z) < 0.45 && dS(x, z) > 100 && dS(x, z) < 290 && Math.hypot(x - POI.elder.x, z - POI.elder.z) > 110 && Math.hypot(x - POI.cabin.x, z - POI.cabin.z) > 90 && offLake(x, z, 10))
+  || findSpot((x, z, h) => h > 3 && dS(x, z) > 80 && Math.hypot(x - POI.elder.x, z - POI.elder.z) > 60) || { x: SPAWN.x + 60, z: SPAWN.z - 60 };
+POI.wreck = findSpot((x, z, h) => h > 0.4 && h < 1.2 && Math.hypot(x, z) > HALF * 0.6 && dS(x, z) > 50 && slopeAt(x, z) < 0.6);
+if (!POI.wreck) { const a = Math.atan2(SPAWN.z, SPAWN.x); let r = Math.hypot(SPAWN.x, SPAWN.z); while (r < HALF * 1.2 && heightAt(Math.cos(a) * r, Math.sin(a) * r) > 1) r += 2; POI.wreck = { x: Math.cos(a) * r, z: Math.sin(a) * r }; }
+POI.crates = [];
+for (let k = 0, tries = 0; k < 3 && tries < 600; tries++) {
+  const a = wrand() * 6.283, r = 4 + wrand() * 6, x = POI.wreck.x + Math.cos(a) * r, z = POI.wreck.z + Math.sin(a) * r;
+  if (heightAt(x, z) > 0.5 && POI.crates.every(c => Math.hypot(c.x - x, c.z - z) > 2.5)) { POI.crates.push({ x, z }); k++; }
+}
+while (POI.crates.length < 3) POI.crates.push({ x: POI.wreck.x + POI.crates.length * 2, z: POI.wreck.z + 3 });
+POI.pages = [];
+for (let tries = 0; tries < 800 && POI.pages.length < 1; tries++) { const a = wrand() * 6.283, r = 16 + wrand() * 10, x = SPAWN.x + Math.cos(a) * r, z = SPAWN.z + Math.sin(a) * r; if (heightAt(x, z) > 1.5) POI.pages.push({ x, z }); }
+if (!POI.pages.length) POI.pages.push({ x: SPAWN.x + 10, z: SPAWN.z });
+while (POI.pages.length < 5) {
+  const s = findSpot((x, z, h) => h > 2 && h < 28 && dS(x, z) > 60 && POI.pages.every(p => Math.hypot(p.x - x, p.z - z) > 90), 3000)
+    || findSpot((x, z, h) => h > 1.5 && dS(x, z) > 30);
+  POI.pages.push(s);
+}
+const POI_CLEAR = [[POI.cabin, 11], [POI.elder, 13], [POI.shrine, 9], [POI.wreck, 7], ...POI.crates.map(c => [c, 2]), ...POI.pages.map(p => [p, 2])];
+const nearPOI = (x, z) => POI_CLEAR.some(([p, r]) => Math.hypot(p.x - x, p.z - z) < r);
+
 // ---------------- Trees ----------------
 const TYPE_OAK = 0, TYPE_PINE = 1, TYPE_BIRCH = 2;
 const TREE_HP = [8, 6, 5];
@@ -378,7 +440,7 @@ for (let gx = -HALF; gx <= HALF; gx += 6.4) for (let gz = -HALF; gz <= HALF; gz 
   if (h < 1.5 || h > 36) continue;
   if (fbm(x * 0.012 + 40, z * 0.012 + 40, 3) < 0.46) continue;
   if (slopeAt(x, z) > 1.1) continue;
-  if (Math.hypot(x - SPAWN.x, z - SPAWN.z) < 14) continue;
+  if (Math.hypot(x - SPAWN.x, z - SPAWN.z) < 14 || nearPOI(x, z)) continue;
   const r0 = wrand();
   if (LOW && hash2(Math.round(x * 10), Math.round(z * 10)) < 0.3) continue;
   const type = h > 20 ? (r0 < 0.85 ? TYPE_PINE : TYPE_BIRCH) : (r0 < 0.25 ? TYPE_BIRCH : r0 < 0.5 ? TYPE_PINE : TYPE_OAK);
@@ -447,7 +509,7 @@ for (let i = 0; i < 4000 && rocks.length < 750; i++) {
   if (h < 0.6) continue;
   const sl = slopeAt(x, z);
   if (wrand() > 0.25 + sl * 0.6 + (h > 20 ? 0.3 : 0)) continue;
-  if (Math.hypot(x - SPAWN.x, z - SPAWN.z) < 6) continue;
+  if (Math.hypot(x - SPAWN.x, z - SPAWN.z) < 6 || nearPOI(x, z)) continue;
   const s = 0.5 + wrand() * 1.1;
   const r = { x, z, y: h, s, hp: Math.ceil(s * 4), alive: true, idx: rocks.length, rx: wrand() * 6, ry: wrand() * 6 };
   rocks.push(r); gcell(x, z).r.push(r.idx);
@@ -474,7 +536,7 @@ function writeRock(r) {
 const bushes = [];
 for (let i = 0; i < 5000 && bushes.length < 420; i++) {
   const x = (wrand() - 0.5) * HALF * 2, z = (wrand() - 0.5) * HALF * 2, h = heightAt(x, z);
-  if (h < 1.6 || h > 20 || slopeAt(x, z) > 0.8) continue;
+  if (h < 1.6 || h > 20 || slopeAt(x, z) > 0.8 || nearPOI(x, z)) continue;
   const b = { x, z, y: h, s: 0.7 + wrand() * 0.3, ripe: true, regrow: 0, idx: bushes.length };
   bushes.push(b); gcell(x, z).b.push(b.idx);
 }
@@ -579,13 +641,15 @@ function newGame() {
     x: SPAWN.x, z: SPAWN.z, y: heightAt(SPAWN.x, SPAWN.z), vx: 0, vz: 0, vy: 0, kx: 0, kz: 0, yaw: 0, pitch: 0, onGround: true,
     hp: 100, hunger: 100, stamina: 100, stDelay: 0, hurtT: 99, invuln: 0,
     inv: { wood: 0, stone: 0, berries: 3, sap: 0 }, items: { torch: 0, campfire: 0, spikes: 0, salve: 0 },
+    maxHp: 100, charm: false, honed: false, sailcloth: false,
     axe: 0, slot: 0, swingT: 0, swingCd: 0, swingHit: false, torchBurn: 0, bob: 0,
   };
   treants = []; pickups = []; projectiles = []; roots = []; campfires = []; spikes = [];
-  stats = { felled: 0, slain: 0, nights: 0 };
+  stats = { felled: 0, slain: 0, nights: 0, kt: [0, 0, 0] };
   grudge = 0; dayT = 0.04; dayNum = 1; isNight = false; waveTimer = 0; ambushTimer = 60; twitchTimer = 5; hungerWarn = false;
   // face toward the island centre
   player.yaw = Math.atan2(SPAWN.x, SPAWN.z);
+  resetQuests();
   buildHotbar(); selectSlot(0);
 }
 
@@ -716,7 +780,9 @@ function killTreant(e) {
   grudge = Math.min(100, grudge + 0.5);
   spawnPickup('wood', e.x, e.z, e.def.wood);
   spawnPickup('sap', e.x + 0.8, e.z + 0.5, e.def.sap);
-  e.t.state = 1; writeTree(e.t.idx); // its old spot becomes a stump
+  if (e.t.idx >= 0) { e.t.state = 1; writeTree(e.t.idx); } // its old spot becomes a stump
+  if (!e.boss) stats.kt[e.type]++;
+  else { elder.state = 'dead'; elder.stump.position.set(e.x, e.baseY + 0.5, e.z); elder.stump.visible = true; complete('elder'); }
   msg(`${e.def.name} felled! +${e.def.sap} sap`, '#f2a541', 2200);
 }
 
@@ -755,7 +821,8 @@ function updateTreants(dt) {
     const dx = p.x - e.x, dz = p.z - e.z, dist = Math.hypot(dx, dz) || 0.001, ux = dx / dist, uz = dz / dist;
     let mx = 0, mz = 0, spd = e.def.speed;
     let fear = null, fd = 1e9;
-    for (const c of campfires) if (c.fuel > 0) { const d = Math.hypot(c.x - e.x, c.z - e.z); if (d < 9 && d < fd) { fd = d; fear = c; } }
+    if (!e.boss) for (const c of campfires) if (c.fuel > 0) { const d = Math.hypot(c.x - e.x, c.z - e.z); if (d < 9 && d < fd) { fd = d; fear = c; } }
+    if (e.boss) { e.rootT -= dt; if (e.rootT <= 0 && dist < 30) { e.rootT = rnd(4, 6.5); rootStrike(p.x + p.vx * 0.5, p.z + p.vz * 0.5); } }
     if (fear) {
       const ax = e.x - fear.x, az = e.z - fear.z, al = Math.hypot(ax, az) || 1; mx = ax / al; mz = az / al; spd *= 1.1;
       if (fd < 5) { e.burn = Math.max(e.burn, 1.5); }
@@ -964,10 +1031,299 @@ function updateCampfires(dt, time) {
   }
 }
 
+// ---------------- Side quests & points of interest ----------------
+function labelTex(text, color, bg) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  g.fillStyle = bg; g.beginPath(); g.arc(64, 64, 54, 0, 6.283); g.fill(); g.lineWidth = 8; g.strokeStyle = 'rgba(0,0,0,.55)'; g.stroke();
+  g.fillStyle = color; g.font = 'bold 76px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 64, 70);
+  return new THREE.CanvasTexture(c);
+}
+const TEX = { bang: labelTex('!', '#1b1206', '#f2a541'), ready: labelTex('?', '#0d150b', '#7fb069'), unknown: labelTex('?', '#eef3ea', 'rgba(70,80,70,.92)'), boss: labelTex('!', '#ffffff', '#b83232'), page: labelTex('✎', '#1b1206', '#efe6c8') };
+function makeMarker(tex) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, fog: false, depthTest: false, transparent: true })); s.renderOrder = 10; s.scale.set(2, 2, 1); s.visible = false; scene.add(s); return s; }
+function setMarker(s, tex, x, y, z) {
+  if (!tex) { s.visible = false; return; }
+  s.visible = true; if (s.material.map !== tex) { s.material.map = tex; s.material.needsUpdate = true; }
+  s.position.set(x, y, z);
+  const d = Math.hypot(x - camera.position.x, z - camera.position.z); s.scale.setScalar(clamp(d * 0.045, 1.0, 9));
+}
+const QL = c => new THREE.MeshLambertMaterial({ color: c });
+function qBox(g, w, h, d, mat, x, y, z, rx = 0, ry = 0, rz = 0) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = m.receiveShadow = true; g.add(m); return m; }
+
+// --- Hermit's cabin ---
+const cabin = { x: POI.cabin.x, z: POI.cabin.z, g: new THREE.Group(), discovered: false };
+{
+  const g = cabin.g, logM = QL(0x6b4a2b), roofM = QL(0x4a3a2a), darkM = QL(0x24180f);
+  let y = Infinity; for (const [dx, dz] of [[-3, -2.5], [3, -2.5], [-3, 2.5], [3, 2.5], [0, 0]]) y = Math.min(y, heightAt(cabin.x + dx, cabin.z + dz));
+  cabin.y = y;
+  qBox(g, 6.6, 2, 5.6, QL(0x6f6a60), 0, -0.6, 0);
+  qBox(g, 6, 3, 5, logM, 0, 1.5, 0);
+  for (let i = 0; i < 5; i++) qBox(g, 6.1, 0.12, 5.1, darkM, 0, 0.4 + i * 0.6, 0);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(4.7, 2.4, 4), roofM); roof.position.y = 4.2; roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, 0.85); roof.castShadow = true; g.add(roof);
+  qBox(g, 1.1, 2, 0.1, darkM, 0, 1, 2.53);
+  qBox(g, 1, 0.8, 0.1, new THREE.MeshBasicMaterial({ color: 0xf2c060 }), -1.9, 1.8, 2.53);
+  qBox(g, 0.5, 1.6, 0.5, QL(0x77736a), 2, 4.4, -0.8);
+  g.position.set(cabin.x, y, cabin.z); scene.add(g);
+  // Old Bramble, the hermit
+  const h = new THREE.Group(), robe = QL(0x5b4f3f);
+  const body = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.6, 8), robe); body.position.y = 0.8; body.castShadow = true; h.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), QL(0xd9a27c)); head.position.y = 1.75; h.add(head);
+  const hood = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.6, 8), robe); hood.position.y = 2.0; h.add(hood);
+  qBox(h, 0.22, 0.3, 0.12, QL(0xe8e4da), 0, 1.55, 0.18);
+  const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 2, 5), QL(0x3a2414)); staff.position.set(0.45, 1, 0.1); h.add(staff);
+  cabin.hx = cabin.x + 1.8; cabin.hz = cabin.z + 3.6;
+  h.position.set(cabin.hx, heightAt(cabin.hx, cabin.hz), cabin.hz); scene.add(h); cabin.hermit = h;
+  cabin.marker = makeMarker(TEX.bang);
+}
+// --- The Weeping Elder ---
+const elder = { x: POI.elder.x, z: POI.elder.z, y: heightAt(POI.elder.x, POI.elder.z), g: new THREE.Group(), stump: null, state: 'idle', discovered: false };
+{
+  const g = elder.g, bark = QL(0x4b3322), leaf = QL(0x2f5e2a);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.6, 14, 9), bark); trunk.position.y = 7; trunk.castShadow = true; g.add(trunk);
+  for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.ConeGeometry(0.6, 4, 5), bark); const a = i / 6 * 6.283; r.position.set(Math.cos(a) * 2.4, 0.6, Math.sin(a) * 2.4); r.rotation.set(Math.sin(a) * 1.2, 0, -Math.cos(a) * 1.2); g.add(r); }
+  const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(8, 1), leaf); crown.position.y = 16; crown.scale.set(1, 0.65, 1); crown.castShadow = true; g.add(crown);
+  for (let i = 0; i < 14; i++) { const d = new THREE.Mesh(new THREE.ConeGeometry(0.9, 5, 5), leaf); const a = i / 14 * 6.283; d.position.set(Math.cos(a) * 7, 11.5, Math.sin(a) * 7); d.rotation.x = Math.PI; d.castShadow = true; g.add(d); }
+  const sapM = new THREE.MeshLambertMaterial({ color: 0xf2a541, emissive: 0x9a5000 });
+  for (let i = 0; i < 6; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.22, 6, 5), sapM); const a = i * 1.1; s.position.set(Math.cos(a) * 1.9, 3 + i * 1.3, Math.sin(a) * 1.9); s.scale.set(1, 1.8, 1); g.add(s); }
+  qBox(g, 0.5, 0.1, 0.1, darkMat, -0.5, 9, 1.75); qBox(g, 0.5, 0.1, 0.1, darkMat, 0.5, 9, 1.75);
+  g.position.set(elder.x, elder.y - 0.3, elder.z); scene.add(g);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.6, 1.6, 9), bark); st.position.set(elder.x, elder.y + 0.5, elder.z); st.visible = false; st.castShadow = true; scene.add(st); elder.stump = st;
+  elder.marker = makeMarker(TEX.boss);
+}
+// --- Stone circle shrine ---
+const shrine = { x: POI.shrine.x, z: POI.shrine.z, y: heightAt(POI.shrine.x, POI.shrine.z), g: new THREE.Group(), lastDay: 0, discovered: false };
+{
+  const g = shrine.g, stoneM = QL(0x7d7a72);
+  for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; const sx = Math.cos(a) * 4.8, sz = Math.sin(a) * 4.8; const s = qBox(g, 0.9, 2.8, 0.55, stoneM, sx, heightAt(shrine.x + sx, shrine.z + sz) - shrine.y + 1.2, sz, 0, -a, (hash2(i, 3) - 0.5) * 0.2); }
+  qBox(g, 1.8, 0.8, 1.2, stoneM, 0, 0.3, 0);
+  const rune = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.08, 6, 20), new THREE.MeshBasicMaterial({ color: 0x7fffa0 })); rune.position.y = 1.6; g.add(rune); shrine.rune = rune;
+  g.position.set(shrine.x, shrine.y, shrine.z); scene.add(g);
+  shrine.marker = makeMarker(TEX.ready);
+}
+// --- Shipwreck + crates ---
+const wreck = { x: POI.wreck.x, z: POI.wreck.z, y: heightAt(POI.wreck.x, POI.wreck.z), g: new THREE.Group(), discovered: false, crates: [] };
+{
+  const g = wreck.g, hullM = QL(0x4a3626), ribM = QL(0x3a2a1c);
+  qBox(g, 7, 1.6, 2.6, hullM, 0, 0.5, 0, 0, 0, 0.25);
+  qBox(g, 2.5, 1.2, 2.4, hullM, 4, 0.9, 0, 0, 0, 0.6);
+  for (let i = 0; i < 4; i++) qBox(g, 0.25, 2.4, 2.9, ribM, -2.5 + i * 1.6, 1.4, 0, 0, 0, 0.25);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 6, 6), ribM); mast.position.set(-1, 1.2, 2.8); mast.rotation.set(1.3, 0, 0.2); mast.castShadow = true; g.add(mast);
+  const sail = qBox(g, 3, 0.05, 2, QL(0xd8d0b8), 1.5, 0.15, 3.4, 0, 0.4, 0.05);
+  g.position.set(wreck.x, wreck.y - 0.4, wreck.z); g.rotation.y = hash2(5, 9) * 6.28; scene.add(g);
+  const crateM = QL(0x8a6438), bandM = QL(0x3a2a1c);
+  POI.crates.forEach((c, i) => {
+    const cg = new THREE.Group(); qBox(cg, 0.9, 0.9, 0.9, crateM, 0, 0.45, 0); qBox(cg, 0.95, 0.12, 0.95, bandM, 0, 0.75, 0); const lid = qBox(cg, 0.95, 0.1, 0.95, crateM, 0, 0.95, 0);
+    const y = heightAt(c.x, c.z); cg.position.set(c.x, y, c.z); cg.rotation.y = i; scene.add(cg);
+    wreck.crates.push({ x: c.x, z: c.z, y, g: cg, lid, opened: false });
+  });
+  wreck.marker = makeMarker(TEX.bang);
+}
+// --- Journal pages ---
+const PAGE_TEXT = [
+  'Day 3. I cut a birch for firewood. That night it was standing outside my tent. It just stood there.',
+  'The hermit says the forest keeps a ledger. Every cut gets written down.',
+  'Fire is the only thing they fear. Keep it burning and they won’t come near.',
+  'There is an old tree in the hills that weeps sap like tears. Its heart could make a man strong, or kill him.',
+  'I am building a raft. If you find this, go to the sea, and don’t look back at the trees.',
+];
+const pages = POI.pages.map((p, i) => {
+  const g = new THREE.Group();
+  const paper = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.7), new THREE.MeshBasicMaterial({ color: 0xefe6c8 })); paper.rotation.x = -0.5; g.add(paper);
+  const y = Math.max(heightAt(p.x, p.z), 0); g.position.set(p.x, y + 0.9, p.z); scene.add(g);
+  return { x: p.x, z: p.z, y, g, found: false, text: PAGE_TEXT[i], marker: makeMarker(TEX.page) };
+});
+const pagesFound = () => pages.filter(p => p.found).length;
+const wreckOpened = () => wreck.crates.filter(c => c.opened).length;
+
+// --- Quest definitions ---
+const Q = {};
+const QUESTS = [
+  { id: 'pages', icon: '📜', title: 'Pages of the Last Castaway', unknown: 'Someone was stranded here before you…', obj: () => `Find the torn journal pages (${pagesFound()}/5). They glow with a ✎ marker.`, reward: '4 sap, 2 torches',
+    give: () => { player.inv.sap += 4; player.items.torch += 2; } },
+  { id: 'hermit1', icon: '🍒', title: 'The Hungry Hermit', unknown: 'Smoke rises from a cabin somewhere…', obj: () => `Bring Old Bramble 8 berries (${Math.min(player.inv.berries, 8)}/8)`, reward: '2 sap salves',
+    give: () => { player.items.salve += 2; } },
+  { id: 'hermit2', icon: '🌲', title: 'Pinecone Pests', obj: () => `Slay Pine Spitters for Bramble (${pineProgress()}/3)`, reward: '2 spike traps, 3 sap',
+    give: () => { player.items.spikes += 2; player.inv.sap += 3; } },
+  { id: 'hermit3', icon: '🏕️', title: 'A Light for Bramble', obj: () => 'Light a campfire next to the hermit’s cabin, then talk to Bramble', reward: 'Bramble’s Charm: treants hit you 20% softer',
+    give: () => { player.charm = true; } },
+  { id: 'elder', icon: '🌳', title: 'The Weeping Elder', unknown: 'An ancient presence waits in the hills…', obj: () => elder.state === 'awake' ? 'Defeat the Weeping Elder!' : 'Find the giant Elder Tree in the hills and fell it', reward: 'Elder Heart: +25 max health, 8 sap',
+    give: () => { player.maxHp += 25; player.hp = player.maxHp; } },
+  { id: 'wreck', icon: '⚓', title: 'Salvage the Wreck', unknown: 'Something washed up on the shore…', obj: () => `Search the crates near the shipwreck (${wreckOpened()}/3)`, reward: 'Sailcloth: your raft needs 15 less wood',
+    give: () => { player.sailcloth = true; } },
+  { id: 'shrine', icon: '🗿', title: 'Make Peace', unknown: 'Old stones hum somewhere inland…', obj: () => 'Offer 8 wood and 4 berries at the stone circle', reward: 'Forest grudge −35 (you can repeat it once a day)',
+    give: () => { } },
+  { id: 'hunter', icon: '🪓', title: 'Treant Hunter', obj: () => `Slay treants (${Math.min(stats.slain, 10)}/10)`, reward: 'Honed edge: +4 weapon damage, 6 sap',
+    give: () => { player.honed = true; player.inv.sap += 6; } },
+];
+for (const q of QUESTS) Q[q.id] = q;
+const pineProgress = () => Math.max(0, Math.min(3, stats.kt[TYPE_PINE] - (Q.hermit2.base || 0)));
+const fireNearCabin = () => campfires.some(c => c.fuel > 0 && Math.hypot(c.x - cabin.x, c.z - cabin.z) < 16);
+function activate(id, quiet) {
+  const q = Q[id]; if (q.status !== 'hidden') return;
+  q.status = 'active';
+  if (!quiet) { msg(`New side quest: ${q.icon} ${q.title}`, '#f2d36b', 3500); sfx.craft(); }
+}
+function complete(id) {
+  const q = Q[id]; if (q.status === 'done') return;
+  q.status = 'done'; q.give();
+  msg(`Side quest complete: ${q.title}. Reward: ${q.reward}`, '#7fe08a', 5000);
+  sfx.craft(); setTimeout(() => sfx.pickup(), 200); buzz(80);
+  selectSlot(player.slot);
+}
+function resetQuests() {
+  for (const q of QUESTS) { q.status = 'hidden'; q.base = 0; }
+  Q.hunter.status = 'active';
+  for (const o of [cabin, elder, shrine, wreck]) o.discovered = false;
+  for (const p of pages) { p.found = false; p.g.visible = true; }
+  for (const c of wreck.crates) { c.opened = false; c.lid.position.set(0, 0.95, 0); c.lid.rotation.set(0, 0, 0); }
+  shrine.lastDay = 0;
+  elder.state = 'idle'; elder.g.visible = true; elder.stump.visible = false; elder.boss = null;
+}
+function sayBramble(t) { msg(`Old Bramble: “${t}”`, '#e8d9a8', 6500); }
+function talkHermit() {
+  const p = player, h1 = Q.hermit1, h2 = Q.hermit2, h3 = Q.hermit3;
+  if (h1.status === 'hidden') { sayBramble('Another castaway. The trees already know your smell. Bring me 8 berries and I’ll brew you something useful.'); activate('hermit1'); return; }
+  if (h1.status === 'active') {
+    if (p.inv.berries >= 8) { p.inv.berries -= 8; complete('hermit1'); setTimeout(() => { sayBramble('Sweet. Now, the pines keep spitting at my roof. Kill 3 Pine Spitters for me.'); h2.base = stats.kt[TYPE_PINE]; activate('hermit2'); }, 1200); }
+    else sayBramble(`Still hungry. You have ${p.inv.berries} of 8 berries.`);
+    return;
+  }
+  if (h2.status === 'active') {
+    if (pineProgress() >= 3) { complete('hermit2'); setTimeout(() => { sayBramble('Ha! Good riddance. One last thing: my fire went out years ago. Light a campfire by my cabin.'); activate('hermit3'); }, 1200); }
+    else sayBramble(`Pine Spitters come out at night, or when the forest is angry. ${pineProgress()} of 3 slain.`);
+    return;
+  }
+  if (h3.status === 'active') {
+    if (fireNearCabin()) { complete('hermit3'); setTimeout(() => sayBramble('Warmth… Take this charm. The trees will hit you softer.'), 1200); }
+    else sayBramble('Build a campfire right here by the cabin. They hate fire, you know.');
+    return;
+  }
+  sayBramble(['Go on, build your raft. The sea is the only way out.', 'The Elder in the hills weeps sap. Strong stuff, if you survive it.', 'Don’t chop more than you need. They remember.', 'The old stones inland can calm the forest, for a price.'][(Math.random() * 4) | 0]);
+}
+function hermitNeedsTalk() {
+  const h1 = Q.hermit1, h2 = Q.hermit2, h3 = Q.hermit3;
+  if (h1.status === 'hidden') return TEX.bang;
+  if ((h1.status === 'active' && player.inv.berries >= 8) || (h2.status === 'active' && pineProgress() >= 3) || (h3.status === 'active' && fireNearCabin())) return TEX.ready;
+  return null;
+}
+function useShrine() {
+  const p = player;
+  if (shrine.lastDay === dayNum) { msg('The stones are silent. Come back tomorrow.', '#cfe8b8', 2200); return; }
+  if (p.inv.wood < 8 || p.inv.berries < 4) { msg('The stones want an offering: 8 wood and 4 berries.', '#f2a541', 2600); return; }
+  p.inv.wood -= 8; p.inv.berries -= 4; shrine.lastDay = dayNum;
+  const before = grudge; grudge = Math.max(0, grudge - 35);
+  for (let i = 0; i < 30; i++) spark(shrine.x + rnd(-1, 1), shrine.y + 1.5, shrine.z + rnd(-1, 1), 0x7fffa0);
+  sfx.craft(); msg(`The forest’s anger fades… (grudge ${Math.round(before)} → ${Math.round(grudge)})`, '#7fe08a', 4000);
+  activate('shrine', true); if (Q.shrine.status !== 'done') complete('shrine');
+}
+function openCrate(c, i) {
+  const p = player; c.opened = true; c.lid.position.set(0.5, 0.6, 0.3); c.lid.rotation.set(0, 0.4, 1.2);
+  sfx.chop(); burst(c.x, c.y + 0.8, c.z, 0x8a6438, 8, 3); activate('wreck', true);
+  if (i === 0) { p.inv.stone += 5; p.inv.berries += 4; msg('Crate: +5 🪨 stone, +4 🍒 berries', '#cfe8b8'); }
+  else if (i === 1) { p.items.torch += 2; p.inv.sap += 1; msg('Crate: +2 🔥 torches, +1 🍯 sap', '#cfe8b8'); }
+  else msg('Crate: a roll of sailcloth, still dry!', '#cfe8b8');
+}
+function questInteract() {
+  const p = player, d = (x, z) => Math.hypot(x - p.x, z - p.z);
+  if (d(cabin.hx, cabin.hz) < 3.5) { talkHermit(); return true; }
+  for (let i = 0; i < wreck.crates.length; i++) { const c = wreck.crates[i]; if (!c.opened && d(c.x, c.z) < 2.6) { openCrate(c, i); return true; } }
+  if (d(shrine.x, shrine.z) < 4.5) { useShrine(); return true; }
+  if (elder.state === 'idle' && d(elder.x, elder.z) < 6) { msg('Sap runs down the bark like tears. Hitting it would wake it up…', '#e8d9a8', 3500); return true; }
+  return false;
+}
+function questPrompt() {
+  const p = player, d = (x, z) => Math.hypot(x - p.x, z - p.z);
+  if (d(cabin.hx, cabin.hz) < 3.5) return 'E: talk to Old Bramble';
+  for (const c of wreck.crates) if (!c.opened && d(c.x, c.z) < 2.6) return 'E: search the crate';
+  if (d(shrine.x, shrine.z) < 4.5) return shrine.lastDay === dayNum ? 'The stones are silent until tomorrow' : 'E: offer 8 wood and 4 berries';
+  return '';
+}
+const ELDER_DEF = { name: 'The Weeping Elder', hp: 420, speed: 2.1, dmg: 28, range: 3.0, cd: 2.2, wood: 12, sap: 8, scale: 2.4 };
+function awakenElder() {
+  if (elder.state !== 'idle') return;
+  elder.state = 'awake'; elder.g.visible = false; activate('elder', true);
+  const m = buildTreantMesh(TYPE_OAK); m.g.scale.setScalar(ELDER_DEF.scale);
+  { const leaf = new THREE.MeshLambertMaterial({ color: 0x2f5e2a }), sapM = new THREE.MeshLambertMaterial({ color: 0xf2a541, emissive: 0x9a5000 });
+    for (let i = 0; i < 10; i++) { const d = new THREE.Mesh(new THREE.ConeGeometry(0.35, 2.2, 5), leaf); const a = i / 10 * 6.283; d.position.set(Math.cos(a) * 1.3, 2.9, Math.sin(a) * 1.3); d.rotation.x = Math.PI; d.castShadow = true; m.g.add(d); }
+    for (let i = 0; i < 4; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5), sapM); s.position.set(-0.3 + i * 0.2, 1.4 + (i % 2) * 0.5, 0.47); s.scale.set(1, 1.8, 1); m.g.add(s); }
+    m.head.material = leaf; }
+  const e = { t: { idx: -1 }, type: TYPE_OAK, def: ELDER_DEF, x: elder.x, z: elder.z, baseY: elder.y, hp: ELDER_DEF.hp, maxhp: ELDER_DEF.hp, state: 'rise', st: 0, cd: 2, atk: 0, phase: 0,
+    rot: Math.atan2(player.x - elder.x, player.z - elder.z), flash: 0, burn: 0, spikeCd: 0, strafe: 1, m, boss: true, rootT: 3 };
+  m.g.position.set(e.x, e.baseY - 4, e.z);
+  treants.push(e); elder.boss = e;
+  burst(elder.x, elder.y + 1, elder.z, 0x5b4630, 30, 7); shakeCam(0.6); sfx.creak(0.4); sfx.fell();
+  msg('THE WEEPING ELDER AWAKENS!', '#ff5a3a', 4000);
+}
+let questT = 0;
+function updateQuests(dt, time) {
+  const p = player;
+  // pages: bob, auto-collect
+  for (const pg of pages) {
+    if (pg.found) { pg.marker.visible = false; continue; }
+    pg.g.rotation.y = time * 1.5; pg.g.position.y = pg.y + 0.9 + Math.sin(time * 2 + pg.x) * 0.15;
+    if (Math.random() < dt * 3) spark(pg.x, pg.y + 0.8, pg.z, 0xfff0b0);
+    setMarker(pg.marker, TEX.page, pg.x, pg.y + 2.6, pg.z);
+    if (Math.hypot(pg.x - p.x, pg.z - p.z) < 1.8) {
+      pg.found = true; pg.g.visible = false; sfx.pickup(); activate('pages');
+      msg(`📜 Page ${pagesFound()}/5: “${pg.text}”`, '#efe6c8', 8000);
+    }
+  }
+  shrine.rune.rotation.y = time; shrine.rune.position.y = 1.6 + Math.sin(time * 1.5) * 0.15;
+  shrine.rune.material.color.setHex(shrine.lastDay === dayNum ? 0x2a4030 : 0x7fffa0);
+  cabin.hermit.rotation.y = Math.atan2(p.x - cabin.hx, p.z - cabin.hz);
+  // markers
+  setMarker(cabin.marker, !cabin.discovered ? TEX.unknown : hermitNeedsTalk(), cabin.hx, cabin.y + 3.2, cabin.hz);
+  setMarker(elder.marker, !elder.discovered ? TEX.unknown : elder.state === 'idle' ? TEX.boss : null, elder.x, elder.y + 23, elder.z);
+  setMarker(shrine.marker, !shrine.discovered ? TEX.unknown : shrine.lastDay !== dayNum ? TEX.ready : null, shrine.x, shrine.y + 4, shrine.z);
+  setMarker(wreck.marker, !wreck.discovered ? TEX.unknown : Q.wreck.status !== 'done' ? TEX.bang : null, wreck.x, wreck.y + 4, wreck.z);
+  questT -= dt; if (questT > 0) return; questT = 0.4;
+  // discovery
+  const near = (o, r) => Math.hypot(o.x - p.x, o.z - p.z) < r;
+  if (!cabin.discovered && near(cabin, 35)) { cabin.discovered = true; msg('Discovered: a hermit’s cabin', '#f2d36b'); }
+  if (!elder.discovered && near(elder, 45)) { elder.discovered = true; msg('Discovered: the Weeping Elder', '#f2d36b'); activate('elder'); }
+  if (!shrine.discovered && near(shrine, 35)) { shrine.discovered = true; msg('Discovered: an old stone circle', '#f2d36b'); activate('shrine'); }
+  if (!wreck.discovered && near(wreck, 35)) { wreck.discovered = true; msg('Discovered: a shipwreck', '#f2d36b'); activate('wreck'); }
+  // auto-completions
+  if (Q.pages.status === 'active' && pagesFound() >= 5) complete('pages');
+  if (Q.wreck.status === 'active' && wreckOpened() >= 3) complete('wreck');
+  if (Q.hunter.status === 'active' && stats.slain >= 10) complete('hunter');
+  // boss bar
+  const b = elder.boss, bb = $('bossBar');
+  if (b && elder.state === 'awake' && b.hp > 0) { bb.style.display = 'block'; $('bossFill').style.width = clamp(b.hp / b.maxhp * 100, 0, 100) + '%'; } else bb.style.display = 'none';
+}
+function questSolids() {
+  const s = [{ x: cabin.x, z: cabin.z, r: 3.4 }, { x: wreck.x, z: wreck.z, r: 2.8 }, { x: shrine.x, z: shrine.z, r: 1.1 }];
+  if (elder.state !== 'awake') s.push({ x: elder.x, z: elder.z, r: 2.5 });
+  return s;
+}
+function renderTracker() {
+  const act = QUESTS.filter(q => q.status === 'active').slice(0, 3);
+  $('tracker').innerHTML = act.map(q => `<div>${q.icon} ${q.obj()}</div>`).join('');
+}
+function renderQuests() {
+  const done = QUESTS.filter(q => q.status === 'done').length;
+  $('questCount').textContent = `${done}/${QUESTS.length} done`;
+  const order = { active: 0, hidden: 1, done: 2 };
+  $('questList').innerHTML = QUESTS.slice().sort((a, b) => order[a.status] - order[b.status]).map(q => {
+    if (q.status === 'hidden') return q.unknown ? `<div class="quest hidden"><div class="qi">❔</div><div><div class="nm">???</div><div class="ds">${q.unknown} Look for grey ? marks on your map.</div></div></div>` : '';
+    return `<div class="quest ${q.status}"><div class="qi">${q.icon}</div><div style="flex:1"><div class="nm">${q.title} ${q.status === 'done' ? '<span class="chip">DONE</span>' : ''}</div>`
+      + (q.status === 'active' ? `<div class="ds">${q.obj()}</div>` : '') + `<div class="rw">Reward: ${q.reward}</div></div></div>`;
+  }).join('');
+}
+function openQuests() { if (state !== 'play') return; state = 'quests'; mouseDown = false; touch.atk = false; renderQuests(); $('questScreen').classList.add('show'); if (document.pointerLockElement) document.exitPointerLock(); }
+function drawQuestMap(toM) {
+  const icon = (o, ic) => {
+    if (!o.discovered) { mctx.fillStyle = 'rgba(40,50,40,.85)'; mctx.beginPath(); mctx.arc(toM(o.x), toM(o.z), 6, 0, 6.283); mctx.fill(); mctx.fillStyle = '#eef3ea'; mctx.font = 'bold 10px system-ui'; mctx.fillText('?', toM(o.x) - 3, toM(o.z) + 4); }
+    else { mctx.font = '12px system-ui'; mctx.fillText(ic, toM(o.x) - 7, toM(o.z) + 5); }
+  };
+  icon(cabin, '🏠'); icon(elder, elder.state === 'dead' ? '🪵' : '🌳'); icon(shrine, '🗿'); icon(wreck, '⚓');
+  if (Q.pages.status === 'active') { mctx.fillStyle = '#efe6c8'; for (const pg of pages) if (!pg.found) { mctx.beginPath(); mctx.arc(toM(pg.x), toM(pg.z), 2.5, 0, 6.283); mctx.fill(); } }
+}
+
 // ---------------- Player ----------------
 function damagePlayer(n, sx, sz, src) {
   const p = player;
   if (p.invuln > 0 || state !== 'play') return;
+  if (p.charm) n = Math.round(n * 0.8);
   p.hp -= n; p.invuln = 0.45; p.hurtT = 0;
   const dx = p.x - sx, dz = p.z - sz, d = Math.hypot(dx, dz) || 1;
   p.kx = dx / d * 9; p.kz = dz / d * 9;
@@ -1009,6 +1365,7 @@ function updatePlayer(dt) {
     for (const i of c.r) { const r = rocks[i]; if (!r.alive) continue; const rr = r.s * 0.85 + 0.3, dx = nx - r.x, dz = nz - r.z, d2 = dx * dx + dz * dz; if (d2 < rr * rr && d2 > 1e-6 && p.y < r.y + r.s * 0.9) { const d = Math.sqrt(d2); nx = r.x + dx / d * rr; nz = r.z + dz / d * rr; } }
   });
   for (const e of treants) { if (e.state !== 'hunt') continue; const rr = 0.9 * e.def.scale, dx = nx - e.x, dz = nz - e.z, d2 = dx * dx + dz * dz; if (d2 < rr * rr && d2 > 1e-6) { const d = Math.sqrt(d2); nx = e.x + dx / d * rr; nz = e.z + dz / d * rr; } }
+  for (const o of questSolids()) { const rr = o.r + 0.35, dx = nx - o.x, dz = nz - o.z, d2 = dx * dx + dz * dz; if (d2 < rr * rr && d2 > 1e-6) { const d = Math.sqrt(d2); nx = o.x + dx / d * rr; nz = o.z + dz / d * rr; } }
   p.x = nx; p.z = nz;
   const floor = Math.max(heightAt(p.x, p.z), -1.3);
   p.vy -= 24 * dt; p.y += p.vy * dt;
@@ -1020,7 +1377,7 @@ function updatePlayer(dt) {
   p.hunger = Math.max(0, p.hunger - dt * 0.26);
   p.hurtT += dt; p.invuln -= dt;
   if (p.hunger <= 0) { p.hp -= dt * 1.5; if (p.hp <= 0) { p.hp = 0; endGame(false, 'hunger'); } }
-  else if (p.hunger > 55 && p.hurtT > 5 && p.hp < 100) p.hp = Math.min(100, p.hp + dt * 1.2);
+  else if (p.hunger > 55 && p.hurtT > 5 && p.hp < p.maxHp) p.hp = Math.min(p.maxHp, p.hp + dt * 1.2);
   if (p.hunger < 25 && !hungerWarn) { hungerWarn = true; msg('You are starving. Eat berries (F).', '#e0a84a'); }
   if (p.hunger > 40) hungerWarn = false;
   // torch burn
@@ -1047,6 +1404,7 @@ function findTarget(reach) {
     const score = eff - dot * 0.5; if (score < bd) { bd = score; best = { kind, obj, dist: eff }; }
   };
   for (const e of treants) if (e.state === 'hunt' || e.state === 'rise') consider('treant', e, e.x, e.z, 0.7 * e.def.scale, 0.45);
+  if (elder.state === 'idle') consider('elder', elder, elder.x, elder.z, 2.5, 0.3);
   forNear(p.x, p.z, reach + 4, c => {
     for (const i of c.t) { const t = trees[i]; if (t.state === 0) consider('tree', t, t.x, t.z, t.r * 0.42, 0.6); }
     for (const i of c.r) { const r = rocks[i]; if (r.alive) consider('rock', r, r.x, r.z, r.s * 0.8, 0.55); }
@@ -1062,7 +1420,8 @@ function resolveSwing() {
   const tg = findTarget(2.7); if (!tg) return;
   const w = weapon(), p = player;
   buzz(15);
-  if (tg.kind === 'treant') { damageTreant(tg.obj, w.dmg, p.x, p.z, w.burn); sfx.hitTreant(); shakeCam(0.12); }
+  if (tg.kind === 'elder') { sfx.chop(); burst(elder.x, elder.y + 2, elder.z, 0x4b3322, 10, 4); awakenElder(); return; }
+  if (tg.kind === 'treant') { damageTreant(tg.obj, w.dmg + (p.honed ? 4 : 0), p.x, p.z, w.burn); sfx.hitTreant(); shakeCam(0.12); }
   else if (tg.kind === 'rock') {
     const r = tg.obj; r.hp -= p.axe ? 2 : 1; sfx.rock(); burst(r.x, r.y + r.s * 0.5, r.z, 0x8a8680, 6, 3);
     spawnPickup('stone', r.x + rnd(-0.5, 0.5), r.z + rnd(-0.5, 0.5), 1);
@@ -1128,8 +1487,8 @@ function useItem(slot) {
     else { p.items.spikes--; placeSpikes(pt.x, pt.z, pt.y); msg('Spike trap set (4 hits).', '#cfe8b8'); sfx.craft(); }
   } else if (slot === 4) {
     if (p.items.salve <= 0) { msg('No salve. Craft it from berries and sap.', '#f2a541', 1800); return; }
-    if (p.hp >= 100) { msg('You are already at full health.', '#cfe8b8', 1200); return; }
-    p.items.salve--; p.hp = Math.min(100, p.hp + 45); sfx.eat(); msg('+45 health', '#7fb069', 1400);
+    if (p.hp >= p.maxHp) { msg('You are already at full health.', '#cfe8b8', 1200); return; }
+    p.items.salve--; p.hp = Math.min(p.maxHp, p.hp + 45); sfx.eat(); msg('+45 health', '#7fb069', 1400);
   } else if (slot === 5) eatBerry();
   refreshHotbar();
 }
@@ -1137,10 +1496,11 @@ function eatBerry() {
   const p = player;
   if (p.inv.berries <= 0) { msg('No berries. Look for red-dotted bushes.', '#f2a541', 1800); return; }
   if (p.hunger >= 99) { msg('You are full.', '#cfe8b8', 1000); return; }
-  p.inv.berries--; p.hunger = Math.min(100, p.hunger + 18); p.hp = Math.min(100, p.hp + 2); sfx.eat();
+  p.inv.berries--; p.hunger = Math.min(100, p.hunger + 18); p.hp = Math.min(p.maxHp, p.hp + 2); sfx.eat();
 }
 function interact() {
   const p = player;
+  if (questInteract()) return;
   // campfire fuel
   for (const c of campfires) if (Math.hypot(c.x - p.x, c.z - p.z) < 3) {
     if (p.inv.wood <= 0) { msg('You need wood to feed the fire.', '#f2a541', 1400); return; }
@@ -1220,7 +1580,7 @@ function nightfall() {
 }
 function dawn() {
   dayNum++; isNight = false; stats.nights++;
-  for (const e of treants) if (e.state === 'hunt' || e.state === 'rise') { e.state = 'burrow'; e.st = 0; }
+  for (const e of treants) if ((e.state === 'hunt' || e.state === 'rise') && !e.boss) { e.state = 'burrow'; e.st = 0; }
   grudge *= 0.85;
   msg(`Dawn. You survived night ${dayNum - 1}. The treants put down roots.`, '#f2e6a0', 4200);
   saveBest();
@@ -1270,6 +1630,7 @@ function drawMap() {
   mctx.save(); mctx.clearRect(0, 0, W, W);
   mctx.beginPath(); mctx.arc(W / 2, W / 2, W / 2, 0, 6.283); mctx.clip();
   mctx.drawImage(mapBg, 0, 0);
+  drawQuestMap(toM);
   mctx.fillStyle = '#ff9a30'; for (const c of campfires) if (c.fuel > 0) { mctx.beginPath(); mctx.arc(toM(c.x), toM(c.z), 3, 0, 6.283); mctx.fill(); }
   mctx.fillStyle = '#ff3b30'; for (const e of treants) if (e.state === 'hunt' || e.state === 'rise') { if (Math.hypot(e.x - player.x, e.z - player.z) < 90) mctx.fillRect(toM(e.x) - 2, toM(e.z) - 2, 4, 4); }
   const px = toM(player.x), pz = toM(player.z);
@@ -1285,7 +1646,7 @@ function updateHUD(dt) {
   if (mapT <= 0) { mapT = 0.15; drawMap(); }
   if (hudT > 0) return; hudT = 0.1;
   const p = player;
-  $('hpBar').style.width = p.hp + '%'; $('hunBar').style.width = p.hunger + '%'; $('stBar').style.width = p.stamina + '%';
+  $('hpBar').style.width = p.hp / p.maxHp * 100 + '%'; $('hunBar').style.width = p.hunger + '%'; $('stBar').style.width = p.stamina + '%';
   $('dayTxt').textContent = 'Day ' + dayNum;
   let ph;
   if (dayT < NIGHT_START) { const k = dayT / NIGHT_START; ph = k < 0.15 ? 'Dawn' : k < 0.45 ? 'Morning' : k < 0.8 ? 'Afternoon' : 'Dusk: night is coming'; const left = Math.ceil((NIGHT_START - dayT) * DAY_LEN); ph += ` · night in ${left}s`; }
@@ -1294,7 +1655,7 @@ function updateHUD(dt) {
   $('phaseTxt').style.color = dayT >= NIGHT_START ? '#ff7a5a' : '';
   $('grudgeNum').textContent = Math.round(grudge); $('grudgeBar').style.width = grudge + '%';
   $('inv').innerHTML = Object.keys(INV_ICON).map(k => `${p.inv[k]} ${INV_ICON[k]}`).join('<br>');
-  refreshHotbar();
+  refreshHotbar(); renderTracker();
   $('slotName').textContent = SLOTS[p.slot].name() + (p.slot === 1 && p.torchBurn > 0 ? ` (${Math.ceil(p.torchBurn)}s)` : '');
   // target info
   const tg = findTarget(6);
@@ -1302,12 +1663,13 @@ function updateHUD(dt) {
   if (tg) {
     tEl.style.display = 'block';
     if (tg.kind === 'treant') { $('tName').textContent = tg.obj.def.name; $('tBar').style.width = clamp(tg.obj.hp / tg.obj.maxhp * 100, 0, 100) + '%'; }
+    else if (tg.kind === 'elder') { $('tName').textContent = 'The Weeping Elder (ancient)'; $('tBar').style.width = '100%'; }
     else if (tg.kind === 'tree') { $('tName').textContent = TREE_NAMES[tg.obj.type] + (grudge > 15 ? ' (watching you)' : ''); $('tBar').style.width = tg.obj.hp / TREE_HP[tg.obj.type] * 100 + '%'; }
     else { $('tName').textContent = 'Rock'; $('tBar').style.width = tg.obj.hp / Math.ceil(tg.obj.s * 4) * 100 + '%'; }
   } else tEl.style.display = 'none';
   // prompt
-  let pr = '';
-  for (const c of campfires) if (Math.hypot(c.x - p.x, c.z - p.z) < 3) { pr = `E: add wood to the fire (${Math.max(0, Math.ceil(c.fuel))}s left)`; break; }
+  let pr = questPrompt();
+  if (!pr) for (const c of campfires) if (Math.hypot(c.x - p.x, c.z - p.z) < 3) { pr = `E: add wood to the fire (${Math.max(0, Math.ceil(c.fuel))}s left)`; break; }
   if (!pr && nearestBush(2.6)) pr = 'E: pick berries';
   const pe = $('prompt'); pe.style.display = pr ? 'block' : 'none'; if (pr) pe.textContent = touchMode ? pr.replace(/^E/, 'Tap E') : pr;
 }
@@ -1325,7 +1687,7 @@ const RECIPES = [
   { name: 'Spike Trap', icon: '🌵', desc: 'Deals 25 damage to treants that step on it. Lasts 4 hits.', cost: { wood: 5, stone: 2 }, make: () => { player.items.spikes++; } },
   { name: 'Sap Salve', icon: '🧪', desc: 'Heals 45 health.', cost: { berries: 3, sap: 1 }, make: () => { player.items.salve++; } },
   { name: 'Heartwood Axe', icon: '🪓', desc: 'Hits for 24 and chops three times as fast. Made with the forest’s own sap.', cost: { wood: 10, stone: 6, sap: 4 }, show: () => player.axe < 2, make: () => { player.axe = 2; } },
-  { name: 'Raft (escape)', icon: '⛵', raft: true, desc: 'Build it on the SEA shore at the island’s edge, not the inland lake, and sail away.', cost: { wood: 40, stone: 10, sap: 8 }, make: () => endGame(true) },
+  { name: 'Raft (escape)', icon: '⛵', raft: true, desc: 'Build it on the SEA shore at the island’s edge, not the inland lake, and sail away.', get cost() { return { wood: player && player.sailcloth ? 25 : 40, stone: 10, sap: 8 }; }, make: () => endGame(true) },
 ];
 function canAfford(c) { return Object.keys(c).every(k => player.inv[k] >= c[k]); }
 function renderCraft() {
@@ -1345,8 +1707,8 @@ function renderCraft() {
 }
 function openCraft() { if (state !== 'play') return; state = 'craft'; mouseDown = false; renderCraft(); $('craftScreen').classList.add('show'); if (document.pointerLockElement) document.exitPointerLock(); }
 function closeCraft() {
-  if (state !== 'craft') return;
-  $('craftScreen').classList.remove('show');
+  if (state !== 'craft' && state !== 'quests') return;
+  $('craftScreen').classList.remove('show'); $('questScreen').classList.remove('show');
   if (touchMode) { state = 'play'; return; }
   state = 'paused'; $('pauseScreen').classList.add('show'); lockPointer();
 }
@@ -1362,14 +1724,14 @@ function showBest() {
 function endGame(won, cause) {
   if (state === 'dead' || state === 'won') return;
   state = won ? 'won' : 'dead'; mouseDown = false;
-  $('craftScreen').classList.remove('show'); $('pauseScreen').classList.remove('show');
+  $('craftScreen').classList.remove('show'); $('pauseScreen').classList.remove('show'); $('questScreen').classList.remove('show');
   if (document.pointerLockElement) document.exitPointerLock();
   saveBest();
   if (won) { try { const b = bestRecord() || { nights: 0 }; b.escaped = true; localStorage.setItem('grudgewood_best', JSON.stringify(b)); } catch (e) { } }
   $('endTitle').textContent = won ? 'YOU ESCAPED' : 'THE FOREST WINS';
   $('endTitle').style.color = won ? '#7fb069' : '#d64545';
   $('endTag').textContent = won ? 'You sail away from Grudgewood. Behind you, a thousand trees turn to watch you go.' : `Killed by ${cause || 'the forest'}. Your bones will feed the roots.`;
-  $('endStats').innerHTML = [['Days', dayNum], ['Nights survived', stats.nights], ['Trees felled', stats.felled], ['Treants slain', stats.slain], ['Final grudge', Math.round(grudge)]]
+  $('endStats').innerHTML = [['Days', dayNum], ['Nights survived', stats.nights], ['Trees felled', stats.felled], ['Treants slain', stats.slain], ['Side quests done', QUESTS.filter(q => q.status === 'done').length + '/' + QUESTS.length], ['Final grudge', Math.round(grudge)]]
     .map(([a, b]) => `<div class="stat-row"><span>${a}</span><b>${b}</b></div>`).join('');
   $('endScreen').classList.add('show');
   $('hud').style.display = 'none'; $('touchUI').style.display = 'none';
@@ -1417,8 +1779,10 @@ addEventListener('keydown', e => {
   keys[e.code] = true;
   if (e.code === 'Tab') e.preventDefault();
   if (state === 'craft' && (e.code === 'KeyC' || e.code === 'Tab' || e.code === 'Escape')) { closeCraft(); return; }
+  if (state === 'quests' && (e.code === 'KeyQ' || e.code === 'KeyJ' || e.code === 'Escape')) { closeCraft(); return; }
   if (state !== 'play') return;
   if (e.code === 'KeyC' || e.code === 'Tab') openCraft();
+  else if (e.code === 'KeyQ' || e.code === 'KeyJ') openQuests();
   else if (e.code === 'KeyE') interact();
   else if (e.code === 'KeyF') eatBerry();
   else if (e.code.startsWith('Digit')) { const n = +e.code.slice(5) - 1; if (n >= 0 && n < SLOTS.length) selectSlot(n); }
@@ -1457,6 +1821,8 @@ holdBtn('bJump', () => { touch.jump = true; }, () => { touch.jump = false; });
 holdBtn('bSprint', () => { touch.sprint = !touch.sprint; $('bSprint').style.borderColor = touch.sprint ? '#6fb3d9' : ''; });
 holdBtn('bUse', () => { if (state === 'play') interact(); });
 holdBtn('bCraft', () => { if (state === 'play') openCraft(); });
+holdBtn('bQuest', () => { if (state === 'play') openQuests(); });
+$('closeQuests').addEventListener('click', closeCraft);
 holdBtn('bPause', () => { if (state === 'play') { state = 'paused'; $('pauseScreen').classList.add('show'); } });
 
 // ---------------- Main loop ----------------
@@ -1475,6 +1841,7 @@ function frame(now) {
     updateFalling(dt);
     updateCampfires(dt, time);
     updateBushes(dt);
+    updateQuests(dt, time);
     updateHUD(dt);
   } else if (state === 'title') {
     titleAng += dt * 0.05;
