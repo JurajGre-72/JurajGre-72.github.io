@@ -9,3 +9,9 @@ relevant to pharmaceutical and veterinary distribution. Dashboard: https://juraj
 
 [`sop-archiv/`](sop-archiv/) – offline archive for SOPs and organizational directives with review reminders and
 legislation monitoring (desktop app).
+
+## Grudgewood (game)
+
+[`grudgewood/`](grudgewood/) is a 3D open-world survival game in the browser where the forest fights back: every tree you
+chop makes it angrier, and at night trees uproot themselves and come for you. Build a raft to escape the island.
+Play: https://jurajgre-72.github.io/grudgewood/
