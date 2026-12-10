@@ -586,7 +586,7 @@ function newGame(mode) {
     flags: { damaged: false, hurt: false, hurtOthers: false, usedCar: false, cars: new Set() },
     anchors: [false, false, false, false], race: null,
     slowT: 0, echoT: 0, used: {}, snaps: [], snapT: 0,
-    punchT: 0, punchCD: 0, npcHp: {}, angry: {}, npcPos: {}, npcAtk: {}, flinch: {},
+    officers: [], seen: true, punchT: 0, punchCD: 0, npcHp: {}, angry: {}, npcPos: {}, npcAtk: {}, flinch: {},
     shake: 0, done: false, eraseT: 0, lastTick: -1,
     cam: { x: SPAWN.x, y: SPAWN.y, z: 1 }, camA: -Math.PI / 2, manualCam: 0, camFrac: 1,
   };
@@ -1155,10 +1155,18 @@ const NPC_HP = { docker: 6, guard: 5, stranger: 4, racer: 3, keeper: 3, ferryman
 function guardPos() { const n = npcs(G.t).find(q => q.id === 'guard'); return n && !n.down ? n : { x: -9999, y: -9999 }; }
 function punch() {
   const p = G.player;
-  if (state !== 'play' || p.car || G.punchCD > 0 || G.stun > 0) return;
+  if (state !== 'play' || p.car || G.punchCD > 0) return;
   G.punchCD = 0.42; G.punchT = 0.25; sfx('drift');
-  let tgt = null, bd = 34;
+  let tgt = null, bd = 34, cop = null;
   for (const n of npcs(G.t)) { if (n.down) continue; const d = dist(p.x, p.y, n.x, n.y); if (d < bd) { bd = d; tgt = n; } }
+  for (const o of G.officers) { if (o.down) continue; const d = dist(p.x, p.y, o.x, o.y); if (d < bd) { bd = d; cop = o; tgt = null; } }
+  if (cop) {
+    p.a = Math.atan2(cop.y - p.y, cop.x - p.x); cop.hp--; cop.flinch = 0.35; G.bustT = 0;
+    sfx('hit'); sparks(cop.x, cop.y, '#2f6bff', 6); G.shake = Math.max(G.shake, 0.12);
+    cop.x += Math.cos(p.a) * 10; cop.y += Math.sin(p.a) * 10;
+    if (cop.hp <= 0) officerDown(cop); else crime(1, 'npc');
+    return;
+  }
   if (!tgt) return;
   p.a = Math.atan2(tgt.y - p.y, tgt.x - p.x);
   if (G.npcHp[tgt.id] === undefined) G.npcHp[tgt.id] = NPC_HP[tgt.id] || 2;
@@ -1270,21 +1278,64 @@ function spawnCop() {
   const c = mkCar(x, y, Math.atan2(p.y - y, p.x - x), 'police', '#2f6bff');
   c.mode = 'ai'; c.stuckT = 0; c.revT = 0; G.cars.push(c); G.policeSpawnT = 2.5;
 }
+const HIDE_T = 8;
+function officerDown(o, why) {
+  if (o.down) return;
+  o.down = true; o.hp = 0; G.shake = 0.3; sfx('hit'); sparks(o.x, o.y, '#2f6bff', 10);
+  toast('OFFICER DOWN'); crime(2, 'npc'); G.flags.hurtOthers = true;
+  const c = o.car; if (c && c.off === o) { c.off = null; if (!c.dead && c.mode === 'ai') c.mode = 'parked'; } // the cruiser is left behind
+}
+function updateOfficers(wdt, want) {
+  const p = G.player;
+  for (const o of G.officers) {
+    if (o.down) continue;
+    if (o.flinch > 0) o.flinch -= wdt; if (o.punchT > 0) o.punchT -= wdt; o.atk -= wdt;
+    const c = o.car, carOk = c && !c.dead && c.mode === 'ai' && c !== p.car;
+    const back = want === 0 || (p.car && dist(o.x, o.y, p.x, p.y) > 240);
+    const tx = back ? (carOk ? c.x : o.x) : p.x, ty = back ? (carOk ? c.y : o.y) : p.y;
+    const d = dist(o.x, o.y, tx, ty);
+    if (back && carOk && d < 28) { c.off = null; o.gone = true; continue; } // back in the cruiser
+    if (back && !carOk && dist(o.x, o.y, p.x, p.y) > 1200) { o.gone = true; continue; }
+    o.moving = false;
+    if (o.flinch <= 0 && d > (back ? 6 : 22)) {
+      const k = Math.min(d, 150 * wdt) / d; o.x += (tx - o.x) * k; o.y += (ty - o.y) * k; o.a = Math.atan2(ty - o.y, tx - o.x); o.moving = true;
+      collideStatic(o, 9);
+    }
+    if (!back) o.a = Math.atan2(p.y - o.y, p.x - o.x);
+    if (!back && !p.car && d < 30 && o.atk <= 0 && o.flinch <= 0) {
+      o.atk = 1.1; o.punchT = 0.25; sfx('hit'); sparks(p.x, p.y, '#2f6bff', 5);
+      G.stun = Math.max(G.stun, 0.2); hurtPlayer(7, 'The police beat you down.');
+    }
+  }
+  G.officers = G.officers.filter(o => !o.gone);
+}
 function updatePolice(wdt) {
   const p = G.player;
   G.crimeCD -= wdt; G.calmT += wdt;
   const cops = G.cars.filter(c => c.kind === 'police' && c.mode === 'ai');
   const alive = cops.filter(c => !c.dead);
-  const seen = alive.some(c => dist(c.x, c.y, p.x, p.y) < 550);
-  if (G.wanted > 0 && !seen && G.calmT > 12) {
+  // they only "see" you with a clear line of sight; hide long enough and the heat drops a star at a time
+  const sees = (x, y, range) => { const d = dist(x, y, p.x, p.y); if (d < 120) return true; if (d > range) return false; for (let i = 1; i < 10; i++) { const u = i / 10; if (insideBuilding(x + (p.x - x) * u, y + (p.y - y) * u, 0)) return false; } return true; };
+  G.seen = G.wanted > 0 && (alive.some(c => sees(c.x, c.y, 600)) || G.officers.some(o => !o.down && sees(o.x, o.y, 420)));
+  if (G.seen) G.calmT = 0;
+  if (G.wanted > 0 && !G.seen && G.calmT > HIDE_T) {
     G.wanted = Math.max(0, Math.ceil(G.wanted) - 1); G.calmT = 0;
     if (G.wanted === 0) { toast('YOU LOST THEM'); if (G.maxWanted >= 3) unlock('escape'); }
+    else toast('HEAT DROPPING ' + '★'.repeat(Math.ceil(G.wanted)));
   }
   const want = G.mode === 'night' ? 0 : Math.min(4, Math.ceil(G.wanted));
   G.policeSpawnT -= wdt;
   if (alive.length < want && G.policeSpawnT <= 0) spawnCop();
+  const pSlow = !p.car || Math.hypot(p.car.vx, p.car.vy) < 70;
   for (const c of cops) {
     let jx = 0, jy = 0;
+    // close to you and you're on foot or stopped: an officer gets out
+    if (!c.dead && !c.off && want > 0 && pSlow && dist(c.x, c.y, p.x, p.y) < 170 && Math.hypot(c.vx, c.vy) < 140) {
+      const sa = c.a + Math.PI / 2;
+      c.off = { x: c.x + Math.cos(sa) * 22, y: c.y + Math.sin(sa) * 22, a: c.a, hp: 3, atk: 0.9, flinch: 0, punchT: 0, walk: 0, car: c };
+      G.officers.push(c.off); sfx('door');
+    }
+    if (c.off && !c.dead) { updateCar(c, wdt, 0, 0, false, false); c.vx *= 0.9; c.vy *= 0.9; collideStatic(c, c.r, 0.25); continue; }
     if (!c.dead) {
       let tx = p.x, ty = p.y;
       if (want === 0) { tx = c.x + Math.cos(c.a) * 500; ty = c.y + Math.sin(c.a) * 500; }
@@ -1292,7 +1343,7 @@ function updatePolice(wdt) {
       const [nx, ny] = want === 0 ? [tx, ty] : navTarget(c, tx, ty);
       const da = wrap(Math.atan2(ny - c.y, nx - c.x) - c.a);
       jx = clamp(da * 1.8, -1, 1); jy = Math.abs(da) > 1.4 ? -0.45 : -1;
-      if (dist(c.x, c.y, p.x, p.y) < 90 && !p.car) jy = -0.2;
+      if (!p.car && want > 0 && dist(c.x, c.y, p.x, p.y) < 280) jy = Math.hypot(c.vx, c.vy) > 110 ? 0.7 : -0.45; // pull up next to you on foot
       const sp = Math.hypot(c.vx, c.vy);
       c.stuckT = sp < 25 ? c.stuckT + wdt : 0;
       if (c.stuckT > 0.9) { c.revT = 0.9; c.stuckT = 0; }
@@ -1304,10 +1355,11 @@ function updatePolice(wdt) {
     if (want === 0 && dist(c.x, c.y, p.x, p.y) > 1300) c.gone = true;
   }
   G.cars = G.cars.filter(c => !c.gone || c === p.car);
-  // Busted: police right next to you while you're on foot or barely moving
+  updateOfficers(wdt, want);
+  // Busted: an officer has hold of you on foot, or a cruiser boxes in your stopped car
   const slow = !p.car || Math.hypot(p.car.vx, p.car.vy) < 45;
-  const close = alive.some(c => dist(c.x, c.y, p.x, p.y) < 80);
-  if (G.wanted > 0 && slow && close) { G.bustT += wdt; if (G.bustT > 1.6) { die('The police held you until midnight.', 'BUSTED'); return; } }
+  const close = (p.car && alive.some(c => !c.off && dist(c.x, c.y, p.x, p.y) < 80)) || G.officers.some(o => !o.down && o.flinch <= 0 && dist(o.x, o.y, p.x, p.y) < (p.car ? 45 : 30));
+  if (G.wanted > 0 && slow && close) { G.bustT += wdt; if (G.bustT > (p.car ? 1.6 : 3)) { die('The police held you until midnight.', 'BUSTED'); return; } }
   else G.bustT = Math.max(0, G.bustT - wdt);
   // siren volume
   if (sirenGain) { const d = alive.length && want ? Math.min(...alive.map(c => dist(c.x, c.y, p.x, p.y))) : 1e9; sirenGain.gain.setTargetAtTime(save.sound && d < 1200 ? 0.035 * (1 - d / 1200) : 0, AC.currentTime, 0.2); }
@@ -1396,6 +1448,7 @@ function restoreSnap(sn) {
   G.knocked = Object.assign({}, sn.knocked); G.alarm = sn.alarm; G.wanted = sn.wanted; G.calmT = sn.calmT; G.nitro = sn.nitro;
   G.race = sn.race && Object.assign({}, sn.race); G.anchors = sn.anchors.slice(); G.healed = sn.healed; Object.assign(G, JSON.parse(sn.fight)); G.npcAtk = {}; G.flinch = {};
   G.sparks = []; G.smoke = []; G.lastTick = -1;
+  G.officers = []; G.cars.forEach(c => { c.off = null; });
 }
 
 // ---------- Update ----------
@@ -1469,6 +1522,11 @@ function update(dt) {
     for (const n of npcs(t)) {
       if (n.down || dist(c.x, c.y, n.x, n.y) > c.r + 8) continue;
       if (speed > 70) knockNpc(n, c); else pushFrom(c, n.x, n.y, c.r + 8);
+    }
+    for (const o of G.officers) {
+      if (o.down || dist(c.x, c.y, o.x, o.y) > c.r + 8) continue;
+      if (speed > 70) { o.x += c.vx * 0.06; o.y += c.vy * 0.06; c.vx *= 0.75; c.vy *= 0.75; damageCar(c, 7); officerDown(o); }
+      else pushFrom(c, o.x, o.y, c.r + 8);
     }
     // crash damage: to the car and to you
     G.hitCD -= dt;
@@ -1940,6 +1998,7 @@ for (const id in NPC_COL) {
 }
 const courierLabel = labelSprite('COURIER', '#e8f6ff', 0.55); dyn.add(courierLabel);
 const playerFig = figure('#00e5ff', true); dyn.add(playerFig);
+const officerFigs = [];
 const carObjs = new Map();
 let trafficObjs = [], vanObj = null;
 function carObj(c) {
@@ -2133,6 +2192,15 @@ function draw3d(now) {
     }
   }
   for (const id in npcObj) if (!shown[id]) npcObj[id].visible = false;
+  // officers on foot
+  G.officers.forEach((o, i) => {
+    let f = officerFigs[i];
+    if (!f) { f = figure('#2f6bff'); const cap = new T.Mesh(new T.CylinderGeometry(5, 5, 3, 10), new T.MeshBasicMaterial({ color: 0x2f6bff })); cap.position.y = 37; f.userData.parts.body.add(cap); dyn.add(f); officerFigs[i] = f; }
+    f.visible = true;
+    if (o.down) { f.position.set(o.x, 3, o.y); f.rotation.set(0, -o.a, Math.PI / 2); poseFig(f, 0, 0, 0, 0, false); }
+    else { place(f, o.x, o.y, o.a); f.rotation.z = 0; f.rotation.x = 0; poseFig(f, now * 0.012, o.moving ? 1 : 0, o.punchT > 0 ? 1 - o.punchT / 0.25 : 0, Math.max(0, o.flinch / 0.35), dist(o.x, o.y, p.x, p.y) < 80); }
+  });
+  for (let i = G.officers.length; i < officerFigs.length; i++) officerFigs[i].visible = false;
   playerFig.visible = !car;
   if (!car) {
     place(playerFig, p.x, p.y, p.a);
@@ -2293,6 +2361,16 @@ function drawNpcBars() {
     ctx.fillRect(sx - w / 2, sy, w * k, h);
     if (G.angry[n.id]) { ctx.font = '700 9px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#ff3b5c'; ctx.fillText('FIGHTING', sx, sy - 4); }
   }
+  for (const o of G.officers) {
+    if (o.down) continue;
+    const d = dist(o.x, o.y, p.x, p.y); if (d > 300) continue;
+    _v3.set(o.x, 42, o.y).project(camera);
+    if (_v3.z > 1 || Math.abs(_v3.x) > 1.1 || Math.abs(_v3.y) > 1.1) continue;
+    const sx = (_v3.x + 1) / 2 * W, sy = (1 - _v3.y) / 2 * H, w = clamp(2400 / Math.max(d, 40), 26, 60);
+    ctx.fillStyle = 'rgba(5,6,13,.75)'; ctx.fillRect(sx - w / 2 - 1, sy - 1, w + 2, 7);
+    ctx.fillStyle = '#2f6bff'; ctx.fillRect(sx - w / 2, sy, w * o.hp / 3, 5);
+    ctx.font = '700 9px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#7cc4ff'; ctx.fillText('POLICE', sx, sy - 4);
+  }
 }
 function drawUI(now) {
   const p = G.player, t = G.t;
@@ -2371,11 +2449,13 @@ function updateHUD() {
   $('nitroBtn').classList.toggle('on', !!G.player.car);
   $('nitroBtn').style.setProperty('--n', Math.round(G.nitro * 100) + '%');
   const st = Math.ceil(G.wanted); $('stars').textContent = st ? '★'.repeat(st) + '☆'.repeat(5 - st) : '';
-  $('stars').style.color = st && Math.floor(performance.now() / 300) % 2 ? '#2f6bff' : '#ff3b5c';
+  $('stars').style.color = !st ? '' : !G.seen ? '#7a8099' : Math.floor(performance.now() / 300) % 2 ? '#2f6bff' : '#ff3b5c';
   let obj = '';
   if (G.mode === 'ch2') obj = G.hasKey ? 'KEY ✓ · LIGHTHOUSE DOOR' : G.keyDrop ? 'PICK UP THE KEY' : 'FIND THE KEY';
   if (G.race && !G.race.done) obj = `RACE · ${Math.max(0, G.race.end - G.t).toFixed(1)}s`;
   if (G.repairT > 0) obj = `REPAIRING ${Math.round(G.repairT / 2 * 100)}%`;
+  if (G.wanted > 0 && !G.seen) obj = `HIDING · HEAT DROPS IN ${Math.max(0, Math.ceil(HIDE_T - G.calmT))}s`;
+  else if (G.wanted > 0 && G.bustT > 0.3) obj = 'BEING ARRESTED · PUNCH OR RUN!';
   if (G.slowT > 0) obj = 'TIME SLOWED';
   $('objective').textContent = obj;
   for (const [k, id] of [['slow', 'abSlow'], ['rewind', 'abRewind'], ['echo', 'abEcho']]) {
