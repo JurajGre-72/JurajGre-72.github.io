@@ -68,7 +68,13 @@
     width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--pink); color: var(--pink);
     box-shadow: 0 0 14px rgba(255,43,214,.3); display: none; font-size: 12px;
   }
-  #driftBtn.on { display: grid; }
+  #driftBtn.on, #punchBtn.on { display: grid; }
+  #punchBtn {
+    right: calc(env(safe-area-inset-right) + 124px); bottom: calc(env(safe-area-inset-bottom) + 28px);
+    width: 70px; height: 70px; border-radius: 50%; border: 2px solid #ff3b5c; color: #ff6b84;
+    box-shadow: 0 0 14px rgba(255,59,92,.3); display: none; font-size: 12px;
+  }
+  #punchBtn.held { background: rgba(255,59,92,.25); }
   #driftBtn.held { background: rgba(255,43,214,.25); }
 
   #dialog {
@@ -207,6 +213,7 @@
   <div id="abil"><button class="hbtn ab" id="abSlow">SLOW</button><button class="hbtn ab" id="abRewind">REWIND</button><button class="hbtn ab" id="abEcho">ECHO</button></div>
   <button class="hbtn" id="nitroBtn">NITRO</button>
   <button class="hbtn" id="driftBtn">DRIFT</button>
+  <button class="hbtn" id="punchBtn">PUNCH</button>
   <button class="hbtn off" id="actBtn">—</button>
   <div id="dialog"><b id="dlgName"></b><span id="dlgText"></span></div>
   <div id="toast"></div>
@@ -545,6 +552,7 @@ function newGame(mode) {
     flags: { damaged: false, hurt: false, hurtOthers: false, usedCar: false, cars: new Set() },
     anchors: [false, false, false, false], race: null,
     slowT: 0, echoT: 0, used: {}, snaps: [], snapT: 0,
+    punchT: 0, punchCD: 0, npcHp: {}, angry: {}, npcPos: {}, npcAtk: {}, flinch: {},
     shake: 0, done: false, eraseT: 0, lastTick: -1,
     cam: { x: SPAWN.x, y: SPAWN.y, z: 1 }, camA: -Math.PI / 2, manualCam: 0, camFrac: 1,
   };
@@ -621,6 +629,7 @@ window.addEventListener('keydown', e => {
   if (state === 'play' && e.code === 'Digit2') useAbility('rewind');
   if (state === 'play' && e.code === 'Digit3') useAbility('echo');
   if (state === 'play' && e.code === 'KeyR') cycleRadio();
+  if (state === 'play' && e.code === 'KeyF') punch();
   if (state === 'keypad') { if (/^Digit\d$/.test(e.code)) keyIn(e.code.slice(5)); if (e.code === 'Backspace') keyIn('C'); if (e.code === 'Escape') closeKeypad(); }
 });
 window.addEventListener('keyup', e => { keys[e.code] = false; });
@@ -633,6 +642,8 @@ function keyAxes() {
 
 function tapBtn(el, fn) { el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); ensureAudio(); fn(); }); }
 tapBtn($('actBtn'), () => doAction());
+$('punchBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); ensureAudio(); $('punchBtn').classList.add('held'); punch(); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => $('punchBtn').addEventListener(ev, () => $('punchBtn').classList.remove('held')));
 $('driftBtn').addEventListener('pointerdown', e => { e.preventDefault(); input.drift = true; $('driftBtn').classList.add('held'); });
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => $('driftBtn').addEventListener(ev, () => { input.drift = false; $('driftBtn').classList.remove('held'); }));
 tapBtn($('pauseBtn'), () => pauseGame());
@@ -901,10 +912,14 @@ function npcs(t) {
     if (rc.racerDone) { const sp = rc.endSpot || [580, 770]; list.push({ id: 'racer', name: 'RACER', col: '#ffb020', x: sp[0], y: sp[1] }); }
     else list.push({ id: 'racer', name: 'RACER', col: '#ffb020', x: 2400, y: 2572 });
   }
-  for (const n of list) { const k = G.knocked[n.id]; if (k) { n.x = k.x; n.y = k.y; n.down = true; } }
+  for (const n of list) {
+    const o = G.npcPos && G.npcPos[n.id]; if (o) { n.x = o.x; n.y = o.y; }
+    const k = G.knocked[n.id]; if (k) { n.x = k.x; n.y = k.y; n.down = true; }
+  }
   return list;
 }
 function talk(id) {
+  if (G.angry[id]) { say(id.toUpperCase(), id === 'guard' ? 'You want more? Come here!' : 'Back off or I\'ll flatten you!', '#ff3b5c'); return; }
   if (id === 'engineer') {
     const n = G.anchors.filter(Boolean).length;
     say('ENGINEER', n === 4 ? 'Go! The terminal — now!' : `Four anchors pin the loop down. They hide in narrow alleys — too tight for cars, but a bike fits. Released: ${n}/4. Then the terminal.`, '#39ff88');
@@ -971,13 +986,13 @@ function exitCar() {
   collideStatic(p, 10);
 }
 function useTerminal() {
-  const gpx = keyframes(GUARD_PATH, freeRoam ? G.t % 60 : G.t);
+  const gpx = guardPos();
   if (G.mode === 'ch2' && !G.alarm && !(dist(gpx.x, gpx.y, TERMINAL.x, TERMINAL.y) < 110 && !G.knocked.guard)) {
     if (G.anchors.every(Boolean)) { win('ch2'); return; }
     say('TERMINAL', `LOOP INTEGRITY: STABLE. ANCHORS HOLDING: ${4 - G.anchors.filter(Boolean).length}/4.`, '#ffb020'); sfx('deny'); return;
   }
   if (G.alarm) { say('TERMINAL', 'ALARM ACTIVE. Terminal locked until reset. (You attacked the guard.)', '#ff3b5c'); sfx('deny'); return; }
-  const gp = keyframes(GUARD_PATH, freeRoam ? G.t % 60 : G.t);
+  const gp = guardPos();
   if (dist(gp.x, gp.y, TERMINAL.x, TERMINAL.y) < 110) {
     say('GUARD', 'Hands off the terminal! Nobody touches it while I\'m here.', '#ff3b5c'); sfx('deny');
     G.player.y += 30; addClue('guard'); return;
@@ -1070,6 +1085,54 @@ function hurtPlayer(d, why) {
   requestAnimationFrame(() => { el.style.transition = 'opacity .9s'; el.style.opacity = 0; });
   G.shake = Math.max(G.shake, Math.min(0.7, d / 50));
   if (G.hp <= 0) die(why || 'Your body gave up.');
+}
+// ---------- Fist fights ----------
+const NPC_FIGHT = { guard: { hp: 5, dmg: 10, line: 'Big mistake.' }, racer: { hp: 3, dmg: 7, line: 'Oh, you wanna go? Let\'s go!' } };
+const NPC_HP = { guard: 5, racer: 3, stranger: 2, archivist: 2, engineer: 2 };
+function guardPos() { const n = npcs(G.t).find(q => q.id === 'guard'); return n && !n.down ? n : { x: -9999, y: -9999 }; }
+function punch() {
+  const p = G.player;
+  if (state !== 'play' || p.car || G.punchCD > 0 || G.stun > 0) return;
+  G.punchCD = 0.42; G.punchT = 0.25; sfx('drift');
+  let tgt = null, bd = 34;
+  for (const n of npcs(G.t)) { if (n.down) continue; const d = dist(p.x, p.y, n.x, n.y); if (d < bd) { bd = d; tgt = n; } }
+  if (!tgt) return;
+  p.a = Math.atan2(tgt.y - p.y, tgt.x - p.x);
+  if (G.npcHp[tgt.id] === undefined) G.npcHp[tgt.id] = NPC_HP[tgt.id] || 2;
+  G.npcHp[tgt.id]--; G.flinch[tgt.id] = 0.3; G.flags.hurtOthers = true;
+  sfx('hit'); sparks(tgt.x, tgt.y, '#ff3b5c', 6); G.shake = Math.max(G.shake, 0.12);
+  // knock them back a little
+  const o = G.npcPos[tgt.id] || (G.npcPos[tgt.id] = { x: tgt.x, y: tgt.y });
+  const ka = Math.atan2(tgt.y - p.y, tgt.x - p.x); o.x += Math.cos(ka) * 10; o.y += Math.sin(ka) * 10;
+  if (G.npcHp[tgt.id] <= 0) {
+    G.knocked[tgt.id] = { x: o.x, y: o.y }; G.angry[tgt.id] = 0; G.shake = 0.3;
+    crime(tgt.id === 'guard' ? 3 : 2, 'npc'); toast(tgt.name + ' IS DOWN');
+    if (tgt.id === 'guard') { G.alarm = true; say('TOWER', 'SECURITY BREACH. TERMINAL LOCKED.', '#ff3b5c'); }
+    return;
+  }
+  crime(1, 'npc');
+  const f = NPC_FIGHT[tgt.id];
+  if (f && !G.angry[tgt.id]) { G.angry[tgt.id] = 1; say(tgt.name, f.line, '#ff3b5c'); G.npcAtk[tgt.id] = 0.6; }
+  else if (!f) say(tgt.name, ['Ow! What is WRONG with you?', 'Stop it! Help!', 'Why would you do that?!'][G.npcHp[tgt.id] % 3], tgt.col);
+}
+function updateFight(dt) {
+  const p = G.player;
+  if (G.punchCD > 0) G.punchCD -= dt; if (G.punchT > 0) G.punchT -= dt;
+  for (const id in G.flinch) if (G.flinch[id] > 0) G.flinch[id] -= dt;
+  for (const n of npcs(G.t)) {
+    if (!G.angry[n.id] || n.down) continue;
+    const f = NPC_FIGHT[n.id], o = G.npcPos[n.id] || (G.npcPos[n.id] = { x: n.x, y: n.y });
+    const d = dist(o.x, o.y, p.x, p.y);
+    if (d > 700) { G.angry[n.id] = 0; continue; }
+    if (d > 24 && (!p.car)) { const k = Math.min(d - 22, 95 * dt) / d; o.x += (p.x - o.x) * k; o.y += (p.y - o.y) * k; }
+    G.npcAtk[n.id] = (G.npcAtk[n.id] || 0) - dt;
+    if (d < 30 && !p.car && G.npcAtk[n.id] <= 0) {
+      G.npcAtk[n.id] = 1.05; G.npcPunch = { id: n.id, t: 0.25 };
+      sfx('hit'); sparks(p.x, p.y, '#ff3b5c', 5); G.stun = Math.max(G.stun, 0.18);
+      hurtPlayer(f.dmg, n.id === 'guard' ? 'The guard beat you down.' : 'The Racer won the fist fight.');
+    }
+  }
+  if (G.npcPunch && (G.npcPunch.t -= dt) <= 0) G.npcPunch = null;
 }
 function knockNpc(n, c) {
   G.knocked[n.id] = { x: n.x + c.vx * 0.06, y: n.y + c.vy * 0.06 };
@@ -1256,6 +1319,7 @@ function takeSnap() {
     van: Object.assign({}, G.van), core: G.core && Object.assign({}, G.core), relays: G.relays.map(r => r.alive),
     knocked: Object.assign({}, G.knocked), alarm: G.alarm, wanted: G.wanted, calmT: G.calmT, nitro: G.nitro,
     race: G.race && Object.assign({}, G.race), anchors: G.anchors.slice(), healed: G.healed,
+    fight: JSON.stringify({ npcHp: G.npcHp, angry: G.angry, npcPos: G.npcPos }),
   });
   if (G.snaps.length > 32) G.snaps.shift();
 }
@@ -1267,7 +1331,7 @@ function restoreSnap(sn) {
   G.van = Object.assign({}, sn.van); G.core = sn.core && Object.assign({}, sn.core);
   G.relays.forEach((r, i) => { r.alive = sn.relays[i]; });
   G.knocked = Object.assign({}, sn.knocked); G.alarm = sn.alarm; G.wanted = sn.wanted; G.calmT = sn.calmT; G.nitro = sn.nitro;
-  G.race = sn.race && Object.assign({}, sn.race); G.anchors = sn.anchors.slice(); G.healed = sn.healed;
+  G.race = sn.race && Object.assign({}, sn.race); G.anchors = sn.anchors.slice(); G.healed = sn.healed; Object.assign(G, JSON.parse(sn.fight)); G.npcAtk = {}; G.flinch = {};
   G.sparks = []; G.smoke = []; G.lastTick = -1;
 }
 
@@ -1385,7 +1449,7 @@ function update(dt) {
   }
 
   updatePolice(wdt); if (state !== 'play') return;
-  updatePickups(dt);
+  updatePickups(dt); updateFight(dt);
 
   // Core pickup
   if (G.core && dist(p.x, p.y, G.core.x, G.core.y) < 34) {
@@ -1729,14 +1793,29 @@ function carMesh(color, L, Wd, kind) {
   return g;
 }
 function figure(color, isPlayer) {
-  const g = new T.Group(), c = col3(color);
-  const body = new T.Mesh(new T.CylinderGeometry(5.5, 7, 20, 8), isPlayer ? new T.MeshBasicMaterial({ color: c.clone().multiplyScalar(0.6) }) : DARK);
-  body.position.y = 11; g.add(body);
-  const be = new T.LineSegments(new T.EdgesGeometry(body.geometry), new T.LineBasicMaterial({ color: c })); be.position.y = 11; g.add(be);
-  const head = new T.Mesh(new T.SphereGeometry(5.5, 12, 8), new T.MeshBasicMaterial({ color: c })); head.position.y = 27; g.add(head);
-  const ring = new T.Mesh(new T.RingGeometry(11, 14, 24), additive(c, isPlayer ? 0.7 : 0.45)); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.9; g.add(ring);
-  if (isPlayer) { const nose = new T.Mesh(new T.ConeGeometry(3, 8, 6), new T.MeshBasicMaterial({ color: 0xffffff })); nose.rotation.z = -Math.PI / 2; nose.position.set(12, 20, 0); g.add(nose); }
+  const g = new T.Group(), c = col3(color), mat = new T.MeshBasicMaterial({ color: c });
+  const th = isPlayer ? 1.6 : 1.3;
+  const limb = (len, r) => { const piv = new T.Group(), m = new T.Mesh(new T.CylinderGeometry(r, r, len, 5), mat); m.position.y = -len / 2; piv.add(m); return piv; };
+  const body = new T.Group(); g.add(body);
+  const torso = new T.Mesh(new T.CylinderGeometry(th, th, 13, 5), mat); torso.position.y = 21.5; body.add(torso);
+  const head = new T.Mesh(new T.SphereGeometry(4.4, 12, 8), mat); head.position.y = 32.6; body.add(head);
+  const lL = limb(15, th), rL = limb(15, th); lL.position.set(0, 15, -2.4); rL.position.set(0, 15, 2.4);
+  const lA = limb(12, th * 0.85), rA = limb(12, th * 0.85); lA.position.set(0, 27.5, -2.6); rA.position.set(0, 27.5, 2.6);
+  body.add(lL, rL, lA, rA);
+  const ring = new T.Mesh(new T.RingGeometry(9, 12, 24), additive(c, isPlayer ? 0.7 : 0.45)); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.9; g.add(ring);
+  g.userData.parts = { body, lL, rL, lA, rA };
   return g;
+}
+// walk: 0..1 amount, ph: phase; punch/flinch 0..1; fists: raised guard
+function poseFig(f, ph, walk, punchK, flinch, fists) {
+  const P = f.userData.parts; if (!P) return;
+  const sw = Math.sin(ph) * 0.75 * walk;
+  P.lL.rotation.z = sw; P.rL.rotation.z = -sw;
+  P.lA.rotation.set(-0.2, 0, fists ? 1.1 : -sw * 0.8); P.rA.rotation.set(0.2, 0, fists ? 0.9 : sw * 0.8);
+  if (punchK > 0) { const k = Math.sin(punchK * Math.PI); P.rA.rotation.z = P.rA.rotation.z * (1 - k) + 1.65 * k; P.rA.rotation.x = 0.2 - 0.25 * k; P.body.rotation.y = 0.3 * k; }
+  else P.body.rotation.y = 0;
+  P.body.rotation.z = -0.4 * flinch;
+  P.body.position.y = walk > 0 ? Math.abs(Math.sin(ph)) * 1.4 * walk : 0;
 }
 const NPC_COL = { stranger: '#8b5cff', guard: '#ff3b5c', archivist: '#ffb020', racer: '#ffb020', engineer: '#39ff88' };
 const npcObj = {};
@@ -1894,12 +1973,22 @@ function draw3d(now) {
   const list = npcs(t), shown = {};
   for (const n of list) {
     shown[n.id] = 1; const o = npcObj[n.id]; o.visible = true;
-    if (n.down) { o.position.set(n.x, 6, n.y); o.rotation.set(0, 0, Math.PI / 2); o.userData.label.visible = false; }
-    else { o.position.set(n.x, 0, n.y); o.rotation.set(0, -Math.atan2(p.y - n.y, p.x - n.x), 0); o.userData.label.visible = dist(n.x, n.y, p.x, p.y) < 280; }
+    const lx = o.userData.lx, ly = o.userData.ly, mv = lx === undefined ? 0 : Math.hypot(n.x - lx, n.y - ly); o.userData.lx = n.x; o.userData.ly = n.y;
+    o.userData.walk = (o.userData.walk || 0) * 0.85 + (mv > 0.3 ? 1 : 0) * 0.15;
+    if (n.down) { o.position.set(n.x, 3, n.y); o.rotation.set(0, 0, Math.PI / 2); o.userData.label.visible = false; poseFig(o, 0, 0, 0, 0, false); }
+    else {
+      o.position.set(n.x, 0, n.y); o.rotation.set(0, -Math.atan2(p.y - n.y, p.x - n.x), 0); o.userData.label.visible = dist(n.x, n.y, p.x, p.y) < 280;
+      const np = G.npcPunch && G.npcPunch.id === n.id ? 1 - G.npcPunch.t / 0.25 : 0;
+      poseFig(o, now * 0.011, o.userData.walk, np, Math.max(0, (G.flinch[n.id] || 0) / 0.3), !!G.angry[n.id]);
+    }
   }
   for (const id in npcObj) if (!shown[id]) npcObj[id].visible = false;
   playerFig.visible = !car;
-  if (!car) { place(playerFig, p.x, p.y, p.a); playerFig.position.y = Math.abs(Math.sin(now * 0.012)) * (Math.hypot(input.jx, input.jy) > 0.2 ? 1.5 : 0); }
+  if (!car) {
+    place(playerFig, p.x, p.y, p.a);
+    const pk = G.punchT > 0 ? 1 - G.punchT / 0.25 : 0;
+    poseFig(playerFig, now * 0.013, Math.hypot(input.jx, input.jy) > 0.2 ? 1 : 0, pk, G.stun > 0 ? 1 : 0, G.punchT > 0 || Object.values(G.angry).some(Boolean));
+  }
 
   G.relays.forEach((r, i) => {
     const o = relayObjs[i];
@@ -1915,7 +2004,7 @@ function draw3d(now) {
   W3.anchors.forEach((g, i) => { g.visible = G.mode === 'ch2'; const done = G.anchors[i]; g.userData.pil.material.opacity = done ? 0.06 : 0.25 + 0.15 * Math.sin(now * 0.006 + i); g.userData.core.visible = !done; g.userData.core.rotation.y = now * 0.003; });
   W3.crossM.color.setScalar(1).set(G.healed ? 0x1a4a2a : 0x39ff88);
   const echoOn = G.echoT > 0, fut = echoOn ? npcs(t + 10) : [];
-  W3.echo.forEach((f, i) => { const n = fut.find(q => q.id === (i ? 'archivist' : 'guard')); f.visible = !!n && !n.down; if (f.visible) f.position.set(n.x, 0, n.y); });
+  W3.echo.forEach((f, i) => { const n = fut.find(q => q.id === (i ? 'archivist' : 'guard')); f.visible = !!n && !n.down; if (f.visible) { f.position.set(n.x, 0, n.y); poseFig(f, 0, 0, 0, 0, false); } });
   W3.echoVan.visible = echoOn && G.van.mode === 'path';
   if (W3.echoVan.visible) { const kf = keyframes(G.vanPath, Math.min(59.9, t + 10)); W3.echoVan.position.set(kf.x, 17, kf.y); W3.echoVan.rotation.y = -kf.a; }
 
@@ -2016,7 +2105,7 @@ function updateRain(now) {
 
 function drawMenu3d(now) {
   dyn.visible = false; eraseSphere.visible = false;
-  scene.fog.color.copy(FOG); scene.background.copy(BG);
+  scene.fog.color.copy(FOG); scene.background.copy(BG); scene.fog.near = 450; scene.fog.far = 2700;
   W3.edges.material.opacity = 1; W3.bands.material.opacity = 1;
   const a = now * 0.00006;
   camera.position.set(TOWER.x + Math.cos(a) * 1300, 520, TOWER.y + Math.sin(a) * 1300);
@@ -2102,6 +2191,7 @@ function updateHUD() {
   const btn = $('actBtn');
   btn.textContent = a ? a.label : '—'; btn.classList.toggle('off', !a);
   $('driftBtn').classList.toggle('on', !!G.player.car);
+  $('punchBtn').classList.toggle('on', !G.player.car);
   $('nitroBtn').classList.toggle('on', !!G.player.car);
   $('nitroBtn').style.setProperty('--n', Math.round(G.nitro * 100) + '%');
   const st = Math.ceil(G.wanted); $('stars').textContent = st ? '★'.repeat(st) + '☆'.repeat(5 - st) : '';
