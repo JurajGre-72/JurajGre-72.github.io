@@ -2,13 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0e1410">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grudgewood">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Grudgewood</title>
 <meta name="description" content="Grudgewood — a 3D open-world survival game where the forest remembers every cut.">
 <style>
 :root{--moss:#7fb069;--amber:#f2a541;--blood:#d64545;--ink:#0e1410;--panel:rgba(14,20,16,.88);--line:rgba(255,255,255,.12);--text:#eef3ea;--dim:#a8b5a2}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:#000;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;user-select:none;-webkit-user-select:none}
 #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none;display:none}
 .bar{width:200px;height:12px;background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:5px}
@@ -105,6 +113,31 @@ body.touch #bSprint{right:108px;bottom:84px;width:56px;height:56px}
 body.touch #bUse{right:24px;bottom:110px;width:60px;height:60px}
 body.touch #bCraft{right:10px;top:120px;width:60px;height:36px;border-radius:8px}
 body.touch #prompt{top:calc(50% + 40px);font-size:12px}
+
+body.touch #hud{left:env(safe-area-inset-left);right:env(safe-area-inset-right)}
+body.touch .tbtn:active{background:rgba(242,165,65,.35)}
+.touchOnly{display:none}
+body.isTouch .touchOnly{display:block}
+body.isTouch .keyOnly{display:none}
+.settings{display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0;font-size:13px;color:var(--dim)}
+.settings input{width:150px;accent-color:#f2a541}
+@media (orientation:portrait){
+  body.touch #hotbar{bottom:calc(8px + env(safe-area-inset-bottom))}
+  body.touch #slotName{bottom:calc(56px + env(safe-area-inset-bottom))}
+  body.touch #joy{bottom:calc(80px + env(safe-area-inset-bottom));left:16px}
+  body.touch #bAtk{bottom:calc(84px + env(safe-area-inset-bottom));right:14px}
+  body.touch #bJump{bottom:calc(76px + env(safe-area-inset-bottom));right:102px}
+  body.touch #bSprint{bottom:calc(146px + env(safe-area-inset-bottom));right:104px}
+  body.touch #bUse{bottom:calc(172px + env(safe-area-inset-bottom));right:22px}
+  body.touch #bCraft{top:calc(120px + env(safe-area-inset-top))}
+  body.touch #inv{top:118px;right:auto;left:140px;text-align:left}
+  body.touch #map{top:calc(10px + env(safe-area-inset-top))}
+  body.touch #clock{top:calc(8px + env(safe-area-inset-top))}
+  body.touch #stats{top:calc(92px + env(safe-area-inset-top))}
+  body.touch #log{top:36%}
+  #rotateHint{display:block!important}
+}
+#rotateHint{display:none;font-size:12px;color:var(--amber);margin-top:8px}
 </style>
 </head>
 <body>
@@ -155,13 +188,14 @@ body.touch #prompt{top:calc(50% + 40px);font-size:12px}
       <li>Defeated <b>treants</b> drop <b>sap</b>. You need it for the best gear and for the raft.</li>
       <li><b>Escape:</b> build a raft on the sea shore at the island's edge.</li>
     </ul>
-    <div class="keys" id="keyHelp">
+    <div class="keys keyOnly" id="keyHelp">
       <kbd>W A S D</kbd><span>Move &nbsp;·&nbsp; <kbd>Shift</kbd> sprint &nbsp;·&nbsp; <kbd>Space</kbd> jump</span>
       <kbd>Mouse</kbd><span>Look &nbsp;·&nbsp; <kbd>Left click</kbd> swing / use selected item</span>
       <kbd>1–6 / wheel</kbd><span>Select hotbar item</span>
       <kbd>E</kbd><span>Pick berries / add wood to a campfire</span>
       <kbd>F</kbd><span>Eat a berry &nbsp;·&nbsp; <kbd>C</kbd> or <kbd>Tab</kbd> crafting</span>
     </div>
+    <div class="touchOnly" style="font-size:13px;color:var(--dim);margin:10px 0;line-height:1.6"><b style="color:#eef3ea">Phone controls:</b> drag the left side to walk, drag the right side to look. <b>USE</b> swings or uses the selected item (hold it to keep chopping). <b>E</b> picks berries or feeds a fire. Tap the bar at the bottom to switch items.<div id="rotateHint">Tip: turn your phone sideways for a wider view. Add it to your Home Screen to play fullscreen and offline.</div></div>
     <div id="bestTxt" style="font-size:13px;color:var(--amber)"></div>
     <button class="big" id="playBtn">Enter the forest</button>
   </div>
@@ -171,6 +205,9 @@ body.touch #prompt{top:calc(50% + 40px);font-size:12px}
   <div class="panel" style="text-align:center;max-width:380px">
     <h2>Paused</h2>
     <p>The forest waits. It is patient.</p>
+    <div class="settings">Look speed <input type="range" id="sens" min="0.4" max="2.5" step="0.1" value="1"> <span id="sensV">1.0</span></div>
+    <div class="settings">Graphics <select id="gfx" style="background:#223024;color:#eef3ea;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:4px"><option value="low">Low (fast)</option><option value="high">High</option></select></div>
+    <button class="big" id="quitBtn" style="background:#3a4a3c;color:#eef3ea;margin-left:6px">Quit to title</button>
     <button class="big" id="resumeBtn">Resume</button>
   </div>
 </div>
@@ -235,12 +272,20 @@ function heightAt(x, z) {
 }
 function slopeAt(x, z) { const h = heightAt(x, z); return Math.hypot(heightAt(x + 1, z) - h, heightAt(x, z + 1) - h); }
 
+// ---------------- Device / quality ----------------
+const IS_TOUCH = matchMedia('(pointer:coarse)').matches;
+if (IS_TOUCH) document.body.classList.add('isTouch');
+let settings = { sens: 1, gfx: IS_TOUCH ? 'low' : 'high' };
+try { Object.assign(settings, JSON.parse(localStorage.getItem('grudgewood_settings') || '{}')); } catch (e) { }
+const LOW = settings.gfx === 'low';
+function saveSettings() { try { localStorage.setItem('grudgewood_settings', JSON.stringify(settings)); } catch (e) { } }
+
 // ---------------- Renderer / scene ----------------
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+const renderer = new THREE.WebGLRenderer({ antialias: !LOW, powerPreference: 'high-performance' });
+renderer.setPixelRatio(LOW ? Math.min(devicePixelRatio, 1) : Math.min(devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = LOW ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.domElement.id = 'game';
 document.body.prepend(renderer.domElement);
 const canvas = renderer.domElement;
@@ -248,15 +293,16 @@ const canvas = renderer.domElement;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9ccbea);
 scene.fog = new THREE.Fog(0x9ccbea, 40, 250);
-const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 700);
+const camera = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 80 : 70, innerWidth / innerHeight, 0.05, 700);
 camera.rotation.order = 'YXZ';
 scene.add(camera);
 
 const hemi = new THREE.HemisphereLight(0xcfe8ff, 0x3a4a2a, 0.6); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff1d6, 1.0);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 1, far: 320 });
+const SH = LOW ? 40 : 70;
+sun.shadow.mapSize.set(LOW ? 1024 : 2048, LOW ? 1024 : 2048);
+Object.assign(sun.shadow.camera, { left: -SH, right: SH, top: SH, bottom: -SH, near: 1, far: 320 });
 sun.shadow.bias = -0.0006;
 sun.shadow.normalBias = 0.04;
 scene.add(sun); scene.add(sun.target);
@@ -273,7 +319,7 @@ const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAtten
 const stars = new THREE.Points(starGeo, starMat); scene.add(stars);
 
 // ---------------- Terrain ----------------
-const TSIZE = HALF * 2 + 200, TSEG = 230;
+const TSIZE = HALF * 2 + 200, TSEG = LOW ? 160 : 230;
 {
   const g = new THREE.PlaneGeometry(TSIZE, TSIZE, TSEG, TSEG); g.rotateX(-Math.PI / 2);
   const pos = g.attributes.position;
@@ -334,6 +380,7 @@ for (let gx = -HALF; gx <= HALF; gx += 6.4) for (let gz = -HALF; gz <= HALF; gz 
   if (slopeAt(x, z) > 1.1) continue;
   if (Math.hypot(x - SPAWN.x, z - SPAWN.z) < 14) continue;
   const r0 = wrand();
+  if (LOW && hash2(Math.round(x * 10), Math.round(z * 10)) < 0.3) continue;
   const type = h > 20 ? (r0 < 0.85 ? TYPE_PINE : TYPE_BIRCH) : (r0 < 0.25 ? TYPE_BIRCH : r0 < 0.5 ? TYPE_PINE : TYPE_OAK);
   const t = { x, z, y: h, type, rot: wrand() * 6.28, state: 0, shake: 0, idx: trees.length };
   if (type === TYPE_OAK) { t.h = 3 + wrand() * 1.6; t.r = 1.0 + wrand() * 0.45; t.cr = 2.3 + wrand() * 0.9; t.ch = t.cr * 0.85; t.cy = t.cr * 0.45; }
@@ -924,11 +971,12 @@ function damagePlayer(n, sx, sz, src) {
   p.hp -= n; p.invuln = 0.45; p.hurtT = 0;
   const dx = p.x - sx, dz = p.z - sz, d = Math.hypot(dx, dz) || 1;
   p.kx = dx / d * 9; p.kz = dz / d * 9;
-  sfx.hurt(); shakeCam(0.35);
+  sfx.hurt(); shakeCam(0.35); buzz(n > 15 ? 120 : 60);
   $('vignette').style.opacity = '1'; setTimeout(() => $('vignette').style.opacity = '0', 180);
   if (p.hp <= 0) { p.hp = 0; endGame(false, src); }
 }
 let camShake = 0;
+function buzz(ms) { if (touchMode && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
 function shakeCam(a) { camShake = Math.max(camShake, a); }
 
 const keys = {};
@@ -990,7 +1038,9 @@ function updatePlayer(dt) {
 function findTarget(reach) {
   const p = player, fx = -Math.sin(p.yaw), fz = -Math.cos(p.yaw);
   let best = null, bd = 1e9;
+  const assist = touchMode ? 0.3 : 0;
   const consider = (kind, obj, x, z, rad, minDot) => {
+    minDot -= assist;
     const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz) || 0.001;
     const eff = d - rad; if (eff > reach) return;
     const dot = (dx * fx + dz * fz) / d; if (dot < minDot && d > rad + 0.3) return;
@@ -1011,6 +1061,7 @@ function weapon() {
 function resolveSwing() {
   const tg = findTarget(2.7); if (!tg) return;
   const w = weapon(), p = player;
+  buzz(15);
   if (tg.kind === 'treant') { damageTreant(tg.obj, w.dmg, p.x, p.z, w.burn); sfx.hitTreant(); shakeCam(0.12); }
   else if (tg.kind === 'rock') {
     const r = tg.obj; r.hp -= p.axe ? 2 : 1; sfx.rock(); burst(r.x, r.y + r.s * 0.5, r.z, 0x8a8680, 6, 3);
@@ -1128,7 +1179,9 @@ function updateCombat(dt) {
   // view model animation
   const k = p.swingT > 0 ? Math.sin(Math.min(1, p.swingT / 0.4) * Math.PI) : 0;
   const mv = Math.hypot(p.vx, p.vz);
-  vm.position.set(0.42 + Math.sin(p.bob * 0.5) * 0.015 * mv / 5, -0.4 + Math.abs(Math.cos(p.bob * 0.5)) * 0.015 * mv / 5 - k * 0.1, -0.75);
+  const vmX = Math.min(0.42, Math.tan(camera.fov * Math.PI / 360) * 0.75 * camera.aspect * 0.62);
+  vm.scale.setScalar(Math.min(1, camera.aspect * 1.25));
+  vm.position.set(vmX + Math.sin(p.bob * 0.5) * 0.015 * mv / 5, -0.4 + Math.abs(Math.cos(p.bob * 0.5)) * 0.015 * mv / 5 - k * 0.1, -0.75);
   vm.rotation.set(-k * 1.4, k * 0.4, k * 0.2);
   const tf = vmModels.torch.userData.flame; tf.visible = p.torchBurn > 0; tf.scale.setScalar(0.9 + Math.random() * 0.2);
   torchLight.intensity = (p.slot === 1 && p.torchBurn > 0) ? 1.7 + Math.random() * 0.2 : 0;
@@ -1187,7 +1240,7 @@ function updateSky() {
   if (isDay) { sun.color.setHex(0xfff1d6).lerp(SKY_DUSK, 1 - smoothstep(0.2, 0.5, Math.sin(a))); sun.intensity = 0.1 + 0.95 * L; hemi.intensity = 0.15 + 0.5 * L; hemi.color.setHex(0xcfe8ff); }
   else { sun.color.setHex(0x7088c0); sun.intensity = 0.12 + 0.12 * Math.sin(a); hemi.intensity = 0.16; hemi.color.setHex(0x4a62a0); }
   scene.background.copy(skyC); scene.fog.color.copy(skyC);
-  scene.fog.near = lerp(6, 50, L); scene.fog.far = lerp(75, 260, L);
+  scene.fog.near = lerp(6, LOW ? 35 : 50, L); scene.fog.far = lerp(LOW ? 60 : 75, LOW ? 170 : 260, L);
   starMat.opacity = 1 - smoothstep(0, 0.5, L * 3);
   stars.position.copy(camera.position);
   celestial.position.set(camera.position.x + dir.x * 450, camera.position.y + dir.y * 450, camera.position.z + dir.z * 450);
@@ -1322,9 +1375,14 @@ function endGame(won, cause) {
   $('hud').style.display = 'none'; $('touchUI').style.display = 'none';
 }
 function lockPointer() { try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => { }); } catch (e) { } }
+function goFullscreen() {
+  const el = document.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (rq && !document.fullscreenElement) { try { const r = rq.call(el, { navigationUI: 'hide' }); if (r && r.then) r.then(() => { try { screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } }).catch(() => { }); } catch (e) { } }
+}
 function startGame(isTouch) {
   initAudio();
-  touchMode = !!isTouch;
+  touchMode = !!isTouch || IS_TOUCH;
+  if (touchMode) goFullscreen();
   document.body.classList.toggle('touch', touchMode);
   newGame();
   $('titleScreen').classList.remove('show'); $('endScreen').classList.remove('show');
@@ -1340,6 +1398,13 @@ $('againBtn').addEventListener('pointerup', e => startGame(e.pointerType === 'to
 $('resumeBtn').addEventListener('click', () => { if (touchMode) { state = 'play'; $('pauseScreen').classList.remove('show'); } else lockPointer(); });
 $('closeCraft').addEventListener('click', closeCraft);
 showBest();
+$('sens').value = settings.sens; $('sensV').textContent = (+settings.sens).toFixed(1); $('gfx').value = settings.gfx;
+$('sens').addEventListener('input', e => { settings.sens = +e.target.value; $('sensV').textContent = settings.sens.toFixed(1); saveSettings(); });
+$('gfx').addEventListener('change', e => { settings.gfx = e.target.value; saveSettings(); msg('Graphics change applies after reloading the page.', '#f2a541'); });
+for (const id of ['sens', 'gfx']) $(id).addEventListener('pointerdown', e => e.stopPropagation());
+$('quitBtn').addEventListener('click', () => { state = 'title'; $('pauseScreen').classList.remove('show'); $('hud').style.display = 'none'; $('touchUI').style.display = 'none'; showBest(); $('titleScreen').classList.add('show'); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') { state = 'paused'; mouseDown = false; touch.atk = false; $('pauseScreen').classList.add('show'); } });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { try { navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { } }
 
 document.addEventListener('pointerlockchange', () => {
   if (document.pointerLockElement === canvas) {
@@ -1362,12 +1427,12 @@ addEventListener('keyup', e => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; mouseDown = false; });
 document.addEventListener('mousemove', e => {
   if (state !== 'play' || document.pointerLockElement !== canvas) return;
-  player.yaw -= e.movementX * 0.0022; player.pitch = clamp(player.pitch - e.movementY * 0.0022, -1.45, 1.45);
+  const k = 0.0022 * settings.sens; player.yaw -= e.movementX * k; player.pitch = clamp(player.pitch - e.movementY * k, -1.45, 1.45);
 });
 canvas.addEventListener('mousedown', e => { if (state === 'play' && e.button === 0 && !touchMode) { mouseDown = true; attackPressed = true; } });
 addEventListener('mouseup', e => { if (e.button === 0) mouseDown = false; });
 addEventListener('wheel', e => { if (state !== 'play') return; selectSlot((player.slot + (e.deltaY > 0 ? 1 : -1) + SLOTS.length) % SLOTS.length); }, { passive: true });
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+addEventListener('resize', () => { camera.fov = innerWidth < innerHeight ? 80 : 70; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Touch
 canvas.addEventListener('touchstart', e => {
@@ -1381,7 +1446,7 @@ canvas.addEventListener('touchmove', e => {
   e.preventDefault(); if (state !== 'play') return;
   for (const t of e.changedTouches) {
     if (t.identifier === touch.joyId) { let dx = (t.clientX - touch.ox) / 50, dy = (t.clientY - touch.oy) / 50; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } touch.jx = dx; touch.jy = dy; $('joyK').style.transform = `translate(${dx * 34}px,${dy * 34}px)`; }
-    else if (t.identifier === touch.lookId) { player.yaw -= (t.clientX - touch.lx) * 0.006; player.pitch = clamp(player.pitch - (t.clientY - touch.ly) * 0.006, -1.4, 1.4); touch.lx = t.clientX; touch.ly = t.clientY; }
+    else if (t.identifier === touch.lookId) { const k = 0.0065 * settings.sens; player.yaw -= (t.clientX - touch.lx) * k; player.pitch = clamp(player.pitch - (t.clientY - touch.ly) * k, -1.4, 1.4); touch.lx = t.clientX; touch.ly = t.clientY; }
   }
 }, { passive: false });
 const endTouch = e => { for (const t of e.changedTouches) { if (t.identifier === touch.joyId) { touch.joyId = null; touch.jx = touch.jy = 0; $('joyK').style.transform = ''; const j = $('joy'); j.style.left = ''; j.style.top = ''; j.style.bottom = ''; } if (t.identifier === touch.lookId) touch.lookId = null; } };
