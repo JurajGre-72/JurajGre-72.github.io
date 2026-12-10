@@ -1,6 +1,60 @@
 {
  "items": [
   {
+   "id": "sukl_web:https://www.sukl.sk/sumamed-93590-2:9882bca9f1",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Sumamed 93590",
+   "url": "https://www.sukl.sk/sumamed-93590-2",
+   "date": "2026-12-10T09:03:07Z",
+   "detected": "2026-12-10T09:03:07Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Sumamed 93590” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Sumamed 93590“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Sumamed 93590",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/paralen-100-mg-capiky-27613-2:a26f26f7a7",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: PARALEN 100 mg čapíky 27613",
+   "url": "https://www.sukl.sk/paralen-100-mg-capiky-27613-2",
+   "date": "2026-12-10T09:03:06Z",
+   "detected": "2026-12-10T09:03:06Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “PARALEN 100 mg čapíky 27613” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „PARALEN 100 mg čapíky 27613“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: PARALEN 100 mg čapíky 27613",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
    "id": "sdp:https://health.ec.europa.eu/medicinal-products/falsified-medicines_en:5579f5f323",
    "source": "sdp",
    "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
@@ -29397,101 +29451,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
+   "checked": "2026-12-10T09:02:22Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
-   "new": 2,
+   "checked": "2026-12-10T09:02:22Z",
+   "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
+   "checked": "2026-12-10T09:02:22Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
+   "checked": "2026-12-10T09:02:22Z",
    "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
+   "checked": "2026-12-10T09:02:22Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
+   "checked": "2026-12-10T09:02:22Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
-   "new": 3,
+   "checked": "2026-12-10T09:02:22Z",
+   "new": 0,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
+   "checked": "2026-12-10T09:02:22Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
+   "checked": "2026-12-10T09:02:22Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
+   "checked": "2026-12-10T09:02:22Z",
    "new": 0,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
-   "new": 1,
+   "checked": "2026-12-10T09:02:22Z",
+   "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
-   "new": 5,
+   "checked": "2026-12-10T09:02:22Z",
+   "new": 2,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
+   "checked": "2026-12-10T09:02:22Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-09T18:26:59Z",
-   "new": 2,
+   "checked": "2026-12-10T09:02:22Z",
+   "new": 0,
    "error": null
   }
  },
- "updated": "2026-12-09T18:26:59Z"
+ "updated": "2026-12-10T09:02:22Z"
 }
