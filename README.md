@@ -12,5 +12,5 @@ legislation monitoring (desktop app).
 
 ## One Minute to Live
 
-[`one-minute/`](one-minute/) – a 60-second time-loop mystery game for phones. Every night at midnight a blackout
+[`one-minute/`](one-minute/) – a 3D 60-second time-loop mystery game for phones (Three.js r128, vendored). Every night at midnight a blackout
 erases the city; only you remember. Play: https://jurajgre-72.github.io/one-minute/
