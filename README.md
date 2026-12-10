@@ -9,3 +9,8 @@ relevant to pharmaceutical and veterinary distribution. Dashboard: https://juraj
 
 [`sop-archiv/`](sop-archiv/) – offline archive for SOPs and organizational directives with review reminders and
 legislation monitoring (desktop app).
+
+## One Minute to Live
+
+[`one-minute/`](one-minute/) – a 60-second time-loop mystery game for phones. Every night at midnight a blackout
+erases the city; only you remember. Play: https://jurajgre-72.github.io/one-minute/
