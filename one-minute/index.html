@@ -1141,8 +1141,17 @@ function hurtPlayer(d, why) {
   if (G.hp <= 0) die(why || 'Your body gave up.');
 }
 // ---------- Fist fights ----------
-const NPC_FIGHT = { docker: { hp: 6, dmg: 12, line: 'You picked the wrong dock, friend.' }, guard: { hp: 5, dmg: 10, line: 'Big mistake.' }, racer: { hp: 3, dmg: 7, line: 'Oh, you wanna go? Let\'s go!' } };
-const NPC_HP = { docker: 6, keeper: 2, ferryman: 2, guard: 5, racer: 3, stranger: 2, archivist: 2 };
+// Everyone fights back. hp = punches to knock them out, dmg = what their punches do to you
+const NPC_FIGHT = {
+  docker:    { dmg: 12, line: 'You picked the wrong dock, friend.' },
+  guard:     { dmg: 10, line: 'Big mistake.' },
+  racer:     { dmg: 7, line: 'Oh, you wanna go? Let\'s go!' },
+  stranger:  { dmg: 8, line: 'I didn\'t remember you being like this. Fine.' },
+  archivist: { dmg: 4, line: 'I may be old, but I\'ve read every book on boxing!' },
+  keeper:    { dmg: 6, line: 'Thirty years on that rock. I can handle you.' },
+  ferryman:  { dmg: 7, line: 'Nobody hits me on my own boat!', stay: true },
+};
+const NPC_HP = { docker: 6, guard: 5, stranger: 4, racer: 3, keeper: 3, ferryman: 3, archivist: 2 };
 function guardPos() { const n = npcs(G.t).find(q => q.id === 'guard'); return n && !n.down ? n : { x: -9999, y: -9999 }; }
 function punch() {
   const p = G.player;
@@ -1179,12 +1188,12 @@ function updateFight(dt) {
     const f = NPC_FIGHT[n.id], o = G.npcPos[n.id] || (G.npcPos[n.id] = { x: n.x, y: n.y });
     const d = dist(o.x, o.y, p.x, p.y);
     if (d > 700) { G.angry[n.id] = 0; continue; }
-    if (d > 24 && (!p.car)) { const k = Math.min(d - 22, 95 * dt) / d; o.x += (p.x - o.x) * k; o.y += (p.y - o.y) * k; }
+    if (d > 24 && !p.car && !f.stay) { const k = Math.min(d - 22, 95 * dt) / d; o.x += (p.x - o.x) * k; o.y += (p.y - o.y) * k; }
     G.npcAtk[n.id] = (G.npcAtk[n.id] || 0) - dt;
     if (d < 30 && !p.car && G.npcAtk[n.id] <= 0) {
       G.npcAtk[n.id] = 1.05; G.npcPunch = { id: n.id, t: 0.25 };
       sfx('hit'); sparks(p.x, p.y, '#ff3b5c', 5); G.stun = Math.max(G.stun, 0.18);
-      hurtPlayer(f.dmg, n.id === 'guard' ? 'The guard beat you down.' : n.id === 'docker' ? 'Tomas threw you off the pier.' : 'The Racer won the fist fight.');
+      hurtPlayer(f.dmg, { guard: 'The guard beat you down.', docker: 'Tomas threw you off the pier.', racer: 'The Racer won the fist fight.', stranger: 'The Stranger knew every move you would make.', archivist: 'Knocked out by a librarian. It happens.', keeper: 'Mira put your lights out.', ferryman: 'The Ferryman threw you in the harbor.' }[n.id] || 'You lost the fight.');
     }
   }
   if (G.npcPunch && (G.npcPunch.t -= dt) <= 0) G.npcPunch = null;
@@ -2269,6 +2278,22 @@ function drawMenu3d(now) {
 }
 
 // --- 2D overlay (joystick, minimap, vignette, erase text)
+const _v3 = new THREE.Vector3();
+function drawNpcBars() {
+  const p = G.player;
+  for (const n of npcs(G.t)) {
+    if (n.down) continue;
+    const max = NPC_HP[n.id] || 2, hp = G.npcHp[n.id] === undefined ? max : G.npcHp[n.id], d = dist(n.x, n.y, p.x, p.y);
+    if (d > 260 && hp === max && !G.angry[n.id]) continue;
+    _v3.set(n.x, 42, n.y).project(camera);
+    if (_v3.z > 1 || Math.abs(_v3.x) > 1.1 || Math.abs(_v3.y) > 1.1) continue;
+    const sx = (_v3.x + 1) / 2 * W, sy = (1 - _v3.y) / 2 * H, w = clamp(2400 / Math.max(d, 40), 26, 60), h = 5;
+    ctx.fillStyle = 'rgba(5,6,13,.75)'; ctx.fillRect(sx - w / 2 - 1, sy - 1, w + 2, h + 2);
+    const k = hp / max; ctx.fillStyle = G.angry[n.id] ? '#ff3b5c' : k > 0.5 ? '#39ff88' : '#ffb020';
+    ctx.fillRect(sx - w / 2, sy, w * k, h);
+    if (G.angry[n.id]) { ctx.font = '700 9px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#ff3b5c'; ctx.fillText('FIGHTING', sx, sy - 4); }
+  }
+}
 function drawUI(now) {
   const p = G.player, t = G.t;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -2277,6 +2302,7 @@ function drawUI(now) {
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, danger ? `rgba(255,30,70,${0.25 + 0.15 * Math.sin(now * 0.015)})` : 'rgba(0,0,0,.5)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  if (state === 'play' || state === 'keypad') drawNpcBars();
 
   // minimap (north-up) with view cone
   const ms = Math.min(120, Math.max(84, W * 0.24)), mx = W - ms - 10, my = (W < 640 ? 74 : 12) + safeTop;
