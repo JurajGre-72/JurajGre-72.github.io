@@ -1,6 +1,103 @@
 {
  "items": [
   {
+   "id": "sdp:https://health.ec.europa.eu/medicinal-products/falsified-medicines_en:854f2a9e8a",
+   "source": "sdp",
+   "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
+   "title": "Changed: EU – Falsified medicines and safety features (FMD)",
+   "url": "https://health.ec.europa.eu/medicinal-products/falsified-medicines_en",
+   "date": "2026-12-11T06:11:20Z",
+   "detected": "2026-12-11T06:11:20Z",
+   "category": "SDP / GDP",
+   "priority": "high",
+   "tags": [
+    "Wholesale distribution"
+   ],
+   "summary": "Added: News announcement: 10 December 2026 · Video summary - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Removed: 2 lines",
+   "explain": {
+    "about": "Official good-distribution-practice (SDP/GDP) reference page: EU – Falsified medicines and safety features (FMD).",
+    "what_changed": "Added: News announcement: 10 December 2026 · Video summary - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Removed: 2 lines",
+    "impact": "Check whether your SDP procedures (SOPs, training, quality system) need updating.",
+    "auto": true,
+    "sk": {
+     "about": "Oficiálna referenčná stránka správnej distribučnej praxe (SDP/GDP): EU – Falsified medicines and safety features (FMD).",
+     "what_changed": "Pridané: News announcement: 10 December 2026 · Video summary - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Odstránené riadky: 2",
+     "impact": "Skontrolujte, či treba aktualizovať vaše postupy SDP (SOP, školenia, systém kvality)."
+    }
+   },
+   "title_sk": "Zmena: EU – Falsified medicines and safety features (FMD)",
+   "category_sk": "SDP / GDP",
+   "tags_sk": [
+    "Veľkodistribúcia"
+   ]
+  },
+  {
+   "id": "sdp:https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en:6dae66c06e",
+   "source": "sdp",
+   "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
+   "title": "Changed: EU – EudraLex Volume 4 (GMP/GDP guidelines)",
+   "url": "https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en",
+   "date": "2026-12-11T06:11:19Z",
+   "detected": "2026-12-11T06:11:19Z",
+   "category": "SDP / GDP",
+   "priority": "high",
+   "tags": [
+    "Wholesale distribution",
+    "Veterinary care"
+   ],
+   "summary": "Added: News announcement: 10 December 2026 · Video summary - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Removed: 2 lines",
+   "explain": {
+    "about": "Official good-distribution-practice (SDP/GDP) reference page: EU – EudraLex Volume 4 (GMP/GDP guidelines).",
+    "what_changed": "Added: News announcement: 10 December 2026 · Video summary - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Removed: 2 lines",
+    "impact": "Check whether your SDP procedures (SOPs, training, quality system) need updating.",
+    "auto": true,
+    "sk": {
+     "about": "Oficiálna referenčná stránka správnej distribučnej praxe (SDP/GDP): EU – EudraLex Volume 4 (GMP/GDP guidelines).",
+     "what_changed": "Pridané: News announcement: 10 December 2026 · Video summary - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Odstránené riadky: 2",
+     "impact": "Skontrolujte, či treba aktualizovať vaše postupy SDP (SOP, školenia, systém kvality)."
+    }
+   },
+   "title_sk": "Zmena: EU – EudraLex Volume 4 (GMP/GDP guidelines)",
+   "category_sk": "SDP / GDP",
+   "tags_sk": [
+    "Veľkodistribúcia",
+    "Veterinárna starostlivosť"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov/postregistracne-procesy/sunset-clause:a86532b8b9",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Updated page: Sunset Clause",
+   "url": "https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov/postregistracne-procesy/sunset-clause",
+   "date": "2026-12-11T06:11:11Z",
+   "detected": "2026-12-11T06:11:11Z",
+   "category": "ŠÚKL notice",
+   "priority": "high",
+   "tags": [
+    "Medicines",
+    "Medical devices"
+   ],
+   "summary": "Zakládne informácie a prehľad legislatívy. · Článok · Posledná zmena: 01.08.2022 · Obsah · § 56 ods. 4 písm. i) a j) zákona č. 362/2011 Z.z. o liekoch a zdravotníckych pomôckach a o zmene a doplnení niektorých zákonov",
+   "explain": {
+    "about": "ŠÚKL web page “Sunset Clause” (ŠÚKL notice).",
+    "what_changed": "The page was updated. It begins: Zakládne informácie a prehľad legislatívy. · Článok · Posledná zmena: 01.08.2022 · Obsah · § 56 ods. 4 písm. i) a j) zákona č. 362/2011 Z.z. o liekoch a zdravotníckych pomôckach a o zmene a doplnení niektorých zákonov",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Sunset Clause“ (Oznam ŠÚKL).",
+     "what_changed": "Stránka bola aktualizovaná. Začína: Zakládne informácie a prehľad legislatívy. · Článok · Posledná zmena: 01.08.2022 · Obsah · § 56 ods. 4 písm. i) a j) zákona č. 362/2011 Z.z. o liekoch a zdravotníckych pomôckach a o zmene a doplnení niektorých zákonov",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Aktualizovaná stránka: Sunset Clause",
+   "category_sk": "Oznam ŠÚKL",
+   "tags_sk": [
+    "Lieky",
+    "Zdravotnícke pomôcky"
+   ]
+  },
+  {
    "id": "sukl_web:https://www.sukl.sk/sumamed-93590-2:9882bca9f1",
    "source": "sukl_web",
    "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
@@ -53,6 +150,39 @@
    "title_sk": "Nová stránka: PARALEN 100 mg čapíky 27613",
    "category_sk": "Web ŠÚKL",
    "tags_sk": []
+  },
+  {
+   "id": "lp:LPEU/2026/99:PROCES_UKONCENY",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LPEU/2026/99 · Akt EÚ: COM(2025)1021 Návrh SMERNICA EURÓPSKEHO PARLAMENTU A RADY, ktorou sa mení smernica Rady 98/58/ES a smernica Európskeho parlamentu a Rady 2009/128/ES, pokiaľ ide o zjednodušenie a posilnenie požiadaviek na bezpečnosť potravín a krmív, a ktorou sa zrušujú smernice Rady 82/711/EHS a 85/572/EHS",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LPEU/2026/99",
+   "date": "2026-12-10T08:00:00Z",
+   "detected": "2026-12-11T06:11:02Z",
+   "category": "Draft law",
+   "priority": "medium",
+   "tags": [
+    "Veterinary care",
+    "Proces ukončený"
+   ],
+   "summary": "Stage: Proces ukončený (since 10.12.2026)",
+   "explain": {
+    "about": "EU act handled by a Slovak ministry in the Slov-Lex legislative process: COM(2025)1021 Návrh SMERNICA EURÓPSKEHO PARLAMENTU A RADY, ktorou sa mení smernica Rady 98/58/ES a smernica Európskeho parlamentu a Rady 2009/128/ES, pokiaľ ide o zjednodušenie a posilnenie požiadaviek na bezpečnosť…",
+    "what_changed": "Stage: Proces ukončený (since 10.12.2026)",
+    "impact": "The legislative process has ended: check whether it was published as law or stopped.",
+    "auto": true,
+    "sk": {
+     "about": "Akt EÚ v gescii slovenského ministerstva v legislatívnom procese Slov-Lex: COM(2025)1021 Návrh SMERNICA EURÓPSKEHO PARLAMENTU A RADY, ktorou sa mení smernica Rady 98/58/ES a smernica Európskeho parlamentu a Rady 2009/128/ES, pokiaľ ide o zjednodušenie a posilnenie požiadaviek na bezpečnosť…",
+     "what_changed": "Štádium: Proces ukončený (od 10.12.2026)",
+     "impact": "Legislatívny proces sa skončil: overte, či bol predpis vyhlásený, alebo zastavený."
+    }
+   },
+   "title_sk": "LPEU/2026/99 · Akt EÚ: COM(2025)1021 Návrh SMERNICA EURÓPSKEHO PARLAMENTU A RADY, ktorou sa mení smernica Rady 98/58/ES a smernica Európskeho parlamentu a Rady 2009/128/ES, pokiaľ ide o zjednodušenie a posilnenie požiadaviek na bezpečnosť potravín a krmív, a ktorou sa zrušujú smernice Rady 82/711/EHS a 85/572/EHS",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Veterinárna starostlivosť",
+    "Proces ukončený"
+   ]
   },
   {
    "id": "sdp:https://health.ec.europa.eu/medicinal-products/falsified-medicines_en:5579f5f323",
@@ -29451,101 +29581,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
+   "checked": "2026-12-11T06:10:27Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
+   "checked": "2026-12-11T06:10:27Z",
    "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
+   "checked": "2026-12-11T06:10:27Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
+   "checked": "2026-12-11T06:10:27Z",
    "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
+   "checked": "2026-12-11T06:10:27Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
+   "checked": "2026-12-11T06:10:27Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
-   "new": 0,
+   "checked": "2026-12-11T06:10:27Z",
+   "new": 1,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
+   "checked": "2026-12-11T06:10:27Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
+   "checked": "2026-12-11T06:10:27Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
+   "checked": "2026-12-11T06:10:27Z",
    "new": 0,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
+   "checked": "2026-12-11T06:10:27Z",
    "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
-   "new": 2,
+   "checked": "2026-12-11T06:10:27Z",
+   "new": 1,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
+   "checked": "2026-12-11T06:10:27Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-10T09:02:22Z",
-   "new": 0,
+   "checked": "2026-12-11T06:10:27Z",
+   "new": 2,
    "error": null
   }
  },
- "updated": "2026-12-10T09:02:22Z"
+ "updated": "2026-12-11T06:10:27Z"
 }

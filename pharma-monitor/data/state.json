@@ -5964,7 +5964,7 @@
     ]
    },
    "LP/2026/492": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "ROKOVANIE_POV",
     "rel": 0,
     "tags": []
    },
@@ -6019,7 +6019,7 @@
     "tags": []
    },
    "LP/2026/496": {
-    "stage": "ROKOVANIE_POV",
+    "stage": "ROKOVANIE_NRSR",
     "rel": 0,
     "tags": []
    },
@@ -6150,7 +6150,7 @@
     "stage_name": "Spracovanie predkladateľom"
    },
    "LP/2026/521": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "ROKOVANIE_VLADA",
     "rel": 0,
     "tags": []
    },
@@ -6702,7 +6702,7 @@
     "tags": []
    },
    "LPEU/2026/644": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -8254,7 +8254,7 @@
     "tags": []
    },
    "LP/2026/553": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "ROKOVANIE_POV",
     "rel": 0,
     "tags": []
    },
@@ -8297,7 +8297,7 @@
     "tags": []
    },
    "LP/2026/554": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "ROKOVANIE_VLADA",
     "rel": 0,
     "tags": []
    },
@@ -9004,7 +9004,7 @@
     "tags": []
    },
    "LP/2026/617": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "ROKOVANIE_VLADA",
     "rel": 0,
     "tags": []
    },
@@ -9777,7 +9777,7 @@
     "tags": []
    },
    "LP/2026/680": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9950,6 +9950,24 @@
     "stage_name": "Pripomienkové konanie"
    },
    "LP/2026/689": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/842": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/99": {
+    "stage": "PROCES_UKONCENY",
+    "rel": 2,
+    "tags": [
+     "Veterinary care"
+    ],
+    "stage_name": "Proces ukončený"
+   },
+   "LP/2026/692": {
     "stage": "MPK",
     "rel": 0,
     "tags": []
@@ -10802,7 +10820,14 @@
    "32026M12679": "2026-12-09T18:27:55Z",
    "32026M12701": "2026-12-09T18:27:55Z",
    "32026M12577": "2026-12-09T18:27:55Z",
-   "32026M12588": "2026-12-09T18:27:55Z"
+   "32026M12588": "2026-12-09T18:27:55Z",
+   "32026D06517": "2026-12-11T06:11:33Z",
+   "32026R2697": "2026-12-11T06:11:33Z",
+   "32026D06515": "2026-12-11T06:11:33Z",
+   "32026R2704": "2026-12-11T06:11:33Z",
+   "32026D2100": "2026-12-11T06:11:33Z",
+   "32026D06516": "2026-12-11T06:11:33Z",
+   "32026D06518": "2026-12-11T06:11:33Z"
   }
  },
  "kategorizacia": {
@@ -12579,7 +12604,7 @@
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/pre-media/tlacove-spravy/v-eu-je-registrovanych-83-orphan-liekov": "2026-09-14",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/bezpecnost-liekov/bezpecnost-liekov-archiv/bezpecnostne-upozornenia-archiv/aktualizacia-informacii-o-liekoch-s-obsahom-ambroxolu-a-bromhexinu-v-suvislosti-s-rizikom-alergie-a-koznych-reakcii": "2026-09-14",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov/postregistracne-procesy/pozastavenie-registracie-lieku": "2026-09-14",
-   "https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov/postregistracne-procesy/sunset-clause": "2026-11-09",
+   "https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov/postregistracne-procesy/sunset-clause": "2026-12-10",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/pre-media/tlacove-spravy/informacie-o-zmene-sposobu-vydaja-lieku-stopex-na-suchy-kasel-tbl-30x30-mg-a-stopex-junior-15-mg-tablety-tbl-30x15-mg": "2026-09-14",
    "https://www.sukl.sk/lieky-a-pomocky/oznamy-o-stiahnuti-liekov/stiahnutie-lieku-pendepon-compositum-plv-inu-10x15-mu-liek.inj.-z-trhu": "2026-09-14",
    "https://www.sukl.sk/lieky-a-pomocky/oznamy-o-stiahnuti-liekov/stiahnutie-lieku-stopangin-aer-ora-1x30-ml-fl.pvc-z-trhu": "2026-09-14",
@@ -12793,7 +12818,7 @@
    "https://www.sukl.sk/pre-odbornikov-a-firmy/dostupnost-a-kvalita-liekov/kvalita-liekov/oznamy-o-stiahnuti-liekov/stiahnutie-lieku-ciprofloxacin-kabi-z-trhu": "2026-09-14",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/dostupnost-a-kvalita-liekov/kvalita-liekov/oznamy-o-stiahnuti-liekov/stiahnutie-lieku-chamomilla-teva-z-trhu": "2026-09-14",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/pre-media/tlacove-spravy/stretnutie-zastupcov-sukl-a-sool": "2026-09-14",
-   "https://www.sukl.sk/pre-odbornikov-a-firmy/bezpecnost-liekov/edukacne-materialy": "2026-12-04",
+   "https://www.sukl.sk/pre-odbornikov-a-firmy/bezpecnost-liekov/edukacne-materialy": "2026-12-10",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/bezpecnost-liekov/bezpecnost-liekov-archiv/oznamy-drzitelov-dhpc-archiv/esmya-ulipristalacetat-obmedzenie-pouzitia-dolezite-nove-varovania-upozornujuce-na-zavazne-poskodenie-pecene-a-odporucania-pre-sledovanie-pecenovych-funkcii": "2026-09-14",
    "https://www.sukl.sk/pre-odbornikov-a-firmy/dostupnost-a-kvalita-liekov/kvalita-liekov/oznamy-o-stiahnuti-liekov/stiahnutie-lieku-zoledronat-stada-z-trhu": "2026-09-14",
    "https://www.sukl.sk/pre-verejnost-pacientov-a-media/pre-media/tlacove-spravy/statny-ustav-pre-kontrolu-lieciv-s-novym-dizajnom-web-stranky": "2026-09-14",
@@ -19571,6 +19596,37 @@
     "dbd812f00b",
     "9086056fcf",
     "7d8aafae12"
+   ],
+   "https://www.sukl.sk/pre-odbornikov-a-firmy/registracia-humannych-liekov/postregistracne-procesy/sunset-clause": [
+    "6c618e3161",
+    "12c115b5be",
+    "81bc4b1180",
+    "c76aba7097",
+    "359fcf8d45",
+    "b0b226ec8a",
+    "5fa544e76e",
+    "730bc2c234",
+    "9d5cbb121b",
+    "c57749216d",
+    "4d1eb1517d",
+    "f25e0e304e",
+    "093e0da594",
+    "dfb1dbd349",
+    "85aad493c8",
+    "e00fa373ea",
+    "f49cdba15d",
+    "6c680495af",
+    "a6b221cca9",
+    "a155d91d83",
+    "923caf3138",
+    "ea904cf521",
+    "266207d29a",
+    "7b94ca9ec8",
+    "a0da8e77d2",
+    "3d1b9d8265",
+    "5c2ea615aa",
+    "6d0d5876e6",
+    "1d5d274a9e"
    ]
   },
   "failed": {}
@@ -20794,6 +20850,10 @@
     "356b89a638",
     "1940053d1a",
     "726f50b20a",
+    "5b49a88b02",
+    "c7cefc908f",
+    "6464116f1f",
+    "726f50b20a",
     "6b79a4b528",
     "d7e3c2f4de",
     "6464116f1f",
@@ -20804,10 +20864,6 @@
     "726f50b20a",
     "fdef32b157",
     "0a65dc86be",
-    "6464116f1f",
-    "726f50b20a",
-    "de67976021",
-    "433bc2137a",
     "6464116f1f",
     "2941c5ce61",
     "687c82861c",
@@ -20884,6 +20940,10 @@
     "285ee967a5",
     "1940053d1a",
     "726f50b20a",
+    "5b49a88b02",
+    "c7cefc908f",
+    "6464116f1f",
+    "726f50b20a",
     "6b79a4b528",
     "d7e3c2f4de",
     "6464116f1f",
@@ -20894,10 +20954,6 @@
     "726f50b20a",
     "fdef32b157",
     "0a65dc86be",
-    "6464116f1f",
-    "726f50b20a",
-    "de67976021",
-    "433bc2137a",
     "6464116f1f",
     "2941c5ce61",
     "687c82861c",
