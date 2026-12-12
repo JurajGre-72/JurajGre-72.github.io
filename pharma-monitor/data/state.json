@@ -5752,7 +5752,8 @@
    "308/2026": "2026-12-08T02:35:45Z",
    "309/2026": "2026-12-09T02:08:38Z",
    "310/2026": "2026-12-09T02:08:40Z",
-   "311/2026": "2026-12-10T09:02:24Z"
+   "311/2026": "2026-12-10T09:02:24Z",
+   "312/2026": "2026-12-12T01:55:03Z"
   }
  },
  "slovlex_lp": {
@@ -6551,7 +6552,7 @@
     "tags": []
    },
    "LP/2026/421": {
-    "stage": "SPRACOVANIE_PREDKLADATEL",
+    "stage": "SCHVALOVANIE_MINISTER",
     "rel": 0,
     "tags": []
    },
@@ -7083,7 +7084,7 @@
     "tags": []
    },
    "LPEU/2026/613": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "MPK",
     "rel": 0,
     "tags": []
    },
@@ -9225,7 +9226,7 @@
     "tags": []
    },
    "LP/2026/636": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "SPRACOVANIE_PREDKLADATEL",
     "rel": 0,
     "tags": []
    },
@@ -9706,7 +9707,7 @@
     "tags": []
    },
    "LP/2026/676": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 3,
     "tags": [
      "Medicines",
@@ -9716,7 +9717,7 @@
      "Ministry of Health",
      "Health insurance"
     ],
-    "stage_name": "Pripomienkové konanie"
+    "stage_name": "Vyhodnotenie pripomienkového konania"
    },
    "LPEU/2026/822": {
     "stage": "PROCES_UKONCENY",
@@ -9777,7 +9778,7 @@
     "tags": []
    },
    "LP/2026/680": {
-    "stage": "VYHODNOTENIE_MPK",
+    "stage": "ROKOVANIE_VLADA",
     "rel": 0,
     "tags": []
    },
@@ -9792,7 +9793,7 @@
     "tags": []
    },
    "LP/2026/672": {
-    "stage": "MPK",
+    "stage": "VYHODNOTENIE_MPK",
     "rel": 0,
     "tags": []
    },
@@ -9840,7 +9841,7 @@
     "tags": []
    },
    "LPEU/2026/830": {
-    "stage": "ZAPIS_PREDBEZNEHO_STANOVISKA",
+    "stage": "PROCES_UKONCENY",
     "rel": 0,
     "tags": []
    },
@@ -9968,6 +9969,46 @@
     "stage_name": "Proces ukončený"
    },
    "LP/2026/692": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/697": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/845": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/844": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 0,
+    "tags": []
+   },
+   "LPEU/2026/843": {
+    "stage": "SCHVALENIE_GESTORA",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/695": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2025/235": {
+    "stage": "PROCES_UKONCENY",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/694": {
+    "stage": "MPK",
+    "rel": 0,
+    "tags": []
+   },
+   "LP/2026/693": {
     "stage": "MPK",
     "rel": 0,
     "tags": []
@@ -10827,7 +10868,20 @@
    "32026R2704": "2026-12-11T06:11:33Z",
    "32026D2100": "2026-12-11T06:11:33Z",
    "32026D06516": "2026-12-11T06:11:33Z",
-   "32026D06518": "2026-12-11T06:11:33Z"
+   "32026D06518": "2026-12-11T06:11:33Z",
+   "32026R2739": "2026-12-12T01:56:42Z",
+   "32026R2724": "2026-12-12T01:56:42Z",
+   "32026D2702": "2026-12-12T01:56:42Z",
+   "32026R2779": "2026-12-12T01:56:42Z",
+   "32026D2734": "2026-12-12T01:56:42Z",
+   "32026R2706": "2026-12-12T01:56:42Z",
+   "32026D2728": "2026-12-12T01:56:42Z",
+   "32026R2703": "2026-12-12T01:56:42Z",
+   "32026R2740": "2026-12-12T01:56:42Z",
+   "32026D06441": "2026-12-12T01:56:42Z",
+   "32026R2730": "2026-12-12T01:56:42Z",
+   "32026D2729": "2026-12-12T01:56:42Z",
+   "32026D2731": "2026-12-12T01:56:42Z"
   }
  },
  "kategorizacia": {
@@ -11772,7 +11826,10 @@
    "https://www.ema.europa.eu/en/news/executive-director-speech-european-media-workshop-vaccines": "2026-11-27T16:05:41Z",
    "https://www.ema.europa.eu/en/news/ema-welcomes-publication-new-eu-pharmaceutical-legislation": "2026-12-04T01:33:37Z",
    "https://www.ema.europa.eu/en/news/ema-recommends-first-veterinary-therapeutic-vaccine-eu-wide-authorisation": "2026-12-04T14:07:31Z",
-   "https://www.ema.europa.eu/en/news/new-report-provides-first-eu-level-analysis-antimicrobial-use-animal-species": "2026-12-08T02:37:26Z"
+   "https://www.ema.europa.eu/en/news/new-report-provides-first-eu-level-analysis-antimicrobial-use-animal-species": "2026-12-08T02:37:26Z",
+   "https://www.ema.europa.eu/en/news/ema-management-board-highlights-december-2026-meeting": "2026-12-12T01:56:42Z",
+   "https://www.ema.europa.eu/en/news/new-medicine-rare-progressive-bile-duct-disease-recommended-authorisation": "2026-12-12T01:56:42Z",
+   "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-7-10-december-2026": "2026-12-12T01:56:42Z"
   }
  },
  "svps": {
@@ -11804,7 +11861,8 @@
    "https://svps.sk/?p=17265": "2026-12-04T01:33:38Z",
    "https://svps.sk/?p=17381": "2026-12-04T14:07:32Z",
    "https://svps.sk/?p=17379": "2026-12-04T14:07:32Z",
-   "https://svps.sk/?p=17443": "2026-12-09T18:27:56Z"
+   "https://svps.sk/?p=17443": "2026-12-09T18:27:56Z",
+   "https://svps.sk/?p=17469": "2026-12-12T01:56:43Z"
   }
  },
  "sukl_web": {
@@ -20771,7 +20829,12 @@
    "691": "2023-11-02T11:56:43",
    "689": "2023-11-02T11:56:42",
    "669": "2023-10-31T13:57:20",
-   "607": "2023-10-31T08:15:39"
+   "607": "2023-10-31T08:15:39",
+   "1264": "2026-11-10T10:45:21",
+   "1262": "2026-11-10T10:45:21",
+   "1260": "2026-11-10T10:45:20",
+   "1258": "2026-11-10T10:45:19",
+   "1256": "2026-11-10T10:45:18"
   }
  },
  "sdp": {
@@ -20850,6 +20913,10 @@
     "356b89a638",
     "1940053d1a",
     "726f50b20a",
+    "4b333eec03",
+    "bcc70185d2",
+    "6464116f1f",
+    "726f50b20a",
     "5b49a88b02",
     "c7cefc908f",
     "6464116f1f",
@@ -20860,10 +20927,6 @@
     "726f50b20a",
     "6b79a4b528",
     "7b1a2a23be",
-    "6464116f1f",
-    "726f50b20a",
-    "fdef32b157",
-    "0a65dc86be",
     "6464116f1f",
     "2941c5ce61",
     "687c82861c",
@@ -20940,6 +21003,10 @@
     "285ee967a5",
     "1940053d1a",
     "726f50b20a",
+    "4b333eec03",
+    "bcc70185d2",
+    "6464116f1f",
+    "726f50b20a",
     "5b49a88b02",
     "c7cefc908f",
     "6464116f1f",
@@ -20950,10 +21017,6 @@
     "726f50b20a",
     "6b79a4b528",
     "7b1a2a23be",
-    "6464116f1f",
-    "726f50b20a",
-    "fdef32b157",
-    "0a65dc86be",
     "6464116f1f",
     "2941c5ce61",
     "687c82861c",

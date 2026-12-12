@@ -1,6 +1,247 @@
 {
  "items": [
   {
+   "id": "lp:LP/2026/676:VYHODNOTENIE_MPK",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/676 · Vyhláška: Vyhláška Ministerstva zdravotníctva Slovenskej republiky, ktorou sa ustanovuje, kedy prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrady liekov, dietetických potravín a zdravotníckych pomôcok a spôsob posudzovania, či prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrad liekov, dietetických potravín a zdravotníckych pomôcok, ak nebol vydaný osobitný predpis",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/676",
+   "date": "2026-12-12T08:00:00Z",
+   "detected": "2026-12-12T01:55:30Z",
+   "category": "Draft law",
+   "priority": "high",
+   "tags": [
+    "Medicines",
+    "Medical devices",
+    "Reimbursement / categorisation",
+    "Dietetic foods",
+    "Ministry of Health",
+    "Health insurance",
+    "Vyhodnotenie pripomienkového konania"
+   ],
+   "summary": "Moved from stage “Pripomienkové konanie” to “Vyhodnotenie pripomienkového konania” · Stage: Vyhodnotenie pripomienkového konania (since 12.12.2026) · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "explain": {
+    "about": "Draft decree in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Vyhláška Ministerstva zdravotníctva Slovenskej republiky, ktorou sa ustanovuje, kedy prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrady liekov, dietetických potravín a zdravotníckych pomôcok a…",
+    "what_changed": "Moved from stage “Pripomienkové konanie” to “Vyhodnotenie pripomienkového konania” · Stage: Vyhodnotenie pripomienkového konania (since 12.12.2026)",
+    "impact": "A draft, not yet law: watch how it develops; no action needed now.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh vyhlášky v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Vyhláška Ministerstva zdravotníctva Slovenskej republiky, ktorou sa ustanovuje, kedy prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrady liekov, dietetických potravín a zdravotníckych pomôcok a…",
+     "what_changed": "Presunuté zo štádia „Pripomienkové konanie“ do štádia „Vyhodnotenie pripomienkového konania“ · Štádium: Vyhodnotenie pripomienkového konania (od 12.12.2026)",
+     "impact": "Návrh, zatiaľ neplatí: sledujte jeho vývoj; teraz netreba nič robiť."
+    }
+   },
+   "title_sk": "LP/2026/676 · Vyhláška: Vyhláška Ministerstva zdravotníctva Slovenskej republiky, ktorou sa ustanovuje, kedy prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrady liekov, dietetických potravín a zdravotníckych pomôcok a spôsob posudzovania, či prostriedky zdravotnej poisťovne postačujú na výnimočné prípady úhrad liekov, dietetických potravín a zdravotníckych pomôcok, ak nebol vydaný osobitný predpis",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Lieky",
+    "Zdravotnícke pomôcky",
+    "Úhrady / kategorizácia",
+    "Dietetické potraviny",
+    "Ministerstvo zdravotníctva",
+    "Zdravotné poistenie",
+    "Vyhodnotenie pripomienkového konania"
+   ]
+  },
+  {
+   "id": "sdp:https://health.ec.europa.eu/medicinal-products/falsified-medicines_en:ea3a5dcf92",
+   "source": "sdp",
+   "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
+   "title": "Changed: EU – Falsified medicines and safety features (FMD)",
+   "url": "https://health.ec.europa.eu/medicinal-products/falsified-medicines_en",
+   "date": "2026-12-12T01:55:42Z",
+   "detected": "2026-12-12T01:55:42Z",
+   "category": "SDP / GDP",
+   "priority": "high",
+   "tags": [
+    "Wholesale distribution"
+   ],
+   "summary": "Added: News announcement: 11 December 2026 · Commission welcomes adoption of Critical Medicines Act | Removed: 2 lines",
+   "explain": {
+    "about": "Official good-distribution-practice (SDP/GDP) reference page: EU – Falsified medicines and safety features (FMD).",
+    "what_changed": "Added: News announcement: 11 December 2026 · Commission welcomes adoption of Critical Medicines Act | Removed: 2 lines",
+    "impact": "Check whether your SDP procedures (SOPs, training, quality system) need updating.",
+    "auto": true,
+    "sk": {
+     "about": "Oficiálna referenčná stránka správnej distribučnej praxe (SDP/GDP): EU – Falsified medicines and safety features (FMD).",
+     "what_changed": "Pridané: News announcement: 11 December 2026 · Commission welcomes adoption of Critical Medicines Act | Odstránené riadky: 2",
+     "impact": "Skontrolujte, či treba aktualizovať vaše postupy SDP (SOP, školenia, systém kvality)."
+    }
+   },
+   "title_sk": "Zmena: EU – Falsified medicines and safety features (FMD)",
+   "category_sk": "SDP / GDP",
+   "tags_sk": [
+    "Veľkodistribúcia"
+   ]
+  },
+  {
+   "id": "sdp:https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en:944ac49647",
+   "source": "sdp",
+   "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
+   "title": "Changed: EU – EudraLex Volume 4 (GMP/GDP guidelines)",
+   "url": "https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en",
+   "date": "2026-12-12T01:55:41Z",
+   "detected": "2026-12-12T01:55:41Z",
+   "category": "SDP / GDP",
+   "priority": "high",
+   "tags": [
+    "Wholesale distribution",
+    "Veterinary care"
+   ],
+   "summary": "Added: News announcement: 11 December 2026 · Commission welcomes adoption of Critical Medicines Act | Removed: 2 lines",
+   "explain": {
+    "about": "Official good-distribution-practice (SDP/GDP) reference page: EU – EudraLex Volume 4 (GMP/GDP guidelines).",
+    "what_changed": "Added: News announcement: 11 December 2026 · Commission welcomes adoption of Critical Medicines Act | Removed: 2 lines",
+    "impact": "Check whether your SDP procedures (SOPs, training, quality system) need updating.",
+    "auto": true,
+    "sk": {
+     "about": "Oficiálna referenčná stránka správnej distribučnej praxe (SDP/GDP): EU – EudraLex Volume 4 (GMP/GDP guidelines).",
+     "what_changed": "Pridané: News announcement: 11 December 2026 · Commission welcomes adoption of Critical Medicines Act | Odstránené riadky: 2",
+     "impact": "Skontrolujte, či treba aktualizovať vaše postupy SDP (SOP, školenia, systém kvality)."
+    }
+   },
+   "title_sk": "Zmena: EU – EudraLex Volume 4 (GMP/GDP guidelines)",
+   "category_sk": "SDP / GDP",
+   "tags_sk": [
+    "Veľkodistribúcia",
+    "Veterinárna starostlivosť"
+   ]
+  },
+  {
+   "id": "https://www.ema.europa.eu/en/news/ema-management-board-highlights-december-2026-meeting",
+   "source": "ema",
+   "source_name": "EMA · European Medicines Agency",
+   "title": "EMA Management Board: highlights of December 2026 meeting",
+   "url": "https://www.ema.europa.eu/en/news/ema-management-board-highlights-december-2026-meeting",
+   "date": "2026-12-11T14:20:00Z",
+   "detected": "2026-12-12T01:56:42Z",
+   "category": "EU agency (EMA)",
+   "priority": "low",
+   "tags": [
+    "Medicines"
+   ],
+   "summary": "The Management Board welcomed the publication of the new pharmaceutical legislation texts in the Official Journal of the European Union on 3 December, marking the most…",
+   "explain": {
+    "about": "European Medicines Agency (EMA) news: EMA Management Board: highlights of December 2026 meeting",
+    "what_changed": "The Management Board welcomed the publication of the new pharmaceutical legislation texts in the Official Journal of the European Union on 3 December, marking the most…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Novinka Európskej agentúry pre lieky (EMA): EMA Management Board: highlights of December 2026 meeting",
+     "what_changed": "The Management Board welcomed the publication of the new pharmaceutical legislation texts in the Official Journal of the European Union on 3 December, marking the most…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "EMA Management Board: highlights of December 2026 meeting",
+   "category_sk": "Agentúra EÚ (EMA)",
+   "tags_sk": [
+    "Lieky"
+   ]
+  },
+  {
+   "id": "https://www.ema.europa.eu/en/news/new-medicine-rare-progressive-bile-duct-disease-recommended-authorisation",
+   "source": "ema",
+   "source_name": "EMA · European Medicines Agency",
+   "title": "New medicine for rare progressive bile duct disease recommended for authorisation",
+   "url": "https://www.ema.europa.eu/en/news/new-medicine-rare-progressive-bile-duct-disease-recommended-authorisation",
+   "date": "2026-12-11T11:45:00Z",
+   "detected": "2026-12-12T01:56:42Z",
+   "category": "EU agency (EMA)",
+   "priority": "low",
+   "tags": [
+    "Medicines (general)",
+    "Authorisation opinions"
+   ],
+   "summary": "EMA has recommended granting a conditional marketing authorisation in the European Union for Yorlivi (norucholic acid) for treating adults with large-duct primary sclerosing…",
+   "explain": {
+    "about": "European Medicines Agency (EMA) news: New medicine for rare progressive bile duct disease recommended for authorisation",
+    "what_changed": "EMA has recommended granting a conditional marketing authorisation in the European Union for Yorlivi (norucholic acid) for treating adults with large-duct primary sclerosing…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Novinka Európskej agentúry pre lieky (EMA): New medicine for rare progressive bile duct disease recommended for authorisation",
+     "what_changed": "EMA has recommended granting a conditional marketing authorisation in the European Union for Yorlivi (norucholic acid) for treating adults with large-duct primary sclerosing…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "New medicine for rare progressive bile duct disease recommended for authorisation",
+   "category_sk": "Agentúra EÚ (EMA)",
+   "tags_sk": [
+    "Lieky (všeobecne)",
+    "Stanoviská k registrácii"
+   ]
+  },
+  {
+   "id": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-7-10-december-2026",
+   "source": "ema",
+   "source_name": "EMA · European Medicines Agency",
+   "title": "Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP) 7-10 December 2026",
+   "url": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-7-10-december-2026",
+   "date": "2026-12-11T11:01:00Z",
+   "detected": "2026-12-12T01:56:42Z",
+   "category": "EU agency (EMA)",
+   "priority": "high",
+   "tags": [
+    "Medicines",
+    "Medicines (general)",
+    "Authorisation opinions",
+    "Vaccines"
+   ],
+   "summary": "Ten new medicines recommended for approvalEMA’s human medicines committee (CHMP) recommended 10 medicines for approval at its December 2026 meeting.Ambelvist (gadoquatrane)…, CHMP statistics Key figures from the December 2026 CHMP meeting are represented in the graphic below. © European Medicines Agency , CHMP…",
+   "explain": {
+    "about": "European Medicines Agency (EMA) news: Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP) 7-10 December 2026",
+    "what_changed": "Ten new medicines recommended for approvalEMA’s human medicines committee (CHMP) recommended 10 medicines for approval at its December 2026 meeting.Ambelvist (gadoquatrane)…, CHMP statistics Key figures from the December 2026 CHMP meeting are represented in the graphic below. © European Medicines Agency , CHMP…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Novinka Európskej agentúry pre lieky (EMA): Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP) 7-10 December 2026",
+     "what_changed": "Ten new medicines recommended for approvalEMA’s human medicines committee (CHMP) recommended 10 medicines for approval at its December 2026 meeting.Ambelvist (gadoquatrane)…, CHMP statistics Key figures from the December 2026 CHMP meeting are represented in the graphic below. © European Medicines Agency , CHMP…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP) 7-10 December 2026",
+   "category_sk": "Agentúra EÚ (EMA)",
+   "tags_sk": [
+    "Lieky",
+    "Lieky (všeobecne)",
+    "Stanoviská k registrácii",
+    "Vakcíny"
+   ]
+  },
+  {
+   "id": "https://svps.sk/?p=17469",
+   "source": "svps",
+   "source_name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
+   "title": "Priebeh projektu na riešenie problematiky túlavých psov v koncentrovaných marginalizovaných komunitách v roku 2026",
+   "url": "https://svps.sk/priebeh-projektu-na-riesenie-problematiky-tulavych-psov-v-koncentrovanych-marginalizovanych-komunitach-v-roku-2026/",
+   "date": "2026-12-11T07:12:40Z",
+   "detected": "2026-12-12T01:56:43Z",
+   "category": "ŠVPS notice",
+   "priority": "medium",
+   "tags": [
+    "Animal diseases",
+    "Veterinary care"
+   ],
+   "summary": "ŠVPS SR, v úzkej spolupráci s miestne príslušnými Regionálnymi veterinárnymi a potravinovými správami, v roku 2026 pokračovala v Projekte na riešenie problematiky túlavých psov v koncentrovaných marginalizovaných komunitách schválenom ministrom pôdohospodárstva a rozvoja vidieka. Projekt je zameraný najmä na…",
+   "explain": {
+    "about": "State Veterinary and Food Administration (ŠVPS SR): Priebeh projektu na riešenie problematiky túlavých psov v koncentrovaných marginalizovaných komunitách v roku 2026",
+    "what_changed": "ŠVPS SR, v úzkej spolupráci s miestne príslušnými Regionálnymi veterinárnymi a potravinovými správami, v roku 2026 pokračovala v Projekte na riešenie problematiky túlavých psov v koncentrovaných marginalizovaných komunitách schválenom ministrom pôdohospodárstva a rozvoja vidieka. Projekt je zameraný najmä na…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Štátna veterinárna a potravinová správa (ŠVPS SR): Priebeh projektu na riešenie problematiky túlavých psov v koncentrovaných marginalizovaných komunitách v roku 2026",
+     "what_changed": "ŠVPS SR, v úzkej spolupráci s miestne príslušnými Regionálnymi veterinárnymi a potravinovými správami, v roku 2026 pokračovala v Projekte na riešenie problematiky túlavých psov v koncentrovaných marginalizovaných komunitách schválenom ministrom pôdohospodárstva a rozvoja vidieka. Projekt je zameraný najmä na…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Priebeh projektu na riešenie problematiky túlavých psov v koncentrovaných marginalizovaných komunitách v roku 2026",
+   "category_sk": "Oznam ŠVPS",
+   "tags_sk": [
+    "Choroby zvierat",
+    "Veterinárna starostlivosť"
+   ]
+  },
+  {
    "id": "sdp:https://health.ec.europa.eu/medicinal-products/falsified-medicines_en:854f2a9e8a",
    "source": "sdp",
    "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
@@ -6826,6 +7067,161 @@
    "tags_sk": [
     "Lieky",
     "Zdravotnícke pomôcky"
+   ]
+  },
+  {
+   "id": "sool:media:1264",
+   "source": "sool",
+   "source_name": "SOOL · Slovenská organizácia pre overovanie liekov",
+   "title": "New document: Zapisnica z Valného zhromaždenie SOOL konaného dňa 20.04.26",
+   "url": "https://sool.sk/wp-content/uploads/2026/11/Zapisnica-z-Valneho-zhromazdenie-SOOL-konaneho-dna-20.04.26.pdf",
+   "date": "2026-11-10T10:45:21Z",
+   "detected": "2026-12-12T01:55:41Z",
+   "category": "Medicines verification (SOOL)",
+   "priority": "medium",
+   "tags": [
+    "Medicines verification"
+   ],
+   "summary": "PDF file uploaded to sool.sk",
+   "explain": {
+    "about": "SOOL (Slovak Medicines Verification Organisation): new document “Zapisnica z Valného zhromaždenie SOOL konaného dňa 20.04.26”.",
+    "what_changed": "A PDF file was published on the website.",
+    "impact": "Medicines verification (FMD): check whether it affects your verification system, connection or fees.",
+    "auto": true,
+    "sk": {
+     "about": "SOOL (Slovenská organizácia pre overovanie pravosti liekov): nový dokument „Zapisnica z Valného zhromaždenie SOOL konaného dňa 20.04.26“.",
+     "what_changed": "Na webe bol zverejnený súbor PDF.",
+     "impact": "Overovanie pravosti liekov (FMD): skontrolujte, či sa týka vášho overovacieho systému, pripojenia alebo poplatkov."
+    }
+   },
+   "title_sk": "Nový dokument: Zapisnica z Valného zhromaždenie SOOL konaného dňa 20.04.26",
+   "category_sk": "Overovanie liekov (SOOL)",
+   "tags_sk": [
+    "Overovanie liekov"
+   ]
+  },
+  {
+   "id": "sool:media:1262",
+   "source": "sool",
+   "source_name": "SOOL · Slovenská organizácia pre overovanie liekov",
+   "title": "New document: SpravaOcinnostiSOOLnaZaRok2025",
+   "url": "https://sool.sk/wp-content/uploads/2026/11/SpravaOcinnostiSOOLnaZaRok2025.pdf",
+   "date": "2026-11-10T10:45:21Z",
+   "detected": "2026-12-12T01:55:41Z",
+   "category": "Medicines verification (SOOL)",
+   "priority": "medium",
+   "tags": [
+    "Medicines verification"
+   ],
+   "summary": "PDF file uploaded to sool.sk",
+   "explain": {
+    "about": "SOOL (Slovak Medicines Verification Organisation): new document “SpravaOcinnostiSOOLnaZaRok2025”.",
+    "what_changed": "A PDF file was published on the website.",
+    "impact": "Medicines verification (FMD): check whether it affects your verification system, connection or fees.",
+    "auto": true,
+    "sk": {
+     "about": "SOOL (Slovenská organizácia pre overovanie pravosti liekov): nový dokument „SpravaOcinnostiSOOLnaZaRok2025“.",
+     "what_changed": "Na webe bol zverejnený súbor PDF.",
+     "impact": "Overovanie pravosti liekov (FMD): skontrolujte, či sa týka vášho overovacieho systému, pripojenia alebo poplatkov."
+    }
+   },
+   "title_sk": "Nový dokument: SpravaOcinnostiSOOLnaZaRok2025",
+   "category_sk": "Overovanie liekov (SOOL)",
+   "tags_sk": [
+    "Overovanie liekov"
+   ]
+  },
+  {
+   "id": "sool:media:1260",
+   "source": "sool",
+   "source_name": "SOOL · Slovenská organizácia pre overovanie liekov",
+   "title": "New document: SpravaAuditora",
+   "url": "https://sool.sk/wp-content/uploads/2026/11/SpravaAuditora.pdf",
+   "date": "2026-11-10T10:45:20Z",
+   "detected": "2026-12-12T01:55:41Z",
+   "category": "Medicines verification (SOOL)",
+   "priority": "medium",
+   "tags": [
+    "Medicines verification"
+   ],
+   "summary": "PDF file uploaded to sool.sk",
+   "explain": {
+    "about": "SOOL (Slovak Medicines Verification Organisation): new document “SpravaAuditora”.",
+    "what_changed": "A PDF file was published on the website.",
+    "impact": "Medicines verification (FMD): check whether it affects your verification system, connection or fees.",
+    "auto": true,
+    "sk": {
+     "about": "SOOL (Slovenská organizácia pre overovanie pravosti liekov): nový dokument „SpravaAuditora“.",
+     "what_changed": "Na webe bol zverejnený súbor PDF.",
+     "impact": "Overovanie pravosti liekov (FMD): skontrolujte, či sa týka vášho overovacieho systému, pripojenia alebo poplatkov."
+    }
+   },
+   "title_sk": "Nový dokument: SpravaAuditora",
+   "category_sk": "Overovanie liekov (SOOL)",
+   "tags_sk": [
+    "Overovanie liekov"
+   ]
+  },
+  {
+   "id": "sool:media:1258",
+   "source": "sool",
+   "source_name": "SOOL · Slovenská organizácia pre overovanie liekov",
+   "title": "New document: Prezenčná listina VZ0652026",
+   "url": "https://sool.sk/wp-content/uploads/2026/11/Prezencna-listina-VZ0652026.pdf",
+   "date": "2026-11-10T10:45:19Z",
+   "detected": "2026-12-12T01:55:41Z",
+   "category": "Medicines verification (SOOL)",
+   "priority": "medium",
+   "tags": [
+    "Medicines verification"
+   ],
+   "summary": "PDF file uploaded to sool.sk",
+   "explain": {
+    "about": "SOOL (Slovak Medicines Verification Organisation): new document “Prezenčná listina VZ0652026”.",
+    "what_changed": "A PDF file was published on the website.",
+    "impact": "Medicines verification (FMD): check whether it affects your verification system, connection or fees.",
+    "auto": true,
+    "sk": {
+     "about": "SOOL (Slovenská organizácia pre overovanie pravosti liekov): nový dokument „Prezenčná listina VZ0652026“.",
+     "what_changed": "Na webe bol zverejnený súbor PDF.",
+     "impact": "Overovanie pravosti liekov (FMD): skontrolujte, či sa týka vášho overovacieho systému, pripojenia alebo poplatkov."
+    }
+   },
+   "title_sk": "Nový dokument: Prezenčná listina VZ0652026",
+   "category_sk": "Overovanie liekov (SOOL)",
+   "tags_sk": [
+    "Overovanie liekov"
+   ]
+  },
+  {
+   "id": "sool:media:1256",
+   "source": "sool",
+   "source_name": "SOOL · Slovenská organizácia pre overovanie liekov",
+   "title": "New document: NavrhAuditora 2026az2027",
+   "url": "https://sool.sk/wp-content/uploads/2026/11/NavrhAuditora_2026az2027.docx",
+   "date": "2026-11-10T10:45:18Z",
+   "detected": "2026-12-12T01:55:41Z",
+   "category": "Medicines verification (SOOL)",
+   "priority": "medium",
+   "tags": [
+    "Medicines verification"
+   ],
+   "summary": "DOCX file uploaded to sool.sk",
+   "explain": {
+    "about": "SOOL (Slovak Medicines Verification Organisation): new document “NavrhAuditora 2026az2027”.",
+    "what_changed": "A DOCX file was published on the website.",
+    "impact": "Medicines verification (FMD): check whether it affects your verification system, connection or fees.",
+    "auto": true,
+    "sk": {
+     "about": "SOOL (Slovenská organizácia pre overovanie pravosti liekov): nový dokument „NavrhAuditora 2026az2027“.",
+     "what_changed": "Na webe bol zverejnený súbor DOCX.",
+     "impact": "Overovanie pravosti liekov (FMD): skontrolujte, či sa týka vášho overovacieho systému, pripojenia alebo poplatkov."
+    }
+   },
+   "title_sk": "Nový dokument: NavrhAuditora 2026az2027",
+   "category_sk": "Overovanie liekov (SOOL)",
+   "tags_sk": [
+    "Overovanie liekov"
    ]
   },
   {
@@ -29581,101 +29977,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
+   "checked": "2026-12-12T01:55:03Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
+   "checked": "2026-12-12T01:55:03Z",
    "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
+   "checked": "2026-12-12T01:55:03Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
+   "checked": "2026-12-12T01:55:03Z",
    "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
+   "checked": "2026-12-12T01:55:03Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
+   "checked": "2026-12-12T01:55:03Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
+   "checked": "2026-12-12T01:55:03Z",
    "new": 1,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
+   "checked": "2026-12-12T01:55:03Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
+   "checked": "2026-12-12T01:55:03Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
-   "new": 0,
+   "checked": "2026-12-12T01:55:03Z",
+   "new": 3,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
-   "new": 0,
+   "checked": "2026-12-12T01:55:03Z",
+   "new": 1,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
-   "new": 1,
+   "checked": "2026-12-12T01:55:03Z",
+   "new": 0,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
-   "new": 0,
+   "checked": "2026-12-12T01:55:03Z",
+   "new": 5,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-11T06:10:27Z",
+   "checked": "2026-12-12T01:55:03Z",
    "new": 2,
    "error": null
   }
  },
- "updated": "2026-12-11T06:10:27Z"
+ "updated": "2026-12-12T01:55:03Z"
 }
