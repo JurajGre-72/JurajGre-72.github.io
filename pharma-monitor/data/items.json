@@ -1,6 +1,1931 @@
 {
  "items": [
   {
+   "id": "https://www.ema.europa.eu/en/news/multi-agency-report-emphasises-need-sustained-action-antimicrobial-use-tackle-resistance",
+   "source": "ema",
+   "source_name": "EMA · European Medicines Agency",
+   "title": "Multi-agency report emphasises need for sustained action on antimicrobial use to tackle resistance",
+   "url": "https://www.ema.europa.eu/en/news/multi-agency-report-emphasises-need-sustained-action-antimicrobial-use-tackle-resistance",
+   "date": "2026-12-15T22:00:00Z",
+   "detected": "2026-12-15T19:53:47Z",
+   "category": "EU agency (EMA)",
+   "priority": "medium",
+   "tags": [
+    "Antimicrobials"
+   ],
+   "summary": "The fifth Joint Inter-agency Antimicrobial Consumption and Resistance Analysis (JIACRA V) report shows that long-term reductions in antimicrobial use in food-producing animals…, Responsible antibiotic use together with infection prevention measures is key to tackle antimicrobial resistance in public health. Our…",
+   "explain": {
+    "about": "European Medicines Agency (EMA) news: Multi-agency report emphasises need for sustained action on antimicrobial use to tackle resistance",
+    "what_changed": "The fifth Joint Inter-agency Antimicrobial Consumption and Resistance Analysis (JIACRA V) report shows that long-term reductions in antimicrobial use in food-producing animals…, Responsible antibiotic use together with infection prevention measures is key to tackle antimicrobial resistance in public health. Our…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Novinka Európskej agentúry pre lieky (EMA): Multi-agency report emphasises need for sustained action on antimicrobial use to tackle resistance",
+     "what_changed": "The fifth Joint Inter-agency Antimicrobial Consumption and Resistance Analysis (JIACRA V) report shows that long-term reductions in antimicrobial use in food-producing animals…, Responsible antibiotic use together with infection prevention measures is key to tackle antimicrobial resistance in public health. Our…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Multi-agency report emphasises need for sustained action on antimicrobial use to tackle resistance",
+   "category_sk": "Agentúra EÚ (EMA)",
+   "tags_sk": [
+    "Antimikrobiká"
+   ]
+  },
+  {
+   "id": "sdp:https://health.ec.europa.eu/medicinal-products/falsified-medicines_en:7c1cff4169",
+   "source": "sdp",
+   "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
+   "title": "Changed: EU – Falsified medicines and safety features (FMD)",
+   "url": "https://health.ec.europa.eu/medicinal-products/falsified-medicines_en",
+   "date": "2026-12-15T19:53:25Z",
+   "detected": "2026-12-15T19:53:25Z",
+   "category": "SDP / GDP",
+   "priority": "high",
+   "tags": [
+    "Wholesale distribution"
+   ],
+   "summary": "Added: News announcement: 15 December 2026 · Flash report - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Removed: 2 lines",
+   "explain": {
+    "about": "Official good-distribution-practice (SDP/GDP) reference page: EU – Falsified medicines and safety features (FMD).",
+    "what_changed": "Added: News announcement: 15 December 2026 · Flash report - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Removed: 2 lines",
+    "impact": "Check whether your SDP procedures (SOPs, training, quality system) need updating.",
+    "auto": true,
+    "sk": {
+     "about": "Oficiálna referenčná stránka správnej distribučnej praxe (SDP/GDP): EU – Falsified medicines and safety features (FMD).",
+     "what_changed": "Pridané: News announcement: 15 December 2026 · Flash report - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Odstránené riadky: 2",
+     "impact": "Skontrolujte, či treba aktualizovať vaše postupy SDP (SOP, školenia, systém kvality)."
+    }
+   },
+   "title_sk": "Zmena: EU – Falsified medicines and safety features (FMD)",
+   "category_sk": "SDP / GDP",
+   "tags_sk": [
+    "Veľkodistribúcia"
+   ]
+  },
+  {
+   "id": "sdp:https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en:ccfac22d61",
+   "source": "sdp",
+   "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
+   "title": "Changed: EU – EudraLex Volume 4 (GMP/GDP guidelines)",
+   "url": "https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en",
+   "date": "2026-12-15T19:53:25Z",
+   "detected": "2026-12-15T19:53:25Z",
+   "category": "SDP / GDP",
+   "priority": "high",
+   "tags": [
+    "Wholesale distribution",
+    "Veterinary care"
+   ],
+   "summary": "Added: News announcement: 15 December 2026 · Flash report - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Removed: 2 lines",
+   "explain": {
+    "about": "Official good-distribution-practice (SDP/GDP) reference page: EU – EudraLex Volume 4 (GMP/GDP guidelines).",
+    "what_changed": "Added: News announcement: 15 December 2026 · Flash report - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Removed: 2 lines",
+    "impact": "Check whether your SDP procedures (SOPs, training, quality system) need updating.",
+    "auto": true,
+    "sk": {
+     "about": "Oficiálna referenčná stránka správnej distribučnej praxe (SDP/GDP): EU – EudraLex Volume 4 (GMP/GDP guidelines).",
+     "what_changed": "Pridané: News announcement: 15 December 2026 · Flash report - Conference \"New EU Pharmaceutical Legislation in Action\" (7 December 2026) | Odstránené riadky: 2",
+     "impact": "Skontrolujte, či treba aktualizovať vaše postupy SDP (SOP, školenia, systém kvality)."
+    }
+   },
+   "title_sk": "Zmena: EU – EudraLex Volume 4 (GMP/GDP guidelines)",
+   "category_sk": "SDP / GDP",
+   "tags_sk": [
+    "Veľkodistribúcia",
+    "Veterinárna starostlivosť"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/leflunomide-zentiva-20-mg-filmom-obalene-tablety-86932-2:af8cffc9c3",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Leflunomide Zentiva 20 mg filmom obalené tablety 86932",
+   "url": "https://www.sukl.sk/leflunomide-zentiva-20-mg-filmom-obalene-tablety-86932-2",
+   "date": "2026-12-15T19:53:17Z",
+   "detected": "2026-12-15T19:53:17Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [
+    "Waste & packaging"
+   ],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Leflunomide Zentiva 20 mg filmom obalené tablety 86932” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Leflunomide Zentiva 20 mg filmom obalené tablety 86932“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Leflunomide Zentiva 20 mg filmom obalené tablety 86932",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": [
+    "Odpady a obaly"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/leflunomide-zentiva-20-mg-filmom-obalene-tablety-86931-2:9d21d70434",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Leflunomide Zentiva 20 mg filmom obalené tablety 86931",
+   "url": "https://www.sukl.sk/leflunomide-zentiva-20-mg-filmom-obalene-tablety-86931-2",
+   "date": "2026-12-15T19:53:16Z",
+   "detected": "2026-12-15T19:53:16Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [
+    "Waste & packaging"
+   ],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Leflunomide Zentiva 20 mg filmom obalené tablety 86931” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Leflunomide Zentiva 20 mg filmom obalené tablety 86931“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Leflunomide Zentiva 20 mg filmom obalené tablety 86931",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": [
+    "Odpady a obaly"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/furosemid-slovakofarma-3629c-2:e2483a4333",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Furosemid-Slovakofarma 3629C",
+   "url": "https://www.sukl.sk/furosemid-slovakofarma-3629c-2",
+   "date": "2026-12-15T19:53:15Z",
+   "detected": "2026-12-15T19:53:15Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Furosemid-Slovakofarma 3629C” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Furosemid-Slovakofarma 3629C“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Furosemid-Slovakofarma 3629C",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/furosemid-slovakofarma-02079-2:73e5f9c18c",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Furosemid-Slovakofarma 02079",
+   "url": "https://www.sukl.sk/furosemid-slovakofarma-02079-2",
+   "date": "2026-12-15T19:53:14Z",
+   "detected": "2026-12-15T19:53:14Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Furosemid-Slovakofarma 02079” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Furosemid-Slovakofarma 02079“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Furosemid-Slovakofarma 02079",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/boostrix-polio-45411-2:a9289c8ef4",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Boostrix Polio 45411",
+   "url": "https://www.sukl.sk/boostrix-polio-45411-2",
+   "date": "2026-12-15T19:53:13Z",
+   "detected": "2026-12-15T19:53:13Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Boostrix Polio 45411” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Boostrix Polio 45411“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Boostrix Polio 45411",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/shingrix-prasok-a-suspenzia-na-injekcnu-suspenziu-7535c-2:3df9305e16",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Shingrix prášok a suspenzia na injekčnú suspenziu 7535C",
+   "url": "https://www.sukl.sk/shingrix-prasok-a-suspenzia-na-injekcnu-suspenziu-7535c-2",
+   "date": "2026-12-15T19:53:12Z",
+   "detected": "2026-12-15T19:53:12Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Shingrix prášok a suspenzia na injekčnú suspenziu 7535C” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Shingrix prášok a suspenzia na injekčnú suspenziu 7535C“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Shingrix prášok a suspenzia na injekčnú suspenziu 7535C",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/calypsol-87814-2:999a839b57",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Calypsol 87814",
+   "url": "https://www.sukl.sk/calypsol-87814-2",
+   "date": "2026-12-15T19:53:09Z",
+   "detected": "2026-12-15T19:53:09Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Zrušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Calypsol 87814” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Zrušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Calypsol 87814“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Zrušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Calypsol 87814",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/tuyory-162-mg-injekcny-roztok-v-naplnenom-pere-3568f-2:c10a126f18",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Tuyory 162 mg injekčný roztok v naplnenom pere 3568F",
+   "url": "https://www.sukl.sk/tuyory-162-mg-injekcny-roztok-v-naplnenom-pere-3568f-2",
+   "date": "2026-12-15T19:53:08Z",
+   "detected": "2026-12-15T19:53:08Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Tuyory 162 mg injekčný roztok v naplnenom pere 3568F” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Tuyory 162 mg injekčný roztok v naplnenom pere 3568F“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Tuyory 162 mg injekčný roztok v naplnenom pere 3568F",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/tuyory-20-mg-ml-koncentrat-na-infuzny-roztok-3564f-2:c08fe938b5",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Tuyory 20 mg/ml koncentrát na infúzny roztok 3564F",
+   "url": "https://www.sukl.sk/tuyory-20-mg-ml-koncentrat-na-infuzny-roztok-3564f-2",
+   "date": "2026-12-15T19:53:07Z",
+   "detected": "2026-12-15T19:53:07Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Tuyory 20 mg/ml koncentrát na infúzny roztok 3564F” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Tuyory 20 mg/ml koncentrát na infúzny roztok 3564F“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Tuyory 20 mg/ml koncentrát na infúzny roztok 3564F",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/tuyory-20-mg-ml-koncentrat-na-infuzny-roztok-3562f-2:c963ecd458",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Tuyory 20 mg/ml koncentrát na infúzny roztok 3562F",
+   "url": "https://www.sukl.sk/tuyory-20-mg-ml-koncentrat-na-infuzny-roztok-3562f-2",
+   "date": "2026-12-15T19:53:06Z",
+   "detected": "2026-12-15T19:53:06Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Tuyory 20 mg/ml koncentrát na infúzny roztok 3562F” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Tuyory 20 mg/ml koncentrát na infúzny roztok 3562F“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Tuyory 20 mg/ml koncentrát na infúzny roztok 3562F",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/tuyory-20-mg-ml-koncentrat-na-infuzny-roztok-3552f-2:bafbf917d2",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Tuyory 20 mg/ml koncentrát na infúzny roztok 3552F",
+   "url": "https://www.sukl.sk/tuyory-20-mg-ml-koncentrat-na-infuzny-roztok-3552f-2",
+   "date": "2026-12-15T19:53:05Z",
+   "detected": "2026-12-15T19:53:05Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Tuyory 20 mg/ml koncentrát na infúzny roztok 3552F” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Tuyory 20 mg/ml koncentrát na infúzny roztok 3552F“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Tuyory 20 mg/ml koncentrát na infúzny roztok 3552F",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/micetal-krem-53457-2:a95abfbe76",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: MICETAL krém 53457",
+   "url": "https://www.sukl.sk/micetal-krem-53457-2",
+   "date": "2026-12-15T19:53:04Z",
+   "detected": "2026-12-15T19:53:04Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “MICETAL krém 53457” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „MICETAL krém 53457“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: MICETAL krém 53457",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/micetal-roztok-34278-2:538c742b57",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: MICETAL roztok 34278",
+   "url": "https://www.sukl.sk/micetal-roztok-34278-2",
+   "date": "2026-12-15T19:53:03Z",
+   "detected": "2026-12-15T19:53:03Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “MICETAL roztok 34278” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „MICETAL roztok 34278“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: MICETAL roztok 34278",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/casaro-hct-16-mg-125-mg-1231e-2:5702b9fe26",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Casaro HCT 16 mg/12,5 mg 1231E",
+   "url": "https://www.sukl.sk/casaro-hct-16-mg-125-mg-1231e-2",
+   "date": "2026-12-15T19:53:02Z",
+   "detected": "2026-12-15T19:53:02Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Casaro HCT 16 mg/12,5 mg 1231E” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Casaro HCT 16 mg/12,5 mg 1231E“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Casaro HCT 16 mg/12,5 mg 1231E",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/sorbisterit-39424-2:041ca8fb71",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Sorbisterit 39424",
+   "url": "https://www.sukl.sk/sorbisterit-39424-2",
+   "date": "2026-12-15T19:53:00Z",
+   "detected": "2026-12-15T19:53:00Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Sorbisterit 39424” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Sorbisterit 39424“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Sorbisterit 39424",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/eurneffy-2-mg-nosovy-roztokovy-sprej-v-jednodavkovom-obale-7547e-2:96bfd90f9f",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: EURneffy 2 mg nosový roztokový sprej v jednodávkovom obale 7547E",
+   "url": "https://www.sukl.sk/eurneffy-2-mg-nosovy-roztokovy-sprej-v-jednodavkovom-obale-7547e-2",
+   "date": "2026-12-15T19:53:00Z",
+   "detected": "2026-12-15T19:53:00Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [
+    "Waste & packaging"
+   ],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “EURneffy 2 mg nosový roztokový sprej v jednodávkovom obale 7547E” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „EURneffy 2 mg nosový roztokový sprej v jednodávkovom obale 7547E“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: EURneffy 2 mg nosový roztokový sprej v jednodávkovom obale 7547E",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": [
+    "Odpady a obaly"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/cinacalcet-viatris-30-mg-filmom-obalene-tablety-6931b-2:ef61649de2",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Cinacalcet Viatris 30 mg filmom obalené tablety 6931B",
+   "url": "https://www.sukl.sk/cinacalcet-viatris-30-mg-filmom-obalene-tablety-6931b-2",
+   "date": "2026-12-15T19:52:59Z",
+   "detected": "2026-12-15T19:52:59Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [
+    "Waste & packaging"
+   ],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Cinacalcet Viatris 30 mg filmom obalené tablety 6931B” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Cinacalcet Viatris 30 mg filmom obalené tablety 6931B“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Cinacalcet Viatris 30 mg filmom obalené tablety 6931B",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": [
+    "Odpady a obaly"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/taximed-2-g-7243c-2:90df8218fc",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: TAXIMED 2 g 7243C",
+   "url": "https://www.sukl.sk/taximed-2-g-7243c-2",
+   "date": "2026-12-15T19:52:57Z",
+   "detected": "2026-12-15T19:52:57Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “TAXIMED 2 g 7243C” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „TAXIMED 2 g 7243C“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: TAXIMED 2 g 7243C",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/axetine-500-mg-5243b-2:46c1c38536",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: AXETINE 500 mg 5243B",
+   "url": "https://www.sukl.sk/axetine-500-mg-5243b-2",
+   "date": "2026-12-15T19:52:56Z",
+   "detected": "2026-12-15T19:52:56Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “AXETINE 500 mg 5243B” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „AXETINE 500 mg 5243B“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: AXETINE 500 mg 5243B",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/medotrigin-50-mg-46239-2:71a1407d29",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: MEDOTRIGIN 50 mg 46239",
+   "url": "https://www.sukl.sk/medotrigin-50-mg-46239-2",
+   "date": "2026-12-15T19:52:55Z",
+   "detected": "2026-12-15T19:52:55Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “MEDOTRIGIN 50 mg 46239” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „MEDOTRIGIN 50 mg 46239“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: MEDOTRIGIN 50 mg 46239",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/casaro-32-mg-1216e-2:8618f9b376",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Casaro 32 mg 1216E",
+   "url": "https://www.sukl.sk/casaro-32-mg-1216e-2",
+   "date": "2026-12-15T19:52:54Z",
+   "detected": "2026-12-15T19:52:54Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Casaro 32 mg 1216E” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Casaro 32 mg 1216E“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Casaro 32 mg 1216E",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/almiral-gel-39638-2:5b0520f5eb",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: ALMIRAL GEL 39638",
+   "url": "https://www.sukl.sk/almiral-gel-39638-2",
+   "date": "2026-12-15T19:52:54Z",
+   "detected": "2026-12-15T19:52:54Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “ALMIRAL GEL 39638” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „ALMIRAL GEL 39638“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: ALMIRAL GEL 39638",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/casaro-8-mg-1184e-2:36dfb0215a",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Casaro 8 mg 1184E",
+   "url": "https://www.sukl.sk/casaro-8-mg-1184e-2",
+   "date": "2026-12-15T19:52:53Z",
+   "detected": "2026-12-15T19:52:53Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Casaro 8 mg 1184E” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Casaro 8 mg 1184E“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Casaro 8 mg 1184E",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/ketonal-100-mg-2-ml-76657-2:1d96ebb668",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Ketonal 100 mg/2 ml 76657",
+   "url": "https://www.sukl.sk/ketonal-100-mg-2-ml-76657-2",
+   "date": "2026-12-15T19:52:52Z",
+   "detected": "2026-12-15T19:52:52Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Ketonal 100 mg/2 ml 76657” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Ketonal 100 mg/2 ml 76657“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Ketonal 100 mg/2 ml 76657",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/rystiggo-140-mg-ml-injekcny-roztok-5244e-2:9480e902d4",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Rystiggo 140 mg/ml injekčný roztok 5244E",
+   "url": "https://www.sukl.sk/rystiggo-140-mg-ml-injekcny-roztok-5244e-2",
+   "date": "2026-12-15T19:52:50Z",
+   "detected": "2026-12-15T19:52:50Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Rystiggo 140 mg/ml injekčný roztok 5244E” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Rystiggo 140 mg/ml injekčný roztok 5244E“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Rystiggo 140 mg/ml injekčný roztok 5244E",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/naveruclif-5-mg-ml-prasok-na-infuznu-disperziu-5268e-2:414f26fdcb",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Naveruclif 5 mg/ml prášok na infúznu disperziu 5268E",
+   "url": "https://www.sukl.sk/naveruclif-5-mg-ml-prasok-na-infuznu-disperziu-5268e-2",
+   "date": "2026-12-15T19:52:49Z",
+   "detected": "2026-12-15T19:52:49Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Naveruclif 5 mg/ml prášok na infúznu disperziu 5268E” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Naveruclif 5 mg/ml prášok na infúznu disperziu 5268E“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Naveruclif 5 mg/ml prášok na infúznu disperziu 5268E",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/nintedanib-accord-100-mg-makke-kapsuly-6161e-2:b4d664ce23",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Nintedanib Accord 100 mg mäkké kapsuly 6161E",
+   "url": "https://www.sukl.sk/nintedanib-accord-100-mg-makke-kapsuly-6161e-2",
+   "date": "2026-12-15T19:52:48Z",
+   "detected": "2026-12-15T19:52:48Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Nintedanib Accord 100 mg mäkké · kapsuly 6161E · Detail hlásenia · Hlásenie · Typ oznámenia",
+   "explain": {
+    "about": "ŠÚKL web page “Nintedanib Accord 100 mg mäkké kapsuly 6161E” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Nintedanib Accord 100 mg mäkké · kapsuly 6161E · Detail hlásenia · Hlásenie · Typ oznámenia",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Nintedanib Accord 100 mg mäkké kapsuly 6161E“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Nintedanib Accord 100 mg mäkké · kapsuly 6161E · Detail hlásenia · Hlásenie · Typ oznámenia",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Nintedanib Accord 100 mg mäkké kapsuly 6161E",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/nintedanib-accord-150-mg-makke-kapsuly-6167e-2:6d20c899b2",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Nintedanib Accord 150 mg mäkké kapsuly 6167E",
+   "url": "https://www.sukl.sk/nintedanib-accord-150-mg-makke-kapsuly-6167e-2",
+   "date": "2026-12-15T19:52:47Z",
+   "detected": "2026-12-15T19:52:47Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Nintedanib Accord 150 mg mäkké · kapsuly 6167E · Detail hlásenia · Hlásenie · Typ oznámenia",
+   "explain": {
+    "about": "ŠÚKL web page “Nintedanib Accord 150 mg mäkké kapsuly 6167E” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Nintedanib Accord 150 mg mäkké · kapsuly 6167E · Detail hlásenia · Hlásenie · Typ oznámenia",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Nintedanib Accord 150 mg mäkké kapsuly 6167E“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Nintedanib Accord 150 mg mäkké · kapsuly 6167E · Detail hlásenia · Hlásenie · Typ oznámenia",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Nintedanib Accord 150 mg mäkké kapsuly 6167E",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/ramipril-actavis-5-mg-95217-2:d88b88a4e8",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Ramipril Actavis 5 mg 95217",
+   "url": "https://www.sukl.sk/ramipril-actavis-5-mg-95217-2",
+   "date": "2026-12-15T19:52:46Z",
+   "detected": "2026-12-15T19:52:46Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Ramipril Actavis 5 mg 95217” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Ramipril Actavis 5 mg 95217“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Ramipril Actavis 5 mg 95217",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/ivabradin-teva-slovakia-5-mg-3924c-2:9fd45e408a",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Ivabradín Teva Slovakia 5 mg 3924C",
+   "url": "https://www.sukl.sk/ivabradin-teva-slovakia-5-mg-3924c-2",
+   "date": "2026-12-15T19:52:46Z",
+   "detected": "2026-12-15T19:52:46Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Ivabradín Teva Slovakia 5 mg 3924C” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Ivabradín Teva Slovakia 5 mg 3924C“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Ivabradín Teva Slovakia 5 mg 3924C",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/metformin-teva-xr-1000-mg-0333d-2:7cc55e8246",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Metformin Teva XR 1000 mg 0333D",
+   "url": "https://www.sukl.sk/metformin-teva-xr-1000-mg-0333d-2",
+   "date": "2026-12-15T19:52:45Z",
+   "detected": "2026-12-15T19:52:45Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Metformin Teva XR 1000 mg 0333D” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Metformin Teva XR 1000 mg 0333D“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Metformin Teva XR 1000 mg 0333D",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/metformin-teva-xr-750-mg-0331d-2:d43dff4874",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Metformin Teva XR 750 mg 0331D",
+   "url": "https://www.sukl.sk/metformin-teva-xr-750-mg-0331d-2",
+   "date": "2026-12-15T19:52:44Z",
+   "detected": "2026-12-15T19:52:44Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Metformin Teva XR 750 mg 0331D” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Metformin Teva XR 750 mg 0331D“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Metformin Teva XR 750 mg 0331D",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/hukyndra-40-mg-injekcny-roztok-v-naplnenom-pere-9123d-2:622b8bdd92",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Hukyndra 40 mg injekčný roztok v naplnenom pere 9123D",
+   "url": "https://www.sukl.sk/hukyndra-40-mg-injekcny-roztok-v-naplnenom-pere-9123d-2",
+   "date": "2026-12-15T19:52:42Z",
+   "detected": "2026-12-15T19:52:42Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Hukyndra 40 mg injekčný roztok v naplnenom pere 9123D” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Hukyndra 40 mg injekčný roztok v naplnenom pere 9123D“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Hukyndra 40 mg injekčný roztok v naplnenom pere 9123D",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/oprymea-105-mg-tablety-s-predlzenym-uvolnovanim-8032a-2:cff60831ec",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Oprymea 1,05 mg tablety s predĺženým uvoľňovaním 8032A",
+   "url": "https://www.sukl.sk/oprymea-105-mg-tablety-s-predlzenym-uvolnovanim-8032a-2",
+   "date": "2026-12-15T19:52:40Z",
+   "detected": "2026-12-15T19:52:40Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Oprymea 1,05 mg tablety s predĺženým uvoľňovaním 8032A” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Oprymea 1,05 mg tablety s predĺženým uvoľňovaním 8032A“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Oprymea 1,05 mg tablety s predĺženým uvoľňovaním 8032A",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/elicea-q-tab-10-mg-orodispergovatelne-tablety-6286a-2:0e131383d9",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Elicea Q-Tab 10 mg orodispergovateľné tablety 6286A",
+   "url": "https://www.sukl.sk/elicea-q-tab-10-mg-orodispergovatelne-tablety-6286a-2",
+   "date": "2026-12-15T19:52:40Z",
+   "detected": "2026-12-15T19:52:40Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Elicea Q-Tab 10 mg orodispergovateľné tablety 6286A” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Elicea Q-Tab 10 mg orodispergovateľné tablety 6286A“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Elicea Q-Tab 10 mg orodispergovateľné tablety 6286A",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/yasnal-10-mg-40543-2:ffcb054d13",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Yasnal 10 mg 40543",
+   "url": "https://www.sukl.sk/yasnal-10-mg-40543-2",
+   "date": "2026-12-15T19:52:39Z",
+   "detected": "2026-12-15T19:52:39Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Yasnal 10 mg 40543” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Yasnal 10 mg 40543“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Yasnal 10 mg 40543",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/yasnal-5-mg-40542-2:bdcf1fdd40",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Yasnal 5 mg 40542",
+   "url": "https://www.sukl.sk/yasnal-5-mg-40542-2",
+   "date": "2026-12-15T19:52:38Z",
+   "detected": "2026-12-15T19:52:38Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Yasnal 5 mg 40542” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Yasnal 5 mg 40542“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Yasnal 5 mg 40542",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/yasnal-5-mg-09329-2:8d72db6a10",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Yasnal 5 mg 09329",
+   "url": "https://www.sukl.sk/yasnal-5-mg-09329-2",
+   "date": "2026-12-15T19:52:36Z",
+   "detected": "2026-12-15T19:52:36Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Yasnal 5 mg 09329” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Yasnal 5 mg 09329“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Yasnal 5 mg 09329",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/sorvasta-40-mg-23352-2:469eb5f7d3",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Sorvasta 40 mg 23352",
+   "url": "https://www.sukl.sk/sorvasta-40-mg-23352-2",
+   "date": "2026-12-15T19:52:36Z",
+   "detected": "2026-12-15T19:52:36Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Sorvasta 40 mg 23352” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Sorvasta 40 mg 23352“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Sorvasta 40 mg 23352",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/amlessa-4-mg-5-mg-tablety-08791-2:2de4c3998a",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Amlessa 4 mg/5 mg tablety 08791",
+   "url": "https://www.sukl.sk/amlessa-4-mg-5-mg-tablety-08791-2",
+   "date": "2026-12-15T19:52:35Z",
+   "detected": "2026-12-15T19:52:35Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Amlessa 4 mg/5 mg tablety 08791” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Amlessa 4 mg/5 mg tablety 08791“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Amlessa 4 mg/5 mg tablety 08791",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/elicea-20-mg-79144-2:0a4c7084da",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Elicea 20 mg 79144",
+   "url": "https://www.sukl.sk/elicea-20-mg-79144-2",
+   "date": "2026-12-15T19:52:34Z",
+   "detected": "2026-12-15T19:52:34Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Elicea 20 mg 79144” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Elicea 20 mg 79144“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Elicea 20 mg 79144",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/thiotepa-msn-100-mg-2385f-2:29ee8a7e3a",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Thiotepa MSN 100 mg 2385F",
+   "url": "https://www.sukl.sk/thiotepa-msn-100-mg-2385f-2",
+   "date": "2026-12-15T19:52:33Z",
+   "detected": "2026-12-15T19:52:33Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Thiotepa MSN 100 mg 2385F” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Thiotepa MSN 100 mg 2385F“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Thiotepa MSN 100 mg 2385F",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/tantum-verde-jahoda-2941f-2:ce2b1e3fcd",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: TANTUM VERDE Jahoda 2941F",
+   "url": "https://www.sukl.sk/tantum-verde-jahoda-2941f-2",
+   "date": "2026-12-15T19:52:32Z",
+   "detected": "2026-12-15T19:52:32Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “TANTUM VERDE Jahoda 2941F” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „TANTUM VERDE Jahoda 2941F“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prvé uvedenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: TANTUM VERDE Jahoda 2941F",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/dutasteride-tamsulosin-glenmark-05-mg-04-mg-2348d-2:69035aa14b",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Dutasteride/Tamsulosin Glenmark 0,5 mg/0,4 mg 2348D",
+   "url": "https://www.sukl.sk/dutasteride-tamsulosin-glenmark-05-mg-04-mg-2348d-2",
+   "date": "2026-12-15T19:52:32Z",
+   "detected": "2026-12-15T19:52:32Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Dutasteride/Tamsulosin Glenmark 0,5 mg/0,4 mg 2348D” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Dutasteride/Tamsulosin Glenmark 0,5 mg/0,4 mg 2348D“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Dutasteride/Tamsulosin Glenmark 0,5 mg/0,4 mg 2348D",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/glezisim-10-mg-20-mg-tablety-8997c-2:7c93f55673",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Glezisim 10 mg/20 mg tablety 8997C",
+   "url": "https://www.sukl.sk/glezisim-10-mg-20-mg-tablety-8997c-2",
+   "date": "2026-12-15T19:52:31Z",
+   "detected": "2026-12-15T19:52:31Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Glezisim 10 mg/20 mg tablety 8997C” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Glezisim 10 mg/20 mg tablety 8997C“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Prerušenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Glezisim 10 mg/20 mg tablety 8997C",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/heparoid-leciva-9420d-2:9f6a040569",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Heparoid Léčiva 9420D",
+   "url": "https://www.sukl.sk/heparoid-leciva-9420d-2",
+   "date": "2026-12-15T19:52:30Z",
+   "detected": "2026-12-15T19:52:30Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Heparoid Léčiva 9420D” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Heparoid Léčiva 9420D“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Heparoid Léčiva 9420D",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": []
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/rosucard-10-mg-filmom-obalene-tablety-7853e-2:c903a2ba5b",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "New page: Rosucard 10 mg filmom obalené tablety 7853E",
+   "url": "https://www.sukl.sk/rosucard-10-mg-filmom-obalene-tablety-7853e-2",
+   "date": "2026-12-15T19:52:29Z",
+   "detected": "2026-12-15T19:52:29Z",
+   "category": "ŠÚKL website",
+   "priority": "low",
+   "tags": [
+    "Waste & packaging"
+   ],
+   "summary": "Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+   "explain": {
+    "about": "ŠÚKL web page “Rosucard 10 mg filmom obalené tablety 7853E” (ŠÚKL website).",
+    "what_changed": "The page was published. It begins: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Stránka ŠÚKL „Rosucard 10 mg filmom obalené tablety 7853E“ (Web ŠÚKL).",
+     "what_changed": "Stránka bola zverejnená. Začína: Detail hlásenia · Hlásenie · Typ oznámenia · Obnovenie · Platnosť od",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Nová stránka: Rosucard 10 mg filmom obalené tablety 7853E",
+   "category_sk": "Web ŠÚKL",
+   "tags_sk": [
+    "Odpady a obaly"
+   ]
+  },
+  {
+   "id": "uskvbl:pages:319:2026-12-15T11:55:54",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "Updated page: INFORMÁCIE O LIEKU",
+   "url": "https://www.uskvbl.sk/?page_id=319",
+   "date": "2026-12-15T11:55:54Z",
+   "detected": "2026-12-15T19:53:20Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines",
+    "Medicines"
+   ],
+   "summary": "Added: Carprofelican 50 mg/ml: Carprofen Norbrook 50 mg/ml · Cobactan LC 75 mg: Cocciril 2,5 mg/ml · Ketink 100 mg/ml: Ketiva 150 mg/ml · Phenocillin 800 mg/g: Phenocoat 12,5 mgl · Phenocoat 5 mg · Phenocoat 25 mg (+5 more)",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): page “INFORMÁCIE O LIEKU”.",
+    "what_changed": "Added: Carprofelican 50 mg/ml: Carprofen Norbrook 50 mg/ml · Cobactan LC 75 mg: Cocciril 2,5 mg/ml · Ketink 100 mg/ml: Ketiva 150 mg/ml · Phenocillin 800 mg/g: Phenocoat 12,5 mgl · Phenocoat 5 mg · Phenocoat 25 mg (+5 more)",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): stránka „INFORMÁCIE O LIEKU“.",
+     "what_changed": "Pridané: Carprofelican 50 mg/ml: Carprofen Norbrook 50 mg/ml · Cobactan LC 75 mg: Cocciril 2,5 mg/ml · Ketink 100 mg/ml: Ketiva 150 mg/ml · Phenocillin 800 mg/g: Phenocoat 12,5 mgl · Phenocoat 5 mg · Phenocoat 25 mg (a ďalšie: 5)",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Aktualizovaná stránka: INFORMÁCIE O LIEKU",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky",
+    "Lieky"
+   ]
+  },
+  {
+   "id": "uskvbl:media:9928",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "New document: carprofen norbrook 50mg-ml inj",
+   "url": "https://www.uskvbl.sk/wp-content/uploads/carprofen_norbrook_50mg-ml_inj.docx",
+   "date": "2026-12-15T11:54:03Z",
+   "detected": "2026-12-15T19:53:22Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines"
+   ],
+   "summary": "DOCX file uploaded to www.uskvbl.sk",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): new document “carprofen norbrook 50mg-ml inj”.",
+    "what_changed": "A DOCX file was published on the website.",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): nový dokument „carprofen norbrook 50mg-ml inj“.",
+     "what_changed": "Na webe bol zverejnený súbor DOCX.",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Nový dokument: carprofen norbrook 50mg-ml inj",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky"
+   ]
+  },
+  {
+   "id": "uskvbl:media:9927",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "New document: Cocciril 25mg-ml susp",
+   "url": "https://www.uskvbl.sk/wp-content/uploads/Cocciril_25mg-ml_susp.doc",
+   "date": "2026-12-15T11:50:14Z",
+   "detected": "2026-12-15T19:53:22Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines"
+   ],
+   "summary": "DOC file uploaded to www.uskvbl.sk",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): new document “Cocciril 25mg-ml susp”.",
+    "what_changed": "A DOC file was published on the website.",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): nový dokument „Cocciril 25mg-ml susp“.",
+     "what_changed": "Na webe bol zverejnený súbor DOC.",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Nový dokument: Cocciril 25mg-ml susp",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky"
+   ]
+  },
+  {
+   "id": "uskvbl:media:9926",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "New document: ketiva 150mg-ml inj",
+   "url": "https://www.uskvbl.sk/wp-content/uploads/ketiva_150mg-ml_inj.docx",
+   "date": "2026-12-15T11:46:33Z",
+   "detected": "2026-12-15T19:53:22Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines"
+   ],
+   "summary": "DOCX file uploaded to www.uskvbl.sk",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): new document “ketiva 150mg-ml inj”.",
+    "what_changed": "A DOCX file was published on the website.",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): nový dokument „ketiva 150mg-ml inj“.",
+     "what_changed": "Na webe bol zverejnený súbor DOCX.",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Nový dokument: ketiva 150mg-ml inj",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky"
+   ]
+  },
+  {
+   "id": "https://www.ema.europa.eu/en/news/call-expressions-interest-representatives-patients-organisations-emas-committee-orphan-medicinal-products-comp",
+   "source": "ema",
+   "source_name": "EMA · European Medicines Agency",
+   "title": "Call for expressions of interest for representatives of patients’ organisations on EMA’s Committee for Orphan Medicinal Products (COMP)",
+   "url": "https://www.ema.europa.eu/en/news/call-expressions-interest-representatives-patients-organisations-emas-committee-orphan-medicinal-products-comp",
+   "date": "2026-12-15T11:45:19Z",
+   "detected": "2026-12-15T19:53:47Z",
+   "category": "EU agency (EMA)",
+   "priority": "high",
+   "tags": [
+    "Medicines",
+    "Medicines (general)"
+   ],
+   "summary": "The European Commission has launched a call for expressions of interest to appoint representatives of patients’ organisations to the European Medicines Agency’s Committee for…",
+   "explain": {
+    "about": "European Medicines Agency (EMA) news: Call for expressions of interest for representatives of patients’ organisations on EMA’s Committee for Orphan Medicinal Products (COMP)",
+    "what_changed": "The European Commission has launched a call for expressions of interest to appoint representatives of patients’ organisations to the European Medicines Agency’s Committee for…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Novinka Európskej agentúry pre lieky (EMA): Call for expressions of interest for representatives of patients’ organisations on EMA’s Committee for Orphan Medicinal Products (COMP)",
+     "what_changed": "The European Commission has launched a call for expressions of interest to appoint representatives of patients’ organisations to the European Medicines Agency’s Committee for…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Call for expressions of interest for representatives of patients’ organisations on EMA’s Committee for Orphan Medicinal Products (COMP)",
+   "category_sk": "Agentúra EÚ (EMA)",
+   "tags_sk": [
+    "Lieky",
+    "Lieky (všeobecne)"
+   ]
+  },
+  {
+   "id": "uskvbl:media:9925",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "New document: phenocoat 50mg tbl",
+   "url": "https://www.uskvbl.sk/wp-content/uploads/phenocoat_50mg_tbl.docx",
+   "date": "2026-12-15T11:44:50Z",
+   "detected": "2026-12-15T19:53:22Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines"
+   ],
+   "summary": "DOCX file uploaded to www.uskvbl.sk",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): new document “phenocoat 50mg tbl”.",
+    "what_changed": "A DOCX file was published on the website.",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): nový dokument „phenocoat 50mg tbl“.",
+     "what_changed": "Na webe bol zverejnený súbor DOCX.",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Nový dokument: phenocoat 50mg tbl",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky"
+   ]
+  },
+  {
+   "id": "uskvbl:media:9924",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "New document: phenocoat 25mg tbl",
+   "url": "https://www.uskvbl.sk/wp-content/uploads/phenocoat_25mg_tbl.docx",
+   "date": "2026-12-15T11:44:05Z",
+   "detected": "2026-12-15T19:53:22Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines"
+   ],
+   "summary": "DOCX file uploaded to www.uskvbl.sk",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): new document “phenocoat 25mg tbl”.",
+    "what_changed": "A DOCX file was published on the website.",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): nový dokument „phenocoat 25mg tbl“.",
+     "what_changed": "Na webe bol zverejnený súbor DOCX.",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Nový dokument: phenocoat 25mg tbl",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky"
+   ]
+  },
+  {
+   "id": "uskvbl:media:9923",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "New document: phenocoat 5mg tbl",
+   "url": "https://www.uskvbl.sk/wp-content/uploads/phenocoat_5mg_tbl.docx",
+   "date": "2026-12-15T11:43:24Z",
+   "detected": "2026-12-15T19:53:22Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines"
+   ],
+   "summary": "DOCX file uploaded to www.uskvbl.sk",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): new document “phenocoat 5mg tbl”.",
+    "what_changed": "A DOCX file was published on the website.",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): nový dokument „phenocoat 5mg tbl“.",
+     "what_changed": "Na webe bol zverejnený súbor DOCX.",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Nový dokument: phenocoat 5mg tbl",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky"
+   ]
+  },
+  {
+   "id": "uskvbl:media:9922",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "New document: phenocoat 125mg tbl",
+   "url": "https://www.uskvbl.sk/wp-content/uploads/phenocoat_125mg_tbl.docx",
+   "date": "2026-12-15T11:42:54Z",
+   "detected": "2026-12-15T19:53:22Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines"
+   ],
+   "summary": "DOCX file uploaded to www.uskvbl.sk",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): new document “phenocoat 125mg tbl”.",
+    "what_changed": "A DOCX file was published on the website.",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): nový dokument „phenocoat 125mg tbl“.",
+     "what_changed": "Na webe bol zverejnený súbor DOCX.",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Nový dokument: phenocoat 125mg tbl",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky"
+   ]
+  },
+  {
+   "id": "uskvbl:media:9921",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "New document: phenosan 125mg tbl",
+   "url": "https://www.uskvbl.sk/wp-content/uploads/phenosan_125mg_tbl.docx",
+   "date": "2026-12-15T11:40:36Z",
+   "detected": "2026-12-15T19:53:22Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines"
+   ],
+   "summary": "DOCX file uploaded to www.uskvbl.sk",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): new document “phenosan 125mg tbl”.",
+    "what_changed": "A DOCX file was published on the website.",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): nový dokument „phenosan 125mg tbl“.",
+     "what_changed": "Na webe bol zverejnený súbor DOCX.",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Nový dokument: phenosan 125mg tbl",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky"
+   ]
+  },
+  {
+   "id": "uskvbl:media:9920",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "New document: phenosan 100mg tbl",
+   "url": "https://www.uskvbl.sk/wp-content/uploads/phenosan_100mg_tbl.docx",
+   "date": "2026-12-15T11:39:49Z",
+   "detected": "2026-12-15T19:53:22Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines"
+   ],
+   "summary": "DOCX file uploaded to www.uskvbl.sk",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): new document “phenosan 100mg tbl”.",
+    "what_changed": "A DOCX file was published on the website.",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): nový dokument „phenosan 100mg tbl“.",
+     "what_changed": "Na webe bol zverejnený súbor DOCX.",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Nový dokument: phenosan 100mg tbl",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky"
+   ]
+  },
+  {
+   "id": "uskvbl:media:9919",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "New document: phenosan 50mg tbl",
+   "url": "https://www.uskvbl.sk/wp-content/uploads/phenosan_50mg_tbl.docx",
+   "date": "2026-12-15T11:38:56Z",
+   "detected": "2026-12-15T19:53:22Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines"
+   ],
+   "summary": "DOCX file uploaded to www.uskvbl.sk",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): new document “phenosan 50mg tbl”.",
+    "what_changed": "A DOCX file was published on the website.",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): nový dokument „phenosan 50mg tbl“.",
+     "what_changed": "Na webe bol zverejnený súbor DOCX.",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Nový dokument: phenosan 50mg tbl",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky"
+   ]
+  },
+  {
+   "id": "uskvbl:media:9918",
+   "source": "uskvbl",
+   "source_name": "ÚŠKVBL · Všetky zmeny na webe",
+   "title": "New document: sulfequine 333mg-g pst por",
+   "url": "https://www.uskvbl.sk/wp-content/uploads/sulfequine_333mg-g_pst_por.docx",
+   "date": "2026-12-15T11:36:37Z",
+   "detected": "2026-12-15T19:53:22Z",
+   "category": "Veterinary (ÚŠKVBL)",
+   "priority": "medium",
+   "tags": [
+    "Veterinary medicines"
+   ],
+   "summary": "DOCX file uploaded to www.uskvbl.sk",
+   "explain": {
+    "about": "ÚŠKVBL (veterinary institute): new document “sulfequine 333mg-g pst por”.",
+    "what_changed": "A DOCX file was published on the website.",
+    "impact": "Veterinary: check whether it concerns veterinary medicines you distribute.",
+    "auto": true,
+    "sk": {
+     "about": "ÚŠKVBL (veterinárny ústav): nový dokument „sulfequine 333mg-g pst por“.",
+     "what_changed": "Na webe bol zverejnený súbor DOCX.",
+     "impact": "Veterina: skontrolujte, či sa týka veterinárnych liekov, ktoré distribuujete."
+    }
+   },
+   "title_sk": "Nový dokument: sulfequine 333mg-g pst por",
+   "category_sk": "Veterina (ÚŠKVBL)",
+   "tags_sk": [
+    "Veterinárne lieky"
+   ]
+  },
+  {
+   "id": "https://www.sukl.sk/pre-verejnost-pacientov-a-media/pre-media/tlacove-spravy/sukl-sa-ohradzuje-voci-nepravdivym-informaciam-tv-markiza-o-databaze-dostupnosti-liekov",
+   "source": "sukl",
+   "source_name": "ŠÚKL · Aktuality",
+   "title": "ŠÚKL sa ohradzuje voči nepravdivým informáciám TV Markíza o databáze dostupnosti liekov",
+   "url": "https://www.sukl.sk/pre-verejnost-pacientov-a-media/pre-media/tlacove-spravy/sukl-sa-ohradzuje-voci-nepravdivym-informaciam-tv-markiza-o-databaze-dostupnosti-liekov",
+   "date": "2026-12-15T11:11:43Z",
+   "detected": "2026-12-15T19:52:25Z",
+   "category": "ŠÚKL notice",
+   "priority": "low",
+   "tags": [
+    "Medicines"
+   ],
+   "summary": "Štátny ústav pre kontrolu liečiv sa dôrazne ohradzuje voči nepravdivým a zavádzajúcim tvrdeniam, ktoré odzneli v pondelok 14. decembra 2026.",
+   "explain": {
+    "about": "ŠÚKL announcement (ŠÚKL notice): ŠÚKL sa ohradzuje voči nepravdivým informáciám TV Markíza o databáze dostupnosti liekov",
+    "what_changed": "Štátny ústav pre kontrolu liečiv sa dôrazne ohradzuje voči nepravdivým a zavádzajúcim tvrdeniam, ktoré odzneli v pondelok 14. decembra 2026.",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Oznam ŠÚKL (Oznam ŠÚKL): ŠÚKL sa ohradzuje voči nepravdivým informáciám TV Markíza o databáze dostupnosti liekov",
+     "what_changed": "Štátny ústav pre kontrolu liečiv sa dôrazne ohradzuje voči nepravdivým a zavádzajúcim tvrdeniam, ktoré odzneli v pondelok 14. decembra 2026.",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "ŠÚKL sa ohradzuje voči nepravdivým informáciám TV Markíza o databáze dostupnosti liekov",
+   "category_sk": "Oznam ŠÚKL",
+   "tags_sk": [
+    "Lieky"
+   ]
+  },
+  {
+   "id": "lp:LPEU/2026/849:ZAPIS_PREDBEZNEHO_STANOVISKA",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LPEU/2026/849 · Akt EÚ: C(2026)9451 VYKONÁVACIE ROZHODNUTIE KOMISIE o povoleniach na uvedenie na trh pre veterinárne lieky „Vetmedin 1,5 mg/ml perorálny roztok pre psy a súvisiace názvy“ na základe článku 54 nariadenia Európskeho parlamentu a Rady (EÚ) 2019/6",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LPEU/2026/849",
+   "date": "2026-12-15T08:00:00Z",
+   "detected": "2026-12-15T19:52:21Z",
+   "category": "Draft law",
+   "priority": "high",
+   "tags": [
+    "Medicines",
+    "Veterinary medicines",
+    "Veterinary care",
+    "Zápis predbežného stanoviska k návrhu aktu EÚ"
+   ],
+   "summary": "Moved from stage “Schválenie gestora” to “Zápis predbežného stanoviska k návrhu aktu EÚ” · Stage: Zápis predbežného stanoviska k návrhu aktu EÚ (since 15.12.2026)",
+   "explain": {
+    "about": "EU act handled by a Slovak ministry in the Slov-Lex legislative process: C(2026)9451 VYKONÁVACIE ROZHODNUTIE KOMISIE o povoleniach na uvedenie na trh pre veterinárne lieky „Vetmedin 1,5 mg/ml perorálny roztok pre psy a súvisiace názvy“ na základe článku 54 nariadenia Európskeho parlamentu a…",
+    "what_changed": "Moved from stage “Schválenie gestora” to “Zápis predbežného stanoviska k návrhu aktu EÚ” · Stage: Zápis predbežného stanoviska k návrhu aktu EÚ (since 15.12.2026)",
+    "impact": "Slovakia's position on a proposed EU act: it may change EU rules later; no action needed now.",
+    "auto": true,
+    "sk": {
+     "about": "Akt EÚ v gescii slovenského ministerstva v legislatívnom procese Slov-Lex: C(2026)9451 VYKONÁVACIE ROZHODNUTIE KOMISIE o povoleniach na uvedenie na trh pre veterinárne lieky „Vetmedin 1,5 mg/ml perorálny roztok pre psy a súvisiace názvy“ na základe článku 54 nariadenia Európskeho parlamentu a…",
+     "what_changed": "Presunuté zo štádia „Schválenie gestora“ do štádia „Zápis predbežného stanoviska k návrhu aktu EÚ“ · Štádium: Zápis predbežného stanoviska k návrhu aktu EÚ (od 15.12.2026)",
+     "impact": "Stanovisko Slovenska k návrhu aktu EÚ: neskôr môže zmeniť pravidlá EÚ; zatiaľ netreba nič robiť."
+    }
+   },
+   "title_sk": "LPEU/2026/849 · Akt EÚ: C(2026)9451 VYKONÁVACIE ROZHODNUTIE KOMISIE o povoleniach na uvedenie na trh pre veterinárne lieky „Vetmedin 1,5 mg/ml perorálny roztok pre psy a súvisiace názvy“ na základe článku 54 nariadenia Európskeho parlamentu a Rady (EÚ) 2019/6",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Lieky",
+    "Veterinárne lieky",
+    "Veterinárna starostlivosť",
+    "Zápis predbežného stanoviska k návrhu aktu EÚ"
+   ]
+  },
+  {
+   "id": "lp:LP/2026/643:SPRACOVANIE_PREDKLADATEL",
+   "source": "slovlex_lp",
+   "source_name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
+   "title": "LP/2026/643 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa mení vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 62/2025 Z. z., ktorou sa definujú podmienky úhrady a úhrada podľa klasifikačného systému pre definovanú časť diagnosticko-terapeutických skupín",
+   "url": "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/643",
+   "date": "2026-12-15T08:00:00Z",
+   "detected": "2026-12-15T19:52:19Z",
+   "category": "Draft law",
+   "priority": "medium",
+   "tags": [
+    "Ministry of Health",
+    "Spracovanie predkladateľom"
+   ],
+   "summary": "Moved from stage “Vyhodnotenie pripomienkového konania” to “Spracovanie predkladateľom” · Stage: Spracovanie predkladateľom (since 15.12.2026) · Submitted by: Ministerstvo zdravotníctva Slovenskej republiky",
+   "explain": {
+    "about": "Draft decree in the Slov-Lex legislative process, submitted by Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa mení vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 62/2025 Z. z., ktorou sa definujú podmienky úhrady a úhrada podľa…",
+    "what_changed": "Moved from stage “Vyhodnotenie pripomienkového konania” to “Spracovanie predkladateľom” · Stage: Spracovanie predkladateľom (since 15.12.2026)",
+    "impact": "A draft, not yet law: watch how it develops; no action needed now.",
+    "auto": true,
+    "sk": {
+     "about": "Návrh vyhlášky v legislatívnom procese Slov-Lex, predkladateľ: Ministerstvo zdravotníctva Slovenskej republiky: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa mení vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 62/2025 Z. z., ktorou sa definujú podmienky úhrady a úhrada podľa…",
+     "what_changed": "Presunuté zo štádia „Vyhodnotenie pripomienkového konania“ do štádia „Spracovanie predkladateľom“ · Štádium: Spracovanie predkladateľom (od 15.12.2026)",
+     "impact": "Návrh, zatiaľ neplatí: sledujte jeho vývoj; teraz netreba nič robiť."
+    }
+   },
+   "title_sk": "LP/2026/643 · Vyhláška: Návrh vyhlášky Ministerstva zdravotníctva Slovenskej republiky, ktorou sa mení vyhláška Ministerstva zdravotníctva Slovenskej republiky č. 62/2025 Z. z., ktorou sa definujú podmienky úhrady a úhrada podľa klasifikačného systému pre definovanú časť diagnosticko-terapeutických skupín",
+   "category_sk": "Návrh predpisu",
+   "tags_sk": [
+    "Ministerstvo zdravotníctva",
+    "Spracovanie predkladateľom"
+   ]
+  },
+  {
+   "id": "https://www.ema.europa.eu/en/news/call-expressions-interest-independent-scientific-experts-participate-work-emas-pharmacovigilance-risk-assessment-committee-prac",
+   "source": "ema",
+   "source_name": "EMA · European Medicines Agency",
+   "title": "Call for expressions of interest for independent scientific experts to participate in the work of EMA’s Pharmacovigilance Risk Assessment Committee (PRAC)",
+   "url": "https://www.ema.europa.eu/en/news/call-expressions-interest-independent-scientific-experts-participate-work-emas-pharmacovigilance-risk-assessment-committee-prac",
+   "date": "2026-12-14T23:44:05Z",
+   "detected": "2026-12-15T19:53:47Z",
+   "category": "EU agency (EMA)",
+   "priority": "medium",
+   "tags": [
+    "Medicines (general)",
+    "Drug safety"
+   ],
+   "summary": "The European Commission has launched a call for expressions of interest to appoint independent scientific experts to the European Medicines Agency’s Pharmacovigilance Risk…",
+   "explain": {
+    "about": "European Medicines Agency (EMA) news: Call for expressions of interest for independent scientific experts to participate in the work of EMA’s Pharmacovigilance Risk Assessment Committee (PRAC)",
+    "what_changed": "The European Commission has launched a call for expressions of interest to appoint independent scientific experts to the European Medicines Agency’s Pharmacovigilance Risk…",
+    "impact": "For information; no action is expected.",
+    "auto": true,
+    "sk": {
+     "about": "Novinka Európskej agentúry pre lieky (EMA): Call for expressions of interest for independent scientific experts to participate in the work of EMA’s Pharmacovigilance Risk Assessment Committee (PRAC)",
+     "what_changed": "The European Commission has launched a call for expressions of interest to appoint independent scientific experts to the European Medicines Agency’s Pharmacovigilance Risk…",
+     "impact": "Na informáciu; nepredpokladá sa žiadna akcia."
+    }
+   },
+   "title_sk": "Call for expressions of interest for independent scientific experts to participate in the work of EMA’s Pharmacovigilance Risk Assessment Committee (PRAC)",
+   "category_sk": "Agentúra EÚ (EMA)",
+   "tags_sk": [
+    "Lieky (všeobecne)",
+    "Bezpečnosť liekov"
+   ]
+  },
+  {
    "id": "sdp:https://picscheme.org/en/news:f11767eb6b",
    "source": "sdp",
    "source_name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
@@ -1262,6 +3187,38 @@
    "tags_sk": [
     "Ministerstvo zdravotníctva",
     "Schvaľovanie zodpovedným predkladateľom"
+   ]
+  },
+  {
+   "id": "eu:32026R2721",
+   "source": "eurlex",
+   "source_name": "EUR-Lex · Úradný vestník EÚ",
+   "title": "Vykonávacie nariadenie Komisie (EÚ) 2026/2721 zo 14. decembra 2026, ktorým sa mení vykonávacie nariadenie (EÚ) 2021/17, pokiaľ ide o zahrnutie zmien v hlavnom súbore platformovej technológie do zoznamu zmien, ktoré si nevyžadujú posúdenie",
+   "url": "https://eur-lex.europa.eu/legal-content/SK/TXT/?uri=CELEX:32026R2721",
+   "date": "2026-12-14T08:00:00Z",
+   "detected": "2026-12-15T19:53:47Z",
+   "category": "EU legislation",
+   "priority": "medium",
+   "tags": [
+    "Vaccines"
+   ],
+   "summary": "Changes: amending Implementing Regulation (EU) 2021/17. Commission Implementing Regulation (EU) 2026/2721 of 14 December 2026 amending Implementing Regulation (EU) 2021/17 as regards the inclusion of a variation for changes to the vaccine Platform Technology Master File in the list of variations not requiring…",
+   "doc_type": "REG_IMPL",
+   "explain": {
+    "about": "EU legal act in the Official Journal of the EU: Vykonávacie nariadenie Komisie (EÚ) 2026/2721 zo 14. decembra 2026, ktorým sa mení vykonávacie nariadenie (EÚ) 2021/17, pokiaľ ide o zahrnutie zmien v hlavnom súbore platformovej technológie do…",
+    "what_changed": "Changes: amending Implementing Regulation (EU) 2021/17. Commission Implementing Regulation (EU) 2026/2721 of 14 December 2026 amending Implementing Regulation (EU) 2021/17 as regards the inclusion of a variation for changes to the vaccine Platform Technology Master File in the list of variations not requiring…",
+    "impact": "EU law: check whether Slovak rules or your procedures will have to follow.",
+    "auto": true,
+    "sk": {
+     "about": "Právny akt EÚ v Úradnom vestníku EÚ: Vykonávacie nariadenie Komisie (EÚ) 2026/2721 zo 14. decembra 2026, ktorým sa mení vykonávacie nariadenie (EÚ) 2021/17, pokiaľ ide o zahrnutie zmien v hlavnom súbore platformovej technológie do…",
+     "what_changed": "Changes: amending Implementing Regulation (EU) 2021/17. Commission Implementing Regulation (EU) 2026/2721 of 14 December 2026 amending Implementing Regulation (EU) 2021/17 as regards the inclusion of a variation for changes to the vaccine Platform Technology Master File in the list of variations not requiring…",
+     "impact": "Právo EÚ: skontrolujte, či sa mu budú musieť prispôsobiť slovenské predpisy alebo vaše postupy."
+    }
+   },
+   "title_sk": "Vykonávacie nariadenie Komisie (EÚ) 2026/2721 zo 14. decembra 2026, ktorým sa mení vykonávacie nariadenie (EÚ) 2021/17, pokiaľ ide o zahrnutie zmien v hlavnom súbore platformovej technológie do zoznamu zmien, ktoré si nevyžadujú posúdenie",
+   "category_sk": "Legislatíva EÚ",
+   "tags_sk": [
+    "Vakcíny"
    ]
   },
   {
@@ -16695,6 +18652,101 @@
    ]
   },
   {
+   "id": "sukl_web:https://www.sukl.sk/staloral-300-95607-prerusenie-16.10.2026:38138f72ff",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Staloral 300 sol slg 2x10 ml (2x300 IR/ ml) (fľ.skl.hnedá-udržiavacia liečba) (95607) - Prerušenie 16.10.2026",
+   "url": "https://www.sukl.sk/staloral-300-95607-prerusenie-16.10.2026",
+   "date": "2026-10-16T12:00:00Z",
+   "detected": "2026-12-15T19:52:41Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 16.10.2026 · Dátum hlásenia: 16.10.2026 · Kód ŠÚKL: 95607 · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Prerušenie · Platnosť od: 4.12.2026 · Dátum hlásenia: 07.12.2026 · Predpokladaný termín obnovenia: Detail hlásenia Prerušenie 4.12.2026 · Typ oznámenia:…",
+   "explain": {
+    "about": "ŠÚKL supply notice for Staloral 300 sol slg 2x10 ml (2x300 IR/ ml) (fľ.skl.hnedá-udržiavacia liečba) (95607).",
+    "what_changed": "Type: Interruption · Valid from: 16.10.2026 · Reported: 16.10.2026 · ŠÚKL code: 95607",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Staloral 300 sol slg 2x10 ml (2x300 IR/ ml) (fľ.skl.hnedá-udržiavacia liečba) (95607).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 16.10.2026 · Dátum hlásenia: 16.10.2026 · Kód ŠÚKL: 95607",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "Staloral 300 sol slg 2x10 ml (2x300 IR/ ml) (fľ.skl.hnedá-udržiavacia liečba) (95607) - Prerušenie 16.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/paliperidon-teva-150-mg-injekcna-suspenzia-s-predlzenym-uvolnovanim-8598d-obnovenie-15.10.2026:647a49ca97",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Paliperidón Teva 150 mg injekčná suspenzia s predĺženým uvoľňovaním sus ijp 1x150 mg (striek.inj.napln.+2x ihla) (8598D) - Obnovenie 15.10.2026",
+   "url": "https://www.sukl.sk/paliperidon-teva-150-mg-injekcna-suspenzia-s-predlzenym-uvolnovanim-8598d-obnovenie-15.10.2026",
+   "date": "2026-10-16T12:00:00Z",
+   "detected": "2026-12-15T19:52:43Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply resumed"
+   ],
+   "summary": "Typ oznámenia: Obnovenie · Platnosť od: 15.10.2026 · Dátum hlásenia: 16.10.2026 · Kód ŠÚKL: 8598D · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Prerušenie · Platnosť od: 19.10.2026 · Dátum hlásenia: 11.09.2026 · Predpokladaný termín obnovenia: Detail hlásenia Prerušenie 19.10.2026 · Typ oznámenia:…",
+   "explain": {
+    "about": "ŠÚKL supply notice for Paliperidón Teva 150 mg injekčná suspenzia s predĺženým uvoľňovaním sus ijp 1x150 mg (striek.inj.napln.+2x ihla) (8598D).",
+    "what_changed": "Type: Resumption · Valid from: 15.10.2026 · Reported: 16.10.2026 · ŠÚKL code: 8598D",
+    "impact": "Supply resumes: the product can be ordered again from the date given.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Paliperidón Teva 150 mg injekčná suspenzia s predĺženým uvoľňovaním sus ijp 1x150 mg (striek.inj.napln.+2x ihla) (8598D).",
+     "what_changed": "Typ oznámenia: Obnovenie · Platnosť od: 15.10.2026 · Dátum hlásenia: 16.10.2026 · Kód ŠÚKL: 8598D",
+     "impact": "Dodávky sa obnovujú: liek bude možné znovu objednať od uvedeného dátumu."
+    }
+   },
+   "title_sk": "Paliperidón Teva 150 mg injekčná suspenzia s predĺženým uvoľňovaním sus ijp 1x150 mg (striek.inj.napln.+2x ihla) (8598D) - Obnovenie 15.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Obnovenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/dasselta-5-mg-filmom-obalena-tableta-30403-prerusenie-19.10.2026:dcd4cbafa3",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Dasselta 5 mg filmom obalená tableta tbl flm 50x5 mg (blis.OPA/Al/PVC/Al) (30403) - Prerušenie 19.10.2026",
+   "url": "https://www.sukl.sk/dasselta-5-mg-filmom-obalena-tableta-30403-prerusenie-19.10.2026",
+   "date": "2026-10-16T12:00:00Z",
+   "detected": "2026-12-15T19:52:37Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption",
+    "Waste & packaging"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 19.10.2026 · Dátum hlásenia: 16.10.2026 · Kód ŠÚKL: 30403 · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Obnovenie · Platnosť od: 4.11.2026 · Dátum hlásenia: 29.10.2026 · Predpokladaný termín obnovenia: Detail hlásenia Obnovenie 4.11.2026 · Typ oznámenia: Obnovenie…",
+   "explain": {
+    "about": "ŠÚKL supply notice for Dasselta 5 mg filmom obalená tableta tbl flm 50x5 mg (blis.OPA/Al/PVC/Al) (30403).",
+    "what_changed": "Type: Interruption · Valid from: 19.10.2026 · Reported: 16.10.2026 · ŠÚKL code: 30403",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Dasselta 5 mg filmom obalená tableta tbl flm 50x5 mg (blis.OPA/Al/PVC/Al) (30403).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 19.10.2026 · Dátum hlásenia: 16.10.2026 · Kód ŠÚKL: 30403",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "Dasselta 5 mg filmom obalená tableta tbl flm 50x5 mg (blis.OPA/Al/PVC/Al) (30403) - Prerušenie 19.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok",
+    "Odpady a obaly"
+   ]
+  },
+  {
    "id": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-12-15-october-2026",
    "source": "ema",
    "source_name": "EMA · European Medicines Agency",
@@ -16835,6 +18887,99 @@
    ]
   },
   {
+   "id": "sukl_web:https://www.sukl.sk/metalcaptase-300-66753-zrusenie-31.10.2026:599fe1f94c",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "METALCAPTASE 300 tbl ent 50x300 mg (blis.PVC/PVDC/Al) (66753) - Zrušenie 31.10.2026",
+   "url": "https://www.sukl.sk/metalcaptase-300-66753-zrusenie-31.10.2026",
+   "date": "2026-10-15T12:00:00Z",
+   "detected": "2026-12-15T19:52:50Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply ended"
+   ],
+   "summary": "Typ oznámenia: Zrušenie · Platnosť od: 31.10.2026 · Dátum hlásenia: 15.10.2026 · Kód ŠÚKL: 66753 · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Prerušenie · Platnosť od: 9.8.2022 · Dátum hlásenia: 11.08.2022 · Predpokladaný termín obnovenia: Detail hlásenia Prerušenie 9.8.2022 · Typ oznámenia: Obnovenie ·…",
+   "explain": {
+    "about": "ŠÚKL supply notice for METALCAPTASE 300 tbl ent 50x300 mg (blis.PVC/PVDC/Al) (66753).",
+    "what_changed": "Type: End of supply · Valid from: 31.10.2026 · Reported: 15.10.2026 · ŠÚKL code: 66753",
+    "impact": "Supply ends: plan a replacement and run down the remaining stock.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku METALCAPTASE 300 tbl ent 50x300 mg (blis.PVC/PVDC/Al) (66753).",
+     "what_changed": "Typ oznámenia: Zrušenie · Platnosť od: 31.10.2026 · Dátum hlásenia: 15.10.2026 · Kód ŠÚKL: 66753",
+     "impact": "Dodávky končia: pripravte náhradu a dopredajte zostávajúce zásoby."
+    }
+   },
+   "title_sk": "METALCAPTASE 300 tbl ent 50x300 mg (blis.PVC/PVDC/Al) (66753) - Zrušenie 31.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Ukončenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/metalcaptase-150-66755-zrusenie-31.10.2026:a2b64f904a",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "METALCAPTASE 150 tbl ent 50x150 mg (blis.PVC/PVDC/Al) (66755) - Zrušenie 31.10.2026",
+   "url": "https://www.sukl.sk/metalcaptase-150-66755-zrusenie-31.10.2026",
+   "date": "2026-10-15T12:00:00Z",
+   "detected": "2026-12-15T19:52:51Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply ended"
+   ],
+   "summary": "Typ oznámenia: Zrušenie · Platnosť od: 31.10.2026 · Dátum hlásenia: 15.10.2026 · Kód ŠÚKL: 66755 · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Prerušenie · Platnosť od: 15.3.2022 · Dátum hlásenia: 15.03.2022 · Predpokladaný termín obnovenia: Detail hlásenia Prerušenie 15.3.2022 · Typ oznámenia: Obnovenie…",
+   "explain": {
+    "about": "ŠÚKL supply notice for METALCAPTASE 150 tbl ent 50x150 mg (blis.PVC/PVDC/Al) (66755).",
+    "what_changed": "Type: End of supply · Valid from: 31.10.2026 · Reported: 15.10.2026 · ŠÚKL code: 66755",
+    "impact": "Supply ends: plan a replacement and run down the remaining stock.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku METALCAPTASE 150 tbl ent 50x150 mg (blis.PVC/PVDC/Al) (66755).",
+     "what_changed": "Typ oznámenia: Zrušenie · Platnosť od: 31.10.2026 · Dátum hlásenia: 15.10.2026 · Kód ŠÚKL: 66755",
+     "impact": "Dodávky končia: pripravte náhradu a dopredajte zostávajúce zásoby."
+    }
+   },
+   "title_sk": "METALCAPTASE 150 tbl ent 50x150 mg (blis.PVC/PVDC/Al) (66755) - Zrušenie 31.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Ukončenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/broxivan-6-mg-ml-peroralny-roztok-8708d-prerusenie-12.10.2026:fc50cd71be",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "BROXIVAN 6 mg/ml perorálny roztok sol por 1x200 ml/1200 mg (fľ.skl.hnedá+plast.odmer.) (8708D) - Prerušenie 12.10.2026",
+   "url": "https://www.sukl.sk/broxivan-6-mg-ml-peroralny-roztok-8708d-prerusenie-12.10.2026",
+   "date": "2026-10-15T12:00:00Z",
+   "detected": "2026-12-15T19:52:58Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 12.10.2026 · Dátum hlásenia: 15.10.2026 · Kód ŠÚKL: 8708D · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Obnovenie · Platnosť od: 9.12.2026 · Dátum hlásenia: 09.12.2026 · Predpokladaný termín obnovenia: Detail hlásenia Obnovenie 9.12.2026 · Typ oznámenia: Obnovenie…",
+   "explain": {
+    "about": "ŠÚKL supply notice for BROXIVAN 6 mg/ml perorálny roztok sol por 1x200 ml/1200 mg (fľ.skl.hnedá+plast.odmer.) (8708D).",
+    "what_changed": "Type: Interruption · Valid from: 12.10.2026 · Reported: 15.10.2026 · ŠÚKL code: 8708D",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku BROXIVAN 6 mg/ml perorálny roztok sol por 1x200 ml/1200 mg (fľ.skl.hnedá+plast.odmer.) (8708D).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 12.10.2026 · Dátum hlásenia: 15.10.2026 · Kód ŠÚKL: 8708D",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "BROXIVAN 6 mg/ml perorálny roztok sol por 1x200 ml/1200 mg (fľ.skl.hnedá+plast.odmer.) (8708D) - Prerušenie 12.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok"
+   ]
+  },
+  {
    "id": "https://svps.sk/?p=17129",
    "source": "svps",
    "source_name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
@@ -16898,6 +19043,101 @@
     "Dane",
     "Mení 595/2003",
     "Vyhodnotenie pripomienkového konania"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/nilemdo-180-mg-filmom-obalene-tablety-4443d-prerusenie-14.10.2026:03c65cacdb",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Nilemdo 180 mg filmom obalené tablety tbl flm 28x180 mg (blis.PVC/Al) (4443D) - Prerušenie 14.10.2026",
+   "url": "https://www.sukl.sk/nilemdo-180-mg-filmom-obalene-tablety-4443d-prerusenie-14.10.2026",
+   "date": "2026-10-14T12:00:00Z",
+   "detected": "2026-12-15T19:53:05Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption",
+    "Waste & packaging"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 14.10.2026 · Dátum hlásenia: 14.10.2026 · Kód ŠÚKL: 4443D · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Obnovenie · Platnosť od: 29.10.2026 · Dátum hlásenia: 28.10.2026 · Predpokladaný termín obnovenia: Detail hlásenia Obnovenie 29.10.2026 · Typ oznámenia: Prvé…",
+   "explain": {
+    "about": "ŠÚKL supply notice for Nilemdo 180 mg filmom obalené tablety tbl flm 28x180 mg (blis.PVC/Al) (4443D).",
+    "what_changed": "Type: Interruption · Valid from: 14.10.2026 · Reported: 14.10.2026 · ŠÚKL code: 4443D",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Nilemdo 180 mg filmom obalené tablety tbl flm 28x180 mg (blis.PVC/Al) (4443D).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 14.10.2026 · Dátum hlásenia: 14.10.2026 · Kód ŠÚKL: 4443D",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "Nilemdo 180 mg filmom obalené tablety tbl flm 28x180 mg (blis.PVC/Al) (4443D) - Prerušenie 14.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok",
+    "Odpady a obaly"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/coldrex-maxgrip-lemon-0387e-obnovenie-14.10.2026:7279a99159",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "COLDREX MAXGRIP LEMON plo por 14 (vre.papier/PE/Al/EMAA) (0387E) - Obnovenie 14.10.2026",
+   "url": "https://www.sukl.sk/coldrex-maxgrip-lemon-0387e-obnovenie-14.10.2026",
+   "date": "2026-10-14T12:00:00Z",
+   "detected": "2026-12-15T19:53:01Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply resumed"
+   ],
+   "summary": "Typ oznámenia: Obnovenie · Platnosť od: 14.10.2026 · Dátum hlásenia: 14.10.2026 · Kód ŠÚKL: 0387E · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Prerušenie · Platnosť od: 23.10.2026 · Dátum hlásenia: 19.10.2026 · Predpokladaný termín obnovenia: Detail hlásenia Prerušenie 23.10.2026 · Typ oznámenia:…",
+   "explain": {
+    "about": "ŠÚKL supply notice for COLDREX MAXGRIP LEMON plo por 14 (vre.papier/PE/Al/EMAA) (0387E).",
+    "what_changed": "Type: Resumption · Valid from: 14.10.2026 · Reported: 14.10.2026 · ŠÚKL code: 0387E",
+    "impact": "Supply resumes: the product can be ordered again from the date given.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku COLDREX MAXGRIP LEMON plo por 14 (vre.papier/PE/Al/EMAA) (0387E).",
+     "what_changed": "Typ oznámenia: Obnovenie · Platnosť od: 14.10.2026 · Dátum hlásenia: 14.10.2026 · Kód ŠÚKL: 0387E",
+     "impact": "Dodávky sa obnovujú: liek bude možné znovu objednať od uvedeného dátumu."
+    }
+   },
+   "title_sk": "COLDREX MAXGRIP LEMON plo por 14 (vre.papier/PE/Al/EMAA) (0387E) - Obnovenie 14.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Obnovenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/amlodipine-teva-10-mg-2311f-prve-uvedenie-13.10.2026:17f968bfb4",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Amlodipine Teva 10 mg tbl 30x10 mg (blis.PVC/PVDC/Al) (2311F) - Prvé uvedenie 13.10.2026",
+   "url": "https://www.sukl.sk/amlodipine-teva-10-mg-2311f-prve-uvedenie-13.10.2026",
+   "date": "2026-10-14T12:00:00Z",
+   "detected": "2026-12-15T19:53:02Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "First placed on the market"
+   ],
+   "summary": "Typ oznámenia: Prvé uvedenie · Platnosť od: 13.10.2026 · Dátum hlásenia: 14.10.2026 · Kód ŠÚKL: 2311F · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Prerušenie · Platnosť od: 26.12.2026 · Dátum hlásenia: 11.12.2026 · Predpokladaný termín obnovenia: Detail hlásenia Prerušenie 26.12.2026",
+   "explain": {
+    "about": "ŠÚKL supply notice for Amlodipine Teva 10 mg tbl 30x10 mg (blis.PVC/PVDC/Al) (2311F).",
+    "what_changed": "Type: First placed on the market · Valid from: 13.10.2026 · Reported: 14.10.2026 · ŠÚKL code: 2311F",
+    "impact": "New product on the Slovak market: consider adding it to your range.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Amlodipine Teva 10 mg tbl 30x10 mg (blis.PVC/PVDC/Al) (2311F).",
+     "what_changed": "Typ oznámenia: Prvé uvedenie · Platnosť od: 13.10.2026 · Dátum hlásenia: 14.10.2026 · Kód ŠÚKL: 2311F",
+     "impact": "Nový liek na slovenskom trhu: zvážte jeho zaradenie do sortimentu."
+    }
+   },
+   "title_sk": "Amlodipine Teva 10 mg tbl 30x10 mg (blis.PVC/PVDC/Al) (2311F) - Prvé uvedenie 13.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prvé uvedenie na trh"
    ]
   },
   {
@@ -17317,6 +19557,132 @@
    "tags_sk": [
     "Ministerstvo zdravotníctva",
     "Pripomienkové konanie"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/valzap-160-mg-81777-prerusenie-13.10.2026:a15551a7f4",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Valzap 160 mg tbl flm 84x160 mg (blis.PVC/PE/PVDC/Al) (81777) - Prerušenie 13.10.2026",
+   "url": "https://www.sukl.sk/valzap-160-mg-81777-prerusenie-13.10.2026",
+   "date": "2026-10-13T12:00:00Z",
+   "detected": "2026-12-15T19:53:11Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 13.10.2026 · Dátum hlásenia: 13.10.2026 · Kód ŠÚKL: 81777 · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Obnovenie · Platnosť od: 19.11.2026 · Dátum hlásenia: 16.11.2026 · Predpokladaný termín obnovenia: Detail hlásenia Obnovenie 19.11.2026 · Typ oznámenia:…",
+   "explain": {
+    "about": "ŠÚKL supply notice for Valzap 160 mg tbl flm 84x160 mg (blis.PVC/PE/PVDC/Al) (81777).",
+    "what_changed": "Type: Interruption · Valid from: 13.10.2026 · Reported: 13.10.2026 · ŠÚKL code: 81777",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Valzap 160 mg tbl flm 84x160 mg (blis.PVC/PE/PVDC/Al) (81777).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 13.10.2026 · Dátum hlásenia: 13.10.2026 · Kód ŠÚKL: 81777",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "Valzap 160 mg tbl flm 84x160 mg (blis.PVC/PE/PVDC/Al) (81777) - Prerušenie 13.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/torvacard-novum-80-mg-3077b-prerusenie-13.10.2026:764c7d4f5d",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Torvacard Novum 80 mg tbl flm 90x80 mg (blis.OPA/Al/PVC/Al) (3077B) - Prerušenie 13.10.2026",
+   "url": "https://www.sukl.sk/torvacard-novum-80-mg-3077b-prerusenie-13.10.2026",
+   "date": "2026-10-13T12:00:00Z",
+   "detected": "2026-12-15T19:53:09Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 13.10.2026 · Dátum hlásenia: 13.10.2026 · Kód ŠÚKL: 3077B · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Prerušenie · Platnosť od: 14.12.2026 · Dátum hlásenia: 01.12.2026 · Predpokladaný termín obnovenia: Detail hlásenia Prerušenie 14.12.2026 · Typ oznámenia:…",
+   "explain": {
+    "about": "ŠÚKL supply notice for Torvacard Novum 80 mg tbl flm 90x80 mg (blis.OPA/Al/PVC/Al) (3077B).",
+    "what_changed": "Type: Interruption · Valid from: 13.10.2026 · Reported: 13.10.2026 · ŠÚKL code: 3077B",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Torvacard Novum 80 mg tbl flm 90x80 mg (blis.OPA/Al/PVC/Al) (3077B).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 13.10.2026 · Dátum hlásenia: 13.10.2026 · Kód ŠÚKL: 3077B",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "Torvacard Novum 80 mg tbl flm 90x80 mg (blis.OPA/Al/PVC/Al) (3077B) - Prerušenie 13.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/teriflunomide-zentiva-3113e-prerusenie-13.10.2026:0f443f7a2e",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Teriflunomide Zentiva tbl flm 28x14 mg (blis.OPA/Al/PVC/Al) (3113E) - Prerušenie 13.10.2026",
+   "url": "https://www.sukl.sk/teriflunomide-zentiva-3113e-prerusenie-13.10.2026",
+   "date": "2026-10-13T12:00:00Z",
+   "detected": "2026-12-15T19:53:10Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 13.10.2026 · Dátum hlásenia: 13.10.2026 · Kód ŠÚKL: 3113E · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Obnovenie · Platnosť od: 4.12.2026 · Dátum hlásenia: 30.11.2026 · Predpokladaný termín obnovenia: Detail hlásenia Obnovenie 4.12.2026 · Typ oznámenia: Obnovenie…",
+   "explain": {
+    "about": "ŠÚKL supply notice for Teriflunomide Zentiva tbl flm 28x14 mg (blis.OPA/Al/PVC/Al) (3113E).",
+    "what_changed": "Type: Interruption · Valid from: 13.10.2026 · Reported: 13.10.2026 · ŠÚKL code: 3113E",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Teriflunomide Zentiva tbl flm 28x14 mg (blis.OPA/Al/PVC/Al) (3113E).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 13.10.2026 · Dátum hlásenia: 13.10.2026 · Kód ŠÚKL: 3113E",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "Teriflunomide Zentiva tbl flm 28x14 mg (blis.OPA/Al/PVC/Al) (3113E) - Prerušenie 13.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok"
+   ]
+  },
+  {
+   "id": "sukl_web:https://www.sukl.sk/lamzede-10-mg-prasok-na-infuzny-roztok-7604c-prerusenie-13.10.2026:5dcf67e82d",
+   "source": "sukl_web",
+   "source_name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
+   "title": "Lamzede 10 mg prášok na infúzny roztok plv ifo 1x10 mg (liek.inj.skl.) (7604C) - Prerušenie 13.10.2026",
+   "url": "https://www.sukl.sk/lamzede-10-mg-prasok-na-infuzny-roztok-7604c-prerusenie-13.10.2026",
+   "date": "2026-10-13T12:00:00Z",
+   "detected": "2026-12-15T19:53:14Z",
+   "category": "Supply / availability",
+   "priority": "medium",
+   "tags": [
+    "Supply interruption",
+    "Medicines"
+   ],
+   "summary": "Typ oznámenia: Prerušenie · Platnosť od: 13.10.2026 · Dátum hlásenia: 13.10.2026 · Kód ŠÚKL: 7604C · Predpokladaný termín obnovenia: Detail · Typ oznámenia: Obnovenie · Platnosť od: 5.11.2026 · Dátum hlásenia: 05.11.2026 · Predpokladaný termín obnovenia: Detail hlásenia Obnovenie 5.11.2026",
+   "explain": {
+    "about": "ŠÚKL supply notice for Lamzede 10 mg prášok na infúzny roztok plv ifo 1x10 mg (liek.inj.skl.) (7604C).",
+    "what_changed": "Type: Interruption · Valid from: 13.10.2026 · Reported: 13.10.2026 · ŠÚKL code: 7604C",
+    "impact": "Supply of this product is interrupted: check your stock, tell affected customers and plan an alternative.",
+    "auto": true,
+    "sk": {
+     "about": "Oznámenie ŠÚKL o dostupnosti lieku Lamzede 10 mg prášok na infúzny roztok plv ifo 1x10 mg (liek.inj.skl.) (7604C).",
+     "what_changed": "Typ oznámenia: Prerušenie · Platnosť od: 13.10.2026 · Dátum hlásenia: 13.10.2026 · Kód ŠÚKL: 7604C",
+     "impact": "Dodávky lieku sú prerušené: skontrolujte zásoby, informujte dotknutých odberateľov a pripravte náhradu."
+    }
+   },
+   "title_sk": "Lamzede 10 mg prášok na infúzny roztok plv ifo 1x10 mg (liek.inj.skl.) (7604C) - Prerušenie 13.10.2026",
+   "category_sk": "Dostupnosť liekov",
+   "tags_sk": [
+    "Prerušenie dodávok",
+    "Lieky"
    ]
   },
   {
@@ -35380,101 +37746,101 @@
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
+   "checked": "2026-12-15T19:51:50Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
-   "new": 0,
+   "checked": "2026-12-15T19:51:50Z",
+   "new": 1,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
+   "checked": "2026-12-15T19:51:50Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
+   "checked": "2026-12-15T19:51:50Z",
    "new": 0,
    "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
-   "new": 1,
+   "checked": "2026-12-15T19:51:50Z",
+   "new": 12,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
+   "checked": "2026-12-15T19:51:50Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
+   "checked": "2026-12-15T19:51:50Z",
    "new": 2,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
-   "new": 0,
+   "checked": "2026-12-15T19:51:50Z",
+   "new": 1,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
+   "checked": "2026-12-15T19:51:50Z",
    "new": 0,
    "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
-   "new": 1,
+   "checked": "2026-12-15T19:51:50Z",
+   "new": 3,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
+   "checked": "2026-12-15T19:51:50Z",
    "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
-   "new": 59,
+   "checked": "2026-12-15T19:51:50Z",
+   "new": 60,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
+   "checked": "2026-12-15T19:51:50Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-14T21:38:51Z",
-   "new": 3,
+   "checked": "2026-12-15T19:51:50Z",
+   "new": 2,
    "error": null
   }
  },
- "updated": "2026-12-14T21:38:51Z"
+ "updated": "2026-12-15T19:51:50Z"
 }
