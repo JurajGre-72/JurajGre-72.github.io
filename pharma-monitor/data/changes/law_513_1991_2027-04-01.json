@@ -1,0 +1,225 @@
+{
+ "kind": "law_diff",
+ "law": "513/1991",
+ "law_name": "Commercial Code",
+ "from": "2026-12-17",
+ "to": "2027-04-01",
+ "amended_by": "318/2026 Z. z.",
+ "amended_by_url": "https://static.slov-lex.sk/static/SK/ZZ/2026/318/20270401.html",
+ "old_url": "https://static.slov-lex.sk/static/SK/ZZ/1991/513/20261217.html",
+ "new_url": "https://static.slov-lex.sk/static/SK/ZZ/1991/513/20270401.html",
+ "changes": [
+  {
+   "loc": "§ 130 ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Spoločníci môžu prijímať rozhodnutia aj mimo valného zhromaždenia. Návrh "
+    ],
+    [
+     "-",
+     "uznesenia "
+    ],
+    [
+     "+",
+     "rozhodnutia "
+    ],
+    [
+     "=",
+     "predkladá spoločníkom na vyjadrenie konateľ alebo spoločník, alebo spoločníci, ktorých vklady dosahujú 10 % základného imania, alebo dozorná rada, ak je zriadená, spolu s oznámením lehoty na písomné vyjadrenie, v ktorej "
+    ],
+    [
+     "-",
+     "ho "
+    ],
+    [
+     "+",
+     "majú "
+    ],
+    [
+     "=",
+     "spoločníci "
+    ],
+    [
+     "-",
+     "zasielajú na adresu sídla "
+    ],
+    [
+     "+",
+     "doručiť svoje vyjadrenie "
+    ],
+    [
+     "=",
+     "spoločnosti. Spoločenská zmluva môže určiť, že toto právo má aj spoločník, ktorého výška vkladu je menej ako 10 % základného imania. Ak sa spoločník nevyjadrí v lehote, platí, že nesúhlasí. "
+    ],
+    [
+     "-",
+     "Konatelia potom oznámia výsledky hlasovania jednotlivým spoločníkom. "
+    ],
+    [
+     "=",
+     "Väčšina sa počíta z celkového počtu hlasov prislúchajúcich všetkým spoločníkom."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 180 ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Akcionár je oprávnený zúčastniť sa na valnom zhromaždení, hlasovať na ňom, požadovať na ňom informácie a vysvetlenia týkajúce sa záležitostí spoločnosti alebo záležitostí osôb ovládaných spoločnosťou, ktoré súvisia s predmetom rokovania valného zhromaždenia, a uplatňovať na ňom návrhy. Počet hlasov akcionára sa určuje pomerom menovitej hodnoty jeho akcií k výške základného "
+    ],
+    [
+     "-",
+     "imania. "
+    ],
+    [
+     "+",
+     "imania, ak § 159a ods. 1 neustanovuje inak. "
+    ],
+    [
+     "=",
+     "Spôsob hlasovania určujú stanovy. Stanovy alebo osobitný zákon môžu obmedziť výkon hlasovacieho práva určením najvyššieho počtu hlasov jedného akcionára alebo odstupňovaním počtu hlasov v závislosti od určitých menovitých hodnôt akcií; obmedzenie výkonu hlasovacieho práva v stanovách sa musí vzťahovať v rovnakom rozsahu na všetkých akcionárov."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 185 ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Prítomní akcionári sa zapisujú do listiny prítomných, ktorá obsahuje názov a sídlo právnickej osoby alebo meno a bydlisko fyzickej osoby, ktorá je akcionárom, prípadne splnomocnenca, čísla listinných akcií a menovitú hodnotu akcií, ktoré ju oprávňujú na hlasovanie, prípadne údaj o tom, že akcie neoprávňujú na "
+    ],
+    [
+     "-",
+     "hlasovanie. "
+    ],
+    [
+     "+",
+     "hlasovanie alebo o aký druh akcií ide. "
+    ],
+    [
+     "=",
+     "Správnosť listiny prítomných potvrdzujú svojimi podpismi predseda valného zhromaždenia a zapisovateľ zvolení podľa stanov. Ak spoločnosť odmietne vykonať zápis určitej osoby do listiny prítomných, uvedie túto skutočnosť do listiny prítomných spolu s dôvodmi odmietnutia. Listina prítomných je prílohou zápisnice z konania valného zhromaždenia. Akcionári verejnej akciovej spoločnosti korešpondenčne hlasujúci alebo zúčastňujúci sa valného zhromaždenia prostredníctvom elektronických prostriedkov sa považujú na účely zápisu do listiny prítomných za prítomných akcionárov. Spoločnosť je povinná vykonať ich zápis do listiny prítomných; ustanovenie tretej vety tým nie je dotknuté."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 201e ods. 2 písm. d)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "ročný súhrn "
+    ],
+    [
+     "+",
+     "ročnú zmenu "
+    ],
+    [
+     "=",
+     "odmien, "
+    ],
+    [
+     "-",
+     "ročný vývoj v hodnotení "
+    ],
+    [
+     "+",
+     "ročnú zmenu vývoja "
+    ],
+    [
+     "=",
+     "výkonnosti spoločnosti a "
+    ],
+    [
+     "-",
+     "priemerný ročný súhrn "
+    ],
+    [
+     "+",
+     "ročnú zmenu priemerných "
+    ],
+    [
+     "=",
+     "odmien "
+    ],
+    [
+     "-",
+     "určený "
+    ],
+    [
+     "+",
+     "určených "
+    ],
+    [
+     "=",
+     "na základe porovnania príjmu z odmien člena orgánu spoločnosti a príjmu zamestnancov spoločnosti, ktorí nie sú členmi orgánov spoločnosti a majú ustanovený týždenný pracovný čas podľa osobitného zákona, a to za najmenej päť predchádzajúcich účtovných období,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 130 ods. 2",
+   "type": "added",
+   "text": "Konatelia bez zbytočného odkladu po uplynutí lehoty na vyjadrenie spoločníkov oznámia spoločníkom prijatie rozhodnutia a výsledky hlasovania. Ak bolo mimo valného zhromaždenia prijaté rozhodnutie podľa § 127a ods. 4, oznámenie podľa prvej vety sa vyhotoví vo forme notárskej zápisnice o právnom úkone alebo vo forme dokumentu autorizovaného advokátom. Oznámenie podľa prvej vety obsahuje výsledok hlasovania, znenie prijatého rozhodnutia a podpisy konateľov; k oznámeniu sa pripoja doručené vyjadrenia spoločníkov."
+  },
+  {
+   "loc": "§ 159a (nadpis)",
+   "type": "added",
+   "text": "Akcie s viacnásobnými hlasovacími právami"
+  },
+  {
+   "loc": "§ 159a ods. 1",
+   "type": "added",
+   "text": "Stanovy môžu určiť vydanie druhu akcií, s ktorými je spojený vyšší počet hlasov, než zodpovedá pomeru ich menovitej hodnoty k výške základného imania (ďalej len „akcia s viacnásobnými hlasovacími právami“)."
+  },
+  {
+   "loc": "§ 159a ods. 2",
+   "type": "added",
+   "text": "Akcia s viacnásobnými hlasovacími právami môže znieť len na meno."
+  },
+  {
+   "loc": "§ 159a ods. 3",
+   "type": "added",
+   "text": "Pomer počtu hlasov akcie s viacnásobnými hlasovacími právami k počtu hlasov kmeňovej akcie nesmie presiahnuť sto k jednej a musí byť určený celým číslom."
+  },
+  {
+   "loc": "§ 159a ods. 4",
+   "type": "added",
+   "text": "Dňom účinnosti prevodu akcie s viacnásobnými hlasovacími právami na inú osobu sa táto akcia mení na kmeňovú akciu; to platí aj pri jej prechode na právneho nástupcu, ak stanovy neurčia inak."
+  },
+  {
+   "loc": "§ 159a ods. 5",
+   "type": "added",
+   "text": "Spoločnosť bezodkladne po zmene druhu akcie podľa odseku 4 vyznačí zmenu druhu akcie na listinnej akcii alebo vymení listinnú akciu za kmeňovú akciu a pri zaknihovanej akcii zabezpečí zmenu zápisu v evidencii podľa osobitného zákona. Zmenu údajov o počte jednotlivých druhov akcií v stanovách vykoná predstavenstvo; rozhodnutie valného zhromaždenia sa nevyžaduje."
+  },
+  {
+   "loc": "§ 187 ods. 3",
+   "type": "added",
+   "text": "Na schválenie rozhodnutia valného zhromaždenia o zmene stanov podľa odseku 1, ktorého dôsledkom je vydanie alebo zmena akcií s viacnásobnými hlasovacími právami, je potrebná dvojtretinová väčšina hlasov prítomných akcionárov a musí sa o tom vyhotoviť notárska zápisnica. Ak bolo vydaných viac druhov akcií, vyžaduje sa aj súhlas dvojtretinovej väčšiny prítomných akcionárov z každého druhu vydaných akcií. Stanovy môžu určiť vyšší počet hlasov potrebných na prijatie uznesenia valného zhromaždenia."
+  },
+  {
+   "loc": "§ 220f ods. 1",
+   "type": "added",
+   "text": "Ak spoločnosť, ktorej akcie sa majú prijať na obchodovanie na mnohostrannom obchodnom systéme alebo ktorej akcie sú obchodované na mnohostrannom obchodnom systéme, vydáva akciu s viacnásobnými hlasovacími právami, táto akcia môže mať len zaknihovanú podobu. Ustanovenie § 159a sa použije rovnako."
+  },
+  {
+   "loc": "§ 768v (nadpis)",
+   "type": "added",
+   "text": "Prechodné ustanovenie k úpravám účinným od 1. apríla 2027"
+  },
+  {
+   "loc": "§ 768v ods. 1",
+   "type": "added",
+   "text": "Na rozhodovanie spoločníkov mimo valného zhromaždenia, pri ktorom bol návrh uznesenia predložený spoločníkom na vyjadrenie pred 1. aprílom 2027, sa použije § 130 v znení účinnom do 31. marca 2027."
+  },
+  {
+   "loc": "Príloha priloha_k_zakonu_c_513_1991_zb_v_zneni_neskorsich_predpisov",
+   "type": "added",
+   "text": "Smernica Európskeho parlamentu a Rady (EÚ) 2024/2810 z 23. októbra 2024 o akciových štruktúrach s viacnásobnými hlasovacími právami v spoločnostiach, ktoré sa uchádzajú o prijatie svojich akcií na obchodovanie v multilaterálnom obchodnom systéme (Ú. v. EÚ L, 2024/2810, 14. 11. 2024)."
+  }
+ ]
+}

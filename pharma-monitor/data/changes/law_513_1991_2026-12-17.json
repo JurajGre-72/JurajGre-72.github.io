@@ -1,0 +1,18 @@
+{
+ "kind": "law_diff",
+ "law": "513/1991",
+ "law_name": "Commercial Code",
+ "from": "2026-08-17",
+ "to": "2026-12-17",
+ "amended_by": "318/2026 Z. z.",
+ "amended_by_url": "https://static.slov-lex.sk/static/SK/ZZ/2026/318/20261217.html",
+ "old_url": "https://static.slov-lex.sk/static/SK/ZZ/1991/513/20260817.html",
+ "new_url": "https://static.slov-lex.sk/static/SK/ZZ/1991/513/20261217.html",
+ "changes": [
+  {
+   "loc": "§ 105b ods. 3",
+   "type": "added",
+   "text": "Ustanovenie odseku 1 posledná veta sa nepoužije, ak je zakladateľom obec."
+  }
+ ]
+}
