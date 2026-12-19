@@ -1,0 +1,2961 @@
+{
+ "kind": "law_diff",
+ "law": "222/2004",
+ "law_name": "VAT Act",
+ "from": "2027-01-01",
+ "to": "2028-07-01",
+ "amended_by": "335/2026 Z. z.",
+ "amended_by_url": "https://static.slov-lex.sk/static/SK/ZZ/2026/335/20280701.html",
+ "old_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/222/20270101.html",
+ "new_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/222/20280701.html",
+ "changes": [
+  {
+   "loc": "§ 5 ods. 1 písm. c)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "nadobudnutím tovaru v tuzemsku z iného členského štátu, ktoré je predmetom dane podľa § 2, ak nejde o malý podnik zahraničnej osoby, ktorý uplatňuje oslobodenie od dane podľa § 68f ods. 2, a ak nejde o nadobudnutie tovaru v tuzemsku z iného členského štátu, ktoré sa považuje za zdanené podľa § 45 ods. "
+    ],
+    [
+     "-",
+     "2."
+    ],
+    [
+     "+",
+     "2, alebo, ak nejde o nadobudnutie tovaru v tuzemsku z iného členského štátu, ktoré sa považuje za oslobodené od dane podľa § 44 písm. d)."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 5 ods. 2 písm. f)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "tovar alebo služby, na ktoré uplatňuje osobitné úpravy podľa § 68a až 68c a členským štátom spotreby je Slovenská republika alebo osobitné úpravy podľa ustanovení zákona platného v inom členskom štáte zodpovedajúcich § 68a až 68c a členským štátom spotreby je Slovenská "
+    ],
+    [
+     "-",
+     "republika,"
+    ],
+    [
+     "+",
+     "republika, alebo ak premiestňuje vlastný tovar z tuzemska do iného členského štátu, pri ktorom uplatňuje osobitnú úpravu podľa ustanovení zákona platného v inom členskom štáte zodpovedajúcich § 68ca,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 4",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Za dodanie tovaru sa považuje aj premiestnenie tovaru, ktorý je vo vlastníctve zdaniteľnej osoby, z tuzemska do iného členského štátu, ak je tento tovar odoslaný alebo prepravený ňou alebo na jej účet do iného členského štátu na účely jej podnikania. Takéto premiestnenie sa považuje za dodanie tovaru za protihodnotu okrem premiestnenia "
+    ],
+    [
+     "-",
+     "tovaru, ktoré spĺňa podmienky režimu call-off stock podľa § 8a, a okrem premiestnenia "
+    ],
+    [
+     "=",
+     "tovaru"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8a ods. 1",
+   "type": "removed",
+   "text": "Na účely tohto zákona sa režimom call-off stock rozumie situácia, keď sú splnené tieto podmienky:"
+  },
+  {
+   "loc": "§ 8a ods. 1 písm. a)",
+   "type": "removed",
+   "text": "tovar je odoslaný alebo prepravený platiteľom alebo na jeho účet treťou osobou z tuzemska do iného členského štátu s tým, že tento tovar tam bude dodaný, a to neskôr a až po skončení prepravy, zdaniteľnej osobe, ktorá je oprávnená nadobudnúť vlastnícke právo k tovaru podľa dohody uzatvorenej medzi touto zdaniteľnou osobou a platiteľom,"
+  },
+  {
+   "loc": "§ 8a ods. 1 písm. b)",
+   "type": "removed",
+   "text": "platiteľ, ktorý odosiela alebo prepravuje tovar podľa písmena a), nemá sídlo ani prevádzkareň v členskom štáte, do ktorého je tovar odoslaný alebo prepravený,"
+  },
+  {
+   "loc": "§ 8a ods. 1 písm. c)",
+   "type": "removed",
+   "text": "zdaniteľná osoba, ktorej má byť tovar dodaný, je identifikovaná pre daň v členskom štáte, do ktorého je tovar odoslaný alebo prepravený, a platiteľ podľa písmena a) pozná v čase začatia odoslania alebo prepravy tovaru jej obchodné meno a identifikačné číslo pre daň pridelené týmto členským štátom,"
+  },
+  {
+   "loc": "§ 8a ods. 1 písm. d)",
+   "type": "removed",
+   "text": "platiteľ uviedol premiestnenie tovaru v záznamoch podľa § 70 ods. 2 písm. g),"
+  },
+  {
+   "loc": "§ 8a ods. 1 písm. e)",
+   "type": "removed",
+   "text": "platiteľ uviedol v súhrnnom výkaze podľa § 80 ods. 1 písm. e) identifikačné číslo pre daň pridelené zdaniteľnej osobe, ktorá nadobudne tovar, členským štátom, do ktorého je tovar odoslaný alebo prepravený."
+  },
+  {
+   "loc": "§ 8a ods. 2",
+   "type": "removed",
+   "text": "Ak sú splnené podmienky podľa odseku 1 a prevod práva nakladať s tovarom ako vlastník sa uskutoční v lehote podľa odseku 3, v čase prevodu práva nakladať s tovarom ako vlastník na zdaniteľnú osobu podľa odseku 1 písm. c) alebo odseku 5 platí, že dodanie tovaru oslobodené od dane podľa § 43 ods. 1 sa považuje za uskutočnené platiteľom, ktorý tovar odoslal alebo prepravil alebo na účet ktorého bol tovar odoslaný alebo prepravený treťou osobou z tuzemska do iného členského štátu."
+  },
+  {
+   "loc": "§ 8a ods. 3",
+   "type": "removed",
+   "text": "Ak do 12 mesiacov po skončení prepravy tovaru v členskom štáte, do ktorého bol tovar odoslaný alebo prepravený, tento tovar nebol dodaný zdaniteľnej osobe, ktorej sa mal dodať podľa odseku 1 písm. c) alebo odseku 5, premiestnenie podľa § 8 ods. 4 prvej vety sa považuje za uskutočnené v deň, ktorý nasleduje po uplynutí 12 mesiacov, okrem situácií uvedených v odseku 6."
+  },
+  {
+   "loc": "§ 8a ods. 4",
+   "type": "removed",
+   "text": "Premiestnenie podľa § 8 ods. 4 prvej vety sa nepovažuje za uskutočnené, ak"
+  },
+  {
+   "loc": "§ 8a ods. 4 písm. a)",
+   "type": "removed",
+   "text": "nedošlo k prevodu práva nakladať s tovarom ako vlastník a tovar bol vrátený do tuzemska v lehote podľa odseku 3 a"
+  },
+  {
+   "loc": "§ 8a ods. 4 písm. b)",
+   "type": "removed",
+   "text": "platiteľ, ktorý tovar odoslal alebo prepravil podľa odseku 1 písm. a), uviedol vrátenie tovaru v záznamoch podľa § 70 ods. 2 písm. g)."
+  },
+  {
+   "loc": "§ 8a ods. 5",
+   "type": "removed",
+   "text": "Ak v lehote podľa odseku 3 zdaniteľnú osobu podľa odseku 1 písm. c) nahradila iná zdaniteľná osoba, premiestnenie podľa § 8 ods. 4 prvej vety sa nepovažuje za uskutočnené v okamihu tohto nahradenia, ak"
+  },
+  {
+   "loc": "§ 8a ods. 5 písm. a)",
+   "type": "removed",
+   "text": "sú splnené podmienky podľa odseku 1 uplatniteľné s ohľadom na nahradenie zdaniteľnej osoby a"
+  },
+  {
+   "loc": "§ 8a ods. 5 písm. b)",
+   "type": "removed",
+   "text": "platiteľ, ktorý tovar odoslal alebo prepravil podľa odseku 1 písm. a), uviedol nahradenie zdaniteľnej osoby"
+  },
+  {
+   "loc": "§ 8a ods. 5 písm. b) bod 1",
+   "type": "removed",
+   "text": "v záznamoch podľa § 70 ods. 2 písm. g) a"
+  },
+  {
+   "loc": "§ 8a ods. 5 písm. b) bod 2",
+   "type": "removed",
+   "text": "v súhrnnom výkaze podľa § 80 ods. 1 písm. f)."
+  },
+  {
+   "loc": "§ 8a ods. 6",
+   "type": "removed",
+   "text": "Okamihom, keď sa v lehote podľa odseku 3 prestane plniť niektorá z podmienok podľa odsekov 1 a 5, premiestnenie podľa § 8 ods. 4 prvej vety sa považuje za uskutočnené. Ak je tovar dodaný inej osobe, ako je zdaniteľná osoba podľa odseku 1 písm. c) alebo odseku 5, posudzuje sa, že podmienky podľa odsekov 1 a 5 sa prestali plniť bezprostredne pred týmto dodaním. Ak je tovar odoslaný alebo prepravený do iného štátu, ako je členský štát, z ktorého bol tovar pôvodne odoslaný alebo prepravený, posudzuje sa, že podmienky podľa odsekov 1 a 5 sa prestali plniť bezprostredne predtým, ako sa odoslanie alebo preprava tovaru do iného štátu začala. Ak dôjde k zničeniu, strate alebo ku krádeži tovaru, posudzuje sa, že podmienky podľa odsekov 1 a 5 sa prestali plniť v deň, keď došlo k zničeniu, strate alebo ku krádeži tovaru; ak tento deň nie je možné určiť, v deň, keď sa zistilo, že tovar je zničený alebo chýba."
+  },
+  {
+   "loc": "§ 11a (nadpis)",
+   "type": "removed",
+   "text": "Nadobudnutie tovaru v tuzemsku z iného členského štátu v režime call-off stock"
+  },
+  {
+   "loc": "§ 11a ods. 1",
+   "type": "removed",
+   "text": "Ak je tovar odoslaný alebo prepravený do tuzemska z iného členského štátu v režime call-off stock a prevod práva nakladať s tovarom ako vlastník sa uskutoční do 12 mesiacov po skončení prepravy tovaru do tuzemska, v čase prevodu práva nakladať s tovarom ako vlastník na zdaniteľnú osobu platí, že nadobudnutie tovaru v tuzemsku z iného členského štátu sa považuje za uskutočnené zdaniteľnou osobou, ktorej sa tovar dodáva v tuzemsku."
+  },
+  {
+   "loc": "§ 16 ods. 13",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Miestom dodania služby, ktorá spočíva v sprostredkovaní tovaru alebo služby osobou, ktorá koná v mene a na účet inej osoby, dodanej osobe inej ako zdaniteľnej osobe je to isté miesto ako miesto dodania alebo nadobudnutia tovaru alebo služby, ktoré sú predmetom "
+    ],
+    [
+     "-",
+     "sprostredkovania."
+    ],
+    [
+     "+",
+     "sprostredkovania. Miestom dodania služby spočívajúcej v uľahčení dodania služby osobe inej ako zdaniteľnej osobe prostredníctvom využitia elektronického komunikačného rozhrania, ako je elektronické trhovisko, elektronická platforma, elektronický portál alebo podobný elektronický prostriedok, je to isté miesto, ako miesto dodania služby, ktorej dodanie sa uľahčuje."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 23 ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Základ dane pri nadobudnutí tovaru v tuzemsku z iného členského štátu podľa § 11 "
+    ],
+    [
+     "-",
+     "a 11a "
+    ],
+    [
+     "=",
+     "sa určí podľa § 22 ods. 1 až 4 okrem nadobudnutia tovaru podľa odseku 2."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 25a ods. 12",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Platiteľ je povinný uviesť opravu základu dane podľa odsekov 3 a 6 v záznamoch podľa § 70 ods. 2 písm. "
+    ],
+    [
+     "-",
+     "i)."
+    ],
+    [
+     "+",
+     "g)."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 27 ods. 2 písm. a)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "tovary uvedené v prílohe č. 7 bode "
+    ],
+    [
+     "-",
+     "1 okrem dovážaného tovaru, pri ktorom sa daň priznáva a platí podľa § 68cb,"
+    ],
+    [
+     "+",
+     "1,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 27 ods. 3 písm. a)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "tovary uvedené v prílohe č. 7 bodoch 2 a "
+    ],
+    [
+     "-",
+     "3 okrem dovážaného tovaru, pri ktorom sa daň priznáva a platí podľa § 68cb,"
+    ],
+    [
+     "+",
+     "3,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 42a (nadpis)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Oslobodenie od dane pri dodaní tovaru "
+    ],
+    [
+     "+",
+     "alebo služby "
+    ],
+    [
+     "=",
+     "zdaniteľnej osobe, ktorá uľahčuje "
+    ],
+    [
+     "-",
+     "dodanie tovaru"
+    ],
+    [
+     "+",
+     "ich dodanie"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 42a ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak sa tovar dodá zdaniteľnej osobe, ktorá uľahčuje dodanie tohto tovaru na území Európskej únie podľa § 8 ods. 7 prvej vety, dodanie tovaru "
+    ],
+    [
+     "-",
+     "pre túto zdaniteľnú osobu "
+    ],
+    [
+     "+",
+     "tejto zdaniteľnej osobe "
+    ],
+    [
+     "=",
+     "je oslobodené od dane."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 43 ods. 4",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Oslobodené od dane je premiestnenie tovaru zdaniteľnej osoby z tuzemska do iného členského štátu na účely jej podnikania (§ 8 ods. 4), ak by dodanie tohto tovaru pre inú osobu bolo oslobodené od dane podľa odseku "
+    ],
+    [
+     "-",
+     "1."
+    ],
+    [
+     "+",
+     "1; splnenie podmienky podľa odseku 1 písm. b) sa nevyžaduje, ak sa na premiestnenie tovaru z tuzemska do iného členského štátu uplatňuje osobitná úprava podľa § 68ca."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 44",
+   "type": "removed",
+   "text": "Oslobodené od dane je nadobudnutie tovaru v tuzemsku z iného členského štátu, ak"
+  },
+  {
+   "loc": "§ 44 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "by dovoz takého tovaru bol oslobodený od dane podľa § 48 ods. 1, 2, 4 až 9, 11 a "
+    ],
+    [
+     "-",
+     "13 alebo"
+    ],
+    [
+     "+",
+     "13,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 44 písm. c)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "by nadobúdateľ tovaru mal nárok na vrátenie dane v plnom rozsahu podľa § 55a alebo § 56 až "
+    ],
+    [
+     "-",
+     "58."
+    ],
+    [
+     "+",
+     "58, alebo"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 49 ods. 2 písm. c)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "ním uplatnená pri nadobudnutí tovaru v tuzemsku z iného členského štátu podľa § "
+    ],
+    [
+     "-",
+     "11 a § 11a,"
+    ],
+    [
+     "+",
+     "11,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 49 ods. 10",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak zahraničná osoba uplatňuje osobitnú úpravu podľa § 68a až 68c "
+    ],
+    [
+     "+",
+     "alebo podľa § 68ca "
+    ],
+    [
+     "=",
+     "alebo osobitnú úpravu podľa ustanovení zákona platného v inom členskom štáte zodpovedajúcich § 68a až 68c "
+    ],
+    [
+     "+",
+     "alebo podľa § 68ca "
+    ],
+    [
+     "=",
+     "a súčasne vykonáva v tuzemsku aj činnosti, na ktoré sa tieto osobitné úpravy nevzťahujú a v súvislosti s ktorými je registrovaná ako platiteľ podľa § 5, má právo na odpočítanie dane uplatnenej pri tovaroch a službách, ktoré súvisia s dodaním tovarov a služieb uvedených v § 68 ods. "
+    ],
+    [
+     "-",
+     "1."
+    ],
+    [
+     "+",
+     "1 alebo v § 68ca ods. 1 písm. a)."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 53b ods. 7",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Platiteľ je povinný uviesť opravu odpočítanej dane podľa odseku 1 alebo odseku 2 a opravu opravenej odpočítanej dane podľa odseku 4 v záznamoch podľa § 70 ods. 2 písm. "
+    ],
+    [
+     "-",
+     "j)."
+    ],
+    [
+     "+",
+     "h)."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 55 ods. 3 písm. c)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "ním uplatnená pri nadobudnutí tovaru v tuzemsku z iného členského štátu podľa § 11 "
+    ],
+    [
+     "-",
+     "alebo § 11a "
+    ],
+    [
+     "=",
+     "alebo"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 55a ods. 6",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Žiadateľ, ktorý je identifikovaný pre uplatňovanie osobitnej úpravy podľa § 68c v tuzemsku alebo osobitnej úpravy podľa ustanovení zákona platného v inom členskom štáte zodpovedajúcich § "
+    ],
+    [
+     "-",
+     "68b "
+    ],
+    [
+     "+",
+     "68b, § 68c "
+    ],
+    [
+     "=",
+     "alebo § "
+    ],
+    [
+     "-",
+     "68c, "
+    ],
+    [
+     "+",
+     "68ca, "
+    ],
+    [
+     "=",
+     "má nárok na vrátenie dane uplatnenej pri tovaroch a službách, ktoré súvisia s dodaním tovarov a služieb uvedených v § 68 ods. 1 písm. b) a "
+    ],
+    [
+     "-",
+     "c); "
+    ],
+    [
+     "+",
+     "c) alebo § 68ca ods. 1 písm. a); "
+    ],
+    [
+     "=",
+     "splnenie podmienky podľa odseku 2 písm. c) sa nevyžaduje."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 56 ods. 4",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Zdaniteľná osoba, ktorá nemá sídlo ani prevádzkareň na území Európskej únie a je identifikovaná pre uplatňovanie osobitnej úpravy podľa § 68a až 68c v tuzemsku alebo osobitnej úpravy podľa ustanovení zákona platného v inom členskom štáte zodpovedajúcich § 68a až "
+    ],
+    [
+     "-",
+     "68c, "
+    ],
+    [
+     "+",
+     "68c a § 68ca, "
+    ],
+    [
+     "=",
+     "má nárok na vrátenie dane uplatnenej pri tovaroch a službách, ktoré súvisia s dodaním tovarov a služieb uvedených v § 68 ods. "
+    ],
+    [
+     "-",
+     "1; "
+    ],
+    [
+     "+",
+     "1 alebo § 68ca ods. 1 písm. a); "
+    ],
+    [
+     "=",
+     "splnenie podmienok podľa odseku 2 písm. c) a § 58 ods. 5 sa nevyžaduje."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68a ods. 10 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "celkovú hodnotu služieb podľa § 68 ods. 1 písm. a) bez dane dodaných v zdaňovacom období, výšku dane pre každú sadzbu dane, sadzbu dane a celkovú výšku splatnej dane, a to v členení podľa členských štátov spotreby, v ktorých vznikla daňová "
+    ],
+    [
+     "-",
+     "povinnosť."
+    ],
+    [
+     "+",
+     "povinnosť; údaje o výške dane pre každú sadzbu dane, o sadzbe dane a o celkovej výške splatnej dane sa uvádzajú len vtedy, ak v príslušnom zdaňovacom období došlo k dodaniu, na ktoré sa táto osobitná úprava vzťahuje,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68a ods. 13",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Každú zmenu údajov "
+    ],
+    [
+     "-",
+     "z pôvodného "
+    ],
+    [
+     "+",
+     "v podanom daňovom priznaní je po uplynutí lehoty na podanie "
+    ],
+    [
+     "=",
+     "daňového priznania "
+    ],
+    [
+     "-",
+     "je "
+    ],
+    [
+     "=",
+     "zdaniteľná osoba "
+    ],
+    [
+     "-",
+     "neusadená na území Európskej únie "
+    ],
+    [
+     "+",
+     "podľa odseku 2 "
+    ],
+    [
+     "=",
+     "povinná uviesť v nasledujúcom daňovom priznaní najneskôr do troch rokov odo dňa uplynutia lehoty na podanie pôvodného daňového priznania. V "
+    ],
+    [
+     "+",
+     "tomto "
+    ],
+    [
+     "=",
+     "nasledujúcom daňovom priznaní zdaniteľná osoba uvedie príslušný členský štát spotreby, zdaňovacie obdobie a sumu dane, ktorá vyplýva z opravy. Ak sa úhrada za dodané služby podľa § 68 ods. 1 písm. a) uskutočnila v inej mene ako v eurách, použije sa pri oprave sumy dane kurz, ktorý sa mal použiť pri prepočte úhrady za dodanú službu podľa odseku 11."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68b (nadpis)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Osobitná úprava uplatňovania dane na predaj tovaru na diaľku na území Európskej únie, určité "
+    ],
+    [
+     "-",
+     "domáce "
+    ],
+    [
+     "=",
+     "dodania tovaru "
+    ],
+    [
+     "+",
+     "na území Európskej únie dodané zdaniteľnou osobou "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "+",
+     "určité "
+    ],
+    [
+     "=",
+     "služby dodané "
+    ],
+    [
+     "-",
+     "pre osoby iné ako zdaniteľné osoby"
+    ],
+    [
+     "+",
+     "zdaniteľnou osobou usadenou na území Európskej únie, neusadenou v členskom štáte spotreby"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68b ods. 1 písm. c) bod 3",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "sa začína aj skončí odoslanie alebo preprava tovaru pri dodaní tovaru podľa § 68 ods. 1 písm. b) tretieho "
+    ],
+    [
+     "-",
+     "bodu."
+    ],
+    [
+     "+",
+     "bodu,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68b ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak sa zdaniteľná osoba, ktorá "
+    ],
+    [
+     "-",
+     "dodáva tovar podľa § 68 ods. 1 písm. b) prvého bodu a tretieho bodu, a zdaniteľná osoba neusadená v členskom štáte spotreby, ktorá dodáva "
+    ],
+    [
+     "+",
+     "uskutočňuje dodanie tovaru alebo "
+    ],
+    [
+     "=",
+     "služby podľa § 68 ods. 1 písm. "
+    ],
+    [
+     "-",
+     "b) druhého bodu, rozhodnú "
+    ],
+    [
+     "+",
+     "b), okrem zdaniteľnej osoby, ktorá uskutočňuje výlučne dodanie tovaru alebo služby oslobodené od dane bez nároku na odpočítanie dane, rozhodne "
+    ],
+    [
+     "=",
+     "pre uplatňovanie osobitnej úpravy a členským štátom identifikácie je tuzemsko alebo si tuzemsko "
+    ],
+    [
+     "-",
+     "zvolia "
+    ],
+    [
+     "+",
+     "zvolí "
+    ],
+    [
+     "=",
+     "ako členský štát identifikácie, "
+    ],
+    [
+     "-",
+     "oznámia "
+    ],
+    [
+     "+",
+     "je povinná oznámiť "
+    ],
+    [
+     "=",
+     "daňovému úradu začatie tejto činnosti. Zdaniteľné osoby podľa prvej vety musia v oznámení o začatí činnosti uviesť obchodné meno, adresu, elektronickú adresu vrátane prípadných webových sídiel a ďalšie údaje uvedené v osobitnom predpise. Daňový úrad oznámi zdaniteľnej osobe, že jej povoľuje uplatňovanie osobitnej úpravy a súčasne jej pridelí a oznámi identifikačné číslo pre daň na účely uplatňovania osobitnej úpravy, ak táto zdaniteľná osoba nemá v tuzemsku pridelené identifikačné číslo pre daň; proti tomuto rozhodnutiu nemožno podať odvolanie."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68b ods. 7",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Zdaniteľná osoba uvedená v odseku 1 písm. b) druhom bode a štvrtom "
+    ],
+    [
+     "+",
+     "bode až siedmom "
+    ],
+    [
+     "=",
+     "bode, ktorej daňový úrad povolil uplatňovanie osobitnej úpravy v tuzemsku, je povinná uplatňovať osobitnú úpravu v tuzemsku do konca druhého kalendárneho roka nasledujúceho po kalendárnom roku, v ktorom začala uplatňovať osobitnú úpravu."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68b ods. 13 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "celkovú hodnotu tovarov a služieb podľa § 68 ods. 1 písm. b) bez dane dodaných v zdaňovacom období, "
+    ],
+    [
+     "+",
+     "okrem dodaní tovarov a služieb oslobodených od dane bez nároku na odpočítanie dane, "
+    ],
+    [
+     "=",
+     "výšku dane pre každú sadzbu dane, sadzbu dane a celkovú výšku splatnej dane, a to v členení podľa členských štátov spotreby, v ktorých vznikla daňová "
+    ],
+    [
+     "-",
+     "povinnosť."
+    ],
+    [
+     "+",
+     "povinnosť; údaje o výške dane pre každú sadzbu dane, o sadzbe dane a o celkovej výške splatnej dane sa uvádzajú len vtedy, ak v príslušnom zdaňovacom období, okrem dodaní tovarov a služieb oslobodených od dane bez nároku na odpočítanie dane došlo k dodaniu, na ktoré sa táto osobitná úprava vzťahuje,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68b ods. 14",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak sa "
+    ],
+    [
+     "+",
+     "dodáva "
+    ],
+    [
+     "=",
+     "tovar "
+    ],
+    [
+     "+",
+     "bez odoslania alebo prepravy, alebo sa "
+    ],
+    [
+     "=",
+     "odosiela alebo prepravuje "
+    ],
+    [
+     "+",
+     "do iných členských štátov alebo "
+    ],
+    [
+     "=",
+     "z iných členských štátov, zdaniteľná osoba uvedená v odseku 2 je povinná v daňovom priznaní uviesť aj celkovú hodnotu dodaných tovarov podľa § 68 ods. 1 písm. b) bez dane, výšku dane pre každú sadzbu dane, sadzbu dane a celkovú výšku splatnej dane, a to v členení podľa členských štátov, "
+    ],
+    [
+     "+",
+     "v ktorých sa dodáva tovar bez odoslania alebo prepravy, alebo do ktorých alebo "
+    ],
+    [
+     "=",
+     "z ktorých sa tovar odosiela alebo prepravuje, ak sa "
+    ],
+    [
+     "-",
+     "uskutočňuje"
+    ],
+    [
+     "+",
+     "dodanie uskutočňuje podľa § 68 ods. 1 písm. b) prvého bodu a tretieho bodu až šiesteho bodu. Ak sa uskutočňuje úprava odpočítanej dane pri tovare podľa § 68 ods. 1 písm. b) šiesteho bodu, zdaniteľná osoba uvedená v odseku 2 je povinná v daňovom priznaní uviesť aj skutočnosti, ktoré viedli k úprave odpočítanej dane a výšku splatnej dane, a ak ide o investičný majetok podľa § 54 ods. 2 písm. a) a d), aj dátum začiatku obdobia na úpravu odpočítanej dane, ktoré sa začína po premiestnení."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68b ods. 14 písm. a)",
+   "type": "removed",
+   "text": "predaj tovaru na diaľku na území Európskej únie podľa § 14 ods. 1 písm. a),"
+  },
+  {
+   "loc": "§ 68b ods. 14 písm. b)",
+   "type": "removed",
+   "text": "predaj tovaru na diaľku na území Európskej únie podľa § 8 ods. 7 prvej vety a určité domáce dodanie tovaru podľa § 68 ods. 1 písm. b) tretieho bodu."
+  },
+  {
+   "loc": "§ 68b ods. 15",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak zdaniteľná osoba uvedená v odseku 2 dodá tovar podľa "
+    ],
+    [
+     "-",
+     "odseku 14 "
+    ],
+    [
+     "+",
+     "§ 68 ods. 1 "
+    ],
+    [
+     "=",
+     "písm. "
+    ],
+    [
+     "-",
+     "a), "
+    ],
+    [
+     "+",
+     "b) prvého bodu a tretieho bodu až šiesteho bodu, "
+    ],
+    [
+     "=",
+     "daňové priznanie musí obsahovať aj identifikačné číslo pre daň alebo daňové identifikačné číslo pridelené "
+    ],
+    [
+     "+",
+     "každým "
+    ],
+    [
+     "=",
+     "členským štátom, "
+    ],
+    [
+     "+",
+     "v ktorom sa dodáva tovar bez odoslania alebo prepravy, alebo do ktorého alebo "
+    ],
+    [
+     "=",
+     "z ktorého sa tovar "
+    ],
+    [
+     "-",
+     "odoslal "
+    ],
+    [
+     "+",
+     "odosiela "
+    ],
+    [
+     "=",
+     "alebo "
+    ],
+    [
+     "-",
+     "prepravil. Ak zdaniteľná osoba uvedená v odseku 2 dodá tovar podľa odseku 14 písm. b), daňové priznanie musí obsahovať aj identifikačné číslo pre daň alebo daňové identifikačné číslo, "
+    ],
+    [
+     "+",
+     "prepravuje, "
+    ],
+    [
+     "=",
+     "ak jej bolo "
+    ],
+    [
+     "-",
+     "pridelené "
+    ],
+    [
+     "+",
+     "príslušným "
+    ],
+    [
+     "=",
+     "členským "
+    ],
+    [
+     "-",
+     "štátom, z ktorého sa tovar odoslal alebo prepravil."
+    ],
+    [
+     "+",
+     "štátom pridelené."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68b ods. 16",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak má zdaniteľná osoba uvedená v odseku 2 jednu alebo viac prevádzkarní v iných členských štátoch, z ktorých dodáva služby podľa § 68 ods. 1 písm. "
+    ],
+    [
+     "-",
+     "b), "
+    ],
+    [
+     "+",
+     "b) druhého bodu, "
+    ],
+    [
+     "=",
+     "v daňovom priznaní je povinná uviesť údaje podľa odseku 13 písm. b) za každý členský štát, v ktorom má prevádzkareň, a identifikačné číslo pre daň prevádzkarne alebo daňové identifikačné číslo prevádzkarne."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68b ods. 19",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Každú zmenu údajov "
+    ],
+    [
+     "-",
+     "z pôvodného "
+    ],
+    [
+     "+",
+     "v podanom daňovom priznaní je po uplynutí lehoty na podanie "
+    ],
+    [
+     "=",
+     "daňového priznania "
+    ],
+    [
+     "-",
+     "je "
+    ],
+    [
+     "=",
+     "zdaniteľná osoba "
+    ],
+    [
+     "-",
+     "uvedená v "
+    ],
+    [
+     "+",
+     "podľa "
+    ],
+    [
+     "=",
+     "odseku 2 povinná uviesť v nasledujúcom daňovom priznaní najneskôr do troch rokov odo dňa uplynutia lehoty na podanie pôvodného daňového priznania. V tomto nasledujúcom daňovom priznaní zdaniteľná osoba uvedie príslušný členský štát spotreby, zdaňovacie obdobie a sumu dane, ktorá vyplýva z opravy. Ak sa úhrada za dodané tovary a služby podľa § 68 ods. 1 písm. b) uskutočnila v inej mene ako v eurách, použije sa pri oprave sumy dane kurz, ktorý sa mal použiť pri prepočte úhrady za dodaný tovar alebo službu podľa odseku 17."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68c ods. 4",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak sa zdaniteľná osoba, ktorá uskutočňuje predaj tovaru na diaľku podľa § 68 ods. 1 písm. c) a ktorá nie je zastúpená sprostredkovateľom, rozhodne pre uplatňovanie osobitnej úpravy a členským štátom identifikácie je tuzemsko alebo si tuzemsko zvolí ako členský štát identifikácie, je povinná predtým, ako začne uplatňovať osobitnú úpravu, oznámiť toto rozhodnutie daňovému úradu. Toto oznámenie musí obsahovať obchodné meno, adresu, elektronickú adresu vrátane prípadných webových sídiel, identifikačné číslo pre daň alebo národné daňové "
+    ],
+    [
+     "-",
+     "číslo "
+    ],
+    [
+     "+",
+     "číslo, vyhlásenie, že je osobou, ktorá sa považuje za osobu, ktorá prijala a dodala tovar podľa § 8 ods. 7 druhej vety "
+    ],
+    [
+     "=",
+     "a ďalšie údaje uvedené v osobitnom predpise. Ak zdaniteľná osoba spĺňa podmienky na uplatňovanie osobitnej úpravy, daňový úrad jej oznámi, že jej povoľuje uplatňovanie osobitnej úpravy; proti tomuto rozhodnutiu nemožno podať odvolanie."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68c ods. 6",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak sa zdaniteľná osoba, ktorá uskutočňuje predaj tovaru na diaľku podľa § 68 ods. 1 písm. c) a ktorá je zastúpená sprostredkovateľom, rozhodne pre uplatňovanie osobitnej úpravy a členským štátom identifikácie je tuzemsko, je sprostredkovateľ povinný oznámiť daňovému úradu túto zdaniteľnú osobu predtým, ako táto zdaniteľná osoba začne uplatňovať osobitnú úpravu. V oznámení musí sprostredkovateľ uviesť svoje evidenčné identifikačné číslo pridelené podľa odseku 7 písm. b) a obchodné meno, adresu, elektronickú adresu vrátane "
+    ],
+    [
+     "+",
+     "prípadných "
+    ],
+    [
+     "=",
+     "webových "
+    ],
+    [
+     "-",
+     "sídiel a "
+    ],
+    [
+     "+",
+     "sídiel, "
+    ],
+    [
+     "=",
+     "identifikačné číslo pre daň alebo národné daňové číslo zastúpenej zdaniteľnej "
+    ],
+    [
+     "-",
+     "osoby. "
+    ],
+    [
+     "+",
+     "osoby a vyhlásenie, že zastúpená zdaniteľná osoba je osobou, ktorá sa považuje za osobu, ktorá prijala a dodala tovar podľa § 8 ods. 7 druhej vety. "
+    ],
+    [
+     "=",
+     "Ak zastúpená zdaniteľná osoba spĺňa podmienky na uplatňovanie osobitnej úpravy, daňový úrad oznámi sprostredkovateľovi, že zdaniteľnej osobe povoľuje uplatňovanie osobitnej úpravy; proti tomuto rozhodnutiu nemožno podať odvolanie."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68c ods. 21 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "celkovú hodnotu predaja tovaru na diaľku podľa § 68 ods. 1 písm. c) bez dane, pri ktorom vznikla daňová povinnosť v zdaňovacom období, výšku dane pre každú sadzbu dane, sadzbu dane a celkovú výšku splatnej dane, a to v členení podľa členských štátov spotreby, v ktorých vznikla daňová "
+    ],
+    [
+     "-",
+     "povinnosť."
+    ],
+    [
+     "+",
+     "povinnosť; údaje o výške dane pre každú sadzbu dane, o sadzbe dane a o celkovej výške splatnej dane sa uvádzajú len vtedy, ak v príslušnom zdaňovacom období došlo k dodaniu, na ktoré sa táto osobitná úprava vzťahuje,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68c ods. 24",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Každá zmena "
+    ],
+    [
+     "+",
+     "Každú zmenu "
+    ],
+    [
+     "=",
+     "údajov "
+    ],
+    [
+     "-",
+     "z pôvodného "
+    ],
+    [
+     "+",
+     "v podanom daňovom priznaní je po uplynutí lehoty na podanie "
+    ],
+    [
+     "=",
+     "daňového priznania "
+    ],
+    [
+     "-",
+     "sa uvedie "
+    ],
+    [
+     "+",
+     "zdaniteľná osoba podľa odseku 2 povinná uviesť "
+    ],
+    [
+     "=",
+     "v nasledujúcom daňovom priznaní najneskôr do troch rokov odo dňa uplynutia lehoty na podanie pôvodného daňového priznania. V tomto nasledujúcom daňovom priznaní "
+    ],
+    [
+     "-",
+     "sa "
+    ],
+    [
+     "+",
+     "zdaniteľná osoba "
+    ],
+    [
+     "=",
+     "uvedie príslušný členský štát spotreby, zdaňovacie obdobie a "
+    ],
+    [
+     "-",
+     "suma "
+    ],
+    [
+     "+",
+     "sumu "
+    ],
+    [
+     "=",
+     "dane, ktorá vyplýva z opravy. Ak sa pri predaji tovaru na diaľku podľa § 68 ods. 1 písm. c) úhrada uskutočnila v inej mene ako v eurách, použije sa pri oprave sumy dane kurz, ktorý sa mal použiť pri prepočte úhrady za dodaný tovar podľa odseku 22."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68ca (nadpis)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Správa daní pri uplatňovaní osobitných úprav"
+    ],
+    [
+     "+",
+     "Osobitná úprava pre premiestnenie vlastného tovaru"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68ca ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Ak členským štátom identifikácie je Slovenská republika, na správu dane vzťahujúcej sa na osobitnú úpravu "
+    ],
+    [
+     "+",
+     "Na účely "
+    ],
+    [
+     "=",
+     "uplatňovania "
+    ],
+    [
+     "-",
+     "dane pri dodaní tovarov a služieb podľa § 68 ods. 1 s miestom dodania v inom členskom štáte, ktorý je členským štátom spotreby, sa použije osobitný predpis, ak osobitný predpis a § 68a až 68c neustanovujú inak."
+    ],
+    [
+     "+",
+     "osobitnej úpravy pre premiestnenie vlastného tovaru je"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68ca ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak "
+    ],
+    [
+     "+",
+     "sa zdaniteľná osoba, ktorá premiestňuje vlastný tovar podľa odseku 1 písm. a), rozhodne pre uplatňovanie tejto osobitnej úpravy a "
+    ],
+    [
+     "=",
+     "členským štátom "
+    ],
+    [
+     "-",
+     "spotreby "
+    ],
+    [
+     "+",
+     "identifikácie "
+    ],
+    [
+     "=",
+     "je "
+    ],
+    [
+     "-",
+     "Slovenská republika, na správu dane sa "
+    ],
+    [
+     "+",
+     "tuzemsko alebo si tuzemsko zvolí ako členský štát identifikácie, oznámi daňovému úradu začatie tejto činnosti. Zdaniteľná osoba podľa prvej vety musí v oznámení o začatí uplatňovania tejto osobitnej úpravy uviesť obchodné meno, adresu, elektronickú adresu vrátane prípadných webových sídiel a ďalšie údaje uvedené v osobitnom predpise.28aa) Daňový úrad oznámi zdaniteľnej osobe, že jej povoľuje uplatňovanie tejto osobitnej úpravy; proti tomuto rozhodnutiu nemožno podať odvolanie. Na účely uplatňovania tejto osobitnej úpravy "
+    ],
+    [
+     "=",
+     "použije "
+    ],
+    [
+     "-",
+     "osobitný predpis, ak osobitný predpis neustanovuje inak. Ak je "
+    ],
+    [
+     "=",
+     "zdaniteľná osoba "
+    ],
+    [
+     "-",
+     "identifikovaná "
+    ],
+    [
+     "+",
+     "identifikačné číslo "
+    ],
+    [
+     "=",
+     "pre "
+    ],
+    [
+     "-",
+     "uplatňovanie osobitnej úpravy "
+    ],
+    [
+     "+",
+     "daň, ktoré má pridelené "
+    ],
+    [
+     "=",
+     "podľa "
+    ],
+    [
+     "-",
+     "ustanovení zákona platného v inom členskom štáte zodpovedajúcich "
+    ],
+    [
+     "=",
+     "§ "
+    ],
+    [
+     "-",
+     "68a až 68c, doručuje písomnosti daňovému úradu elektronickými prostriedkami; na doručovanie sa vzťahuje primerane "
+    ],
+    [
+     "+",
+     "4, 4b, 4c alebo "
+    ],
+    [
+     "=",
+     "§ "
+    ],
+    [
+     "-",
+     "68 ods. 3. Písomnosti sa doručujú zdaniteľnej osobe podľa druhej vety na elektronickú adresu, ktorá bola oznámená členskému štátu identifikácie pri začatí činnosti; na doručovanie sa vzťahuje primerane § 68 ods. 4."
+    ],
+    [
+     "+",
+     "5."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68ca ods. 3",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak "
+    ],
+    [
+     "-",
+     "sa "
+    ],
+    [
+     "+",
+     "zdaniteľná osoba, ktorá podala oznámenie o začatí uplatňovania tejto osobitnej úpravy, nespĺňa podmienky "
+    ],
+    [
+     "=",
+     "na "
+    ],
+    [
+     "-",
+     "predaj tovaru uplatňuje osobitná úprava podľa § 68c a členským štátom spotreby je Slovenská republika, "
+    ],
+    [
+     "+",
+     "uplatňovanie osobitnej úpravy, daňový úrad vydá rozhodnutie o tom, že jej nepovoľuje uplatňovanie tejto osobitnej úpravy; proti tomuto rozhodnutiu môže "
+    ],
+    [
+     "=",
+     "zdaniteľná osoba "
+    ],
+    [
+     "-",
+     "zastúpená sprostredkovateľom a sprostredkovateľ, ktorý uplatňuje osobitnú úpravu na účet tejto zdaniteľnej osoby, sú spoločne a nerozdielne zodpovední za daň nezaplatenú z predaja tovaru."
+    ],
+    [
+     "+",
+     "podať odvolanie."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68ca ods. 4",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Ak členským štátom spotreby "
+    ],
+    [
+     "+",
+     "Zdaniteľná osoba uvedená v odseku 1 písm. b) druhom bode a štvrtom bode "
+    ],
+    [
+     "=",
+     "je "
+    ],
+    [
+     "-",
+     "Slovenská republika a zahraničná osoba uviedla "
+    ],
+    [
+     "+",
+     "povinná uplatňovať osobitnú úpravu do konca druhého kalendárneho roka nasledujúceho po kalendárnom roku, "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "-",
+     "daňovom priznaní nesprávnu daň alebo daň neuviedla, na vyrubenie dane alebo rozdielu dane sa použije skrátené vyrubovacie konanie."
+    ],
+    [
+     "+",
+     "ktorom začala uplatňovať osobitnú úpravu."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68ca ods. 5",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Ak zdaniteľná osoba, ktorá je identifikovaná pre "
+    ],
+    [
+     "+",
+     "Zdaniteľná osoba uvedená v odseku 2 sa nesmie identifikovať na "
+    ],
+    [
+     "=",
+     "uplatňovanie "
+    ],
+    [
+     "+",
+     "tejto "
+    ],
+    [
+     "=",
+     "osobitnej úpravy "
+    ],
+    [
+     "-",
+     "podľa § 68a až 68c alebo podľa ustanovení zákona platného "
+    ],
+    [
+     "=",
+     "v inom členskom "
+    ],
+    [
+     "-",
+     "štáte zodpovedajúcich § 68a až 68c, opravuje nesprávne uvedenú výšku dane alebo daň neuvedenú v daňovom priznaní, časť 3 daňového priznania sa v rozsahu týchto opráv považuje za dodatočné daňové priznanie."
+    ],
+    [
+     "+",
+     "štáte."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68ca ods. 6",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Ak "
+    ],
+    [
+     "+",
+     "Zdaniteľná osoba uvedená v odseku 2 "
+    ],
+    [
+     "=",
+     "je "
+    ],
+    [
+     "-",
+     "členským štátom spotreby Slovenská republika, osoba, ktorá uplatňuje alebo uplatňovala "
+    ],
+    [
+     "+",
+     "povinná uplatňovať "
+    ],
+    [
+     "=",
+     "osobitnú úpravu "
+    ],
+    [
+     "+",
+     "na všetky premiestnenia vlastného tovaru uskutočnené touto zdaniteľnou osobou "
+    ],
+    [
+     "=",
+     "podľa "
+    ],
+    [
+     "-",
+     "§ 68a až 68c alebo podľa ustanovení zákona platného v inom členskom štáte zodpovedajúcich § 68a až 68c,"
+    ],
+    [
+     "+",
+     "odseku 1 písm. a)."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68ca ods. 6 písm. a)",
+   "type": "removed",
+   "text": "je povinná podať daňovému úradu elektronickými prostriedkami osobitné tlačivo do 30 dní odo dňa zistenia, že nepodala daňové priznanie, ak od pôvodnej lehoty na jeho podanie uplynuli viac ako tri roky,"
+  },
+  {
+   "loc": "§ 68ca ods. 6 písm. b)",
+   "type": "removed",
+   "text": "je povinná podať daňovému úradu elektronickými prostriedkami osobitné tlačivo do 30 dní odo dňa zistenia, že neuviedla daň alebo daň má byť vyššia, ako bola uvedená v podanom daňovom priznaní, ak od lehoty na podanie pôvodného daňového priznania uplynuli viac ako tri roky,"
+  },
+  {
+   "loc": "§ 68ca ods. 6 písm. c)",
+   "type": "removed",
+   "text": "je povinná podať daňovému úradu elektronickými prostriedkami osobitné tlačivo do 30 dní odo dňa zistenia, že neuviedla daň alebo daň má byť vyššia, ako bola uvedená v podanom konečnom daňovom priznaníalebo predchádzajúcich daňových priznaniach po podaní konečného daňového priznania alebo"
+  },
+  {
+   "loc": "§ 68ca ods. 6 písm. d)",
+   "type": "removed",
+   "text": "môže podať daňovému úradu elektronickými prostriedkami osobitné tlačivo, ak zistila, že daň má byť nižšia, ako bola uvedená v podanom daňovom priznaní, ak od lehoty na podanie pôvodného daňového priznania uplynuli viac ako tri roky, v podanom konečnom daňovom priznaní alebo v predchádzajúcich daňových priznaniach po podaní konečného daňového priznania."
+  },
+  {
+   "loc": "§ 68ca ods. 7",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "V osobitnom tlačive "
+    ],
+    [
+     "+",
+     "Každú zmenu údajov uvedených v oznámení "
+    ],
+    [
+     "=",
+     "podľa odseku "
+    ],
+    [
+     "-",
+     "6 sa uvádza"
+    ],
+    [
+     "+",
+     "2 je zdaniteľná osoba uvedená v odseku 2 povinná oznámiť daňovému úradu."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68ca ods. 7 písm. a)",
+   "type": "removed",
+   "text": "zdaňovacie obdobie, za ktoré nebolo daňové priznanie podané, a všetky údaje potrebné na výpočet celkovej splatnej dane z tovarov a služieb, ak ide o povinnosť podľa odseku 6 písm. a),"
+  },
+  {
+   "loc": "§ 68ca ods. 7 písm. b)",
+   "type": "removed",
+   "text": "zdaňovacie obdobie, ktorého sa oprava týka, a suma dane vyplývajúca z opravy, ak ide o opravu podľa odseku 6 písm. b) až d)."
+  },
+  {
+   "loc": "§ 68ca ods. 8",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Osobitné tlačivo podľa "
+    ],
+    [
+     "+",
+     "Zdaniteľná osoba uvedená v "
+    ],
+    [
+     "=",
+     "odseku "
+    ],
+    [
+     "-",
+     "6 sa považuje za daňové priznanie; vzor osobitného tlačiva zverejní finančné riaditeľstvo "
+    ],
+    [
+     "+",
+     "2 je povinná oznámiť daňovému úradu skončenie činnosti alebo zmenu činnosti v takom rozsahu, že ďalej nebude spĺňať podmienky "
+    ],
+    [
+     "=",
+     "na "
+    ],
+    [
+     "-",
+     "webovom sídle finančného riaditeľstva. Ak sa oprava podľa odseku 6 písm. b) až d) týka nesprávne uvedenej výšky dane alebo dane neuvedenej v daňovom priznaní, konečnom daňovom priznaní alebo v daňovom priznaní podanom pred podaním konečného daňového priznania, časť osobitného tlačiva sa v rozsahu týchto opráv považuje za dodatočné daňové priznanie."
+    ],
+    [
+     "+",
+     "uplatňovanie osobitnej úpravy."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68ca ods. 9",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Osoba podľa "
+    ],
+    [
+     "+",
+     "Daňový úrad zruší zdaniteľnej osobe uvedenej v "
+    ],
+    [
+     "=",
+     "odseku "
+    ],
+    [
+     "-",
+     "6 je povinná v lehote na podanie osobitného tlačiva podľa odseku 6 písm. a) až c) zaplatiť daň vypočítanú z údajov uvedených podľa odseku 7 písm. a) alebo vyplývajúcu z opravy podľa odseku 7 písm. b)."
+    ],
+    [
+     "+",
+     "2 povolenie uplatňovať osobitnú úpravu, ak"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68cb (nadpis)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Osobitná úprava na priznávanie a platbu dane "
+    ],
+    [
+     "+",
+     "Správa daní "
+    ],
+    [
+     "=",
+     "pri "
+    ],
+    [
+     "-",
+     "dovoze tovaru"
+    ],
+    [
+     "+",
+     "uplatňovaní osobitných úprav podľa § 68a až 68c"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68cb ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak "
+    ],
+    [
+     "+",
+     "členským štátom identifikácie je Slovenská republika, na správu dane vzťahujúcej "
+    ],
+    [
+     "=",
+     "sa na "
+    ],
+    [
+     "-",
+     "tovar, ktorý nie je predmetom spotrebnej dane, dovážaný do tuzemska v zásielke, ktorej vlastná hodnota nepresahuje 150 eur, neuplatní osobitná úprava "
+    ],
+    [
+     "+",
+     "osobitnú úpravu uplatňovania dane pri dodaní tovarov a služieb "
+    ],
+    [
+     "=",
+     "podľa § "
+    ],
+    [
+     "-",
+     "68c, "
+    ],
+    [
+     "+",
+     "68 ods. 1 s miestom dodania v inom členskom štáte, ktorý je členským štátom spotreby, sa použije osobitný predpis, ak osobitný predpis28ad) "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "-",
+     "odoslanie alebo preprava tohto tovaru skončí v tuzemsku, colný úrad na základe žiadosti povolí osobe, ktorá mu predkladá tovar na účet osoby, pre ktorú je tovar určený, uplatňovanie osobitnej úpravy podľa odsekov 4 "
+    ],
+    [
+     "+",
+     "§ 68a "
+    ],
+    [
+     "=",
+     "až "
+    ],
+    [
+     "-",
+     "9."
+    ],
+    [
+     "+",
+     "68c neustanovujú inak."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68cb ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Osoba, ktorá "
+    ],
+    [
+     "+",
+     "Ak členským štátom spotreby je Slovenská republika, na správu dane "
+    ],
+    [
+     "=",
+     "sa "
+    ],
+    [
+     "-",
+     "rozhodne "
+    ],
+    [
+     "+",
+     "použije osobitný predpis, ak osobitný predpis28ad) neustanovuje inak. Ak je zdaniteľná osoba identifikovaná "
+    ],
+    [
+     "=",
+     "pre uplatňovanie osobitnej úpravy podľa "
+    ],
+    [
+     "-",
+     "odsekov 4 "
+    ],
+    [
+     "+",
+     "ustanovení zákona platného v inom členskom štáte zodpovedajúcich § 68a "
+    ],
+    [
+     "=",
+     "až "
+    ],
+    [
+     "-",
+     "9, podá colnému "
+    ],
+    [
+     "+",
+     "68c, doručuje písomnosti daňovému "
+    ],
+    [
+     "=",
+     "úradu elektronickými "
+    ],
+    [
+     "-",
+     "prostriedkami žiadosť, v ktorej uvedie svoje obchodné meno, adresu, "
+    ],
+    [
+     "+",
+     "prostriedkami; na doručovanie sa vzťahuje primerane § 68 ods. 3. Písomnosti sa doručujú zdaniteľnej osobe podľa druhej vety na "
+    ],
+    [
+     "=",
+     "elektronickú adresu, "
+    ],
+    [
+     "-",
+     "číslo registrácie a "
+    ],
+    [
+     "+",
+     "ktorá bola oznámená členskému štátu "
+    ],
+    [
+     "=",
+     "identifikácie "
+    ],
+    [
+     "-",
+     "hospodárskych subjektov (číslo EORI). Táto osoba musí v žiadosti vyhlásiť, že v súvislosti s dovozom tovaru podľa odseku 1"
+    ],
+    [
+     "+",
+     "pri začatí činnosti; na doručovanie sa vzťahuje primerane § 68 ods. 4."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68cb ods. 2 písm. a)",
+   "type": "removed",
+   "text": "predloží colnému úradu colné vyhlásenie,"
+  },
+  {
+   "loc": "§ 68cb ods. 2 písm. b)",
+   "type": "removed",
+   "text": "predloží colnému úradu tovar a súvisiace doklady,"
+  },
+  {
+   "loc": "§ 68cb ods. 2 písm. c)",
+   "type": "removed",
+   "text": "zabezpečí výber dane v správnej výške od osoby, pre ktorú je dovezený tovar určený."
+  },
+  {
+   "loc": "§ 68cb ods. 3",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Colný úrad elektronickými prostriedkami oznámi rozhodnutím osobe, ktorá podala žiadosť "
+    ],
+    [
+     "+",
+     "Ak sa na predaj tovaru uplatňuje osobitná úprava "
+    ],
+    [
+     "=",
+     "podľa "
+    ],
+    [
+     "-",
+     "odseku 2, že jej povoľuje uplatňovanie osobitnej úpravy podľa odsekov 4 až 9 "
+    ],
+    [
+     "+",
+     "§ 68c "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "-",
+     "určí podmienky uplatňovania "
+    ],
+    [
+     "+",
+     "členským štátom spotreby je Slovenská republika, zdaniteľná osoba zastúpená sprostredkovateľom a sprostredkovateľ, ktorý uplatňuje osobitnú úpravu na účet "
+    ],
+    [
+     "=",
+     "tejto "
+    ],
+    [
+     "-",
+     "osobitnej úpravy. Na vydanie rozhodnutia "
+    ],
+    [
+     "+",
+     "zdaniteľnej osoby, sú spoločne "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "-",
+     "odvolanie sa použije správny poriadok."
+    ],
+    [
+     "+",
+     "nerozdielne zodpovední za daň nezaplatenú z predaja tovaru."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68cb ods. 4",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Osoba, ktorá má povolenie podľa odseku 3, vyberie "
+    ],
+    [
+     "+",
+     "Ak členským štátom spotreby je Slovenská republika a zahraničná osoba uviedla v daňovom priznaní nesprávnu "
+    ],
+    [
+     "=",
+     "daň "
+    ],
+    [
+     "-",
+     "od osoby, pre ktorú je dovezený tovar určený, a túto vybranú "
+    ],
+    [
+     "+",
+     "alebo "
+    ],
+    [
+     "=",
+     "daň "
+    ],
+    [
+     "-",
+     "je povinná zaplatiť colnému úradu."
+    ],
+    [
+     "+",
+     "neuviedla, na vyrubenie dane alebo rozdielu dane sa použije skrátené vyrubovacie konanie."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68cb ods. 5",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Osoba, "
+    ],
+    [
+     "+",
+     "Ak zdaniteľná osoba, ktorá je identifikovaná "
+    ],
+    [
+     "=",
+     "pre "
+    ],
+    [
+     "-",
+     "ktorú je dovezený tovar určený, je povinná zaplatiť "
+    ],
+    [
+     "+",
+     "uplatňovanie osobitnej úpravy podľa § 68a až 68c alebo podľa ustanovení zákona platného v inom členskom štáte zodpovedajúcich § 68a až 68c, opravuje nesprávne uvedenú výšku dane alebo "
+    ],
+    [
+     "=",
+     "daň "
+    ],
+    [
+     "-",
+     "vzťahujúcu "
+    ],
+    [
+     "+",
+     "neuvedenú v daňovom priznaní, časť 3 daňového priznania "
+    ],
+    [
+     "=",
+     "sa "
+    ],
+    [
+     "-",
+     "na tento tovar osobe, ktorá má povolenie podľa odseku 3."
+    ],
+    [
+     "+",
+     "v rozsahu týchto opráv považuje za dodatočné daňové priznanie."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68cb ods. 6",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Osoba, "
+    ],
+    [
+     "+",
+     "Ak je členským štátom spotreby Slovenská republika, osoba, "
+    ],
+    [
+     "=",
+     "ktorá "
+    ],
+    [
+     "-",
+     "má povolenie "
+    ],
+    [
+     "+",
+     "uplatňuje alebo uplatňovala osobitnú úpravu "
+    ],
+    [
+     "=",
+     "podľa "
+    ],
+    [
+     "-",
+     "odseku 3, je povinná daň vybranú od osoby "
+    ],
+    [
+     "+",
+     "§ 68a až 68c alebo "
+    ],
+    [
+     "=",
+     "podľa "
+    ],
+    [
+     "-",
+     "odseku 5, vzťahujúcu sa na tovar, za ktorý sa podáva hlásenie podľa odseku 7, zaplatiť colnému úradu súhrnne do 16. dňa kalendárneho mesiaca nasledujúceho po kalendárnom mesiaci, "
+    ],
+    [
+     "+",
+     "ustanovení zákona platného "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "-",
+     "ktorom bola daň vybraná podľa odseku 4."
+    ],
+    [
+     "+",
+     "inom členskom štáte zodpovedajúcich § 68a až 68c,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68cb ods. 7",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Osoba, ktorá má povolenie "
+    ],
+    [
+     "+",
+     "V osobitnom tlačive "
+    ],
+    [
+     "=",
+     "podľa odseku "
+    ],
+    [
+     "-",
+     "3, je povinná mesačne podať elektronickými prostriedkami hlásenie do 15. dňa kalendárneho mesiaca nasledujúceho po kalendárnom mesiaci, v ktorom bola daň vybraná podľa odseku 4. Táto osoba je povinná v hlásení uviesť celkovú vybranú daň od osoby podľa odseku 5 a referenčné čísla colných vyhlásení, ku ktorým "
+    ],
+    [
+     "+",
+     "6 "
+    ],
+    [
+     "=",
+     "sa "
+    ],
+    [
+     "-",
+     "príslušná daň vzťahuje. Hlásenie sa podáva na tlačive, ktorého vzor zverejní finančné riaditeľstvo na webovom sídle finančného riaditeľstva."
+    ],
+    [
+     "+",
+     "uvádza"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68cb ods. 8",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Ak osoba, ktorá má povolenie "
+    ],
+    [
+     "+",
+     "Osobitné tlačivo "
+    ],
+    [
+     "=",
+     "podľa odseku "
+    ],
+    [
+     "-",
+     "3, uvedie "
+    ],
+    [
+     "+",
+     "6 sa považuje za daňové priznanie; vzor osobitného tlačiva zverejní finančné riaditeľstvo na webovom sídle finančného riaditeľstva. Ak sa oprava podľa odseku 6 písm. b) až d) týka nesprávne uvedenej výšky dane alebo dane neuvedenej "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "-",
+     "hlásení nesprávne, nepravdivé "
+    ],
+    [
+     "+",
+     "daňovom priznaní, konečnom daňovom priznaní "
+    ],
+    [
+     "=",
+     "alebo "
+    ],
+    [
+     "-",
+     "neúplné údaje, je povinná uviesť doplnené alebo opravené údaje "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "-",
+     "hlásení "
+    ],
+    [
+     "+",
+     "daňovom priznaní "
+    ],
+    [
+     "=",
+     "podanom "
+    ],
+    [
+     "+",
+     "pred podaním konečného daňového priznania, časť osobitného tlačiva sa v rozsahu týchto opráv považuje "
+    ],
+    [
+     "=",
+     "za "
+    ],
+    [
+     "-",
+     "kalendárny mesiac, v ktorom tieto skutočnosti zistila."
+    ],
+    [
+     "+",
+     "dodatočné daňové priznanie."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68cb ods. 9",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Osoba, ktorá má povolenie "
+    ],
+    [
+     "+",
+     "Osoba "
+    ],
+    [
+     "=",
+     "podľa odseku "
+    ],
+    [
+     "-",
+     "3, "
+    ],
+    [
+     "+",
+     "6 "
+    ],
+    [
+     "=",
+     "je povinná "
+    ],
+    [
+     "-",
+     "viesť záznamy o dovezených tovaroch, "
+    ],
+    [
+     "+",
+     "v lehote "
+    ],
+    [
+     "=",
+     "na "
+    ],
+    [
+     "-",
+     "ktoré sa uplatnila osobitná úprava, v takom rozsahu, aby colný úrad mohol preveriť správnosť výšky dane uvedenej v hlásení, a uchovávať záznamy po dobu desiatich rokov od konca roka, v ktorom sa doviezol tovar. Osoba "
+    ],
+    [
+     "+",
+     "podanie osobitného tlačiva "
+    ],
+    [
+     "=",
+     "podľa "
+    ],
+    [
+     "-",
+     "prvej vety je povinná sprístupniť tieto záznamy elektronickými prostriedkami na požiadanie colnému úradu."
+    ],
+    [
+     "+",
+     "odseku 6 písm. a) až c) zaplatiť daň vypočítanú z údajov uvedených podľa odseku 7 písm. a) alebo vyplývajúcu z opravy podľa odseku 7 písm. b)."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 68cb ods. 10",
+   "type": "removed",
+   "text": "Osoba, ktorá má povolenie podľa odseku 3, je povinná oznámiť elektronickými prostriedkami colnému úradu každú zmenu údajov uvedených v žiadosti podľa odseku 2."
+  },
+  {
+   "loc": "§ 68cb ods. 11",
+   "type": "removed",
+   "text": "Ak sa osoba, ktorá má povolenie podľa odseku 3, rozhodne pre skončenie uplatňovania osobitnej úpravy, je povinná túto skutočnosť oznámiť colnému úradu."
+  },
+  {
+   "loc": "§ 68cb ods. 12",
+   "type": "removed",
+   "text": "Colný úrad zruší osobe, ktorá má povolenie podľa odseku 3, povolenie uplatňovať osobitnú úpravu, ak táto osoba"
+  },
+  {
+   "loc": "§ 68cb ods. 12 písm. a)",
+   "type": "removed",
+   "text": "oznámi, že sa rozhodla skončiť uplatňovanie osobitnej úpravy podľa odseku 11 alebo"
+  },
+  {
+   "loc": "§ 68cb ods. 12 písm. b)",
+   "type": "removed",
+   "text": "opakovane porušuje povinnosti týkajúce sa uplatňovania osobitnej úpravy."
+  },
+  {
+   "loc": "§ 68cb ods. 13",
+   "type": "removed",
+   "text": "Colný úrad o zrušení povolenia podľa odseku 12 vydá rozhodnutie; proti tomuto rozhodnutiu je možné podať odvolanie. Na vydanie rozhodnutia a odvolanie sa použije správny poriadok."
+  },
+  {
+   "loc": "§ 69 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Zdaniteľná osoba, ktorá má sídlo, miesto podnikania, prevádzkareň alebo bydlisko v tuzemsku, "
+    ],
+    [
+     "+",
+     "platiteľ, ktorý má pridelené identifikačné číslo pre daň podľa § 5 alebo osoba registrovaná pre daň podľa § 7, "
+    ],
+    [
+     "=",
+     "je povinná platiť daň pri"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 69 ods. 2 písm. a)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "službách uvedených v § 16 ods. 1 až 4, 10 a 11, ktoré tejto "
+    ],
+    [
+     "-",
+     "zdaniteľnej "
+    ],
+    [
+     "=",
+     "osobe dodala zahraničná osoba z iného členského štátu, ktorá nie je malým podnikom zahraničnej osoby uplatňujúcim oslobodenie od dane podľa § 68f ods. 2, alebo zahraničná osoba z tretieho štátu, ak miesto dodania služby je v tuzemsku,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 69 ods. 2 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "tovare, ktorý tejto "
+    ],
+    [
+     "-",
+     "zdaniteľnej "
+    ],
+    [
+     "=",
+     "osobe dodala zahraničná osoba z iného členského štátu, ktorá nie je malým podnikom zahraničnej osoby uplatňujúcim oslobodenie od dane podľa § 68f ods. 2, alebo zahraničná osoba z tretieho štátu, ak miesto dodania tovaru je v tuzemsku, okrem"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 69 ods. 2 písm. b) bod 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "predaja tovaru na diaľku podľa § 14 ods. "
+    ],
+    [
+     "-",
+     "1,"
+    ],
+    [
+     "+",
+     "1 alebo dodania tovaru, pri ktorom zahraničná osoba uplatňuje osobitnú úpravu podľa § 68b alebo podľa ustanovenia zákona platného v inom členskom štáte zodpovedajúceho § 68b,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 69 ods. 2 písm. b) bod 4",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "tovaru uvedeného v prílohe č. 9 časti II, na dodanie ktorého v daňovom sklade nie je možné podľa § 48c ods. 2 písm. c) uplatniť oslobodenie od "
+    ],
+    [
+     "-",
+     "dane."
+    ],
+    [
+     "+",
+     "dane,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 69 ods. 6",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Pri nadobudnutí tovaru v tuzemsku z iného členského štátu je povinná platiť daň osoba, ktorá tovar nadobudne podľa § "
+    ],
+    [
+     "-",
+     "11 a § 11a."
+    ],
+    [
+     "+",
+     "11."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 69 ods. 8",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Pri dovoze tovaru je povinná platiť daň osoba, ktorá je dlžníkom podľa colných predpisov, ak § "
+    ],
+    [
+     "+",
+     "69aa alebo § "
+    ],
+    [
+     "=",
+     "84a ods. 3 neustanovuje inak."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 70 ods. 2 písm. g)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "premiestnení tovaru, vrátení tovaru alebo nahradení zdaniteľnej osoby "
+    ],
+    [
+     "+",
+     "oprave základu dane "
+    ],
+    [
+     "=",
+     "podľa § "
+    ],
+    [
+     "-",
+     "8a ods. 1 písm. c) v režime call-off stock, v rozsahu podľa osobitného predpisu,"
+    ],
+    [
+     "+",
+     "25 a 25a,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 70 ods. 2 písm. h)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "tovare, ktorý bol pre neho odoslaný alebo prepravený do tuzemska z iného členského štátu v režime call-off stock, v rozsahu "
+    ],
+    [
+     "+",
+     "oprave odpočítanej dane "
+    ],
+    [
+     "=",
+     "podľa "
+    ],
+    [
+     "-",
+     "osobitného predpisu,"
+    ],
+    [
+     "+",
+     "§ 53, § 53a, § 53b ods. 1 a 2 a oprave opravenej odpočítanej dane podľa § 53b ods. 4."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 70 ods. 2 písm. i)",
+   "type": "removed",
+   "text": "oprave základu dane podľa § 25 a 25a,"
+  },
+  {
+   "loc": "§ 70 ods. 2 písm. j)",
+   "type": "removed",
+   "text": "oprave odpočítanej dane podľa § 53, § 53a, § 53b ods. 1 a 2 a oprave opravenej odpočítanej dane podľa § 53b ods. 4."
+  },
+  {
+   "loc": "§ 70 ods. 4 písm. c)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "prijatých službách, pri ktorých je povinná platiť daň podľa § 69 ods. "
+    ],
+    [
+     "-",
+     "3,"
+    ],
+    [
+     "+",
+     "3."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 70 ods. 4 písm. d)",
+   "type": "removed",
+   "text": "tovare, ktorý bol pre ňu odoslaný alebo prepravený do tuzemska z iného členského štátu v režime call-off stock, v rozsahu podľa osobitného predpisu."
+  },
+  {
+   "loc": "§ 73 ods. 1 písm. e)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "od konca kalendárneho mesiaca, v ktorom nastala skutočnosť rozhodná pre vykonanie opravy základu dane podľa § 25 ods. "
+    ],
+    [
+     "-",
+     "1."
+    ],
+    [
+     "+",
+     "1,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 74 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Faktúra "
+    ],
+    [
+     "-",
+     "vyhotovená pri dodaní tovaru alebo služby s miestom dodania v inom členskom štáte, ak osobou povinnou platiť daň je príjemca tovaru alebo služby, "
+    ],
+    [
+     "=",
+     "nemusí "
+    ],
+    [
+     "-",
+     "obsahovať údaje podľa odseku 1 písm. g) až i), ak formou odkazu na množstvo alebo rozsah a druh tovaru alebo služby možno určiť základ dane."
+    ],
+    [
+     "+",
+     "obsahovať"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 80 ods. 1 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "premiestnil tovar oslobodený od dane podľa § 43 ods. "
+    ],
+    [
+     "-",
+     "4,"
+    ],
+    [
+     "+",
+     "4, okrem tovaru, ktorý premiestnil v rámci osobitnej úpravy pre premiestnenie vlastného tovaru podľa § 68ca,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 80 ods. 1 písm. d)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "dodal službu s miestom dodania v inom členskom štáte podľa § 15 ods. 1 "
+    ],
+    [
+     "+",
+     "alebo § 16 "
+    ],
+    [
+     "=",
+     "zdaniteľnej osobe alebo právnickej osobe, ktorá nie je zdaniteľnou osobou a je identifikovaná pre daň, a táto osoba je povinná platiť daň,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 80 ods. 1 písm. e)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "odoslal "
+    ],
+    [
+     "+",
+     "dodal tovar iný ako tovar podľa písmena a) "
+    ],
+    [
+     "=",
+     "alebo "
+    ],
+    [
+     "-",
+     "prepravil tovar "
+    ],
+    [
+     "+",
+     "podľa písmena c) zdaniteľnej osobe alebo právnickej osobe, ktorá nie je zdaniteľnou osobou, ktoré sú identifikované pre daň "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "-",
+     "režime call-off stock,"
+    ],
+    [
+     "+",
+     "inom členskom štáte, a sú osobami povinnými platiť daň podľa ustanovenia zákona platného v inom členskom štáte zodpovedajúceho § 69 ods. 2."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 80 ods. 1 písm. f)",
+   "type": "removed",
+   "text": "zdaniteľná osoba, pre ktorú bol tovar odoslaný alebo prepravený v režime call-off stock, bola nahradená inou zdaniteľnou osobou podľa § 8a ods. 5,"
+  },
+  {
+   "loc": "§ 80 ods. 1 písm. g)",
+   "type": "removed",
+   "text": "tovar, ktorý bol odoslaný alebo prepravený v režime call-off stock, bol vrátený do tuzemska."
+  },
+  {
+   "loc": "§ 80 ods. 4 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "pri dodaní tovaru podľa odseku 1 písm. a) identifikačné číslo pre daň "
+    ],
+    [
+     "-",
+     "nadobúdateľa, "
+    ],
+    [
+     "+",
+     "odberateľa, "
+    ],
+    [
+     "=",
+     "pod ktorým mu bol tovar dodaný, a celkovú hodnotu dodaného tovaru pre každého "
+    ],
+    [
+     "-",
+     "nadobúdateľa "
+    ],
+    [
+     "+",
+     "odberateľa "
+    ],
+    [
+     "=",
+     "osobitne,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 80 ods. 4 písm. c)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "pri dodaní tovaru podľa odseku 1 písm. b) identifikačné číslo pre daň, ktoré má platiteľ pridelené v členskom štáte, v ktorom sa skončí odoslanie alebo preprava tovaru, a hodnotu tovaru zodpovedajúcu základu dane určeného podľa § 22 ods. "
+    ],
+    [
+     "-",
+     "6,"
+    ],
+    [
+     "+",
+     "6, okrem tovaru, ktorý premiestnil v rámci osobitnej úpravy pre premiestnenie vlastného tovaru podľa § 68ca,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 80 ods. 4 písm. e)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "pri dodaní služby identifikačné číslo pre daň príjemcu služby, pod ktorým mu bola služba dodaná, a celkovú hodnotu dodaných služieb pre každého príjemcu "
+    ],
+    [
+     "-",
+     "služieb,"
+    ],
+    [
+     "+",
+     "služieb."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 80 ods. 4 písm. f)",
+   "type": "removed",
+   "text": "pri odoslaní alebo preprave tovaru v režime call-off stock identifikačné číslo pre daň zdaniteľnej osoby, ktorej sa má tovar dodať, a ak túto zdaniteľnú osobu nahradila iná zdaniteľná osoba podľa § 8a ods. 5, identifikačné číslo pre daň tejto zdaniteľnej osoby."
+  },
+  {
+   "loc": "§ 9 ods. 5",
+   "type": "added",
+   "text": "Ak zdaniteľná osoba uľahčuje v tuzemsku dodanie služby krátkodobého nájmu ubytovania tej istej osobe nepretržite najviac na 30 nocí alebo dodanie služby cestnej dopravy osôb prostredníctvom využitia elektronického komunikačného rozhrania, ako je elektronické trhovisko, elektronická platforma, elektronický portál alebo podobný elektronický prostriedok, považuje sa za zdaniteľnú osobu, ktorá túto službu sama prijala a sama dodala, ak odsek 7 alebo odsek 8 neustanovuje inak."
+  },
+  {
+   "loc": "§ 9 ods. 6",
+   "type": "added",
+   "text": "Za službu cestnej dopravy osôb v tuzemsku podľa odseku 5 sa považuje úsek cestnej dopravy, ktorá sa uskutočňuje medzi dvoma miestami v tuzemsku; § 46 týmto nie je dotknutý."
+  },
+  {
+   "loc": "§ 9 ods. 7",
+   "type": "added",
+   "text": "Ustanovenie odseku 5 sa neuplatní, ak osoba dodávajúca službu podľa odseku 5 oznámi zdaniteľnej osobe, ktorá uľahčuje dodanie tejto služby,"
+  },
+  {
+   "loc": "§ 9 ods. 7 písm. a)",
+   "type": "added",
+   "text": "identifikačné číslo podľa § 4, 4b, 4c alebo § 5, alebo osobitné identifikačné číslo pridelené podľa § 68a alebo § 68b, alebo podľa ustanovení zákona platného v inom členskom štáte zodpovedajúcich § 68a alebo § 68b, a"
+  },
+  {
+   "loc": "§ 9 ods. 7 písm. b)",
+   "type": "added",
+   "text": "skutočnosť, že pri tejto službe bude osobou povinnou platiť daň."
+  },
+  {
+   "loc": "§ 9 ods. 8",
+   "type": "added",
+   "text": "Ustanovenie odseku 5 sa neuplatní na dodanie služieb v rámci osobitnej úpravy uplatňovania dane podľa § 65."
+  },
+  {
+   "loc": "§ 42a ods. 2",
+   "type": "added",
+   "text": "Ak sa služba dodá zdaniteľnej osobe, ktorá podľa § 9 ods. 5 uľahčuje dodanie tejto služby, dodanie služby tejto zdaniteľnej osobe je oslobodené od dane."
+  },
+  {
+   "loc": "§ 44 ods. 1",
+   "type": "added",
+   "text": "Oslobodené od dane je nadobudnutie tovaru v tuzemsku z iného členského štátu, ak"
+  },
+  {
+   "loc": "§ 44 písm. d)",
+   "type": "added",
+   "text": "ide o nadobudnutie tovaru podľa § 11 ods. 8, ak sa na premiestnenie tovaru do tuzemska z iného členského štátu uplatnila osobitná úprava podľa § 68ca alebo podľa ustanovenia zákona platného v inom členskom štáte zodpovedajúceho § 68ca."
+  },
+  {
+   "loc": "§ 49 ods. 12",
+   "type": "added",
+   "text": "Platiteľ, ktorý sa považuje za osobu, ktorá sama prijala a sama dodala službu podľa § 9 ods. 5, má právo na odpočítanie dane z tovarov a služieb prijatých v súvislosti s dodaním tejto služby."
+  },
+  {
+   "loc": "§ 65 ods. 13",
+   "type": "added",
+   "text": "Osobitná úprava podľa odsekov 1 až 12 sa nevzťahuje na službu krátkodobého nájmu ubytovania dodávanú tej istej osobe nepretržite najviac na 30 nocí alebo službu cestnej dopravy osôb, ak je dodaná zdaniteľnou osobou uľahčujúcou jej dodanie podľa § 9 ods. 5."
+  },
+  {
+   "loc": "§ 68 ods. 1 písm. b) bod 4",
+   "type": "added",
+   "text": "dodanie tovaru podľa § 13 ods. 1 písm. b), d) a f) zdaniteľnou osobou neusadenou v členskom štáte, v ktorom je miesto dodania tovaru, pre zdaniteľnú osobu alebo pre právnickú osobu, ktorá nie je zdaniteľnou osobou, u ktorých nadobudnutie tovaru nie je predmetom dane podľa § 11 ods. 4 alebo podľa ustanovenia zákona platného v inom členskom štáte zodpovedajúceho § 11 ods. 4, alebo pre osobu inú ako zdaniteľnú osobu,"
+  },
+  {
+   "loc": "§ 68 ods. 1 písm. b) bod 5",
+   "type": "added",
+   "text": "dodanie tovaru zdaniteľnou osobou neusadenou v členskom štáte, v ktorom je miesto dodania tovaru, ak ide o dodanie tovaru bez odoslania alebo prepravy, alebo, ak sa preprava začína aj končí v tom istom členskom štáte pre zdaniteľnú osobu alebo pre právnickú osobu, ktorá nie je zdaniteľnou osobou, u ktorých nadobudnutie tovaru nie je predmetom dane podľa § 11 ods. 4 alebo podľa ustanovenia zákona platného v inom členskom štáte zodpovedajúceho § 11 ods. 4, alebo pre osobu inú ako zdaniteľnú osobu,"
+  },
+  {
+   "loc": "§ 68 ods. 1 písm. b) bod 6",
+   "type": "added",
+   "text": "dodanie tovaru podľa § 8 ods. 3, dodanie služby podľa § 9 ods. 2 alebo ods. 3, opravu odpočítanej dane podľa § 53 ods. 1 písm. c), na úpravu odpočítanej dane pri tovare podľa § 54 alebo § 54d alebo podľa ustanovení zákona platného v inom členskom štáte zodpovedajúcich § 8 ods. 3, § 9 ods. 2 alebo ods. 3, § 53 ods. 1 písm. c), § 54 alebo § 54d, ak zdaniteľná osoba nie je usadená v členskom štáte, do ktorého tovar premiestnila z iného členského štátu a na toto premiestnenie sa uplatnila osobitná úprava podľa § 68ca,"
+  },
+  {
+   "loc": "§ 68a ods. 10 písm. c)",
+   "type": "added",
+   "text": "každú zmenu údajov podľa písmena b) v podanom daňovom priznaní do uplynutia lehoty na podanie tohto daňového priznania."
+  },
+  {
+   "loc": "§ 68b ods. 1 písm. b) bod 5",
+   "type": "added",
+   "text": "v ktorom sa nachádza tovar dodávaný bez odoslania alebo prepravy tovaru, alebo ktorý si zdaniteľná osoba zvolí pre oznámenie, že chce uplatňovať osobitnú úpravu, ak tento členský štát je jedným z viacerých členských štátov, v ktorých sa nachádza tovar dodávaný bez odoslania alebo prepravy tovaru, a ak zdaniteľná osoba nemá sídlo ani prevádzkareň na území Európskej únie,"
+  },
+  {
+   "loc": "§ 68b ods. 1 písm. b) bod 6",
+   "type": "added",
+   "text": "v ktorom sa odoslanie alebo preprava tovaru začína aj skončí, ak ide o ten istý členský štát, alebo ktorý si zdaniteľná osoba zvolí pre oznámenie, že chce uplatňovať osobitnú úpravu, ak tento členský štát je jedným z viacerých členských štátov, v ktorých odoslanie alebo preprava tovaru začína aj skončí, a ak zdaniteľná osoba nemá sídlo ani prevádzkareň na území Európskej únie,"
+  },
+  {
+   "loc": "§ 68b ods. 1 písm. b) bod 7",
+   "type": "added",
+   "text": "v ktorom sa uskutočňuje dodanie tovaru podľa § 13 ods. 1 písm. d) a f), alebo ktorý si zdaniteľná osoba zvolí pre oznámenie, že chce uplatňovať osobitnú úpravu, ak tento členský štát je jedným z viacerých členských štátov, v ktorých sa uskutočňuje dodanie tovaru podľa § 13 ods. 1 písm. d) a f), a ak zdaniteľná osoba nemá sídlo ani prevádzkareň na území Európskej únie,"
+  },
+  {
+   "loc": "§ 68b ods. 1 písm. b) bod 8",
+   "type": "added",
+   "text": "v ktorom je zdaniteľná osoba identifikovaná pre uplatňovanie osobitnej úpravy pre premiestnenie vlastného tovaru podľa § 68ca alebo podľa ustanovenia zákona platného v inom členskom štáte zodpovedajúceho § 68ca, a to aj vtedy, ak sú splnené podmienky podľa druhého bodu až siedmeho bodu,"
+  },
+  {
+   "loc": "§ 68b ods. 1 písm. c) bod 4",
+   "type": "added",
+   "text": "sa uskutočňuje dodanie tovaru podľa § 68 ods. 1 písm. b) štvrtého bodu,"
+  },
+  {
+   "loc": "§ 68b ods. 1 písm. c) bod 5",
+   "type": "added",
+   "text": "sa nachádza tovar dodávaný bez odoslania alebo prepravy tovaru podľa § 68 ods. 1 písm. b) piateho bodu."
+  },
+  {
+   "loc": "§ 68b ods. 13 písm. c)",
+   "type": "added",
+   "text": "každú zmenu údajov podľa písmena b) v podanom daňovom priznaní do uplynutia lehoty na podanie tohto daňového priznania."
+  },
+  {
+   "loc": "§ 68c ods. 21 písm. c)",
+   "type": "added",
+   "text": "každú zmenu údajov podľa písmena b) v podanom daňovom priznaní do uplynutia lehoty na podanie tohto daňového priznania."
+  },
+  {
+   "loc": "§ 68ca ods. 1 písm. a)",
+   "type": "added",
+   "text": "premiestnením vlastného tovaru premiestnenie vlastného tovaru z jedného členského štátu do iného členského štátu, ktoré sa považuje za dodanie tovaru za protihodnotu podľa § 8 ods. 4, okrem premiestnenia tovaru, pri ktorom nevznikne právo na odpočítanie dane v plnom rozsahu podľa právneho predpisu členského štátu, do ktorého bol tento tovar premiestnený,"
+  },
+  {
+   "loc": "§ 68ca ods. 1 písm. b)",
+   "type": "added",
+   "text": "členským štátom identifikácie členský štát,"
+  },
+  {
+   "loc": "§ 68ca ods. 1 písm. b) bod 1",
+   "type": "added",
+   "text": "v ktorom má zdaniteľná osoba sídlo, a ak nemá sídlo na území Európskej únie, členský štát, v ktorom má prevádzkareň,"
+  },
+  {
+   "loc": "§ 68ca ods. 1 písm. b) bod 2",
+   "type": "added",
+   "text": "v ktorom má zdaniteľná osoba prevádzkareň a ktorý si zvolí pre oznámenie, že chce uplatňovať túto osobitnú úpravu, ak nemá sídlo na území Európskej únie a má na území Európskej únie viac ako jednu prevádzkareň,"
+  },
+  {
+   "loc": "§ 68ca ods. 1 písm. b) bod 3",
+   "type": "added",
+   "text": "v ktorom sa začína odoslanie alebo preprava tovaru, ak zdaniteľná osoba nemá sídlo ani prevádzkareň na území Európskej únie,"
+  },
+  {
+   "loc": "§ 68ca ods. 1 písm. b) bod 4",
+   "type": "added",
+   "text": "ktorý si zvolí pre oznámenie, že chce uplatňovať túto osobitnú úpravu, ak tento členský štát je jedným z viacerých členských štátov, v ktorých sa odoslanie alebo preprava tovaru začína, a ak zdaniteľná osoba nemá sídlo ani prevádzkareň na území Európskej únie,"
+  },
+  {
+   "loc": "§ 68ca ods. 1 písm. b) bod 5",
+   "type": "added",
+   "text": "ktorý je členským štátom identifikácie pre uplatňovanie osobitnej úpravy podľa § 68b, a to aj vtedy, ak sú splnené podmienky podľa prvého bodu až štvrtého bodu."
+  },
+  {
+   "loc": "§ 68ca ods. 9 písm. a)",
+   "type": "added",
+   "text": "táto zdaniteľná osoba oznámi daňovému úradu, že prestala vykonávať činnosť podľa odseku 1 písm. a),"
+  },
+  {
+   "loc": "§ 68ca ods. 9 písm. b)",
+   "type": "added",
+   "text": "možno predpokladať, že táto zdaniteľná osoba prestala vykonávať činnosť podľa odseku 1 písm. a),"
+  },
+  {
+   "loc": "§ 68ca ods. 9 písm. c)",
+   "type": "added",
+   "text": "táto zdaniteľná osoba prestala spĺňať podmienky na uplatňovanie osobitnej úpravy, alebo"
+  },
+  {
+   "loc": "§ 68ca ods. 9 písm. d)",
+   "type": "added",
+   "text": "táto zdaniteľná osoba opakovane porušuje povinnosti týkajúce sa uplatňovania osobitnej úpravy."
+  },
+  {
+   "loc": "§ 68ca ods. 10",
+   "type": "added",
+   "text": "Daňový úrad o zrušení povolenia podľa odseku 9 vydá rozhodnutie; proti tomuto rozhodnutiu môže zdaniteľná osoba uvedená v odseku 2 podať odvolanie, ktoré nemá odkladný účinok. Zrušením povolenia zaniká platnosť identifikačného čísla pre daň na účely uplatňovania tejto osobitnej úpravy."
+  },
+  {
+   "loc": "§ 68ca ods. 11",
+   "type": "added",
+   "text": "Zdaňovacím obdobím, za ktoré je zdaniteľná osoba uvedená v odseku 2 povinná podať daňové priznanie, je kalendárny mesiac; daňové priznanie sa musí podať aj za zdaňovacie obdobie, v ktorom nepremiestnila vlastný tovar podľa odseku 1 písm. a). Daňové priznanie sa podáva do konca kalendárneho mesiaca nasledujúceho po skončení kalendárneho mesiaca, za ktorý sa daňové priznanie podáva. Ak koniec lehoty na podanie daňového priznania pripadne na sobotu, nedeľu alebo deň pracovného pokoja, posledným dňom lehoty je tento deň."
+  },
+  {
+   "loc": "§ 68ca ods. 12",
+   "type": "added",
+   "text": "Zdaniteľná osoba uvedená v odseku 2 je povinná v daňovom priznaní uviesť"
+  },
+  {
+   "loc": "§ 68ca ods. 12 písm. a)",
+   "type": "added",
+   "text": "identifikačné číslo pre daň podľa odseku 2 pridelené v tuzemsku a celkovú hodnotu premiestneného tovaru podľa odseku 1 písm. a) bez dane za zdaňovacie obdobie, v ktorom vznikla daňová povinnosť, v členení podľa členských štátov, do ktorých sa tento tovar premiestňuje,"
+  },
+  {
+   "loc": "§ 68ca ods. 12 písm. b)",
+   "type": "added",
+   "text": "individuálne identifikačné číslo pre daň alebo daňové identifikačné číslo členského štátu, z ktorého sa tovar premiestňuje, ak je k dispozícii, ak sa tovar odosiela alebo prepravuje z iného členského štátu ako je tuzemsko, a celkovú hodnotu premiestneného tovaru podľa odseku 1 písm. a) bez dane, v členení podľa členských štátov, do ktorých sa tento tovar premiestňuje,"
+  },
+  {
+   "loc": "§ 68ca ods. 12 písm. c)",
+   "type": "added",
+   "text": "každú zmenu údajov, ktorá je známa do uplynutia lehoty na podanie tohto daňového priznania."
+  },
+  {
+   "loc": "§ 68ca ods. 13",
+   "type": "added",
+   "text": "Každú zmenu údajov z podaného daňového priznania podľa odseku 12, ktorá je známa po uplynutí lehoty na podanie daňového priznania, je zdaniteľná osoba uvedená v odseku 2 povinná uviesť v nasledujúcom daňovom priznaní najneskôr do troch rokov odo dňa uplynutia lehoty na podanie pôvodného daňového priznania. V tomto nasledujúcom daňovom priznaní zdaniteľná osoba uvedie príslušný členský štát, z ktorého a do ktorého sa vlastný tovar odosiela alebo prepravuje, zdaňovacie obdobie a hodnotu premiestneného tovaru, ktorá vyplýva z opravy."
+  },
+  {
+   "loc": "§ 68ca ods. 14",
+   "type": "added",
+   "text": "Sumy v daňovom priznaní sa uvádzajú v eurách. Ak sa hodnota premiestneného tovaru určila v inej mene ako v eurách, na prepočet tejto hodnoty na eurá sa použije referenčný výmenný kurz určený a vyhlásený Európskou centrálnou bankou alebo Národnou bankou Slovenska platný v posledný deň príslušného zdaňovacieho obdobia alebo nasledujúci deň, ak nebol v posledný deň zdaňovacieho obdobia tento kurz určený a vyhlásený."
+  },
+  {
+   "loc": "§ 68ca ods. 15",
+   "type": "added",
+   "text": "Zdaniteľná osoba uvedená v odseku 2 nesmie v daňovom priznaní podľa odseku 12 uviesť odpočítanie dane z tovarov a služieb vzťahujúcich sa na premiestnenie vlastného tovaru pri jednotlivých členských štátoch, z ktorých a do ktorých sa tovar odosiela a prepravuje."
+  },
+  {
+   "loc": "§ 68ca ods. 16",
+   "type": "added",
+   "text": "Na účely uplatnenia § 8 ods. 3, § 9 ods. 2, § 53 ods. 1 písm. c), § 54 alebo § 54d sa považuje nadobudnutie tovaru v tuzemsku z iného členského štátu, ktoré je oslobodené od dane podľa § 44 písm. d), za nadobudnutie tovaru, pri ktorom bola odpočítaná daň v plnom rozsahu."
+  },
+  {
+   "loc": "§ 68ca ods. 17",
+   "type": "added",
+   "text": "Zdaniteľná osoba uvedená v odseku 2 je povinná viesť záznamy o premiestnení tovaru podľa odseku 1 písm. a) v rozsahu podľa osobitného predpisu,28ac) aby daňový úrad alebo správca dane iného členského štátu, z ktorého a do ktorého bol tovar odoslaný alebo prepravený, mohol preveriť správnosť údajov v daňovom priznaní podľa odseku 12, a uchovávať záznamy po dobu desiatich rokov od konca kalendárneho roka, v ktorom premiestnila tovar podľa odseku 1 písm. a). Zdaniteľná osoba uvedená v odseku 2 je povinná elektronickými prostriedkami na základe žiadosti sprístupniť tieto záznamy daňovému úradu alebo správcovi dane iného členského štátu, z ktorého a do ktorého bol tovar odoslaný alebo prepravený."
+  },
+  {
+   "loc": "§ 68cb ods. 6 písm. a)",
+   "type": "added",
+   "text": "je povinná podať daňovému úradu elektronickými prostriedkami osobitné tlačivo do 30 dní odo dňa zistenia, že nepodala daňové priznanie, ak od pôvodnej lehoty na jeho podanie uplynuli viac ako 3 roky,"
+  },
+  {
+   "loc": "§ 68cb ods. 6 písm. b)",
+   "type": "added",
+   "text": "je povinná podať daňovému úradu elektronickými prostriedkami osobitné tlačivo do 30 dní odo dňa zistenia, že neuviedla daň alebo daň má byť vyššia, ako bola uvedená v podanom daňovom priznaní, ak od lehoty na podanie pôvodného daňového priznania uplynuli viac ako 3 roky,"
+  },
+  {
+   "loc": "§ 68cb ods. 6 písm. c)",
+   "type": "added",
+   "text": "je povinná podať daňovému úradu elektronickými prostriedkami osobitné tlačivo do 30 dní odo dňa zistenia, že neuviedla daň alebo daň má byť vyššia, ako bola uvedená v podanom konečnom daňovom priznaní28ae) alebo predchádzajúcich daňových priznaniach po podaní konečného daňového priznania, alebo"
+  },
+  {
+   "loc": "§ 68cb ods. 6 písm. d)",
+   "type": "added",
+   "text": "môže podať daňovému úradu elektronickými prostriedkami osobitné tlačivo, ak zistila, že daň má byť nižšia, ako bola uvedená v podanom daňovom priznaní, ak od lehoty na podanie pôvodného daňového priznania uplynuli viac ako 3 roky, v podanom konečnom daňovom priznaní alebo v predchádzajúcich daňových priznaniach po podaní konečného daňového priznania."
+  },
+  {
+   "loc": "§ 68cb ods. 7 písm. a)",
+   "type": "added",
+   "text": "zdaňovacie obdobie, za ktoré nebolo daňové priznanie podané, a všetky údaje potrebné na výpočet celkovej splatnej dane z tovarov a služieb, ak ide o povinnosť podľa odseku 6 písm. a),"
+  },
+  {
+   "loc": "§ 68cb ods. 7 písm. b)",
+   "type": "added",
+   "text": "zdaňovacie obdobie, ktorého sa oprava týka, a suma dane vyplývajúca z opravy, ak ide o opravu podľa odseku 6 písm. b) až d)."
+  },
+  {
+   "loc": "§ 68cc (nadpis)",
+   "type": "added",
+   "text": "Správa daní pri uplatňovaní osobitnej úpravy podľa § 68ca"
+  },
+  {
+   "loc": "§ 68cc ods. 1",
+   "type": "added",
+   "text": "Ak členským štátom identifikácie je Slovenská republika a tovar je odoslaný alebo prepravený do iného členského štátu, na správu dane vzťahujúcej sa na osobitnú úpravu podľa § 68ca sa použije osobitný predpis, ak osobitný predpis alebo § 68ca neustanovujú inak."
+  },
+  {
+   "loc": "§ 68cc ods. 2",
+   "type": "added",
+   "text": "Ak je tovar odoslaný alebo prepravený z iného členského štátu do tuzemska a Slovenská republika"
+  },
+  {
+   "loc": "§ 68cc ods. 2 písm. a)",
+   "type": "added",
+   "text": "nie je členským štátom identifikácie pre uplatňovanie osobitnej úpravy podľa § 68ca, na správu dane sa použije osobitný predpis, ak osobitný predpis28ad) neustanovuje inak, alebo"
+  },
+  {
+   "loc": "§ 68cc ods. 2 písm. b)",
+   "type": "added",
+   "text": "je členským štátom identifikácie, na správu dane sa použije osobitný predpis, ak osobitný predpis alebo § 68ca neustanovujú inak."
+  },
+  {
+   "loc": "§ 68cc ods. 3",
+   "type": "added",
+   "text": "Ak členským štátom identifikácie je Slovenská republika a zdaniteľná osoba uplatňujúca osobitnú úpravu podľa § 68ca, ktorá je zahraničnou osobou, nemá aktivovanú elektronickú schránku podľa osobitného predpisu, je povinná zvoliť si na účely elektronickej komunikácie s daňovým úradom zástupcu, ktorý má aktivovanú elektronickú schránku podľa osobitného predpisu."
+  },
+  {
+   "loc": "§ 68cc ods. 4",
+   "type": "added",
+   "text": "Ak členským štátom identifikácie je iný členský štát ako Slovenská republika, písomnosti týkajúce sa tejto osobitnej úpravy doručuje"
+  },
+  {
+   "loc": "§ 68cc ods. 4 písm. a)",
+   "type": "added",
+   "text": "zdaniteľná osoba daňovému úradu elektronickými prostriedkami, pričom na doručovanie sa vzťahuje primerane § 68 ods. 3,"
+  },
+  {
+   "loc": "§ 68cc ods. 4 písm. b)",
+   "type": "added",
+   "text": "daňový úrad zdaniteľnej osobe na elektronickú adresu, ktorá bola oznámená členskému štátu identifikácie pri začatí činnosti, pričom na doručovanie sa vzťahuje primerane § 68 ods. 4."
+  },
+  {
+   "loc": "§ 69 ods. 2 písm. b) bod 5",
+   "type": "added",
+   "text": "tovaru, na dodanie ktorého zahraničná osoba z iného členského štátu alebo z tretieho štátu, ktorá je obchodníkom, uplatňuje osobitnú úpravu podľa § 66."
+  },
+  {
+   "loc": "§ 69aa (nadpis)",
+   "type": "added",
+   "text": "Osoba povinná platiť daň pri dovoze tovaru v osobitnom prípade"
+  },
+  {
+   "loc": "§ 69aa ods. 1",
+   "type": "added",
+   "text": "Ak sa pri predaji tovaru na diaľku dovážaného do tuzemska z územia tretích štátov, ktorý nie je predmetom spotrebnej dane, v zásielke, ktorej vlastná hodnota nepresahuje 150 eur, neuplatní osobitná úprava podľa § 68c alebo podľa ustanovenia zákona platného v inom členskom štáte zodpovedajúceho § 68c a odoslanie alebo preprava tohto tovaru skončí v tuzemsku, osobou povinnou platiť daň pri dovoze tovaru je dodávateľ tovaru; ak podľa § 8 ods. 7 druhej vety platí, že zdaniteľná osoba, ktorá uľahčuje predaj tohto tovaru na diaľku, tento tovar sama prijala a sama dodala, osobou povinnou platiť daň pri dovoze tovaru je táto zdaniteľná osoba."
+  },
+  {
+   "loc": "§ 69aa ods. 2",
+   "type": "added",
+   "text": "Ak osoba podľa odseku 1 nie je usadená na území Európskej únie a má sídlo alebo prevádzkareň, ktorá sa zúčastňuje na dodaní tovaru podľa odseku 1, na území tretieho štátu, s ktorým Európska únia neuzatvorila dohodu o vzájomnej pomoci, boji proti podvodom a vymáhaní pohľadávok v oblasti dane z pridanej hodnoty, je povinná určiť na splnenie povinnosti platiť daň pri dovoze tovaru podľa odseku 1 zástupcu, ktorý je usadený na území Európskej únie."
+  },
+  {
+   "loc": "§ 69aa ods. 3",
+   "type": "added",
+   "text": "Zástupca podľa odseku 2 je povinný na tlačive, ktorého vzor určí a uverejní finančné riaditeľstvo na webovom sídle finančného riaditeľstva, oznámiť finančnému riaditeľstvu skutočnosť, že ho osoba podľa odseku 1 určila ako zástupcu na splnenie povinnosti platiť daň pri dovoze tovaru podľa odseku 1, a to bezodkladne po tomto určení; na výzvu colného úradu je zástupca podľa odseku 2 povinný elektronickými prostriedkami bezodkladne sprístupniť dokumenty, ktoré toto určenie preukazujú."
+  },
+  {
+   "loc": "§ 69aa ods. 4",
+   "type": "added",
+   "text": "Osoba podľa odseku 1 a zástupca podľa odseku 2 sú na účely plnenia povinností podľa odsekov 1 až 3 a odsekov 5 až 7 povinní komunikovať s colným úradom elektronicky postupom podľa osobitného predpisu; ak je osoba podľa odseku 1 alebo zástupca podľa odseku 2 zahraničnou osobou a nemá aktivovanú elektronickú schránku podľa osobitného predpisu, je povinný zvoliť si na účely elektronickej komunikácie s colným úradom zástupcu, ktorý má aktivovanú elektronickú schránku podľa osobitného predpisu."
+  },
+  {
+   "loc": "§ 69aa ods. 5",
+   "type": "added",
+   "text": "Ak daň pri dovoze tovaru podľa odseku 1 nebola osobou povinnou platiť daň podľa odseku 1 alebo ňou ustanoveným zástupcom podľa odseku 2 zaplatená, daň môže zaplatiť aj príjemca zásielky podľa odseku 1; colný úrad oznámi túto skutočnosť príjemcovi a určí lehotu na zaplatenie dane."
+  },
+  {
+   "loc": "§ 69aa ods. 6",
+   "type": "added",
+   "text": "Na dodanie tovaru podľa odseku 1 v tuzemsku sa uplatňovanie osobitnej úpravy podľa § 68b alebo podľa ustanovenia zákona platného v inom členskom štáte zodpovedajúceho § 68b nevzťahuje. Ak bol na splnenie povinnosti zaplatiť daň pri dovoze tovaru určený zástupca podľa odseku 2, je tento zástupca súčasne osobou povinnou platiť daň aj pri dodaní tohto tovaru. Ak osoba podľa odseku 1 alebo zástupca podľa odseku 2 nie je platiteľom, stáva sa platiteľom dodaním tovaru podľa odseku 1. Na registračnú povinnosť osoby podľa druhej vety sa primerane vzťahujú § 4 ods. 2 alebo § 5 ods. 3 a na postup daňového úradu pri registrácii pre daň sa primerane vzťahujú § 4 ods. 4 alebo § 5 ods. 3."
+  },
+  {
+   "loc": "§ 69aa ods. 7",
+   "type": "added",
+   "text": "Ak je zástupca podľa odseku 2 iná osoba ako dlžník podľa colných predpisov, dlžník podľa colných predpisov zodpovedá spoločne a nerozdielne za daň pri dovoze tovaru podľa odseku 1 nezaplatenú týmto zástupcom."
+  },
+  {
+   "loc": "§ 70 ods. 12",
+   "type": "added",
+   "text": "Zdaniteľná osoba iná ako zdaniteľná osoba podľa § 9 ods. 5, ktorá uľahčuje na území Európskej únie dodanie služby podľa § 9 ods. 5 prostredníctvom využitia elektronického komunikačného rozhrania, ako je elektronické trhovisko, elektronická platforma, elektronický portál alebo podobný elektronický prostriedok, je povinná uchovávať podrobné záznamy o týchto dodaniach tak, aby umožnili daňovému úradu preveriť, či sa daň uplatnila správne, a na požiadanie daňového úradu ich sprístupniť elektronickými prostriedkami. Uvedené záznamy sa uchovávajú do konca kalendárneho roka, v ktorom uplynie desať rokov od skončenia roka, ktorého sa týkajú."
+  },
+  {
+   "loc": "§ 70 ods. 13",
+   "type": "added",
+   "text": "Zdaniteľná osoba, ktorá premiestňuje tovar inej zdaniteľnej osoby na jej účet z tuzemska do iného členského štátu (§ 8 ods. 4) bez jej výslovného pokynu, je povinná túto inú zdaniteľnú osobu najneskôr pri preprave alebo odoslaní tohto tovaru informovať, že tovar bude premiestnený alebo sa premiestňuje."
+  },
+  {
+   "loc": "§ 73 ods. 1 písm. f)",
+   "type": "added",
+   "text": "od konca kalendárneho mesiaca, v ktorom bol dodaný tovar alebo služba s miestom dodania v inom členskom štáte, ak je osobou povinnou platiť daň príjemca tovaru alebo služby."
+  },
+  {
+   "loc": "§ 74 ods. 2 písm. a)",
+   "type": "added",
+   "text": "identifikačné číslo pre daň príjemcu tovaru alebo služby, ak ide o tovar premiestnený v rámci osobitnej úpravy pre premiestnenie vlastného tovaru podľa § 68ca,"
+  },
+  {
+   "loc": "§ 74 ods. 2 písm. b)",
+   "type": "added",
+   "text": "údaje podľa odseku 1 písm. g) až i), ak formou odkazu na množstvo alebo rozsah a druh tovaru alebo služby možno určiť základ dane pri dodaní tovaru alebo služby s miestom dodania v inom členskom štáte a ak osobou povinnou platiť daň je príjemca tovaru alebo služby."
+  },
+  {
+   "loc": "§ 85r (nadpis)",
+   "type": "added",
+   "text": "Prechodné ustanovenie k úprave účinnej od 1. júla 2028"
+  },
+  {
+   "loc": "§ 85r ods. 1",
+   "type": "added",
+   "text": "V období od 1. júla 2028 do 30. júna 2029 sa postupuje podľa § 8a, § 11a, § 23 ods. 1, § 49 ods. 2 písm. c), § 55 ods. 3 písm. c), § 69 ods. 6, § 70 ods. 2 a 4, § 80 ods. 1 písm. e) až g) a § 80 ods. 4 písm. f) v znení účinnom do 30. júna 2028, ak sa odoslanie alebo preprava tovaru v režime call-off stock začala najneskôr 30. júna 2028."
+  },
+  {
+   "loc": "Príloha č. 6",
+   "type": "added",
+   "text": "Smernica Rady (EÚ) 2025/1539 z 18. júla 2025, ktorou sa mení smernica 2006/112/ES, pokiaľ ide o pravidlá v oblasti DPH týkajúce sa zdaniteľných osôb, ktoré uľahčujú predaj dovážaného tovaru na diaľku, a o uplatňovaní osobitnej úpravy pre predaj tovaru na diaľku dovážaného z tretích území alebo tretích krajín a osobitných úprav pre priznávanie a platbu DPH pri dovoze (Ú. v. EÚ L, 2025/1539, 25. 7. 2025)."
+  }
+ ]
+}

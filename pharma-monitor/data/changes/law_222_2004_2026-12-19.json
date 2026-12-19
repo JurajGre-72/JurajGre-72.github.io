@@ -1,0 +1,63 @@
+{
+ "kind": "law_diff",
+ "law": "222/2004",
+ "law_name": "VAT Act",
+ "from": "2026-01-01",
+ "to": "2026-12-19",
+ "amended_by": "335/2026 Z. z.",
+ "amended_by_url": "https://static.slov-lex.sk/static/SK/ZZ/2026/335/20261219.html",
+ "old_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/222/20260101.html",
+ "new_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/222/20261219.html",
+ "changes": [
+  {
+   "loc": "§ 4 ods. 15",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Na účely tohto zákona sa obratom rozumie hodnota bez dane dodaných tovarov a služieb v tuzemsku okrem hodnoty tovarov a služieb, ktoré sú oslobodené od dane podľa § 28 až 36 a podľa § 40 až 42. Hodnota dodaných poisťovacích služieb, ktoré sú oslobodené od dane podľa § 37, a finančných služieb, ktoré sú oslobodené od dane podľa § 39, sa nezahŕňa do obratu, ak tieto služby sú dodané pri dodaní tovaru alebo služby ako doplnkové služby. Do obratu sa nezahŕňa hodnota príležitostne dodaného hmotného majetku okrem "
+    ],
+    [
+     "-",
+     "zásob a "
+    ],
+    [
+     "+",
+     "zásob, "
+    ],
+    [
+     "=",
+     "hodnota príležitostne dodaného nehmotného "
+    ],
+    [
+     "-",
+     "majetku."
+    ],
+    [
+     "+",
+     "majetku a hodnota príležitostného nájmu nehnuteľnosti."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 85p (nadpis)",
+   "type": "added",
+   "text": "Prechodné ustanovenia k úprave účinnej dňom vyhlásenia"
+  },
+  {
+   "loc": "§ 85p ods. 1",
+   "type": "added",
+   "text": "Ak zdaniteľná osoba, ktorá podala žiadosť o registráciu pre daň podľa § 4 ods. 1 písm. a) alebo písm. b), vezme pred dňom doručenia rozhodnutia o registrácii pre daň túto žiadosť späť, z dôvodu, že hodnota dodaných tovarov a služieb, ktoré by sa zahŕňali do obratu podľa § 4 ods. 15 v znení účinnom odo dňa vyhlásenia, nepresiahla 50 000 eur, daňový úrad zastaví registračné konanie; ak už daňový úrad vydal rozhodnutie o registrácii pre daň, toto rozhodnutie sa späťvzatím žiadosti zrušuje."
+  },
+  {
+   "loc": "§ 85p ods. 2",
+   "type": "added",
+   "text": "Ak zdaniteľná osoba, ktorá sa podľa § 4 ods. 1 písm. a) má stať platiteľom 1. januára 2027 a ktorej bolo doručené rozhodnutie o registrácii pre daň podľa § 4 ods. 4 písm. a), oznámi daňovému úradu do 31. decembra 2026, že hodnota dodaných tovarov a služieb, ktoré by sa zahŕňali do obratu podľa § 4 ods. 15 v znení účinnom odo dňa vyhlásenia, nepresiahla v prebiehajúcom kalendárnom roku 50 000 eur, rozhodnutie o registrácii pre daň sa ku dňu 31. decembra 2026 zrušuje a zdaniteľná osoba sa 1. januára 2027 nestáva platiteľom. Ak táto zdaniteľná osoba skutočnosť podľa prvej vety daňovému úradu do 31. decembra 2026 neoznámi, stáva sa 1. januára 2027 platiteľom podľa § 4 ods. 1 písm. a)."
+  },
+  {
+   "loc": "§ 85p ods. 3",
+   "type": "added",
+   "text": "Ak hodnota tovarov alebo služieb dodaných zdaniteľnou osobou, ktorá sa stala platiteľom podľa § 4 ods. 1 písm. a) alebo písm. b), ktoré by sa zahŕňali do obratu podľa § 4 ods. 15 v znení účinnom odo dňa vyhlásenia, nepresiahla 50 000 eur v kalendárnom roku 2026, tento platiteľ môže do 31. januára 2027 podať žiadosť o zrušenie registrácie pre daň; na zrušenie registrácie sa nevyžaduje splnenie podmienky podľa § 81 ods. 1 písm. a)."
+  }
+ ]
+}
