@@ -1,103 +1,101 @@
 {
- "checked": "2026-12-26T06:40:34Z",
+ "checked": "2026-12-26T15:16:50Z",
  "sources": {
   "slovlex": {
    "name": "Slov-Lex · Zbierka zákonov SR",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
    "error": null
   },
   "sukl": {
    "name": "ŠÚKL · Aktuality",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
    "error": null
   },
   "sukl_recall": {
    "name": "ŠÚKL · Stiahnutia liekov z trhu",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
    "error": null
   },
   "mzsr": {
    "name": "Ministerstvo zdravotníctva SR",
-   "ok": false,
-   "checked": "2026-12-26T06:40:34Z",
+   "ok": true,
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
-   "error": "Command '['curl', '-H', 'Accept-Language: sk,en;q=0.8', '-H', 'User-Agent: Mozilla/5.0 (compatible; PharmacopolaRegMonitor/1.0; +https://jurajgre-72.github.io/pharma-monitor/)', '-sSL', '--fail',…",
-   "last_ok": "2026-12-26T00:34:40Z"
+   "error": null
   },
   "uskvbl": {
    "name": "ÚŠKVBL · Všetky zmeny na webe",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
    "error": null
   },
   "lawchanges": {
    "name": "Slov-Lex · Znenia kľúčových zákonov",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
    "error": null
   },
   "slovlex_lp": {
    "name": "Slov-Lex · Návrhy predpisov (legislatívny proces)",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
    "error": null
   },
   "eurlex": {
    "name": "EUR-Lex · Úradný vestník EÚ",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
    "error": null
   },
   "kategorizacia": {
    "name": "MZ SR · Zoznam kategorizovaných liekov",
-   "ok": false,
-   "checked": "2026-12-26T06:40:34Z",
+   "ok": true,
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
-   "error": "Command '['curl', '-H', 'Accept-Language: sk,en;q=0.8', '-H', 'User-Agent: Mozilla/5.0 (compatible; PharmacopolaRegMonitor/1.0; +https://jurajgre-72.github.io/pharma-monitor/)', '-sSL', '--fail',…",
-   "last_ok": "2026-12-26T00:34:40Z"
+   "error": null
   },
   "ema": {
    "name": "EMA · European Medicines Agency",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
    "error": null
   },
   "svps": {
    "name": "ŠVPS SR · Štátna veterinárna a potravinová správa",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
    "error": null
   },
   "sukl_web": {
    "name": "ŠÚKL · Všetky zmeny na webe (dostupnosť liekov, stránky)",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 59,
    "error": null
   },
   "sool": {
    "name": "SOOL · Slovenská organizácia pre overovanie liekov",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
    "error": null
   },
   "sdp": {
    "name": "SDP / GDP · EÚ, EMA, PIC/S, EMVO",
    "ok": true,
-   "checked": "2026-12-26T06:40:34Z",
+   "checked": "2026-12-26T15:16:50Z",
    "new": 0,
    "error": null
   }
