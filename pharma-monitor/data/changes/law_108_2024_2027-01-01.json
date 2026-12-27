@@ -1,0 +1,213 @@
+{
+ "kind": "law_diff",
+ "law": "108/2024",
+ "law_name": "Consumer Protection Act",
+ "from": "2026-09-27",
+ "to": "2027-01-01",
+ "amended_by": "361/2026 Z. z.",
+ "amended_by_url": "https://static.slov-lex.sk/static/SK/ZZ/2026/361/20270101.html",
+ "old_url": "https://static.slov-lex.sk/static/SK/ZZ/2024/108/20260927.html",
+ "new_url": "https://static.slov-lex.sk/static/SK/ZZ/2024/108/20270101.html",
+ "changes": [
+  {
+   "loc": "§ 2 ods. 1 písm. a)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "tovarom akákoľvek hmotná hnuteľná vec; tovarom je aj elektrina, "
+    ],
+    [
+     "-",
+     "voda "
+    ],
+    [
+     "+",
+     "voda, plyn "
+    ],
+    [
+     "=",
+     "alebo "
+    ],
+    [
+     "-",
+     "plyn, "
+    ],
+    [
+     "+",
+     "vodík, "
+    ],
+    [
+     "=",
+     "ktoré sú na predaj v obmedzenom objeme alebo v určenom množstve, a hmotný nosič, ktorý slúži výlučne ako nosič digitálneho obsahu, najmä CD, DVD, USB kľúč a pamäťová karta,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 2 ods. 1 písm. c)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "produktom tovar, služba, digitálny obsah, nehnuteľnosť, elektrina, "
+    ],
+    [
+     "-",
+     "voda "
+    ],
+    [
+     "+",
+     "voda, plyn "
+    ],
+    [
+     "=",
+     "alebo "
+    ],
+    [
+     "-",
+     "plyn, "
+    ],
+    [
+     "+",
+     "vodík, "
+    ],
+    [
+     "=",
+     "ktoré nie sú na predaj v obmedzenom objeme alebo v určenom množstve, teplo, práva a záväzky,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 5 ods. 5",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Odsek 1 písm. a), b), d) až p) sa nevzťahuje na zmluvu o dodávaní "
+    ],
+    [
+     "-",
+     "elektriny "
+    ],
+    [
+     "+",
+     "elektriny, plynu "
+    ],
+    [
+     "=",
+     "alebo "
+    ],
+    [
+     "-",
+     "plynu, "
+    ],
+    [
+     "+",
+     "vodíka, "
+    ],
+    [
+     "=",
+     "ktoré nie sú na predaj v obmedzenom objeme alebo v určenom množstve."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 14 ods. 5 písm. f)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "zmluvu o dodávaní "
+    ],
+    [
+     "-",
+     "elektriny "
+    ],
+    [
+     "+",
+     "elektriny, plynu "
+    ],
+    [
+     "=",
+     "alebo "
+    ],
+    [
+     "-",
+     "plynu, "
+    ],
+    [
+     "+",
+     "vodíka, "
+    ],
+    [
+     "=",
+     "ktoré nie sú na predaj v obmedzenom objeme alebo v určenom množstve, okrem § 15 ods. 1 písm. "
+    ],
+    [
+     "+",
+     "a), "
+    ],
+    [
+     "=",
+     "c), f) až i), l), § 19, § 20, § 21 a 22."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 25 (nadpis)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Spotrebiteľská "
+    ],
+    [
+     "-",
+     "organizácia a Komisia na posudzovanie podmienok v spotrebiteľských zmluvách a nekalých obchodných praktík obchodníkov"
+    ],
+    [
+     "+",
+     "organizácia"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 25 ods. 3",
+   "type": "removed",
+   "text": "Zriaďuje sa Komisia na posudzovanie podmienok v spotrebiteľských zmluvách a nekalých obchodných praktík obchodníkov (ďalej len „komisia“) ako stály medzirezortný orgán. Komisia má právo vyžadovať od obchodníka zmluvné podmienky, ktoré dojednáva so spotrebiteľom, a obchodník je povinný takejto žiadosti vyhovieť."
+  },
+  {
+   "loc": "§ 25 ods. 4",
+   "type": "removed",
+   "text": "Pri zistení porušenia zákona alebo iného všeobecne záväzného právneho predpisu má komisia právo podať podnet príslušným orgánom verejnej moci a obrátiť sa na spotrebiteľskú organizáciu s podnetom na uplatnenie práv na príslušnom orgáne verejnej moci."
+  },
+  {
+   "loc": "§ 25 ods. 5",
+   "type": "removed",
+   "text": "Podrobnosti o zložení, rozhodovaní, organizácii práce a postupe komisie ustanoví všeobecne záväzný právny predpis, ktorý vydá ministerstvo hospodárstva."
+  },
+  {
+   "loc": "§ 26 ods. 3",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Úrad pre reguláciu sieťových odvetví vykonáva dohľad nad dodržiavaním povinností podľa "
+    ],
+    [
+     "+",
+     "§ 4 ods. 1 písm. h), "
+    ],
+    [
+     "=",
+     "§ 4 ods. 2 písm. a), b), f) až h), § 5 ods. 1 písm. c) a q) a ods. 2 a 3, § 15 ods. 1 písm. a), b), d), e), j) a k), ods. 3 až 5, § 17 a 20a, povinnosti podľa § 4 ods. 2 písm. c) v spojení s § 3 ods. 1 písm. d) a ods. 2 osobou, ktorá vykonáva regulovanú činnosť podľa osobitného predpisu."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 55 bod 4",
+   "type": "added",
+   "text": "vyhláška Ministerstva spravodlivosti Slovenskej republiky č. 406/2008 Z. z. o zložení, rozhodovaní, organizácii práce a postupe komisie na posudzovanie podmienok v spotrebiteľských zmluvách v znení vyhlášky č. 234/2010 Z. z. a vyhlášky č. 110/2017 Z. z."
+  }
+ ]
+}
