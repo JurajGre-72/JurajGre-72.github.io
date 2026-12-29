@@ -27,3 +27,11 @@ erases the city; only you remember. Play: https://jurajgre-72.github.io/one-minu
 [`pill-sort/`](pill-sort/) is a one-handed sorting puzzle for phones that works in airplane mode: sort mixed pills into jars of one kind.
 Endless levels, each checked solvable, saved after every move. Add it to the home screen, open it once from the icon while online and wait for
 "Ready for airplane mode". Bump `VERSION` in `sw.js` when changing any file. Play: https://jurajgre-72.github.io/pill-sort/
+
+## Torque Valley (offline racing game)
+
+[`torque-valley/`](torque-valley/) is an open-world racing game for phones (landscape) and desktop: a city, a snowy pass, mud forest, storm coast
+and canyon, 24 events, 6 side-job chains, police with five heat levels, nine cars with parts, tyres and styling, changing weather, and crash damage
+that can be set from off to realistic. No build step; everything except `vendor/three.min.js` (three.js r128, MIT) is generated in code.
+Files must be listed in both `files.json` and `sw.js` to work offline; bump `VERSION` in `sw.js` when changing any file.
+Play: https://jurajgre-72.github.io/torque-valley/

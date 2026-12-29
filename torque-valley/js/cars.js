@@ -3,7 +3,7 @@
 function bodyShape(c, look) {
   const hl = c.L / 2, top = curve(c.deck), waist = curve(c.waist), zf = c.wb / 2 + c.zo, zr = -c.wb / 2 + c.zo, ar = c.wr + .055, kit = look.kit, fl = [.012, .03, .085][kit] + (c.id === 'ridge' ? .05 : 0), gc = c.gc - [0, .025, .035][kit];
   const f = c.H, cab = c.cab.map(t => t * hl), roof = curve([[cab[0] - .01, 0], [lerp(cab[0], cab[1], .5), .62], [cab[1], .955], [lerp(cab[1], cab[2], .55), 1], [cab[2], .95], [lerp(cab[2], cab[3], .5), .55], [cab[3] + .01, 0]]);
-  const yb = z => { let y = gc; for (const w of [zf, zr]) { const d = Math.abs(z - w); if (d < ar) y = Math.max(y, c.wr + Math.sqrt(ar * ar - d * d)); } const e = hl - Math.abs(z); return e < .5 ? Math.max(y, gc + (1 - e / .5) ** 2 * (z > 0 ? .06 : .05)) : y; };
+  const yb = z => { let y = gc; for (const w of [zf, zr]) { const d = Math.abs(z - w); if (d < ar) y = Math.max(y, c.wr + Math.sqrt(ar * ar - d * d)); } const e = hl - Math.abs(z); const o = z > 0 ? .5 : .62; return e < o ? Math.max(y, gc + (1 - e / o) ** (z > 0 ? 2 : 1.2) * (z > 0 ? .06 : .17)) : y; };
   const flare = z => { let v = 0; for (const w of [zf, zr]) v = Math.max(v, Math.exp(-(((z - w) / (ar * 1.15)) ** 4))); return v * fl; };
   const plan = z => { const e = clamp((hl - Math.abs(z)) / (z > 0 ? .62 : .42), 0, 1); return (z > 0 ? .72 : .84) + (z > 0 ? .28 : .16) * Math.sqrt(1 - (1 - e) ** 2); };
   /* s: 0 sill .. 9 centre line */
@@ -71,7 +71,7 @@ function carGeometry(c, look) {
   paint.push(skin((q, s) => { const z0 = lerp(cab[0], cab[1], sedan ? .15 : .1), z1 = lerp(cab[1], bz, sedan ? .02 : .3); return house(lerp(z0, lerp(z1, cab[1], s / .7), q), s); }, range(0, 1, 12), range(0, .68, 8), { off: .005, smax: 1 }));
   T_(skin(house, range(cab[0] + .1, cab[3] - .1, 30), [0, .035], { off: .01, smax: 1 }));
   /* shut lines, handles, sills */
-  const seam = (z, s0, s1) => T_(skin(body, [z - .006, z + .006], range(s0, s1, 14), { off: .004 })), row = (z0, z1, s) => T_(skin(body, range(z0, z1, 20), [s - .035, s + .035], { off: .004 }));
+  const seam = (z, s0, s1) => T_(skin(body, [z - .007, z + .007], range(s0, s1, 14), { off: .009 })), row = (z0, z1, s) => T_(skin(body, range(z0, z1, 20), [s - .035, s + .035], { off: .009 }));
   const d0 = Math.max(zr + ar + .06, bz - (sedan ? .02 : .2)), d1 = zf - ar - .1; seam(d1, .7, 5.2); seam(d0, .7, 5.2); if (sedan) seam(Math.max(zr + ar * .72, cab[1] - .2), 3.2, 5.2); row(d0, d1, .75);
   seam(cab[3] + .05, 5.4, 9); row(cab[3] + .05, hl - .3, 5.45); row(-hl + .12, cab[0] - .02, 5.45);
   paint.push(skin(body, range(d0 + .07, d0 + .24, 3), [3.9, 4.12], { off: .02 }));
