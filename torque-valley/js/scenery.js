@@ -185,5 +185,6 @@ let vt = 0;
 function updateScenery(dt) {
   const n = U.uNight.value; for (const m of S_.city) m.emissiveIntensity = n * .8; S_.shop.emissiveIntensity = n * 1.1; S_.lampGlow.emissiveIntensity = n * 14; S_.pool.opacity = n * .34; S_.hutGlass.emissiveIntensity = n * 2.2; for (const m of S_.signs) m.emissiveIntensity = n * .35; for (const p of S_.pools) p.visible = n > .02; S_.water.normalMap.offset.set(U.uTime.value * .008, U.uTime.value * .005);
   if ((vt -= dt) > 0) return; vt = .3; const V = gfx.q.view, x = camera.position.x, z = camera.position.z; S_.cut.value = V - 290;
+  const lo = gfx.qn === 'low'; if (lo !== S_.lo) { S_.lo = lo; for (const t of tiles) t.g.traverse(m => { if (m.userData.cs == null) m.userData.cs = m.castShadow; m.castShadow = m.userData.cs && !lo; }); }
   for (const t of tiles) { const d = Math.hypot(t.x - x, t.z - z); t.g.visible = d < V; if (t.g.visible) for (const m of t.g.children) if (m.userData.thin) m.count = Math.ceil(m.userData.full * gfx.q.trees * (d > 800 ? .6 : 1)); }
 }

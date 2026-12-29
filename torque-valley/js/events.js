@@ -1,12 +1,12 @@
 'use strict';
 /* Career events. via: named points on the road network. Medals: gold 3, silver 2, bronze 1. */
-const TIERS = [{ name: 'Newcomer', need: 0, pi: 295, base: 3500 }, { name: 'Local name', need: 7, pi: 375, base: 6500 }, { name: 'Contender', need: 17, pi: 470, base: 11000 }, { name: 'Headliner', need: 30, pi: 590, base: 19000 }, { name: 'Legend', need: 44, pi: 730, base: 32000 }];
+const TIERS = [{ name: 'Newcomer', need: 0, pi: 295, base: 3500 }, { name: 'Local name', need: 6, pi: 375, base: 6500 }, { name: 'Contender', need: 15, pi: 470, base: 11000 }, { name: 'Headliner', need: 26, pi: 590, base: 19000 }, { name: 'Legend', need: 40, pi: 730, base: 32000 }];
 const EV = [
   { id: 'e1', t: 0, type: 'circuit', name: 'City Lights', via: ['c11', 'c31', 'c33', 'c13'], laps: 3, tod: 21.5, wx: 'clear', text: 'Three laps of the downtown blocks.' },
   { id: 'e2', t: 0, type: 'sprint', name: 'Ring Warm-up', via: ['N', 'NE', 'E', 'SE'], tod: 16.5, wx: 'clear', text: 'Flat out along the eastern ring.' },
   { id: 'e3', t: 0, type: 'time', name: 'Milk Run', via: ['W', 'SW', 'S', 'c24'], tod: 7, wx: 'cloudy', text: 'Alone against the clock, back into the city.' },
   { id: 'e4', t: 0, type: 'sprint', name: 'Dust Line', via: ['D2', 'D5', 'D1', 'E'], tod: 17.6, wx: 'clear', text: 'Loose dirt across the canyon floor, then home on tarmac.' },
-  { id: 'e5', t: 0, type: 'drift', name: 'Harbour Slide', via: ['c10', 'c13', 'c33', 'c30'], laps: 9, time: 75, goal: [1200, 2500, 5000], tod: 20.4, wx: 'rain', text: 'Score by sliding. The streets are wet, so the tail comes easily.' },
+  { id: 'e5', t: 0, type: 'drift', name: 'Harbour Slide', via: ['c10', 'c13', 'c33', 'c30'], laps: 9, time: 75, goal: [800, 1800, 3500], tod: 20.4, wx: 'rain', text: 'Score by sliding. The streets are wet, so the tail comes easily.' },
   { id: 'e6', t: 1, type: 'sprint', name: 'Timber Rally', via: ['W', 'MA', 'M1', 'M4', 'M5', 'MB'], tod: 10, wx: 'cloudy', text: 'Deep mud through the western forest.' },
   { id: 'e7', t: 1, type: 'sprint', name: 'Frost Pass', via: ['N', 'SA', 'A', 'F1', 'TOP'], tod: 11, wx: 'cloudy', text: 'Tarmac turns to snow as the road climbs.' },
   { id: 'e8', t: 1, type: 'circuit', name: 'Storm Circuit', via: ['S', 'C1', 'C5', 'CA', 'SE'], laps: 1, tod: 14, wx: 'storm', text: 'One long lap of the coast in heavy rain.' },
@@ -15,7 +15,7 @@ const EV = [
   { id: 'e11', t: 2, type: 'circuit', name: 'Glacier Circuit', via: ['SA', 'A', 'TOP', 'B2'], laps: 2, tod: 9, wx: 'clear', text: 'Two laps on packed snow. Winter tyres pay for themselves.' },
   { id: 'e12', t: 2, type: 'circuit', name: 'Bog Circuit', via: ['MA', 'M1', 'M4', 'M5', 'MB'], laps: 1, tod: 15, wx: 'rain', text: 'The forest floor after rain.' },
   { id: 'e13', t: 2, type: 'sprint', name: 'Canyon Sprint', via: ['E', 'D1', 'D3', 'D4', 'D2', 'SE'], tod: 16.8, wx: 'clear', text: 'Fast sweepers between red cliffs.' },
-  { id: 'e14', t: 2, type: 'drift', name: 'Canyon Drift', via: ['D1', 'D3', 'D4', 'D2', 'D5'], laps: 4, time: 100, goal: [3500, 7500, 14000], tod: 17.4, wx: 'clear', text: 'Long corners, long slides.' },
+  { id: 'e14', t: 2, type: 'drift', name: 'Canyon Drift', via: ['D1', 'D3', 'D4', 'D2', 'D5'], laps: 4, time: 100, goal: [5000, 11000, 19000], tod: 17.4, wx: 'clear', text: 'Long corners, long slides.' },
   { id: 'e15', t: 2, type: 'duel', boss: 'Mara Frost', name: 'The Ice Queen', via: ['N', 'A', 'TOP', 'B', 'NE'], tod: 8.2, wx: 'storm', text: 'The full pass in a blizzard, against the woman who grew up on it.' },
   { id: 'e16', t: 3, type: 'time', name: 'Whiteout', via: ['B', 'TOP', 'A', 'M1'], tod: 6.6, wx: 'storm', text: 'Against the clock, from snow down into mud.' },
   { id: 'e17', t: 3, type: 'circuit', name: 'Downtown Grand Prix', via: ['c00', 'c40', 'c44', 'c04'], laps: 3, tod: 13, wx: 'rain', text: 'Four long straights and four hard stops, in the wet.' },
@@ -35,7 +35,7 @@ const JOBS = [
   { id: 'barn', who: 'Old Tomas, mechanic', name: 'Barn finds', at: 'M3', pay: 4000, car: 'falkner', steps: [
     { say: 'I hid three crates of Falkner parts all over the valley and forgot to fetch them. The first is in the forest, off the Bog Run.', find: [-1975, 60] }, { say: 'The gearbox is up in the snow, above the Glacier Cut.', find: [215, -2080] }, { say: 'The engine sits in the desert, east of the Dust Line.', find: [2130, 330] }] },
   { id: 'photo', who: 'Ivo, photographer', name: 'One good frame', at: 'S', pay: 5000, steps: [
-    { say: 'I need a car at speed on the north ring. 170 km/h past my lens.', go: 'NW', kmh: 170 }, { say: 'Now the canyon. 180 at the eastern bend.', go: 'D3', kmh: 180 }, { say: 'The cover shot: 200 on the south ring.', go: 'SE', kmh: 200 }] },
+    { say: 'I need a car at speed on the north ring. 140 km/h past my lens.', go: 'NW', kmh: 140 }, { say: 'Now the canyon. 145 at the eastern bend.', go: 'D3', kmh: 145 }, { say: 'The cover shot: 155 on the south ring.', go: 'SE', kmh: 155 }] },
   { id: 'rescue', who: 'Jana, mountain rescue', name: 'Whiteout call', at: 'N', pay: 7000, steps: [
     { say: 'A family is stuck at the old quarry on the pass. Get to them before dark.', go: 'F1', t: 1.45, wx: 'storm' }, { say: 'One of them is hurt. Hospital in the city, quickly but gently.', go: 'c22', t: 1.6, cargo: 1 }] },
   { id: 'pack', who: 'Dex, courier', name: 'No questions', at: 'c31', pay: 9000, steps: [
@@ -50,6 +50,8 @@ function buildSpots() {
   for (const [n, f, w] of RAMPS) { const r = roads.find(r => r.name === n); let b = -1, m = 1e9; for (let i = Math.floor(r.p.length * (f - .1)); i < r.p.length * (f + .1); i++) { if (i < 6 || i > r.p.length - 18 || r.railAt[i]) continue; let k = 0; for (let j = i - 2; j < i + 12; j++) k += Math.abs(angDiff(Math.atan2(r.nx[j + 1], r.nz[j + 1]) - Math.atan2(r.nx[j], r.nz[j]))) + Math.abs(r.p[j + 1].y - r.p[j].y) * .02; if (Object.values(r.names).some(q => Math.hypot(nodes[q].x - r.p[i + 5].x, nodes[q].z - r.p[i + 5].z) < 60 && nodes[q].junction)) continue; if (k < m) { m = k; b = i; } } if (b < 0) continue; const q = r.p[b], o = r.half + 6.6, x = q.x + r.nx[b] * o, z = q.z + r.nz[b] * o, yaw = Math.atan2(-r.nz[b], r.nx[b]); ramps.push({ id: ramps.length, x, z, yaw, sin: Math.sin(yaw), cos: Math.cos(yaw), len: 10, w: 5, h: 1.9, y: terrainAt(x, z) }); }
   TRAPS.forEach(([n, f, goal], id) => { const r = roads.find(r => r.name === n), i = Math.floor(r.p.length * f), q = r.p[i]; traps.push({ id, name: n, goal, x: q.x, y: q.y, z: q.z, half: r.half, nx: r.nx[i], nz: r.nz[i] }); });
   const R = rng(99); for (let t = 0; tokens.length < 24 && t < 4000; t++) { const r = roads[Math.floor(R() * roads.length)], i = Math.floor(R() * r.p.length), o = (r.half + 9 + R() * 34) * (R() < .5 ? -1 : 1), x = r.p[i].x + r.nx[i] * o, z = r.p[i].z + r.nz[i] * o, q = nearRoad(x, z), y = terrainAt(x, z); if (r.railAt[i] || (q && q.d - q.road.half < 7) || y < 2 || Math.max(Math.abs(x), Math.abs(z)) < 440 || Math.abs(terrainAt(x + 4, z) - y) > 1.6 || Math.abs(terrainAt(x, z + 4) - y) > 1.6 || tokens.some(k => Math.hypot(k.x - x, k.z - z) < 300)) continue; tokens.push({ id: tokens.length, x, y, z }); }
+  /* crates: the gentlest spot 45 to 75 m off a road, as near as possible to where the story says it is */
+  for (const s of JOBS[1].steps) { let b = null, m = 1e9; const [fx, fz] = s.find; for (const r of roads) for (let i = 2; i < r.p.length - 2; i += 2) { if (r.railAt[i] || Math.hypot(r.p[i].x - fx, r.p[i].z - fz) > 650) continue; for (const o of [-75, -60, -45, 45, 60, 75]) { const at = k => [r.p[i].x + r.nx[i] * k, r.p[i].z + r.nz[i] * k], [x, z] = at(o), q = nearRoad(x, z), y = terrainAt(x, z); if (y < 2 || (q && q.d < 38)) continue; let g = 0, u = r.p[i].y; for (let k = 1; k <= Math.abs(o) / 5; k++) { const e = at(Math.sign(o) * k * 5), h = terrainAt(...e); g = Math.max(g, Math.abs(h - u) / 5); u = h; } const c = g * 900 + Math.hypot(x - fx, z - fz) * .3; if (g < .3 && c < m) { m = c; b = [x, z]; } } } if (b) s.find = b; }
 }
 /* keep trees off run-ups, landings and pickups */
 const keepClear = (x, z) => ramps.some(r => { const dx = x - r.x, dz = z - r.z, f = dx * r.sin + dz * r.cos, l = dx * r.cos - dz * r.sin; return f > -45 && f < 110 && Math.abs(l) < 6; }) || tokens.some(t => Math.hypot(t.x - x, t.z - z) < 7) || JOBS[1].steps.some(s => Math.hypot(s.find[0] - x, s.find[1] - z) < 9);

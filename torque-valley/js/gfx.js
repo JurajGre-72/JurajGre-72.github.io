@@ -1,6 +1,6 @@
 'use strict';
 /* Renderer, sky, weather, post-processing. */
-const Q = { low: { dpr: 1, post: false, shadow: 1024, view: 900, trees: .45, rain: 500 }, med: { dpr: 1.15, post: true, shadow: 1024, view: 1200, trees: .75, rain: 1100 }, high: { dpr: 1.5, post: true, shadow: 2048, view: 1700, trees: 1, rain: 2000 }, ultra: { dpr: 2, post: true, shadow: 4096, view: 2400, trees: 1, rain: 3200 } };
+const Q = { low: { dpr: 1, post: false, shadow: 1024, view: 750, trees: .45, rain: 500 }, med: { dpr: 1.15, post: true, shadow: 1024, view: 1200, trees: .75, rain: 1100 }, high: { dpr: 1.5, post: true, shadow: 2048, view: 1700, trees: 1, rain: 2000 }, ultra: { dpr: 2, post: true, shadow: 4096, view: 2400, trees: 1, rain: 3200 } };
 const gfx = { q: Q.med, qn: 'med', blur: 1, scale: 1 };
 const renderer = new T.WebGLRenderer({ canvas: $('gl'), antialias: false, powerPreference: 'high-performance' });
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.info.autoReset = false;
