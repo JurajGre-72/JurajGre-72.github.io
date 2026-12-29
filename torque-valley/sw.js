@@ -1,9 +1,9 @@
 // Torque Valley: full offline copy. Bump VERSION whenever any file in this folder changes.
 const PREFIX = 'torque-valley-';
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = PREFIX + VERSION;
 // files.json is the same list; the game uses it to confirm everything is stored.
-const FILES = ['./', './index.html', './style.css', './manifest.json', './files.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './vendor/three.min.js', './js/core.js', './js/world.js', './js/data.js', './js/events.js', './js/cars.js', './js/gfx.js', './js/scenery.js', './js/physics.js', './js/audio.js', './js/game.js', './js/ui.js', './js/main.js'];
+const FILES = ['./', './index.html', './style.css', './manifest.json', './files.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './vendor/three.min.js', './js/core.js', './js/world.js', './js/data.js', './js/events.js', './js/cars.js', './js/gfx.js', './js/scenery.js', './js/physics.js', './js/audio.js', './js/game.js', './js/ui.js', './js/main.js', './CREDITS.md', './cars/brute.webp', './cars/compact.webp', './cars/corsaro.webp', './cars/lamps-service.webp', './cars/lamps.webp', './cars/minivan.webp', './cars/models.bin', './cars/pickup.webp', './cars/pico.webp', './cars/police-decal.webp', './cars/police.webp', './cars/ridge.webp', './cars/sedan.webp', './cars/suv.webp', './cars/taxi-decal.webp', './cars/taxi.webp', './cars/wagon.webp', './img/grass.webp', './img/ground.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)

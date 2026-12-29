@@ -6,9 +6,9 @@ const renderer = new T.WebGLRenderer({ canvas: $('gl'), antialias: false, powerP
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.info.autoReset = false;
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(62, 1, .35, 9000), sun = new T.DirectionalLight(0xffffff, 3), hemi = new T.HemisphereLight(0xffffff, 0x555555, .2);
 sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 10, far: 500 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .06; scene.add(sun, sun.target, hemi); scene.fog = new T.FogExp2(0xffffff, .0004);
-const head = new T.SpotLight(0xfff0d8, 0, 130, .5, .65, 1.2); scene.add(head, head.target);
+const head = new T.SpotLight(0xfff0d8, 0, 130, .52, 1, 1.2); scene.add(head, head.target);
 /* Values shared by every material that reacts to weather and time */
-const U = { uWet: { value: 0 }, uTime: { value: 0 }, uNight: { value: 0 }, uDetail: { value: null }, uDetailN: { value: null } };
+const U = { uWet: { value: 0 }, uTime: { value: 0 }, uNight: { value: 0 }, uDetail: { value: null }, uDetailN: { value: null }, uAsph: { value: null }, uGrass: { value: null } };
 const wx = { tod: 15, kind: 'clear', cloud: .25, rain: 0, fog: 0, storm: 0, wet: 0, snow: 0, flash: 0, timer: 100, dynamic: true, flow: true };
 const WX = { clear: { cloud: .22, rain: 0, fog: 0, storm: 0 }, cloudy: { cloud: .72, rain: 0, fog: .1, storm: 0 }, rain: { cloud: .92, rain: .65, fog: .3, storm: 0 }, storm: { cloud: 1, rain: 1, fog: .45, storm: 1 }, fog: { cloud: .8, rain: 0, fog: 1, storm: 0 } };
 const skyU = { uSun: { value: new T.Vector3(0, 1, 0) }, uZen: { value: new T.Color() }, uHor: { value: new T.Color() }, uSunC: { value: new T.Color() }, uCloud: { value: .3 }, uTime: U.uTime, uNight: U.uNight, uFlash: { value: 0 }, uGround: { value: new T.Color(.1, .1, .09) } };
@@ -30,16 +30,18 @@ const skyMat = new T.ShaderMaterial({
     #include <encodings_fragment>
   }` });
 const sky = new T.Mesh(new T.SphereGeometry(1, 32, 24), skyMat); sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
-const pm = new T.PMREMGenerator(renderer), envScene = new T.Scene(), envSky = new T.Mesh(sky.geometry, skyMat); envScene.add(envSky); let envRT = null, envKey = '';
+const pm = new T.PMREMGenerator(renderer), envScene = new T.Scene(), envSky = new T.Mesh(sky.geometry, skyMat); envScene.add(envSky);
+/* Paint only looks like paint when it has something to mirror: a ragged treeline and dark ground round the car */
+const envRing = (() => { const p = [], ix = [], n = 180, r = rng(12); for (let i = 0; i <= n; i++) { const a = i / n * TAU, h = i === n ? p[4] : .12 + .3 * Math.abs(Math.sin(a * 3 + 1)) * r() + .22 * r(); p.push(Math.cos(a) * 5, -3, Math.sin(a) * 5, Math.cos(a) * 5, h, Math.sin(a) * 5); if (i < n) { const b = i * 2; ix.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); } } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); const m = new T.Mesh(g, new T.MeshBasicMaterial({ side: T.DoubleSide, fog: false })); m.frustumCulled = false; envScene.add(m); return m; })(); let envRT = null, envKey = '';
 function refreshEnv(force) {
   const k = [Math.round(wx.tod * 5), Math.round(wx.cloud * 5)].join(); if (!force && k === envKey) return; envKey = k;
-  const f = skyU.uFlash.value, tm = renderer.toneMapping, oe = renderer.outputEncoding; skyU.uFlash.value = 0; renderer.toneMapping = T.NoToneMapping; const n = pm.fromScene(envScene, .02, .1, 10); renderer.toneMapping = tm; renderer.outputEncoding = oe; skyU.uFlash.value = f; if (envRT) envRT.dispose(); envRT = n; scene.environment = n.texture;
+  const f = skyU.uFlash.value, tm = renderer.toneMapping, oe = renderer.outputEncoding; skyU.uFlash.value = 0; renderer.toneMapping = T.NoToneMapping; envRing.material.color.copy(skyU.uHor.value).multiplyScalar(.13); const n = pm.fromScene(envScene, .004, .1, 10); renderer.toneMapping = tm; renderer.outputEncoding = oe; skyU.uFlash.value = f; if (envRT) envRT.dispose(); envRT = n; scene.environment = n.texture;
 }
 const c1 = new T.Color(), c2 = new T.Color(), v1 = new T.Vector3(), v2 = new T.Vector3();
 let exposure = 1;
 function updateSky() {
   const a = (wx.tod - 6) / 12 * Math.PI, el = Math.sin(a) * .93, sd = skyU.uSun.value.set(Math.cos(a), el, .42).normalize(), day = smooth(-.06, .32, el), dusk = Math.exp(-(((el - .02) / .15) ** 2)), night = 1 - smooth(-.2, -.02, el), cl = wx.cloud, gr = smooth(.45, 1, cl); U.uNight.value = 1 - smooth(-.05, .1, el - gr * .06);
-  const Z = skyU.uZen.value.setRGB(.008, .013, .032).lerp(c1.setRGB(.11, .235, .5), day), H = skyU.uHor.value.setRGB(.026, .034, .056).lerp(c1.setRGB(.5, .68, .92), day); H.r += dusk * .75 * (1 - gr * .75); H.g += dusk * .27 * (1 - gr * .75); H.b += dusk * .05; Z.r += dusk * .07; Z.b += dusk * .06;
+  const Z = skyU.uZen.value.setRGB(.008, .013, .032).lerp(c1.setRGB(.11, .235, .5), day), H = skyU.uHor.value.setRGB(.026, .034, .056).lerp(c1.setRGB(.5, .68, .92), day); H.r += dusk * .6 * (1 - gr * .75); H.g += dusk * .3 * (1 - gr * .75); H.b += dusk * .1; Z.r += dusk * .05; Z.b += dusk * .06;
   const g = (.012 + day * .34) * (1 - .32 * smooth(.85, 1, cl)); Z.lerp(c1.setRGB(g * .8, g * .87, g), gr * .9); H.lerp(c1.setRGB(g * 1.2, g * 1.27, g * 1.36), gr * .85);
   const S = skyU.uSunC.value; if (night > .5) { S.setRGB(.05, .07, .12); sd.set(-.45, .55, .6).normalize(); } else S.setRGB(1, lerp(.42, .93, smooth(0, .4, el)), lerp(.12, .82, smooth(0, .5, el))).multiplyScalar(smooth(-.05, .12, el));
   sun.color.copy(S); sun.intensity = 3.6 * (1 - gr * .9); skyU.uCloud.value = cl; skyU.uGround.value.copy(H).multiplyScalar(.28); hemi.color.copy(Z).lerp(H, .5); hemi.groundColor.copy(H).multiplyScalar(.3); hemi.intensity = .75 + U.uNight.value * .5;
@@ -96,7 +98,7 @@ const mComp = pass({ t: { value: null }, dep: { value: null }, b1: { value: null
   void main(){ vec3 c = texture2D(t,vUv).rgb;
     if(k>0.){ vec4 w = wp(vUv); if(mine(w)<.5){ vec4 q = prev*w; vec2 v = (vUv-(q.xy/q.w*.5+.5))*k; float l=length(v); if(q.w<=0.) v=vec2(0.); else if(l>.07) v*=.07/l;
       if(l>.0006){ float n=1., j=rnd(vUv+fract(time))-.5; for(int i=1;i<9;i++){ vec2 u=clamp(vUv+v*((float(i)+j)/8.-.5),.001,.999); float g=1.-mine(wp(u)); c+=texture2D(t,u).rgb*g; n+=g; } c/=n; } } }
-    c += texture2D(b1,vUv).rgb*.22+texture2D(b2,vUv).rgb*.3; c*=exp*.72; vec2 e=vUv-.5; c*=1.-dot(e,e)*vig*2.2; c=aces(c); float g=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(g),c,sat);
+    c += texture2D(b1,vUv).rgb*.14+texture2D(b2,vUv).rgb*.13; c*=exp*.72; vec2 e=vUv-.5; c*=1.-dot(e,e)*vig*2.2; c=aces(c); float g=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(g),c,sat);
     c = mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c)); c += (rnd(vUv*1.7+fract(time*1.3))-.5)*.014; gl_FragColor=vec4(c,1.); }`);
 const mFxaa = pass({ t: { value: null }, px: { value: new T.Vector2() } }, 'uniform sampler2D t; uniform vec2 px; float L(vec3 c){ return dot(c,vec3(.299,.587,.114)); } void main(){ vec3 m=texture2D(t,vUv).rgb; float a=L(texture2D(t,vUv+vec2(-1,-1)*px).rgb),b=L(texture2D(t,vUv+vec2(1,-1)*px).rgb),c=L(texture2D(t,vUv+vec2(-1,1)*px).rgb),d=L(texture2D(t,vUv+px).rgb),e=L(m); float mn=min(e,min(min(a,b),min(c,d))),mx=max(e,max(max(a,b),max(c,d))); if(mx-mn<max(.03,mx*.1)){ gl_FragColor=vec4(m,1.); return; } vec2 v=vec2(-((a+b)-(c+d)),(a+c)-(b+d)); float r=max((a+b+c+d)*.03125,.0078),s=1./(min(abs(v.x),abs(v.y))+r); v=clamp(v*s,-8.,8.)*px; vec3 A=.5*(texture2D(t,vUv+v*(1./3.-.5)).rgb+texture2D(t,vUv+v*(2./3.-.5)).rgb),B=A*.5+.25*(texture2D(t,vUv-v*.5).rgb+texture2D(t,vUv+v*.5).rgb); float l=L(B); gl_FragColor=vec4(l<mn||l>mx?A:B,1.); }');
 function resize() {

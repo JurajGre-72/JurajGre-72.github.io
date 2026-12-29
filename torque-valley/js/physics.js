@@ -74,7 +74,7 @@ class Vehicle {
   /* copy the simulation onto the 3D model */
   sync(cam) {
     const m = this.model; if (!m) return; m.root.position.set(this.x, this.y, this.z); m.root.rotation.set(0, this.yaw, 0, 'YXZ'); m.root.rotateX(this.pitch); m.root.rotateZ(this.roll); m.body.rotation.set(this.bp, 0, this.br); m.body.position.y = m.ride + this.by;
-    const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw); m.wheels.forEach((w, i) => { w.sp.rotation.x = this.spin % TAU; if (w.f) w.st.rotation.y = this.steer; const base = this.y - Math.sin(this.pitch) * w.z + Math.sin(this.roll) * w.x; w.st.position.y = m.c.wr + (this.ground ? clamp(this.wh[i] - base, -.12, .14) : -.1); if (this.puncture > 0) w.st.position.y -= .05; });
+    const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw); m.wheels.forEach((w, i) => { w.sp.rotation.x = this.spin % TAU; if (w.f) w.st.rotation.y = this.steer; const base = this.y - Math.sin(this.pitch) * w.z + Math.sin(this.roll) * w.x; w.st.position.y = m.wy + (this.ground ? clamp(this.wh[i] - base, -.12, .14) : -.1); if (this.puncture > 0) w.st.position.y -= .05; });
     m.blob.visible = this.y - (this.wh[0] + this.wh[3]) / 2 < .6; const back = cam && (cam.position.x - this.x) * fx + (cam.position.z - this.z) * fz < 0; for (const s of m.gF) s.visible = !back; for (const s of m.gR) s.visible = back; for (const s of m.flames) { s.material.opacity = this.nOn && back ? .55 + Math.random() * .45 : 0; s.scale.setScalar(.7 + Math.random() * .5); }
   }
 }

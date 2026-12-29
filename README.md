@@ -32,6 +32,7 @@ Endless levels, each checked solvable, saved after every move. Add it to the hom
 
 [`torque-valley/`](torque-valley/) is an open-world racing game for phones (landscape) and desktop: a city, a snowy pass, mud forest, storm coast
 and canyon, 24 events, 6 side-job chains, police with five heat levels, nine cars with parts, tyres and styling, changing weather, and crash damage
-that can be set from off to realistic. No build step; everything except `vendor/three.min.js` (three.js r128, MIT) is generated in code.
+that can be set from off to realistic. No build step; the world is generated in code. The car models (CC BY 4.0) and ground photos (CC0) are listed in
+[`CREDITS.md`](torque-valley/CREDITS.md); `vendor/three.min.js` is three.js r128 (MIT).
 Files must be listed in both `files.json` and `sw.js` to work offline; bump `VERSION` in `sw.js` when changing any file.
 Play: https://jurajgre-72.github.io/torque-valley/

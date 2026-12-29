@@ -40,13 +40,13 @@ const UPG = {
 };
 const PAINTS = ['#d8342a', '#8c1118', '#f08a12', '#f2c200', '#a7c814', '#1f7a4d', '#0f3b2e', '#12a5a0', '#2a63c9', '#14284f', '#3d2a63', '#c23a83', '#e9ecef', '#9aa3ab', '#4a5057', '#101215', '#7c6f4f', '#5a2f1b'];
 const LOOKS = {
-  finish: ['Gloss', 'Metallic', 'Pearl', 'Matte', 'Chrome'], rim: ['Five-spoke', 'Ten-spoke', 'Mesh', 'Turbine', 'Split'], rimc: ['Silver', 'Graphite', 'Black', 'Gold', 'White', 'Red'],
+  finish: ['Gloss', 'Metallic', 'Pearl', 'Matte', 'Chrome'], rim: ['Five-spoke', 'Ten-spoke', 'Mesh', 'Turbine', 'Split', 'Classic', 'Factory'], rimc: ['Silver', 'Graphite', 'Black', 'Gold', 'White', 'Red'],
   spoiler: ['None', 'Lip', 'Ducktail', 'GT wing'], kit: ['Stock', 'Street', 'Widebody'], stripe: ['None', 'Twin stripes', 'Centre band', 'Side blade', 'Two-tone roof'],
   tint: ['Clear', 'Smoke', 'Black', 'Blue', 'Gold'], neon: ['Off', 'Cyan', 'Magenta', 'Lime', 'Amber', 'Red', 'White'], ride: ['Slammed', 'Low', 'Stock', 'Raised']
 };
 const LOOK_COST = { color: 500, finish: 900, rim: 1200, rimc: 300, spoiler: 1000, kit: 3500, stripe: 600, stripec: 200, tint: 400, neon: 1500, ride: 700 };
-const RIMC = ['#c9ced3', '#4b5056', '#111315', '#b08a3c', '#eef0f2', '#b3221f'], NEONC = [0, '#18e0ff', '#ff2bd0', '#7dff2b', '#ffb02b', '#ff2b2b', '#dfe8ff'], TINTC = ['#20262b', '#0c0f12', '#040506', '#0b1a33', '#2b2008'];
-const newLook = c => ({ color: c.color, finish: 1, rim: 0, rimc: 0, spoiler: 0, kit: 0, stripe: 0, stripec: '#f4f4f2', tint: 1, neon: 0, ride: 2 });
+const RIMC = ['#9da2a7', '#4b5056', '#111315', '#b08a3c', '#eef0f2', '#b3221f'], NEONC = [0, '#18e0ff', '#ff2bd0', '#7dff2b', '#ffb02b', '#ff2b2b', '#dfe8ff'], TINTC = ['#20262b', '#0c0f12', '#040506', '#0b1a33', '#2b2008'];
+const newLook = c => ({ color: c.color, finish: 1, rim: 6, rimc: 0, spoiler: 0, kit: 0, stripe: 0, stripec: '#f4f4f2', tint: 1, neon: 0, ride: 2 });
 const newCar = id => ({ id, look: newLook(CAR[id]), upg: { engine: 0, turbo: 0, gearbox: 0, brakes: 0, susp: 0, weight: 0, nitro: 0 }, tyre: 'street', tyres: ['street'] });
 /* Everything the physics needs, worked out from the car and its parts */
 function carStats(o) {
