@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Torque Valley</title>
+<meta name="description" content="Open-world racing across a city, snow, mud, storm coast and canyon. Plays offline.">
+<meta name="theme-color" content="#14181a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Torque Valley">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+  <canvas id="mini"></canvas><div id="obj"></div><div id="cash"></div><div id="heat" hidden></div><div id="drift" hidden></div><div id="big"></div>
+  <div id="dmg" hidden><svg viewBox="0 0 40 70" width="34" height="60" aria-label="Damage"><path id="df" d="M8 14Q20 0 32 14L30 22H10Z"/><path id="dl" d="M6 16L9 24V48L6 56Z"/><path id="dr" d="M34 16L31 24V48L34 56Z"/><path id="db" d="M10 50H30L33 60Q20 68 7 60Z"/></svg></div><div id="punct" hidden>Flat tyres</div>
+  <canvas id="gauge"></canvas><div id="talk" hidden></div><button id="prompt" hidden></button>
+  <div id="top"><button id="bMenu">Menu</button><button id="bMap">Map</button><button id="bCam">View</button><button id="bReset">Reset</button></div>
+  <div id="pads"><div id="tSteer"><div id="track"><div id="knob"></div></div></div><button id="tL" aria-label="Steer left">◀</button><button id="tR" aria-label="Steer right">▶</button><button id="tHand">Drift</button><button id="tNitro">Nitro</button><button id="tBrake">Brake</button><button id="tGas">Gas</button></div>
+</div>
+<div id="toasts" role="status"></div><div id="panel" hidden></div><div id="fade"></div><div id="flash"></div>
+<div id="turn"><p>Turn your phone sideways</p></div>
+<div id="load"><h1>Torque<br>Valley</h1><p id="loadt">Loading</p><div><i id="loadb"></i></div></div>
+<script src="vendor/three.min.js"></script><script src="js/core.js"></script><script src="js/world.js"></script><script src="js/data.js"></script><script src="js/events.js"></script><script src="js/cars.js"></script><script src="js/gfx.js"></script><script src="js/scenery.js"></script><script src="js/physics.js"></script><script src="js/audio.js"></script><script src="js/game.js"></script><script src="js/ui.js"></script><script src="js/main.js"></script>
+</body>
+</html>
