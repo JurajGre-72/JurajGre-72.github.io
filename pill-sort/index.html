@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pill Sort</title>
+<meta name="description" content="An offline sorting puzzle for the pharmacy shelf. Works in airplane mode.">
+<meta name="theme-color" content="#10302b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pill Sort">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root {
+  --wall: #10302b; --wall-2: #18403a; --wood: #8a5a35; --wood-edge: #5b3820;
+  --paper: #f3e9d2; --ink: #1d2a26; --stamp: #b93a26; --mist: #b5cdc4; --glass: rgba(222, 244, 236, .55);
+  --type: "American Typewriter", serif-monospace, "Courier New", monospace;
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--wall); }
+body {
+  display: flex; flex-direction: column; color: var(--paper); font: 16px/1.4 var(--ui);
+  height: 100dvh; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  padding: calc(env(safe-area-inset-top) + 12px) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 12px) env(safe-area-inset-left);
+}
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
+
+/* Header: a dispensing label stuck to the wall */
+#label {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; margin: 0 16px; padding: 9px 14px 8px; text-align: left; width: calc(100% - 32px);
+  background: var(--paper); color: var(--ink); border-radius: 4px; border-top: 5px solid var(--stamp); max-width: 520px; align-self: center;
+}
+#label b { font: 700 25px/1.1 var(--type); }
+#label small { font: 13px/1.35 var(--type); display: block; }
+#label .menu { font: 600 14px var(--ui); border: 1.5px solid var(--ink); border-radius: 4px; padding: 7px 12px; }
+
+#shelf { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; }
+.row { display: flex; justify-content: center; align-items: flex-end; gap: var(--gap); position: relative; padding-bottom: 9px; }
+.row::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: var(--wood); border-bottom: 3px solid var(--wood-edge); }
+
+.jar { position: relative; width: var(--w); height: calc(var(--p) * 4 + var(--w) * .34); flex: none; }
+.glass {
+  position: absolute; inset: calc(var(--w) * .12) 0 0; border: 2px solid var(--glass); border-top: 0;
+  border-radius: 3px 3px calc(var(--w) * .2) calc(var(--w) * .2); background: rgba(222, 244, 236, .07);
+}
+.glass::before { content: ""; position: absolute; top: -2px; left: -5px; right: -5px; height: 5px; border-radius: 3px; background: var(--glass); }
+.pills { position: absolute; left: 5px; right: 5px; bottom: 5px; height: calc(var(--p) * 4); }
+.pill {
+  position: absolute; left: 0; width: 100%; height: calc(var(--p) - 2px); bottom: calc(var(--p) * var(--i)); border-radius: 99px;
+  background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2), inset 0 2px 0 rgba(255, 255, 255, .35);
+  transition: transform .13s ease-out;
+}
+.pill span { position: absolute; left: 0; width: 54%; top: 0; bottom: 1px; display: grid; place-items: center; font: 800 calc(var(--p) * .5)/1 var(--ui); color: var(--c); }
+.pill.solid::after { content: ""; position: absolute; left: 54%; top: 20%; bottom: 24%; width: 2px; background: rgba(0, 0, 0, .3); }
+.pill.hid { background: #48665f; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2); }
+.pill.hid span { width: 100%; color: #dcebe4; }
+.jar.sel .pill.top { transform: translateY(calc(var(--p) * -.55)); }
+.jar.sel .glass, .jar.hint .glass { border-color: var(--paper); background: rgba(243, 233, 210, .2); }
+.jar.hint .glass { animation: pulse .7s ease-in-out 4 alternate; }
+@keyframes pulse { from { background: rgba(243, 233, 210, .05); } to { background: rgba(243, 233, 210, .5); } }
+.jar .cork { position: absolute; top: 0; left: 8%; right: 8%; height: calc(var(--w) * .19); background: #cf9d63; border-radius: 4px 4px 1px 1px; border-bottom: 3px solid #a87742; display: none; }
+.jar.done .cork { display: block; }
+
+#msg { min-height: 44px; display: grid; place-items: center; text-align: center; padding: 0 20px; font-size: 15px; line-height: 1.35; color: var(--paper); }
+#tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 16px; width: calc(100% - 32px); max-width: 520px; align-self: center; }
+#tools button, .big { min-height: 52px; border-radius: 6px; background: var(--wall-2); border: 1.5px solid #3b6a61; font-weight: 600; }
+#tools button:active, .big:active { background: #245a51; }
+#tools button:disabled { opacity: .45; }
+#off { text-align: center; font-size: 13px; color: var(--mist); padding-top: 9px; min-height: 28px; }
+#off.ok { color: #a6ecc4; }
+
+.sheet { position: fixed; inset: 0; background: rgba(5, 18, 16, .66); display: grid; place-items: center; padding: 20px; z-index: 5; }
+.sheet[hidden] { display: none; }
+.card { background: var(--paper); color: var(--ink); border-radius: 6px; border-top: 7px solid var(--stamp); padding: 20px; width: 100%; max-width: 340px; max-height: 88vh; overflow: auto; }
+.card h2 { font: 700 27px/1.15 var(--type); margin: 0 0 8px; }
+.card p { margin: 0 0 14px; }
+.card .big { display: block; width: 100%; margin-top: 10px; background: none; border-color: var(--ink); }
+.card .big:active { background: #e2d5b6; }
+.card .main { background: var(--stamp); color: #fff; border-color: var(--stamp); }
+.card .main:active { background: #962c1b; }
+.card button:focus-visible { outline-color: var(--ink); }
+.pick { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; text-align: center; font: 700 18px var(--type); }
+.pick button { height: 48px; border: 1.5px solid var(--ink); border-radius: 6px; font: 700 20px var(--ui); }
+.pick button:disabled { opacity: .3; }
+@media (prefers-reduced-motion: reduce) { .pill { transition: none; } .jar.hint .glass { animation: none; } }
+</style>
+</head>
+<body>
+<button id="label" aria-label="Open menu"><span><b id="lv"></b><small id="info"></small></span><span class="menu">Menu</span></button>
+<main id="shelf"></main>
+<div id="msg" role="status"></div>
+<div id="tools"><button id="undo">Undo</button><button id="hint">Hint</button><button id="restart">Restart</button></div>
+<div id="off">Saving for offline play…</div>
+
+<div class="sheet" id="win" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="winT">
+  <h2 id="winT">All sorted</h2><p id="winP"></p><button class="big main" id="next">Next prescription</button><button class="big" id="again">Play it again</button>
+</div></div>
+<div class="sheet" id="menu" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="menuT">
+  <h2 id="menuT">Pill Sort</h2>
+  <p>Tap a jar to pick up its top pills, then tap where they go. Pills only land on a matching pill or in an empty jar. Fill every jar with one kind.</p>
+  <div class="pick"><button id="prev" aria-label="Previous level">−</button><span id="pickN"></span><button id="fwd" aria-label="Next level">+</button></div>
+  <button class="big" id="go"></button><button class="big" id="snd"></button><button class="big main" id="close">Back to the shelf</button>
+</div></div>
+
+<script>
+'use strict';
+/* ---------- Puzzle rules. A jar is a string of pill letters, bottom first. ---------- */
+const CAP = 4, KINDS = 'ABCDEFGHIJ';
+const run = s => { let n = 0; while (n < s.length && s[s.length - 1 - n] === s[s.length - 1]) n++; return n; };
+const isDone = s => s.length === CAP && run(s) === CAP;
+const solved = js => js.every(s => !s || isDone(s));
+function canMove(js, a, b) {
+  const s = js[a], t = js[b];
+  if (a === b || !s || isDone(s) || t.length >= CAP || (t && t[t.length - 1] !== s[s.length - 1])) return 0;
+  return Math.min(run(s), CAP - t.length);
+}
+function move(js, a, b, n) {
+  const r = js.slice(), s = js[a];
+  r[a] = s.slice(0, s.length - n); r[b] += s.slice(s.length - n);
+  return r;
+}
+/* Useful moves only: never shuffle a single-kind jar into an empty one. */
+function moves(js) {
+  const out = [], empty = js.indexOf('');
+  for (let a = 0; a < js.length; a++) {
+    if (!js[a] || isDone(js[a])) continue;
+    for (let b = 0; b < js.length; b++) {
+      if (!js[b] && (b !== empty || run(js[a]) === js[a].length)) continue;
+      const n = canMove(js, a, b);
+      if (n) out.push([a, b, n]);
+    }
+  }
+  /* Best first: complete runs onto matching pills, then into empty jars. */
+  const score = ([a, b, n]) => (js[b] ? 4 : 0) + (n === run(js[a]) ? 2 : 0) + (n === js[a].length ? 1 : 0);
+  return out.sort((x, y) => score(y) - score(x));
+}
+/* Depth-first solver. Returns a move list, null if impossible, undefined if it gave up. */
+function solve(start, budget) {
+  const seen = new Set(), key = js => js.slice().sort().join('|');
+  const stack = [{ js: start, ms: solved(start) ? [] : moves(start), i: 0 }], path = [];
+  if (solved(start)) return [];
+  seen.add(key(start));
+  while (stack.length) {
+    const f = stack[stack.length - 1];
+    if (f.i >= f.ms.length) { stack.pop(); path.pop(); continue; }
+    const m = f.ms[f.i++], js = move(f.js, ...m), k = key(js);
+    if (seen.has(k)) continue;
+    if (seen.size >= budget) return undefined;
+    seen.add(k); path.push(m);
+    if (solved(js)) return path;
+    stack.push({ js, ms: moves(js), i: 0 });
+  }
+  return null;
+}
+function rng(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function kindsFor(l) {
+  if (l <= 1) return 2;
+  if (l <= 3) return 3;
+  const base = Math.min(10, 4 + Math.floor(Math.sqrt(l - 3) * .95));
+  return l % 5 === 1 ? Math.max(4, base - 2) : base;      // an easier one after each milestone
+}
+const isBlind = l => l >= 10 && l % 5 === 0;
+/* The same level number always gives the same puzzle, and always a solvable one. */
+function makeLevel(l) {
+  const k = kindsFor(l), letters = KINDS.split('');
+  for (let t = 0; ; t++) {
+    const r = rng(l * 7919 + t * 104729), shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const bag = shuf(shuf(letters.slice()).slice(0, k).flatMap(c => [c, c, c, c])), js = [];
+    for (let i = 0; i < k; i++) js.push(bag.slice(i * CAP, i * CAP + CAP).join(''));
+    if (js.some(isDone)) continue;
+    js.push(''); if (k > 2) js.push('');
+    if (solve(js, 6000)) return js;
+  }
+}
+
+/* ---------- Saved game ---------- */
+const KEY = 'pill-sort-save', $ = id => document.getElementById(id);
+let S = null, sel = -1, plan = null, els = [], msgT = 0;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && d.level > 0 && d.max >= d.level && Array.isArray(d.jars) && Array.isArray(d.hist) && Array.isArray(d.hid)) return d;
+  } catch (e) { }
+  return null;
+}
+/* hid[j] = how many pills at the bottom of jar j are still unidentified */
+const reveal = () => S.jars.forEach((s, j) => { S.hid[j] = Math.min(S.hid[j], s.length - run(s)); });
+function start(l) {
+  S.level = l; S.max = Math.max(S.max, l); S.jars = makeLevel(l); S.hist = [];
+  S.hid = S.jars.map(() => isBlind(l) ? CAP : 0); reveal();
+  sel = -1; plan = null; save(); build();
+  say(l === 1 ? 'Tap a jar, then tap where its top pills should go.' : l === 10 ? 'New: some pills are unidentified until you uncover them.' : '', 8000);
+}
+
+/* ---------- Drawing ---------- */
+const LOOK = { // left half, right half, imprint, imprint colour
+  A: ['#e2483d', '#f9f3e8', 'R5', '#fff'], B: ['#f6c92f', '#f6c92f', '10', '#3a2c00'], C: ['#2b74d8', '#a9d2ff', 'B', '#fff'],
+  D: ['#2f9e4f', '#cdeea9', 'G4', '#fff'], E: ['#f58a2c', '#33241d', '44', '#33241d'], F: ['#8450cf', '#8450cf', 'V', '#fff'],
+  G: ['#20c2ba', '#f9f3e8', 'T7', '#06322f'], H: ['#f78fbd', '#f78fbd', 'K', '#4d0f2b'], I: ['#fbf7ee', '#fbf7ee', 'X', '#2a2a2a'],
+  J: ['#87492a', '#e8b985', '88', '#fff']
+};
+function build() {
+  const box = $('shelf'); box.textContent = ''; els = [];
+  const n = S.jars.length, W = box.clientWidth, H = box.clientHeight;
+  let best = null;
+  for (let rows = 1; rows <= 4; rows++) {
+    const cols = Math.ceil(n / rows), gap = Math.max(12, Math.min(26, W / cols * .2));
+    const byW = (W - 28 - gap * (cols - 1)) / cols, byH = (H / rows - 9 - 22) / 2.3;  // jar height = 2.3 x width
+    const w = Math.floor(Math.min(byW, byH, 82));
+    if (!best || w > best.w) best = { rows, cols, gap, w };
+  }
+  box.style.setProperty('--w', best.w + 'px'); box.style.setProperty('--p', best.w * .49 + 'px'); box.style.setProperty('--gap', best.gap + 'px');
+  for (let r = 0, j = 0; r < best.rows; r++) {
+    const row = document.createElement('div'); row.className = 'row';
+    for (let c = Math.ceil((n - j) / (best.rows - r)); c > 0; c--, j++) {
+      const b = document.createElement('button'), id = j;
+      b.className = 'jar'; b.innerHTML = '<div class="glass"></div><div class="pills"></div><div class="cork"></div>';
+      b.onclick = () => tap(id);
+      row.appendChild(b); els.push(b);
+    }
+    box.appendChild(row);
+  }
+  draw();
+}
+function draw() {
+  S.jars.forEach((s, j) => {
+    const el = els[j], top = s.length - run(s);
+    el.className = 'jar' + (j === sel ? ' sel' : '') + (isDone(s) ? ' done' : '');
+    const names = [...s].map((c, i) => i < S.hid[j] ? 'unknown' : LOOK[c][2]);
+    el.setAttribute('aria-label', `Jar ${j + 1}: ${s ? names.reverse().join(', ') + ' from the top' : 'empty'}${isDone(s) ? ', finished' : ''}`);
+    el.setAttribute('aria-pressed', j === sel);
+    el.children[1].innerHTML = [...s].map((c, i) => {
+      if (i < S.hid[j]) return `<div class="pill hid" style="--i:${i}"><span>?</span></div>`;
+      const [a, b, t, ink] = LOOK[c];
+      return `<div class="pill${a === b ? ' solid' : ''}${i >= top ? ' top' : ''}" style="--i:${i};--a:${a};--b:${b};--c:${ink}"><span>${t}</span></div>`;
+    }).join('');
+  });
+  const m = S.hist.length;
+  $('lv').textContent = 'Rx ' + String(S.level).padStart(3, '0');
+  $('info').textContent = `${kindsFor(S.level)} kinds · ${m} move${m === 1 ? '' : 's'}`;
+  $('undo').disabled = $('restart').disabled = !m;
+}
+function say(t, ms = 4000) { clearTimeout(msgT); $('msg').textContent = t; if (t) msgT = setTimeout(() => { $('msg').textContent = ''; }, ms); }
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* Apply a move, then fly the pills from where they were to where they now are. */
+function pour(a, b, n) {
+  const old = [...els[a].children[1].children].slice(-n).map(e => e.getBoundingClientRect());
+  S.jars = move(S.jars, a, b, n); reveal(); sel = -1; draw();
+  if (calm.matches) return;
+  const lid = els[b].getBoundingClientRect().top;
+  els[b].style.zIndex = 3; setTimeout(() => { els[b] && (els[b].style.zIndex = ''); }, 420);
+  [...els[b].children[1].children].slice(-n).forEach((e, i) => {
+    const r = e.getBoundingClientRect(), o = old[i], up = Math.min(lid - r.height, o.top) - r.top;
+    e.animate([{ transform: `translate(${o.left - r.left}px,${o.top - r.top}px)` }, { transform: `translate(0,${up}px)`, offset: .6, easing: 'ease-in' }, { transform: 'none' }],
+      { duration: 270, delay: (n - 1 - i) * 35, fill: 'backwards', easing: 'ease-out' });
+  });
+}
+
+/* ---------- Sound: made on the phone, nothing to download ---------- */
+let ac = null;
+function beep(f, t = 0, d = .07, v = .12) {
+  if (S.mute) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state !== 'running') ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), at = ac.currentTime + t;
+    o.type = 'triangle'; o.frequency.setValueAtTime(f, at); o.frequency.exponentialRampToValueAtTime(f * .7, at + d);
+    g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(.001, at + d);
+    o.connect(g).connect(ac.destination); o.start(at); o.stop(at + d);
+  } catch (e) { }
+}
+
+/* ---------- Playing ---------- */
+function tap(j) {
+  if (solved(S.jars)) return;
+  els.forEach(e => e.classList.remove('hint'));
+  if (sel < 0) {
+    if (!S.jars[j] || isDone(S.jars[j])) return;
+    sel = j; beep(520); draw(); return;
+  }
+  const n = canMove(S.jars, sel, j);
+  if (!n) {                                             // same jar puts them down; another jar picks up there instead
+    sel = j === sel || !S.jars[j] || isDone(S.jars[j]) ? -1 : j;
+    beep(sel < 0 ? 300 : 520); draw(); return;
+  }
+  const a = sel;
+  if (plan && plan.length && plan[0][0] === a && plan[0][1] === j) plan.shift(); else plan = null;
+  S.hist.push([a, j, n]); pour(a, j, n); save(); say('');
+  for (let i = 0; i < n; i++) beep(900 + i * 90, .2 + i * .04, .05);
+  if (isDone(S.jars[j])) { beep(660, .3, .12); beep(990, .4, .2); if (navigator.vibrate) navigator.vibrate(25); }
+  if (solved(S.jars)) win(650);
+  else if (!moves(S.jars).length) say('No useful moves left. Undo a few or restart.', 9000);
+}
+function win(wait) {
+  S.max = Math.max(S.max, S.level + 1); save();
+  const m = S.hist.length, l = S.level;
+  $('winP').textContent = `Rx ${String(l).padStart(3, '0')} filled in ${m} move${m === 1 ? '' : 's'}.` + (isBlind(l + 1) ? ' Next one has unidentified pills.' : '');
+  setTimeout(() => { if (S.level === l && solved(S.jars)) { [523, 659, 784].forEach((f, i) => wait && beep(f, i * .1, .25)); $('win').hidden = false; $('next').focus({ preventScroll: true }); } }, wait);
+}
+function undo() {
+  if (!S.hist.length || solved(S.jars)) return;
+  const [a, b, n] = S.hist.pop(); plan = null;
+  pour(b, a, n); save(); say(''); beep(400);
+}
+function hint() {
+  if (solved(S.jars)) return;
+  if (!plan || !plan.length) plan = solve(S.jars, 12000) || null;
+  sel = -1; draw();
+  if (plan) { els[plan[0][0]].classList.add('hint'); els[plan[0][1]].classList.add('hint'); say('Move between the two glowing jars.'); els[plan[0][0]].children[1].querySelectorAll('.top').forEach(e => { e.style.transform = 'translateY(calc(var(--p) * -.55))'; }); return; }
+  /* Dead end: walk back to the last position that can still be won. */
+  let js = S.jars;
+  for (let i = S.hist.length - 1; i >= 0; i--) {
+    const [a, b, n] = S.hist[i]; js = move(js, b, a, n);
+    if (solve(js, 6000)) { const k = S.hist.length - i; say(`This one is stuck. Undo ${k} move${k === 1 ? '' : 's'} to get back on track.`, 9000); return; }
+  }
+  say('This one is stuck. Restart to try again.', 9000);
+}
+$('undo').onclick = undo; $('hint').onclick = hint;
+$('restart').onclick = $('again').onclick = () => { $('win').hidden = true; start(S.level); };
+$('next').onclick = () => { $('win').hidden = true; start(S.level + 1); };
+
+let pick = 1;
+function menu() {
+  $('pickN').textContent = `Rx ${String(pick).padStart(3, '0')}`; $('prev').disabled = pick <= 1; $('fwd').disabled = pick >= S.max;
+  $('go').textContent = pick === S.level ? 'Restart this level' : 'Open this level'; $('snd').textContent = S.mute ? 'Sound is off' : 'Sound is on';
+}
+$('label').onclick = () => { pick = S.level; menu(); $('menu').hidden = false; $('close').focus({ preventScroll: true }); };
+$('prev').onclick = () => { pick--; menu(); }; $('fwd').onclick = () => { pick++; menu(); };
+$('go').onclick = () => { $('menu').hidden = true; start(pick); };
+$('snd').onclick = () => { S.mute = !S.mute; save(); menu(); beep(700); };
+$('close').onclick = () => { $('menu').hidden = true; };
+$('menu').onclick = e => { if (e.target === $('menu')) $('menu').hidden = true; };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('menu').hidden = true; });
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(build, 80); });
+
+S = load();
+if (S) { build(); if (solved(S.jars)) win(0); } else { S = { level: 1, max: 1, jars: [], hid: [], hist: [], mute: false }; start(1); }
+
+/* ---------- Offline copy: only claim "ready" after finding every file in the cache ---------- */
+async function offline() {
+  const need = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+  const reg = await navigator.serviceWorker.register('sw.js').catch(() => navigator.serviceWorker.getRegistration());
+  if (!reg) throw 0;
+  await navigator.serviceWorker.ready;
+  const name = (await caches.keys()).filter(k => k.startsWith('pill-sort-')).pop();
+  if (!name) throw 0;
+  const c = await caches.open(name);
+  for (const f of need) if (!await c.match(f)) await c.add(f);   // the phone may have cleared some files
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+  $('off').textContent = '✓ Ready for airplane mode'; $('off').className = 'ok';
+}
+const notReady = () => { $('off').textContent = 'Not saved for offline yet. Reopen with internet.'; };
+if ('serviceWorker' in navigator && 'caches' in window) {
+  offline().catch(notReady);
+  addEventListener('online', () => offline().catch(notReady));
+} else notReady();
+</script>
+</body>
+</html>

@@ -21,3 +21,9 @@ Play: https://jurajgre-72.github.io/grudgewood/
 
 [`one-minute/`](one-minute/) – a 3D 60-second time-loop mystery game for phones (Three.js r128, vendored). Every night at midnight a blackout
 erases the city; only you remember. Play: https://jurajgre-72.github.io/one-minute/
+
+## Pill Sort (offline game)
+
+[`pill-sort/`](pill-sort/) is a one-handed sorting puzzle for phones that works in airplane mode: sort mixed pills into jars of one kind.
+Endless levels, each checked solvable, saved after every move. Add it to the home screen, open it once from the icon while online and wait for
+"Ready for airplane mode". Bump `VERSION` in `sw.js` when changing any file. Play: https://jurajgre-72.github.io/pill-sort/
