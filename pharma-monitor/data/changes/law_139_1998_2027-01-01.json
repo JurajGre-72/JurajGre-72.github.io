@@ -1,0 +1,6089 @@
+{
+ "kind": "law_diff",
+ "law": "139/1998",
+ "law_name": "Act on Narcotic and Psychotropic Substances",
+ "from": "2026-11-15",
+ "to": "2027-01-01",
+ "amended_by": "371/2026 Z. z.",
+ "amended_by_url": "https://static.slov-lex.sk/static/SK/ZZ/2026/371/20270101.html",
+ "old_url": "https://static.slov-lex.sk/static/SK/ZZ/1998/139/20261115.html",
+ "new_url": "https://static.slov-lex.sk/static/SK/ZZ/1998/139/20270101.html",
+ "changes": [
+  {
+   "loc": "§ 2 ods. 9",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Spracovateľská organizácia je držiteľ povolenia na spracovanie podľa § 9 ods. 1 písm. "
+    ],
+    [
+     "-",
+     "k) "
+    ],
+    [
+     "+",
+     "m) "
+    ],
+    [
+     "=",
+     "alebo povolenia na výrobu podľa § 9 ods. 1 písm. b), ktorému držiteľ povolenia na pestovanie odovzdáva makovú slamu alebo dopestovanú konopu. Ak má spracovateľská organizácia miesto výkonu činnosti"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 4 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Zaobchádzanie s omamnými a psychotropnými látkami zaradenými do II. a III. skupiny je pestovanie, spracovanie, výroba, dovoz, vývoz, tranzit, veľkodistribúcia, výdaj, výskumná, výučbová a expertízna "
+    ],
+    [
+     "-",
+     "činnosť vrátane kontroly liečiv a liekov (ďalej len „expertízna činnosť“), "
+    ],
+    [
+     "+",
+     "činnosť, "
+    ],
+    [
+     "=",
+     "ktorá sa vykonáva na účely zdravotnej starostlivosti alebo na účely veterinárnej "
+    ],
+    [
+     "-",
+     "starostlivosti."
+    ],
+    [
+     "+",
+     "starostlivosti alebo na účely výkonu štátnej správy, na kriminalistické účely alebo na forenzné účely."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 5 ods. 3 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "administratívno-technických opatrení "
+    ],
+    [
+     "+",
+     "priestoru "
+    ],
+    [
+     "=",
+     "na bezpečné uchovávanie omamných a psychotropných látok "
+    ],
+    [
+     "-",
+     "a na zabránenie ich zneužitia."
+    ],
+    [
+     "+",
+     "použitím elektronických, mechanických alebo iných súčiastok tvoriacich pevne zabudovanú prekážku, ktorú nemožno prekonať bez odborných znalostí alebo použitia sily, ak osobitný predpis neustanovuje inak,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 6 ods. 2 písm. a)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "diplomom o skončení štúdia na vysokej škole v študijnom odbore farmácia, "
+    ],
+    [
+     "+",
+     "všeobecné lekárstvo, zubné lekárstvo, veterinárske lekárstvo, ošetrovateľstvo, pôrodná asistencia, zdravotnícke vedy, "
+    ],
+    [
+     "=",
+     "v študijnom "
+    ],
+    [
+     "-",
+     "odbore "
+    ],
+    [
+     "+",
+     "programe "
+    ],
+    [
+     "=",
+     "všeobecné "
+    ],
+    [
+     "+",
+     "veterinárske "
+    ],
+    [
+     "=",
+     "lekárstvo, "
+    ],
+    [
+     "-",
+     "v študijnom odbore zubné lekárstvo, v študijnom odbore veterinárne lekárstvo, v študijnom odbore ošetrovateľstvo, v študijnom odbore pôrodná asistencia "
+    ],
+    [
+     "+",
+     "hygiena potravín, urgentná zdravotná starostlivosť "
+    ],
+    [
+     "=",
+     "alebo v niektorom zo študijných odborov podľa § 42a ods. 1 písm. a) "
+    ],
+    [
+     "-",
+     "a "
+    ],
+    [
+     "+",
+     "alebo písm. "
+    ],
+    [
+     "=",
+     "b),"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 6 ods. 2 písm. c)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "diplomom o špecializácii v špecializačnom odbore laboratórne a diagnostické metódy v klinickej biochémii, "
+    ],
+    [
+     "-",
+     "v špecializačnom odbore vyšetrovacie metódy v patológii a súdnom lekárstve alebo "
+    ],
+    [
+     "=",
+     "v špecializačnom odbore laboratórne a diagnostické metódy v patológii a súdnom lekárstve alebo v špecializačnom odbore vyšetrovacie metódy v toxikológii a farmakológii podľa osobitného predpisu alebo v niektorom zo špecializačných odborov podľa § 42a ods. 1 písm. c) až e),"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 6 ods. 2 písm. d)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "dokladom o skončení štúdia na strednej zdravotníckej škole maturitnou skúškou "
+    ],
+    [
+     "-",
+     "alebo absolventskou skúškou "
+    ],
+    [
+     "+",
+     "v študijnom odbore zdravotnícky záchranár, farmaceutický laborant, praktická sestra, ortopedický technik, masér, masér pre zrakovo hendikepovaných vydaným strednou zdravotníckou školou "
+    ],
+    [
+     "=",
+     "alebo"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 3 písm. c) bod 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Štátneho ústavu pre kontrolu liečiv v Bratislave (ďalej len „štátny ústav“) o splnení podmienok uvedených v § 5 ods. "
+    ],
+    [
+     "-",
+     "3 alebo"
+    ],
+    [
+     "+",
+     "3,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 3 písm. c) bod 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ústavu štátnej kontroly veterinárnych biopreparátov a liečiv (ďalej len „ústav kontroly veterinárnych liečiv“) o splnení podmienok uvedených v § 5 ods. 3, ak ide o povolenie na zaobchádzanie s omamnými a psychotropnými "
+    ],
+    [
+     "-",
+     "latkami "
+    ],
+    [
+     "+",
+     "látkami "
+    ],
+    [
+     "=",
+     "pri poskytovaní odborných veterinárnych "
+    ],
+    [
+     "-",
+     "činností,"
+    ],
+    [
+     "+",
+     "činností alebo"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 3 písm. g) bod 4",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "na nakladanie s odpadmi vydaného podľa osobitného predpisu, ak žiadateľ žiada o vydanie povolenia na nakladanie s odpadmi s obsahom omamných a psychotropných látok podľa § 9 ods. 1 písm. "
+    ],
+    [
+     "-",
+     "j),"
+    ],
+    [
+     "+",
+     "l),"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 3 písm. g) bod 5",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "spracovateľskej organizácie na spracovanie [§ 9 ods. 1 písm. "
+    ],
+    [
+     "-",
+     "k)] "
+    ],
+    [
+     "+",
+     "m)] "
+    ],
+    [
+     "=",
+     "alebo na výrobu [§ 9 ods. 1 písm. b)], ak má spracovateľská organizácia miesto výkonu činnosti v Slovenskej republike a ak žiadateľ žiada o vydanie povolenia na pestovanie podľa § 9 ods. 1 písm. a),"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 3 písm. i)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "úradne osvedčenú kópiu osvedčenia o spôsobilosti na vykonávanie výskumu a vývoja, ak žiada o vydanie povolenia na "
+    ],
+    [
+     "-",
+     "výskum, výučbu alebo na expertíznu činnosť "
+    ],
+    [
+     "+",
+     "výskum "
+    ],
+    [
+     "=",
+     "podľa § 9 ods. 1 písm. h), ktorou preukáže, že predmetom jeho činnosti je "
+    ],
+    [
+     "-",
+     "výskum, výučba alebo expertízna činnosť."
+    ],
+    [
+     "+",
+     "výskum,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "prepravu podľa § 9 ods. 1 písm. "
+    ],
+    [
+     "-",
+     "i) "
+    ],
+    [
+     "+",
+     "k) "
+    ],
+    [
+     "=",
+     "je žiadateľ povinný doložiť doklady podľa odseku 2 písm. a) až c) a e) a odseku 3 písm. a) až c) a e),"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. c)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "výskum, výučbu "
+    ],
+    [
+     "-",
+     "a "
+    ],
+    [
+     "+",
+     "alebo "
+    ],
+    [
+     "=",
+     "expertíznu činnosť je žiadateľ povinný doložiť"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. c) bod 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "opis projektu výskumu,"
+    ],
+    [
+     "+",
+     "názov a cieľ projektu,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. c) bod 2",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "zmluvu s iným držiteľom povolenia na výskum, výučbu "
+    ],
+    [
+     "+",
+     "opis plánovaných činností "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "-",
+     "expertíznu činnosť podľa tohto zákona, ak časť výskumu bude vykonávať iný držiteľ povolenia,"
+    ],
+    [
+     "+",
+     "spôsob ich vykonávania vrátane metodiky, postupov testovania a analytických metód,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. d) bod 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "kópiu jeho povolenia na "
+    ],
+    [
+     "-",
+     "výskum, výučbu a expertíznu činnosť "
+    ],
+    [
+     "+",
+     "výskum "
+    ],
+    [
+     "=",
+     "podľa § 9 ods. 1 písm. h) alebo"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. d) bod 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "úradne osvedčenú kópiu osvedčenia o spôsobilosti na vykonávanie výskumu a vývoja, opis projektu výskumu a zmluvu s iným držiteľom povolenia na "
+    ],
+    [
+     "-",
+     "výskum, výučbu a expertíznu činnosť "
+    ],
+    [
+     "+",
+     "výskum "
+    ],
+    [
+     "=",
+     "podľa tohto zákona, ak časť výskumu bude vykonávať iný držiteľ "
+    ],
+    [
+     "-",
+     "povolenia."
+    ],
+    [
+     "+",
+     "povolenia,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 9 ods. 1 písm. h)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "výskum, výučba alebo expertízna činnosť,"
+    ],
+    [
+     "+",
+     "výskum,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 9 ods. 1 písm. i)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "preprava,"
+    ],
+    [
+     "+",
+     "výučba,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 9 ods. 1 písm. j)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "nakladanie s odpadmi s obsahom omamných a psychotropných látok,"
+    ],
+    [
+     "+",
+     "expertízna činnosť,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 9 ods. 1 písm. k)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "spracovanie."
+    ],
+    [
+     "+",
+     "preprava,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 9 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Povolenie vydané fyzickej osobe obsahuje meno a priezvisko, miesto trvalého pobytu, rodné číslo alebo dátum narodenia, ak rodné číslo nebolo pridelené, obchodné meno, identifikačné číslo organizácie, ak sa prideľuje, druh a rozsah činnosti, miesto výkonu činnosti, štátne občianstvo, deň začatia činnosti a dátum vydania povolenia, meno a priezvisko, miesto trvalého pobytu, rodné číslo alebo dátum narodenia, ak rodné číslo nebolo pridelené, a štátne občianstvo odborného zástupcu, ak bol ustanovený. Ak ide o držiteľa povolenia na poskytovanie lekárenskej starostlivosti, v povolení sa uvádza aj názov "
+    ],
+    [
+     "-",
+     "lekárne."
+    ],
+    [
+     "+",
+     "lekárne. V povolení na prepravu podľa odseku 1 písm. k) sa uvádzajú evidenčné čísla schválených motorových vozidiel."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 9 ods. 3",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Povolenie vydané právnickej osobe obsahuje obchodné meno, sídlo, identifikačné číslo organizácie, právnu formu, ako aj meno a priezvisko, miesto trvalého pobytu a rodné číslo alebo dátum narodenia, ak rodné číslo nebolo pridelené, osoby alebo osôb, ktoré sú štatutárnym orgánom, a meno a priezvisko, miesto trvalého pobytu, rodné číslo alebo dátum narodenia, ak rodné číslo nebolo pridelené, a štátne občianstvo odborného zástupcu, druh a rozsah činnosti, ako aj miesto výkonu činnosti, výmeru osevnej plochy, na ktorú sa vydáva povolenie, ak ide o povolenie na pestovanie maku siateho podľa odseku 1 písm. a), deň začatia činnosti a dátum vydania povolenia. Ak ide o držiteľa povolenia na poskytovanie lekárenskej starostlivosti, v povolení sa uvádza aj názov "
+    ],
+    [
+     "-",
+     "lekárne."
+    ],
+    [
+     "+",
+     "lekárne. V povolení na prepravu podľa odseku 1 písm. k) sa uvádzajú evidenčné čísla schválených motorových vozidiel."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 9 ods. 4",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Vydanie povolenia podlieha správnemu poplatku podľa osobitného zákona."
+    ],
+    [
+     "+",
+     "Povolenie na výskum, výučbu alebo expertíznu činnosť omamných a psychotropných látok sa vydáva najviac na päť rokov a je viazané na konkrétny projekt."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 10 ods. 1 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "obchodného mena alebo sídla držiteľa povolenia, právnej formy, ak ide o právnickú osobu, mena alebo "
+    ],
+    [
+     "-",
+     "priezviska osoby "
+    ],
+    [
+     "+",
+     "priezviska, miesta trvalého pobytu "
+    ],
+    [
+     "=",
+     "alebo štátneho občianstva osoby, ktorá je štatutárnym orgánom právnickej osoby, ktorá je držiteľom povolenia alebo členom jej štatutárneho orgánu,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 10 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Zmena v druhu alebo zmena v rozsahu zaobchádzania s omamnými a psychotropnými látkami, zmena miesta výkonu "
+    ],
+    [
+     "-",
+     "činnosti "
+    ],
+    [
+     "+",
+     "činnosti, zmena motorových vozidiel pri povolení na prepravu podľa § 9 ods. 1 písm. k) "
+    ],
+    [
+     "=",
+     "a zmena osoby odborného zástupcu nie je zmenou údajov uvedených v povolení, ale vyžaduje si vydanie nového povolenia, ktorým ministerstvo súčasne zruší pôvodné povolenie. V žiadosti o vydanie povolenia podľa prvej vety žiadateľ uvedie požadovanú zmenu a priloží doklady, ktorými sa zmena preukazuje, a čestné vyhlásenie, že ostatné údaje, na ktorých základe sa vydalo pôvodné povolenie, sa nezmenili."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 14 písm. j)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "umožniť osobám povereným na vykonanie kontrolnej činnosti vykonávanie oprávnení podľa § 38 ods. "
+    ],
+    [
+     "-",
+     "4 "
+    ],
+    [
+     "+",
+     "3 "
+    ],
+    [
+     "=",
+     "písm. a),"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 15 ods. 3",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Povolenie na pestovanie konopy na výskumný účel možno vydať iba držiteľovi povolenia na "
+    ],
+    [
+     "-",
+     "výskum, výučbu alebo expertíznu činnosť "
+    ],
+    [
+     "+",
+     "výskum "
+    ],
+    [
+     "=",
+     "podľa § 9 ods. 1 písm. h) alebo takému žiadateľovi, ktorý predloží dokumenty podľa § 8 ods. 4 písm. d) druhého bodu."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 16 ods. 6 písm. a)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "vstupovať do porastu maku siateho; to neplatí pre držiteľa povolenia na pestovanie maku siateho, jeho odborného zástupcu a nimi poverenej osoby a "
+    ],
+    [
+     "-",
+     "zástupcov orgánov vykonávajúcich "
+    ],
+    [
+     "+",
+     "orgány, ktoré plnia úlohy v oblasti štátnej správy na úseku omamných a psychotropných látok (ďalej len „orgán vykonávajúci "
+    ],
+    [
+     "=",
+     "kontrolnú "
+    ],
+    [
+     "-",
+     "činnosť,"
+    ],
+    [
+     "+",
+     "činnosť“),"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 23 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "+",
+     "Držiteľ povolenia podľa § 9 ods. 1 písm. c), g) alebo písm. k) je povinný omamné a psychotropné látky II. skupiny prepravovať v zapečatených obaloch, ktoré musia byť umiestnené v zabudovanom trezore vozidla alebo uzamykateľnom kontajneri alebo zabezpečené plombou. Požiadavka na umiestnenie v zabudovanom trezore, zapečatenom kontajneri alebo zabezpečenie plombou sa nevzťahuje na prepravu v skriňových motorových vozidlách bez okien s uzamykateľným oddeleným nákladným priestorom. "
+    ],
+    [
+     "=",
+     "Omamné a psychotropné látky "
+    ],
+    [
+     "-",
+     "je držiteľ povolenia na veľkodistribúciu povinný prepravovať "
+    ],
+    [
+     "+",
+     "III. skupiny sa prepravujú "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "+",
+     "uzavretých prepravných "
+    ],
+    [
+     "=",
+     "obaloch "
+    ],
+    [
+     "-",
+     "zapečatených individuálne overiteľnou pečaťou. "
+    ],
+    [
+     "+",
+     "zabezpečených plombou alebo bezpečnostnou páskou. "
+    ],
+    [
+     "=",
+     "Omamné a psychotropné látky musia byť v prepravných obaloch označených "
+    ],
+    [
+     "-",
+     "menom, priezviskom "
+    ],
+    [
+     "+",
+     "menom "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "+",
+     "priezviskom, "
+    ],
+    [
+     "=",
+     "adresou odosielateľa a "
+    ],
+    [
+     "-",
+     "prijímateľa."
+    ],
+    [
+     "+",
+     "prijímateľa a musia byť zabezpečené pred stratou, odcudzením, zneužitím alebo neoprávneným zaobchádzaním."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 25 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Osoba môže mať pri "
+    ],
+    [
+     "-",
+     "tranzite "
+    ],
+    [
+     "+",
+     "prechode "
+    ],
+    [
+     "=",
+     "územím Slovenskej republiky lieky obsahujúce omamné látky a psychotropné látky II. skupiny najviac v množstve na sedem dní liečby a lieky obsahujúce omamné látky a psychotropné látky III. skupiny najviac na 30 dní liečby. "
+    ],
+    [
+     "-",
+     "Colné orgány "
+    ],
+    [
+     "+",
+     "Orgány vykonávajúce kontrolnú činnosť "
+    ],
+    [
+     "=",
+     "sú oprávnené vyžadovať potvrdenie, že prevážané lieky získala osoba legálnym "
+    ],
+    [
+     "-",
+     "spôsobom. Potvrdením sa rozumie potvrdenie lekárne, ktorá takýto liek vydala."
+    ],
+    [
+     "+",
+     "spôsobom."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 27 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Držiteľ povolenia na nakladanie s odpadmi s obsahom omamných a psychotropných látok podľa § 9 ods. 1 písm. "
+    ],
+    [
+     "-",
+     "j) "
+    ],
+    [
+     "+",
+     "l) "
+    ],
+    [
+     "=",
+     "je povinný písomne potvrdiť zneškodnené množstvo a druh omamných a psychotropných látok."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 29 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Objednávka na tlačive podľa odseku 1 a doklady s ňou spojené sa uchovávajú desať rokov. Držitelia povolení sú povinní predložiť ich na požiadanie "
+    ],
+    [
+     "-",
+     "kontrolným orgánom."
+    ],
+    [
+     "+",
+     "orgánom vykonávajúcim kontrolnú činnosť."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 30 (nadpis)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Kniha omamných "
+    ],
+    [
+     "+",
+     "a psychotropných "
+    ],
+    [
+     "=",
+     "látok a evidencia dokladov preukazujúcich príjem a výdaj omamných a psychotropných látok"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 30 ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Držiteľ povolenia je povinný zabezpečiť bezodkladné zapísanie každého príjmu a výdaja omamnej a psychotropnej látky I. skupiny a II. skupiny do knihy omamných "
+    ],
+    [
+     "+",
+     "a psychotropných "
+    ],
+    [
+     "=",
+     "látok a viesť evidenciu dokladov preukazujúcich príjem a výdaj omamných a psychotropných látok. Držiteľ povolenia vedie knihu omamných "
+    ],
+    [
+     "+",
+     "a psychotropných "
+    ],
+    [
+     "=",
+     "látok a evidenciu dokladov preukazujúcich príjem a výdaj omamných a psychotropných látok elektronickou podobou alebo listinnou podobou."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 30 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Kniha omamných "
+    ],
+    [
+     "+",
+     "a psychotropných "
+    ],
+    [
+     "=",
+     "látok a doklady preukazujúce príjem a výdaj omamných a psychotropných látok sa uchovávajú desať rokov od posledného zápisu a predkladajú sa "
+    ],
+    [
+     "-",
+     "kontrolným "
+    ],
+    [
+     "=",
+     "orgánom "
+    ],
+    [
+     "+",
+     "vykonávajúcim kontrolnú činnosť "
+    ],
+    [
+     "=",
+     "na ich požiadanie."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 30 ods. 3",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Držiteľ povolenia je povinný bezodkladne oznámiť farmaceutovi samosprávneho kraja stratu, zničenie alebo odcudzenie knihy omamných "
+    ],
+    [
+     "+",
+     "a psychotropných "
+    ],
+    [
+     "=",
+     "látok a dokladov preukazujúcich príjem a výdaj omamných a psychotropných látok."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 30 ods. 4",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Náležitosti knihy omamných "
+    ],
+    [
+     "+",
+     "a psychotropných "
+    ],
+    [
+     "=",
+     "látok a evidenciu dokladov preukazujúcich príjem a výdaj omamných a psychotropných látok ustanoví všeobecne záväzný právny predpis, ktorý vydá ministerstvo."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 31 ods. 4 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "ministerstvu, ak ide o povolenie podľa § 9 ods. 1 písm. a) až c) a e) až "
+    ],
+    [
+     "-",
+     "k)."
+    ],
+    [
+     "+",
+     "m)."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 37 ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ministerstvo dopravy, výstavby a regionálneho rozvoja Slovenskej republiky, Ministerstvo spravodlivosti Slovenskej republiky, Ministerstvo financií Slovenskej republiky, Ministerstvo pôdohospodárstva a rozvoja vidieka Slovenskej republiky, Národný inšpektorát práce, finančná správa, Policajný zbor, Slovenská obchodná inšpekcia a Úrad verejného zdravotníctva Slovenskej republiky kontrolujú zaobchádzanie s omamnými a psychotropnými látkami v rámci svojej pôsobnosti. O zistených nedostatkoch bezodkladne informujú ministerstvo. Týmto nie sú dotknuté oprávnenia "
+    ],
+    [
+     "-",
+     "kontrolných "
+    ],
+    [
+     "=",
+     "orgánov "
+    ],
+    [
+     "-",
+     "uvedených v § 38."
+    ],
+    [
+     "+",
+     "vykonávajúcich kontrolnú činnosť."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 38 ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Kontrolnú "
+    ],
+    [
+     "+",
+     "Orgány vykonávajúce kontrolnú "
+    ],
+    [
+     "=",
+     "činnosť "
+    ],
+    [
+     "-",
+     "vykonávajú orgány, ktoré plnia úlohy "
+    ],
+    [
+     "+",
+     "dozerajú na dodržiavanie ustanovení tohto zákona, ako aj na plnenie nimi vydaných opatrení a rozhodnutí a "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "-",
+     "oblasti štátnej správy "
+    ],
+    [
+     "+",
+     "rozsahu svojej pôsobnosti vydávajú záväzné opatrenia "
+    ],
+    [
+     "=",
+     "na "
+    ],
+    [
+     "-",
+     "úseku omamných "
+    ],
+    [
+     "+",
+     "odstránenie zistených nedostatkov "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "-",
+     "psychotropných látok (ďalej len „orgán vykonávajúci kontrolnú činnosť“)."
+    ],
+    [
+     "+",
+     "ukladajú pokuty."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 38 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Orgány vykonávajúce kontrolnú činnosť "
+    ],
+    [
+     "-",
+     "dozerajú na dodržiavanie ustanovení tohto zákona, ako aj na plnenie nimi vydaných opatrení a rozhodnutí a v rozsahu "
+    ],
+    [
+     "+",
+     "postupujú pri "
+    ],
+    [
+     "=",
+     "svojej "
+    ],
+    [
+     "-",
+     "pôsobnosti vydávajú záväzné opatrenia na odstránenie zistených nedostatkov a ukladajú pokuty."
+    ],
+    [
+     "+",
+     "činnosti podľa základných pravidiel kontrolnej činnosti ustanovených osobitným predpisom."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 38 ods. 3",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Orgány vykonávajúce kontrolnú činnosť postupujú pri svojej činnosti podľa základných pravidiel "
+    ],
+    [
+     "+",
+     "Osoby poverené vykonaním "
+    ],
+    [
+     "=",
+     "kontrolnej činnosti "
+    ],
+    [
+     "-",
+     "ustanovených osobitným predpisom."
+    ],
+    [
+     "+",
+     "sú"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 38 ods. 4",
+   "type": "removed",
+   "text": "Osoby poverené vykonaním kontrolnej činnosti sú"
+  },
+  {
+   "loc": "§ 38 ods. 4 písm. a)",
+   "type": "removed",
+   "text": "oprávnené vstupovať na pozemky, do zariadení a objektov, v ktorých sa zaobchádza s omamnými a psychotropnými látkami, požadovať potrebnú súčinnosť s cieľom vykonávať kontroly, bezplatne odoberať vzorky omamných a psychotropných látok v množstve a rozsahu potrebnom na analýzu, požadovať informácie, údaje, vysvetlenia a podklady a nazerať do príslušných dokladov,"
+  },
+  {
+   "loc": "§ 38 ods. 4 písm. b)",
+   "type": "removed",
+   "text": "povinné preukázať sa poverením na vykonanie kontroly."
+  },
+  {
+   "loc": "§ 39 ods. 5",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Orgány uvedené v odsekoch 2 "
+    ],
+    [
+     "+",
+     "Ústav kontroly veterinárnych liečiv ukladá pokuty "
+    ],
+    [
+     "=",
+     "až "
+    ],
+    [
+     "+",
+     "do výšky 16 596 eur držiteľom povolenia, ktorí vykonávajú činnosti podľa § 8 ods. 3 písm. c) tretieho bodu, za porušenie niektorej z povinností podľa § "
+    ],
+    [
+     "=",
+     "4 "
+    ],
+    [
+     "-",
+     "prihliadajú pri ukladaní pokút na mieru ohrozenia zdravia, verejných záujmov "
+    ],
+    [
+     "+",
+     "ods. 1, § 5 ods. 3, § 14, § 28 ods. 3 "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "-",
+     "na rozsah škodlivých následkov porušenia povinnosti."
+    ],
+    [
+     "+",
+     "6, § 30, § 31 a 33."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 39 ods. 6",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "V rozhodnutí o uložení pokuty orgány "
+    ],
+    [
+     "+",
+     "Orgány "
+    ],
+    [
+     "=",
+     "uvedené v odsekoch 2 až "
+    ],
+    [
+     "-",
+     "4 určia aj lehotu "
+    ],
+    [
+     "+",
+     "5 prihliadajú pri ukladaní pokút "
+    ],
+    [
+     "=",
+     "na "
+    ],
+    [
+     "-",
+     "odstránenie zistených nedostatkov; ak sa v tejto lehote nedostatky neodstránia, môžu uložiť ďalšiu pokutu, "
+    ],
+    [
+     "+",
+     "mieru ohrozenia zdravia, verejných záujmov "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "-",
+     "to až do výšky dvojnásobku pôvodne uloženej pokuty."
+    ],
+    [
+     "+",
+     "na rozsah škodlivých následkov porušenia povinnosti."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 39 ods. 7",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Pokutu možno "
+    ],
+    [
+     "+",
+     "V rozhodnutí o uložení pokuty orgány uvedené v odsekoch 2 až 5 určia aj lehotu na odstránenie zistených nedostatkov; ak sa v tejto lehote nedostatky neodstránia, môžu "
+    ],
+    [
+     "=",
+     "uložiť "
+    ],
+    [
+     "+",
+     "ďalšiu pokutu, a to až "
+    ],
+    [
+     "=",
+     "do "
+    ],
+    [
+     "-",
+     "jedného roka odo dňa, keď sa príslušný orgán štátnej správy o porušení povinnosti dozvedel, najneskôr však do troch rokov odo dňa, keď sa porušila povinnosť."
+    ],
+    [
+     "+",
+     "výšky dvojnásobku pôvodne uloženej pokuty."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 39 ods. 8",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Výnosy z pokút sú príjmom štátneho rozpočtu."
+    ],
+    [
+     "+",
+     "Pokutu možno uložiť do jedného roka odo dňa, keď sa príslušný orgán štátnej správy o porušení povinnosti dozvedel, najneskôr však do troch rokov odo dňa, keď sa porušila povinnosť."
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "N-dezetylizotonitazén, "
+    ],
+    [
+     "+",
+     "N-dezetyl-etonitazén, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-etyl-2-[2-[(4-izopropoxyfenyl)metyl]-5-nitro-benzimidazol-1-yl]etánamín)"
+    ],
+    [
+     "+",
+     "2-[2-[(4-etoxyfenyl)metyl]-5-nitrobenzimidazol-1-yl]-N-etyletanolamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Ocfentanyl, "
+    ],
+    [
+     "+",
+     "N-dezetylizotonitazén, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-(2-fluórfenyl)-2-metoxy-N-[1-(2-fenyletyl)-piperidín-4-yl]acetamid"
+    ],
+    [
+     "+",
+     "N-etyl-2-[2-[(4-izopropoxyfenyl)metyl]-5-nitro-benzimidazol-1-yl]etánamín)"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Orto-fluórfentanyl, "
+    ],
+    [
+     "+",
+     "N-pyrrolidino-izotonitazén (izotonitazepín), "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-(2-fluórfenyl)-N-[1-(2-fenyletyl)-4-piperidinyl]-propánamid"
+    ],
+    [
+     "+",
+     "5-nitro-2-[(4-propan-2-yloxyfenyl)metyl]-1-(2-pyrrolidín-1-yletyl)benzimidazol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Para-fluór-butyrylfentanyl, 4-fluór-butyrfentanyl, 4F-BF, "
+    ],
+    [
+     "+",
+     "Ocfentanyl, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-(4-fluórfenyl)-N-[1-(2-fenyletyl)piperidín-4-yl]butánamid"
+    ],
+    [
+     "+",
+     "N-(2-fluórfenyl)-2-metoxy-N-[1-(2-fenyletyl)-piperidín-4-yl]acetamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Para-fluórfentanyl, "
+    ],
+    [
+     "+",
+     "Orto-fluórfentanyl, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-(1-fenetyl-4-piperidyl)-N-(4-fluórfenyl)propánamid"
+    ],
+    [
+     "+",
+     "N-(2-fluórfenyl)-N-[1-(2-fenyletyl)-4-piperidinyl]-propánamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "PEPAP, "
+    ],
+    [
+     "+",
+     "Para-fluór-butyrylfentanyl, 4-fluór-butyrfentanyl, 4F-BF, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(1-fenetyl-4-fenyl-4-piperidyl)acetát"
+    ],
+    [
+     "+",
+     "N-(4-fluórfenyl)-N-[1-(2-fenyletyl)piperidín-4-yl]butánamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Protonitazén, "
+    ],
+    [
+     "+",
+     "Para-fluórfentanyl, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N,N-dietyl-5-nitro-2- [(4-propoxyfenyl)metyl]-1-H-benzimidazol -1- etánamín"
+    ],
+    [
+     "+",
+     "N-(1-fenetyl-4-piperidyl)-N-(4-fluórfenyl)propánamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Protonitazepýn, "
+    ],
+    [
+     "+",
+     "PEPAP, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "5-nitro-2-[(4-propoxyfenyl)metyl]-1-(2-pyrolidín-1-yletyl)benzimidazol)"
+    ],
+    [
+     "+",
+     "(1-fenetyl-4-fenyl-4-piperidyl)acetát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Rastliny rodu Cannabis (konopa), okrem semien a odrôd konopy siatej uvedených v osobitnom predpise4)"
+    ],
+    [
+     "+",
+     "Protonitazén, chemicky N,N-dietyl-5-nitro-2- [(4-propoxyfenyl)metyl]-1-H-benzimidazol -1- etánamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Salvinorin A"
+    ],
+    [
+     "+",
+     "Protonitazepýn, chemicky 5-nitro-2-[(4-propoxyfenyl)metyl]-1-(2-pyrolidín-1-yletyl)benzimidazol)"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "THF-F, Tetrahydrofuranylfentanyl, chemicky N-fenyl-N-[1-(2-fenyletyl)-piperidín-4-yl]oxolan-2-karboxyamid"
+    ],
+    [
+     "+",
+     "Rastliny rodu Cannabis (konopa), okrem semien a odrôd konopy siatej uvedených v osobitnom predpise4)"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Tinktúra (etanolový výluh) z rastlín rodu Cannabis (konopa), okrem semien a odrôd konopy siatej uvedených v osobitnom predpise4)"
+    ],
+    [
+     "+",
+     "Salvinorin A"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Tiofentanyl, "
+    ],
+    [
+     "+",
+     "THF-F, Tetrahydrofuranylfentanyl, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-fenyl-N-{1-[2-(2-tienyl)etyl]-4-piperidyl}propánamid"
+    ],
+    [
+     "+",
+     "N-fenyl-N-[1-(2-fenyletyl)-piperidín-4-yl]oxolan-2-karboxyamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Valerylfentanyl, chemicky N-(1-(2-fenyletyl)-4-piperidinyl)-N-fenylpentylamid"
+    ],
+    [
+     "+",
+     "Tinktúra (etanolový výluh) z rastlín rodu Cannabis (konopa), okrem semien a odrôd konopy siatej uvedených v osobitnom predpise4)"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Živica z rastlín rodu Cannabis (konopa) okrem semien a odrôd konopy siatej uvedených v osobitnom predpise"
+    ],
+    [
+     "+",
+     "Tiofentanyl, chemicky N-fenyl-N-{1-[2-(2-tienyl)etyl]-4-piperidyl}propánamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Psychotropné látky"
+    ],
+    [
+     "+",
+     "Valerylfentanyl, chemicky N-(1-(2-fenyletyl)-4-piperidinyl)-N-fenylpentylamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "AB-CHMINACA, chemicky N-[(2S)-1-amino-3-metyl-1-oxobután-2-yl]-1-(cyklohexylmetyl)-1H-indazol-3-karboxamid"
+    ],
+    [
+     "+",
+     "Živica z rastlín rodu Cannabis (konopa) okrem semien a odrôd konopy siatej uvedených v osobitnom predpise"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "AB-FUBINACA, chemicky N-[(2S)-1-amino-3-metyl-1-oxobután-2-yl]-1-[(4-fluórfenyl)metyl]indazole-3-karboxamid"
+    ],
+    [
+     "+",
+     "Psychotropné látky"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "AB-PINACA, "
+    ],
+    [
+     "+",
+     "AB-CHMINACA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-[(2S)-1-amino-3-metyl-1-oxobután-2-yl]-1-pentyl-1H-indazol-3-karboxamid"
+    ],
+    [
+     "+",
+     "N-[(2S)-1-amino-3-metyl-1-oxobután-2-yl]-1-(cyklohexylmetyl)-1H-indazol-3-karboxamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "ADB – BUTINACA, "
+    ],
+    [
+     "+",
+     "AB-FUBINACA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-(1-amino-3,3-dimetyl-1-oxobután-2-yl)-1-(4-fluórbenzyl)-1Hindazol-3-karboxamid"
+    ],
+    [
+     "+",
+     "N-[(2S)-1-amino-3-metyl-1-oxobután-2-yl]-1-[(4-fluórfenyl)metyl]indazole-3-karboxamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "ADB-CHMINACA, "
+    ],
+    [
+     "+",
+     "AB-PINACA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-(1-amino-3,3-dimetyl-1-oxobután-2-yl)-1-(cyklohexylmetyl)-1H-indazol-3-karboxamid"
+    ],
+    [
+     "+",
+     "N-[(2S)-1-amino-3-metyl-1-oxobután-2-yl]-1-pentyl-1H-indazol-3-karboxamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "ADB-FUBINACA, "
+    ],
+    [
+     "+",
+     "ADB – BUTINACA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-(1-amino-3,3-dimetyl-1-oxobután-2-yl)-1-(4-fluórbenzyl)-1H-indazol-3-karboxamid"
+    ],
+    [
+     "+",
+     "N-(1-amino-3,3-dimetyl-1-oxobután-2-yl)-1-(4-fluórbenzyl)-1Hindazol-3-karboxamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "AH-7921, "
+    ],
+    [
+     "+",
+     "ADB-CHMINACA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3,4-dichlór-N-[[1-(dimetylamino)cyklohexyl]metyl] benzamid"
+    ],
+    [
+     "+",
+     "N-(1-amino-3,3-dimetyl-1-oxobután-2-yl)-1-(cyklohexylmetyl)-1H-indazol-3-karboxamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Alfa D2PV, "
+    ],
+    [
+     "+",
+     "ADB-FUBINACA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1,2-difenyl-2-(pyrolidín-1-yl)etan-1-ón"
+    ],
+    [
+     "+",
+     "N-(1-amino-3,3-dimetyl-1-oxobután-2-yl)-1-(4-fluórbenzyl)-1H-indazol-3-karboxamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "alfa-PHiP, "
+    ],
+    [
+     "+",
+     "AH-7921, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "4-metyl-1-fenyl-2-(pyrolidín-1-yl)pentán-1-ón"
+    ],
+    [
+     "+",
+     "3,4-dichlór-N-[[1-(dimetylamino)cyklohexyl]metyl] benzamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Alfa-pyrolidínovalerofenón (alfa-PVP), "
+    ],
+    [
+     "+",
+     "Alfa D2PV, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-fenyl-2-(pyrolidín-1-yl)pentán-1-ón"
+    ],
+    [
+     "+",
+     "1,2-difenyl-2-(pyrolidín-1-yl)etan-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Alfa- pyrolidínhexanón (alfa-PHP), "
+    ],
+    [
+     "+",
+     "alfa-PHiP, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "RS-1-fenyl-2-(pyrolidin-1-yl)hexan-1-ón"
+    ],
+    [
+     "+",
+     "4-metyl-1-fenyl-2-(pyrolidín-1-yl)pentán-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "AL-LAD, "
+    ],
+    [
+     "+",
+     "Alfa-pyrolidínovalerofenón (alfa-PVP), "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "6-allyl-6-nor-LSD"
+    ],
+    [
+     "+",
+     "1-fenyl-2-(pyrolidín-1-yl)pentán-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "AM-2201, "
+    ],
+    [
+     "+",
+     "Alfa- pyrolidínhexanón (alfa-PHP), "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-[(5-fluoropentyl)-1H-indol-3-yl] -(naftalén-1-yl)"
+    ],
+    [
+     "+",
+     "RS-1-fenyl-2-(pyrolidin-1-yl)hexan-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "5-(2-aminopropyl)indol, 5-API, 5-IT, "
+    ],
+    [
+     "+",
+     "AL-LAD, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(1H-indol-5-yl)-1-metyl-etylamín"
+    ],
+    [
+     "+",
+     "6-allyl-6-nor-LSD"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "1-Benzylpiperazín, BZP, "
+    ],
+    [
+     "+",
+     "AM-2201, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-benzyl-1,4-diazacyklohexán"
+    ],
+    [
+     "+",
+     "1-[(5-fluoropentyl)-1H-indol-3-yl] -(naftalén-1-yl)"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Brolamfetamín, DOB, "
+    ],
+    [
+     "+",
+     "5-(2-aminopropyl)indol, 5-API, 5-IT, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(4-bróm-2,5-dimetoxyfenyl)propán-2-amín"
+    ],
+    [
+     "+",
+     "2-(1H-indol-5-yl)-1-metyl-etylamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Bromazolam, "
+    ],
+    [
+     "+",
+     "1-Benzylpiperazín, BZP, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "8-bromo-1-metyl-6-fenyl-4H-[1,2,4]triazolo[4,3- [1,4]benzodiazepín"
+    ],
+    [
+     "+",
+     "1-benzyl-1,4-diazacyklohexán"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4-brómometkatinón (4-BMC), "
+    ],
+    [
+     "+",
+     "Brolamfetamín, DOB, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(4-brómofenyl)-2-(metylamino) propán-1-ón"
+    ],
+    [
+     "+",
+     "1-(4-bróm-2,5-dimetoxyfenyl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Bufedrón, "
+    ],
+    [
+     "+",
+     "Bromazolam, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(metylamino)-1-fenylbután-1-ón"
+    ],
+    [
+     "+",
+     "8-bromo-1-metyl-6-fenyl-4H-[1,2,4]triazolo[4,3- [1,4]benzodiazepín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Butylón, bk-MBDB, "
+    ],
+    [
+     "+",
+     "4-brómometkatinón (4-BMC), "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(1,3-benzodioxol -5-yl)-2-(metylamino)bután-1-ón"
+    ],
+    [
+     "+",
+     "1-(4-brómofenyl)-2-(metylamino) propán-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "2 C-I, "
+    ],
+    [
+     "+",
+     "Bufedrón, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2,5-dimetoxy-4-jódfenetylamín"
+    ],
+    [
+     "+",
+     "2-(metylamino)-1-fenylbután-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4–CEC, 4-chlóretkatinón, "
+    ],
+    [
+     "+",
+     "Butylón, bk-MBDB, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(4-chlórfenyl)-2-(etylamín)-1-propanón monohydrochlorid"
+    ],
+    [
+     "+",
+     "1-(1,3-benzodioxol -5-yl)-2-(metylamino)bután-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "3-CMC, chlóredron, "
+    ],
+    [
+     "+",
+     "2 C-I, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(1-(3-chlórfenyl)-2-(metylamíno)-1-propanón monohydrochlorid"
+    ],
+    [
+     "+",
+     "2,5-dimetoxy-4-jódfenetylamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4-CMC, klefedron, "
+    ],
+    [
+     "+",
+     "4–CEC, 4-chlóretkatinón, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(1-(4-chlórfenyl)-2-(metylamíno)-1-propanón "
+    ],
+    [
+     "+",
+     "1-(4-chlórfenyl)-2-(etylamín)-1-propanón "
+    ],
+    [
+     "=",
+     "monohydrochlorid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "1cP-LSD, "
+    ],
+    [
+     "+",
+     "3-CMC, chlóredron, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(N1-(cyklopropylmetanoyl)-dietylamid kyseliny lysergovej"
+    ],
+    [
+     "+",
+     "(1-(3-chlórfenyl)-2-(metylamíno)-1-propanón monohydrochlorid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "CP 47,497 (C8), kanabicyklohexanol, "
+    ],
+    [
+     "+",
+     "4-CMC, klefedron, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-/(1R,3S)-3-hydroxycyklohexyl/-5-(2-metylnonán-2 -yl)fenol"
+    ],
+    [
+     "+",
+     "(1-(4-chlórfenyl)-2-(metylamíno)-1-propanón monohydrochlorid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "CP 47,497, "
+    ],
+    [
+     "+",
+     "1cP-LSD, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-/(1R,3S)-3 -hydroxycyklohexyl/-5-(2-metyloktán-2-yl)fenol"
+    ],
+    [
+     "+",
+     "(N1-(cyklopropylmetanoyl)-dietylamid kyseliny lysergovej"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "CP "
+    ],
+    [
+     "-",
+     "55,244, "
+    ],
+    [
+     "+",
+     "47,497 (C8), kanabicyklohexanol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(2S,4S,4aS,6R,8aR)-6-(hydroxymetyl)-4-/2-hydroxy-4-(2-metyloktán-2-yl)fenyl/-1,2,3,4,4a,5,6,7,8,8a-dekahydronaftalén-2-ol"
+    ],
+    [
+     "+",
+     "2-/(1R,3S)-3-hydroxycyklohexyl/-5-(2-metylnonán-2 -yl)fenol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "CP "
+    ],
+    [
+     "-",
+     "50,556-1, levonantradol, "
+    ],
+    [
+     "+",
+     "47,497, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "/(6S,6aR,9R,10aR)-9-hydroxy-6-metyl-3-/(2R)-5-fenyl- pentán-2-yl/oxy-5,6,6a,7,8,9,10,10a-oktahydrofenan-tridín-1-yl/octan"
+    ],
+    [
+     "+",
+     "2-/(1R,3S)-3 -hydroxycyklohexyl/-5-(2-metyloktán-2-yl)fenol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "CP "
+    ],
+    [
+     "-",
+     "55,940, "
+    ],
+    [
+     "+",
+     "55,244, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-/(1R,2R,5R)-5-hydroxy-2-(3-hydroxypropyl)cyklohexyl/-5-(2-metyloktán-2-yl)fenol"
+    ],
+    [
+     "+",
+     "(2S,4S,4aS,6R,8aR)-6-(hydroxymetyl)-4-/2-hydroxy-4-(2-metyloktán-2-yl)fenyl/-1,2,3,4,4a,5,6,7,8,8a-dekahydronaftalén-2-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "2 C-T-2, "
+    ],
+    [
+     "+",
+     "CP 50,556-1, levonantradol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2,5-dimetoxy-4-etyltiofenetylamín"
+    ],
+    [
+     "+",
+     "/(6S,6aR,9R,10aR)-9-hydroxy-6-metyl-3-/(2R)-5-fenyl- pentán-2-yl/oxy-5,6,6a,7,8,9,10,10a-oktahydrofenan-tridín-1-yl/octan"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "2 C-T-7, "
+    ],
+    [
+     "+",
+     "CP 55,940, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2,5-dimetoxy-4n-propyltiofenetylamín"
+    ],
+    [
+     "+",
+     "2-/(1R,2R,5R)-5-hydroxy-2-(3-hydroxypropyl)cyklohexyl/-5-(2-metyloktán-2-yl)fenol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "CUMYL-4CN-BINACA, "
+    ],
+    [
+     "+",
+     "2 C-T-2, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(4-kyanobutyl)-N-fenylpropán-2-yl)-1H-indazol-3-karboxamid"
+    ],
+    [
+     "+",
+     "2,5-dimetoxy-4-etyltiofenetylamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Desoxypipradrol (2-DPMP), "
+    ],
+    [
+     "+",
+     "2 C-T-7, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-difenylmetylpiperi-dín"
+    ],
+    [
+     "+",
+     "2,5-dimetoxy-4n-propyltiofenetylamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "DET, "
+    ],
+    [
+     "+",
+     "CUMYL-4CN-BINACA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N,N-dietyltryptamín"
+    ],
+    [
+     "+",
+     "1-(4-kyanobutyl)-N-fenylpropán-2-yl)-1H-indazol-3-karboxamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Difenidín, "
+    ],
+    [
+     "+",
+     "Desoxypipradrol (2-DPMP), "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(1,2-difenyletyl) piperidín"
+    ],
+    [
+     "+",
+     "2-difenylmetylpiperi-dín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Diklazepam, "
+    ],
+    [
+     "+",
+     "DET, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "7-chlór-5-(2-chlórfenyl)-1-metyl-1,3-dihydro-2H-1,4-benzodiazepín-2-ón"
+    ],
+    [
+     "+",
+     "N,N-dietyltryptamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Dimetoxyamfetamín, DMA, "
+    ],
+    [
+     "+",
+     "Difenidín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(RS)-1-(2,5-dimetoxyfenyl)propán-2-amín"
+    ],
+    [
+     "+",
+     "1-(1,2-difenyletyl) piperidín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4,4'-Dimetylaminorex, para-metyl-4-metylaminorex, 4,4´- DMAR, "
+    ],
+    [
+     "+",
+     "Diklazepam, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "4-metyl-5-(4-metylfenyl)-4,5-dihydro-1,3-oxazol-2-amín"
+    ],
+    [
+     "+",
+     "7-chlór-5-(2-chlórfenyl)-1-metyl-1,3-dihydro-2H-1,4-benzodiazepín-2-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Dipentylón, "
+    ],
+    [
+     "+",
+     "Dimetoxyamfetamín, DMA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(1,3-benzodioxol-5-yl)-2-(dimetylamino)-1-pentanón"
+    ],
+    [
+     "+",
+     "(RS)-1-(2,5-dimetoxyfenyl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "DMHP, "
+    ],
+    [
+     "+",
+     "4,4'-Dimetylaminorex, para-metyl-4-metylaminorex, 4,4´- DMAR, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-(3-metylheptán-2-yl)-6,6,9-trimetyl-7,8,9,10-tetrahydro-6H-dibenzo[b,d]pyrán-1-ol"
+    ],
+    [
+     "+",
+     "4-metyl-5-(4-metylfenyl)-4,5-dihydro-1,3-oxazol-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "DMT, "
+    ],
+    [
+     "+",
+     "Dipentylón, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N,N-dimetyltryptamín"
+    ],
+    [
+     "+",
+     "1-(1,3-benzodioxol-5-yl)-2-(dimetylamino)-1-pentanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "DOC (2,5-dimetoxy-4-chlóramfetamíne)“ nahrádzajú slovami „DOC (2,5-dimetoxy-4-chlóramfetamín)"
+    ],
+    [
+     "+",
+     "DMHP, chemicky 3-(3-metylheptán-2-yl)-6,6,9-trimetyl-7,8,9,10-tetrahydro-6H-dibenzo[b,d]pyrán-1-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "2,5-Dimetoxy-4-etylamfetamín, DOET, "
+    ],
+    [
+     "+",
+     "DMT, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(RS)-1-(2,5-dimetoxy-4-etylfenyl)propán-2-amín"
+    ],
+    [
+     "+",
+     "N,N-dimetyltryptamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "DOI, chemicky 2,5-dimetoxy-4-jódamfetamín"
+    ],
+    [
+     "+",
+     "DOC (2,5-dimetoxy-4-chlóramfetamíne)“ nahrádzajú slovami „DOC (2,5-dimetoxy-4-chlóramfetamín)"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Efenidín, EPE, NEDPA, "
+    ],
+    [
+     "+",
+     "2,5-Dimetoxy-4-etylamfetamín, DOET, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-etyl-1,2-difenyletylamín"
+    ],
+    [
+     "+",
+     "(RS)-1-(2,5-dimetoxy-4-etylfenyl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Eticyklidín, PCE, "
+    ],
+    [
+     "+",
+     "DOI, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-etyl-l-fenylcyklohexylamín"
+    ],
+    [
+     "+",
+     "2,5-dimetoxy-4-jódamfetamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Etryptamín, "
+    ],
+    [
+     "+",
+     "Efenidín, EPE, NEDPA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "4-(1H-indol-3-yl)bután-2-amín"
+    ],
+    [
+     "+",
+     "N-etyl-1,2-difenyletylamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Etylfenidát, "
+    ],
+    [
+     "+",
+     "Eticyklidín, PCE, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(RS)-etyl-2-fenyl-2-piperidín-2-ylacetát"
+    ],
+    [
+     "+",
+     "N-etyl-l-fenylcyklohexylamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Etylón, MDEC, βk-MDEA, "
+    ],
+    [
+     "+",
+     "Etryptamín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(RS)-1-(1,3-benzodioxol-5-yl)-2-(etylamino)propán-1-ón"
+    ],
+    [
+     "+",
+     "4-(1H-indol-3-yl)bután-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Eutylon, β-Keto-1,3-benzodioxolyl-N-ethylbutanamine, bk-EBDB, n-ethylbutylone, "
+    ],
+    [
+     "+",
+     "Etylfenidát, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(±)-1-(1,3-benzodioxol-5-yl)-2-(etylamín)bután-1-ón"
+    ],
+    [
+     "+",
+     "(RS)-etyl-2-fenyl-2-piperidín-2-ylacetát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "2-FDCK, 2-fluorodeschloroketamín, "
+    ],
+    [
+     "+",
+     "Etylón, MDEC, βk-MDEA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(2-fluorofenyl)-2-(metylamino)cyclohexanón"
+    ],
+    [
+     "+",
+     "(RS)-1-(1,3-benzodioxol-5-yl)-2-(etylamino)propán-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "3 - FEA, "
+    ],
+    [
+     "+",
+     "Eutylon, β-Keto-1,3-benzodioxolyl-N-ethylbutanamine, bk-EBDB, n-ethylbutylone, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-fluóretamfetamín"
+    ],
+    [
+     "+",
+     "(±)-1-(1,3-benzodioxol-5-yl)-2-(etylamín)bután-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "3-Fluórfenmetrazín, 3F-fenmetrazín, 3-FPM, 3-FPH a PAL-593 "
+    ],
+    [
+     "+",
+     "2-FDCK, 2-fluorodeschloroketamín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2- (3-fluórfenyl) -3- metylmorfolín"
+    ],
+    [
+     "+",
+     "2-(2-fluorofenyl)-2-(metylamino)cyclohexanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4F-MBMB-BINACA, "
+    ],
+    [
+     "+",
+     "3 - FEA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "metyl 2-(1-(4-fluórbutyl)-1H-indazol-3-karboxamido)-3,3-dimetylbutanoát"
+    ],
+    [
+     "+",
+     "3-fluóretamfetamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4F-MDMB-BICA, "
+    ],
+    [
+     "+",
+     "3-Fluórfenmetrazín, 3F-fenmetrazín, 3-FPM, 3-FPH a PAL-593 "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "metyl-2-{[1-(4-fluórbutyl)-1H-indol-3-karbonyl]amino}-3,3-dimetylbutanoát"
+    ],
+    [
+     "+",
+     "2- (3-fluórfenyl) -3- metylmorfolín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4F-MDMB-BINACA, "
+    ],
+    [
+     "+",
+     "4F-MBMB-BINACA, "
+    ],
+    [
+     "=",
+     "chemicky metyl "
+    ],
+    [
+     "-",
+     "N-{[1-(4-fluórbutyl)-1H-indazol-3-yl]karbonyl}-3-metyl-L-valinát"
+    ],
+    [
+     "+",
+     "2-(1-(4-fluórbutyl)-1H-indazol-3-karboxamido)-3,3-dimetylbutanoát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4-FA, 4-Fluóramfetamín, "
+    ],
+    [
+     "+",
+     "4F-MDMB-BICA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(RS)-1-(4-fluórfenyl) propán-2-amín 5F-ADB/5F-MDMB-PINACA, chemicky metyl (2S)-2-{[ 1-(5-fluórpentyl)-1H-indazol-3-karbonyl]amino}-3,3-dimetylbutanoát"
+    ],
+    [
+     "+",
+     "metyl-2-{[1-(4-fluórbutyl)-1H-indol-3-karbonyl]amino}-3,3-dimetylbutanoát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "5F-AMB-PINACA (5F-AMB, 5F-MMB-PINACA) "
+    ],
+    [
+     "+",
+     "4F-MDMB-BINACA, "
+    ],
+    [
+     "=",
+     "chemicky metyl "
+    ],
+    [
+     "-",
+     "(2S)-2-{[1-(5-fluórpentyl)-1H-indazol-3-yl]formamid}-3-metylbutánoát"
+    ],
+    [
+     "+",
+     "N-{[1-(4-fluórbutyl)-1H-indazol-3-yl]karbonyl}-3-metyl-L-valinát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "5F-APINICA, 5F-AKB48, "
+    ],
+    [
+     "+",
+     "4-FA, 4-Fluóramfetamín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-(adamantán-1-yl)-1-(5-fluórpent-1-yl)-1H-indazol-3-karboxamid"
+    ],
+    [
+     "+",
+     "(RS)-1-(4-fluórfenyl) propán-2-amín 5F-ADB/5F-MDMB-PINACA, chemicky metyl (2S)-2-{[ 1-(5-fluórpentyl)-1H-indazol-3-karbonyl]amino}-3,3-dimetylbutanoát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "5F-kumyl-PeGACLON, "
+    ],
+    [
+     "+",
+     "5F-AMB-PINACA (5F-AMB, 5F-MMB-PINACA) "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "5-(5-fluórpentyl)-2-(2-fenylpropán-2-yl)-2,5-dihydro-1H-pyrido[4,3-b]indol-1-ón"
+    ],
+    [
+     "+",
+     "metyl (2S)-2-{[1-(5-fluórpentyl)-1H-indazol-3-yl]formamid}-3-metylbutánoát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Flubromazolam, "
+    ],
+    [
+     "+",
+     "5F-APINICA, 5F-AKB48, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "8-bróm-6-(2-fluórfenyl)-1-metyl-4Hbenzo[f][1,2,4]triazolo[4,3-a][1,4]diazepín"
+    ],
+    [
+     "+",
+     "N-(adamantán-1-yl)-1-(5-fluórpent-1-yl)-1H-indazol-3-karboxamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "5F-MDMB – PICA, MDMB-2201, 5F-MDMB-PICA, "
+    ],
+    [
+     "+",
+     "5F-kumyl-PeGACLON, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "metyl 2-(1-(5-fluórpentyl)-1H- indol-3-karboxamido)-3,3-dimetylbutanoát"
+    ],
+    [
+     "+",
+     "5-(5-fluórpentyl)-2-(2-fenylpropán-2-yl)-2,5-dihydro-1H-pyrido[4,3-b]indol-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "5-F-PB-22, "
+    ],
+    [
+     "+",
+     "Flubromazolam, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "chinolín-8-yl 1-(5-fluórpentyl)-1H-indol-3-karboxylát"
+    ],
+    [
+     "+",
+     "8-bróm-6-(2-fluórfenyl)-1-metyl-4Hbenzo[f][1,2,4]triazolo[4,3-a][1,4]diazepín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "FUB-AMB, MMB-FUBINACA, AMB-FUBINACA, "
+    ],
+    [
+     "+",
+     "5F-MDMB – PICA, MDMB-2201, 5F-MDMB-PICA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "metyl-(2S)-2-[[1-[(4-fluórfenyl)metyl]indazol-3-karbonyl]amino]-3-metylbutanoát"
+    ],
+    [
+     "+",
+     "metyl 2-(1-(5-fluórpentyl)-1H- indol-3-karboxamido)-3,3-dimetylbutanoát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "H4-CBD, tetrahydrokanabidiol, "
+    ],
+    [
+     "+",
+     "5-F-PB-22, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(2-isopropyl-5-metylcyclohexyl)-5-pentylbenzén-1,3-diol"
+    ],
+    [
+     "+",
+     "chinolín-8-yl 1-(5-fluórpentyl)-1H-indol-3-karboxylát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "HHC, hexahydrokanabinol, "
+    ],
+    [
+     "+",
+     "FUB-AMB, MMB-FUBINACA, AMB-FUBINACA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "6a,7,8,9,10,10a-hexahydro-6,6,9-trimetyl-3-pentyl-6H-dibenzo[b,d]pyrán-1-ol"
+    ],
+    [
+     "+",
+     "metyl-(2S)-2-[[1-[(4-fluórfenyl)metyl]indazol-3-karbonyl]amino]-3-metylbutanoát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "HHC-H, hexahydrokanabihexol, "
+    ],
+    [
+     "+",
+     "H4-CBD, tetrahydrokanabidiol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-hexyl-6,6,9-trimetyl-6a,7,8,9,10,10a-hexahydro-6H-benzo[c]chromén-1-ol"
+    ],
+    [
+     "+",
+     "2-(2-isopropyl-5-metylcyclohexyl)-5-pentylbenzén-1,3-diol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "HHC-O, hexahydrokanabinol acetát, "
+    ],
+    [
+     "+",
+     "HHC, hexahydrokanabinol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "6,6,9-trimetyl-3-pentyl-6a,7,8,9,10,10a-hexahydro-6H-benzo[c]chromén-1-yl acetát"
+    ],
+    [
+     "+",
+     "6a,7,8,9,10,10a-hexahydro-6,6,9-trimetyl-3-pentyl-6H-dibenzo[b,d]pyrán-1-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "HHC-P, hexahydrokanabiforol, "
+    ],
+    [
+     "+",
+     "HHC-H, hexahydrokanabihexol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "6,6,9-trimetyl-3-heptyl-6a,7,8,9,10,10a-hexahydro-6H-benzo[c]chromén-1-ol"
+    ],
+    [
+     "+",
+     "3-hexyl-6,6,9-trimetyl-6a,7,8,9,10,10a-hexahydro-6H-benzo[c]chromén-1-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "HHCP acetát, hexahydrokanabiforol "
+    ],
+    [
+     "+",
+     "HHC-O, hexahydrokanabinol "
+    ],
+    [
+     "=",
+     "acetát, chemicky "
+    ],
+    [
+     "-",
+     "6,6,9-trimetyl-3-heptyl-6a,7,8,9,10,10a-hexahydro-6H-benzo[c]chromén-1-ol "
+    ],
+    [
+     "+",
+     "6,6,9-trimetyl-3-pentyl-6a,7,8,9,10,10a-hexahydro-6H-benzo[c]chromén-1-yl "
+    ],
+    [
+     "=",
+     "acetát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "(3-HO-PCP), 3-hydroxyfencyklidín, "
+    ],
+    [
+     "+",
+     "HHC-P, hexahydrokanabiforol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-[1-(Piperidin-1-yl)cyclohexyl]fenol"
+    ],
+    [
+     "+",
+     "6,6,9-trimetyl-3-heptyl-6a,7,8,9,10,10a-hexahydro-6H-benzo[c]chromén-1-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "HU-210, "
+    ],
+    [
+     "+",
+     "HHCP acetát, hexahydrokanabiforol acetát, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(6aR,10aR)-9-(hydroxymetyl)-6,6-dimetyl-3-(2-metyloktán-2-yl)-6a,7,10,10a-te- trahydrobenzo/c/chromen-1-ol"
+    ],
+    [
+     "+",
+     "6,6,9-trimetyl-3-heptyl-6a,7,8,9,10,10a-hexahydro-6H-benzo[c]chromén-1-ol acetát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "HU-243, kanbizol, "
+    ],
+    [
+     "+",
+     "(3-HO-PCP), 3-hydroxyfencyklidín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(6aR,9R,10aR) -6,6-dimetyl-3-(2-metyloktán-2-yl)-6a,7,8,9,10,10a-he-xahydrobenzo/c/chromen-1,9-diol"
+    ],
+    [
+     "+",
+     "3-[1-(Piperidin-1-yl)cyclohexyl]fenol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "25I-NBOMe, "
+    ],
+    [
+     "+",
+     "7-hydroxymitragynín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "4-jód-2,5-dimetoxy-N-(2-metoxybenzyl)fenetylamín"
+    ],
+    [
+     "+",
+     "metylester kyseliny (αE,2S,3S,7aS,12bS)-3-etyl-1,2,3,4,6,7,7a,12b-oktahydro-7a-hydroxy-8-metoxy-α-(metoxymetylén)-indolo[2,3-a]chinolizín-2-octovej"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "IPPH, IPH, IPD, IPPD, chemicky: propán-2-yl-2-fenyl-2-(piperidín-2-yl)acetát"
+    ],
+    [
+     "+",
+     "HU-210, chemicky (6aR,10aR)-9-(hydroxymetyl)-6,6-dimetyl-3-(2-metyloktán-2-yl)-6a,7,10,10a-te- trahydrobenzo/c/chromen-1-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Karizoprodol, "
+    ],
+    [
+     "+",
+     "HU-243, kanbizol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(2RS)-2-[(karbamoyloxy)metyl]-2-metylpentyl(1-metyletyl)karbamát)"
+    ],
+    [
+     "+",
+     "(6aR,9R,10aR) -6,6-dimetyl-3-(2-metyloktán-2-yl)-6a,7,8,9,10,10a-he-xahydrobenzo/c/chromen-1,9-diol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Katinón, "
+    ],
+    [
+     "+",
+     "25I-NBOMe, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(-)-2-aminopropiofenón"
+    ],
+    [
+     "+",
+     "4-jód-2,5-dimetoxy-N-(2-metoxybenzyl)fenetylamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-007, chemicky 1-pentyl-2-metyl-3-(1-naftoyl)indol"
+    ],
+    [
+     "+",
+     "IPPH, IPH, IPD, IPPD, chemicky: propán-2-yl-2-fenyl-2-(piperidín-2-yl)acetát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-015, "
+    ],
+    [
+     "+",
+     "Karizoprodol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(2-metyl-1-propyl-1H-indol-3-yl) -1-naftalénylmetanón"
+    ],
+    [
+     "+",
+     "(2RS)-2-[(karbamoyloxy)metyl]-2-metylpentyl(1-metyletyl)karbamát)"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-018, "
+    ],
+    [
+     "+",
+     "Katinón, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "naftalén-1-yl-(1-pentylindol-3-yl) metanón"
+    ],
+    [
+     "+",
+     "(-)-2-aminopropiofenón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-019, "
+    ],
+    [
+     "+",
+     "JWH-007, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-hexyl-3-(naftalén-1-oyl)indol"
+    ],
+    [
+     "+",
+     "1-pentyl-2-metyl-3-(1-naftoyl)indol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-030, "
+    ],
+    [
+     "+",
+     "JWH-015, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "naftalén-1-yl-(1-pentylpyrrol -3-yl)metanón"
+    ],
+    [
+     "+",
+     "(2-metyl-1-propyl-1H-indol-3-yl) -1-naftalénylmetanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-051, "
+    ],
+    [
+     "+",
+     "JWH-018, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(6aR,10aR)-6,6-dimetyl -3-(2-metyloktán-2-yl)-6a,7,10,10a-tetrahydrobenzo(c)chromen-9-yl)metanol"
+    ],
+    [
+     "+",
+     "naftalén-1-yl-(1-pentylindol-3-yl) metanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-073, "
+    ],
+    [
+     "+",
+     "JWH-019, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "naftalén-1-yl-(1-butylindol-3-yl) metanón"
+    ],
+    [
+     "+",
+     "1-hexyl-3-(naftalén-1-oyl)indol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-081, "
+    ],
+    [
+     "+",
+     "JWH-030, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "4-metoxynaftalén-1-yl -(1-pentylindol-3-yl)metanón"
+    ],
+    [
+     "+",
+     "naftalén-1-yl-(1-pentylpyrrol -3-yl)metanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-098, "
+    ],
+    [
+     "+",
+     "JWH-051, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "4-metoxynaftalén-1-yl -(1-pentyl-2-metylindol-3-yl)metanón"
+    ],
+    [
+     "+",
+     "(6aR,10aR)-6,6-dimetyl -3-(2-metyloktán-2-yl)-6a,7,10,10a-tetrahydrobenzo(c)chromen-9-yl)metanol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-122, "
+    ],
+    [
+     "+",
+     "JWH-073, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-pentyl-3-(4-metyl-1-naftoyl)indol"
+    ],
+    [
+     "+",
+     "naftalén-1-yl-(1-butylindol-3-yl) metanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-133, "
+    ],
+    [
+     "+",
+     "JWH-081, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(6aR,10aR)-3-(1,1dimetylbutyl) -6a,7,10,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo (b,d)pyrán"
+    ],
+    [
+     "+",
+     "4-metoxynaftalén-1-yl -(1-pentylindol-3-yl)metanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-147, "
+    ],
+    [
+     "+",
+     "JWH-098, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-hexyl-2-fenyl-4-(1-naftoyl)pyrol"
+    ],
+    [
+     "+",
+     "4-metoxynaftalén-1-yl -(1-pentyl-2-metylindol-3-yl)metanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-161, "
+    ],
+    [
+     "+",
+     "JWH-122, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(4aR,13bR)-2,5,5-trimetyl -8-pentyl-3,4,4a,5,8,13b hexahydroizochromeno (3,4-b)karbazol-13-ol"
+    ],
+    [
+     "+",
+     "1-pentyl-3-(4-metyl-1-naftoyl)indol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-164, "
+    ],
+    [
+     "+",
+     "JWH-133, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "7-metoxynaftalén-1-yl -(1-pentylindol-3-yl)metanón"
+    ],
+    [
+     "+",
+     "(6aR,10aR)-3-(1,1dimetylbutyl) -6a,7,10,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo (b,d)pyrán"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-167, "
+    ],
+    [
+     "+",
+     "JWH-147, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-fenyl-1-(1pentylindol-3-yl)etanón"
+    ],
+    [
+     "+",
+     "1-hexyl-2-fenyl-4-(1-naftoyl)pyrol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-171, "
+    ],
+    [
+     "+",
+     "JWH-161, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(/(1E)-3-pentylinden-1-ylidín/ metyl)naftalén"
+    ],
+    [
+     "+",
+     "(4aR,13bR)-2,5,5-trimetyl -8-pentyl-3,4,4a,5,8,13b hexahydroizochromeno (3,4-b)karbazol-13-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-200, "
+    ],
+    [
+     "+",
+     "JWH-164, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(1-(2-morfolín-4-yletyl) indol-3-yl)-naftalén-1-yl metanón"
+    ],
+    [
+     "+",
+     "7-metoxynaftalén-1-yl -(1-pentylindol-3-yl)metanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-203, "
+    ],
+    [
+     "+",
+     "JWH-167, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(2-chlórfenyl)-1-(1-pentylindol -3-yl)etanón"
+    ],
+    [
+     "+",
+     "2-fenyl-1-(1pentylindol-3-yl)etanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-210, "
+    ],
+    [
+     "+",
+     "JWH-171, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "4-etylnaftalén-1-yl -(1-pentylindol-3-yl)metanón"
+    ],
+    [
+     "+",
+     "1-(/(1E)-3-pentylinden-1-ylidín/ metyl)naftalén"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-249, "
+    ],
+    [
+     "+",
+     "JWH-200, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(2-brómfenyl)-1 -(1-pentylindol-3-yl)etanón"
+    ],
+    [
+     "+",
+     "(1-(2-morfolín-4-yletyl) indol-3-yl)-naftalén-1-yl metanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-250, "
+    ],
+    [
+     "+",
+     "JWH-203, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(2-metoxyfenyl)-1 -(1-pentylindol-3-yl)etanón"
+    ],
+    [
+     "+",
+     "2-(2-chlórfenyl)-1-(1-pentylindol -3-yl)etanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-251, "
+    ],
+    [
+     "+",
+     "JWH-210, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(2-metylfenyl)-1 -(1-pentyl-1H-indol-3-yl)etanón"
+    ],
+    [
+     "+",
+     "4-etylnaftalén-1-yl -(1-pentylindol-3-yl)metanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-307, "
+    ],
+    [
+     "+",
+     "JWH-249, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(5-(2-fluórfenyl)-1-pentylpyrol -3-yl)naftalén-1-ylmetanón"
+    ],
+    [
+     "+",
+     "2-(2-brómfenyl)-1 -(1-pentylindol-3-yl)etanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-359, "
+    ],
+    [
+     "+",
+     "JWH-250, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(6aR,10aR)-1 -metoxy-6,6,9-trimetyl-3-/(2R)-1,1,2-trimetylbutyl/ -6a,7,10,10a-tetrahydrobenzo/c/chromen"
+    ],
+    [
+     "+",
+     "2-(2-metoxyfenyl)-1 -(1-pentylindol-3-yl)etanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "JWH-398, "
+    ],
+    [
+     "+",
+     "JWH-251, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-pentyl-3-(4-chlór-1-naftoyl)indol"
+    ],
+    [
+     "+",
+     "2-(2-metylfenyl)-1 -(1-pentyl-1H-indol-3-yl)etanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Klonazolam, "
+    ],
+    [
+     "+",
+     "JWH-307, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "6-(2-chlórofenyl)-1-metyl-8-nitro-4H-benzo[f] [1,2,4]triazolo[4,3-a][1,4]diazepín"
+    ],
+    [
+     "+",
+     "(5-(2-fluórfenyl)-1-pentylpyrol -3-yl)naftalén-1-ylmetanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Kratom (mitragyna speciosa)"
+    ],
+    [
+     "+",
+     "JWH-359, chemicky (6aR,10aR)-1 -metoxy-6,6,9-trimetyl-3-/(2R)-1,1,2-trimetylbutyl/ -6a,7,10,10a-tetrahydrobenzo/c/chromen"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Kumyl-CH-MeGACLON, "
+    ],
+    [
+     "+",
+     "JWH-398, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "5-(cyklohexylmetyl)-2-(2-fenylpropán-2-yl)-2,5-dihydro-1H-pyrido[4,3-b]indol-1-ón"
+    ],
+    [
+     "+",
+     "1-pentyl-3-(4-chlór-1-naftoyl)indol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Kumyl – PeGACLON, "
+    ],
+    [
+     "+",
+     "Klonazolam, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "5-pentyl-2-(1-metyl-1-fenyl-etyl)-2,5-dihydro-pyridol[4,3-b]indol-1-ón"
+    ],
+    [
+     "+",
+     "6-(2-chlórofenyl)-1-metyl-8-nitro-4H-benzo[f] [1,2,4]triazolo[4,3-a][1,4]diazepín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "(+)-Lysergid, LSD, LSD-25, chemicky (+)-N,N-dietyllysergamid"
+    ],
+    [
+     "+",
+     "Kratom (mitragyna speciosa)"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "MDMB-CHMICA, "
+    ],
+    [
+     "+",
+     "Kumyl-CH-MeGACLON, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "metyl (2S)-2-{[1-(cyklohexylmetyl)-1H-indol-3-yl]formamido}-3,3-dimetyl ester kyseliny maslovej (butánovej)"
+    ],
+    [
+     "+",
+     "5-(cyklohexylmetyl)-2-(2-fenylpropán-2-yl)-2,5-dihydro-1H-pyrido[4,3-b]indol-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "MDMB-4en-PINACA, "
+    ],
+    [
+     "+",
+     "Kumyl – PeGACLON, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "metyl-3,3-dimetyl-2-{[1-(pent-4-én-1-yl)-1H-indazol-3-karbonyl]amino}butanoát"
+    ],
+    [
+     "+",
+     "5-pentyl-2-(1-metyl-1-fenyl-etyl)-2,5-dihydro-pyridol[4,3-b]indol-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "MDPEP, "
+    ],
+    [
+     "+",
+     "(+)-Lysergid, LSD, LSD-25, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(benzo[d][1,3]dioxol-5-yl)-2-(pyrolidín-1- yl)heptán-1-1)"
+    ],
+    [
+     "+",
+     "(+)-N,N-dietyllysergamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "MDPHP, "
+    ],
+    [
+     "+",
+     "MDMB-CHMICA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(2H-1,3-benzodioxol-5-yl)-2-(pyrrolidín-1-yl)hexan-1-ón"
+    ],
+    [
+     "+",
+     "metyl (2S)-2-{[1-(cyklohexylmetyl)-1H-indol-3-yl]formamido}-3,3-dimetyl ester kyseliny maslovej (butánovej)"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Mefedrón, 4-MMC, "
+    ],
+    [
+     "+",
+     "MDMB-FUBINACA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(metylamino)-1-(4-metylfenyl)-1-propanón"
+    ],
+    [
+     "+",
+     "metyl(2S)-2-[[1-[(4-fluorofenyl)metyl]indazol-3-karbonyl]amino]-3,3-dimetylbutanoát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "5-MeO-MiPT, "
+    ],
+    [
+     "+",
+     "MDMB-4en-PINACA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "5-metoxy-N-metyl-N-(1-metyletyl)-1H-indol-3-etánamín"
+    ],
+    [
+     "+",
+     "metyl-3,3-dimetyl-2-{[1-(pent-4-én-1-yl)-1H-indazol-3-karbonyl]amino}butanoát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "meta-Chlórfenylpiperazín, mCPP, "
+    ],
+    [
+     "+",
+     "MDPEP, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(3-chlórfenyl) piperazín"
+    ],
+    [
+     "+",
+     "1-(benzo[d][1,3]dioxol-5-yl)-2-(pyrolidín-1- yl)heptán-1-1)"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Metiopropamín, MPA, "
+    ],
+    [
+     "+",
+     "MDPHP, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-metyl-1-(tiofén-2-yl)propán-2-amín"
+    ],
+    [
+     "+",
+     "1-(2H-1,3-benzodioxol-5-yl)-2-(pyrrolidín-1-yl)hexan-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Mezkalín, "
+    ],
+    [
+     "+",
+     "Mefedrón, 4-MMC, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(3,4,5-trimetoxyfenyl)etylamín"
+    ],
+    [
+     "+",
+     "2-(metylamino)-1-(4-metylfenyl)-1-propanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Metkatinón, "
+    ],
+    [
+     "+",
+     "5-MeO-MiPT, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-fenyl-2-(metylamino)propán-1-ón"
+    ],
+    [
+     "+",
+     "5-metoxy-N-metyl-N-(1-metyletyl)-1H-indol-3-etánamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Metoxetamín (MXE), "
+    ],
+    [
+     "+",
+     "meta-Chlórfenylpiperazín, mCPP, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(3-metoxyfenyl)-2-(etylamino)cyklohexanón"
+    ],
+    [
+     "+",
+     "1-(3-chlórfenyl) piperazín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "5-Metoxy - N,N-dialyltryptamín, 5-MeO-DALT, "
+    ],
+    [
+     "+",
+     "Metiopropamín, MPA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-[2-(5-metoxy-1H-indol-3-yl)etyl]-N-(prop-2-én-1-yl)prop-2-én-1-amín"
+    ],
+    [
+     "+",
+     "N-metyl-1-(tiofén-2-yl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "2 – Metoxyetoxydifenidín, 2-MeO-difenidín, MDA, sass, "
+    ],
+    [
+     "+",
+     "Mezkalín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(2H-1,3-benzodioxol-5-yl)propán-2-amín"
+    ],
+    [
+     "+",
+     "2-(3,4,5-trimetoxyfenyl)etylamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "3-Metoxyfencyklidín (3-MeO-PCP), "
+    ],
+    [
+     "+",
+     "Metkatinón, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-[1-(3-metoxyfenyl) cyklohexyl]piperidín"
+    ],
+    [
+     "+",
+     "1-fenyl-2-(metylamino)propán-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "5-Metoxy-3,4-metyléndioxyamfetamín, MMDA, "
+    ],
+    [
+     "+",
+     "Metoxetamín (MXE), "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(3,4-metyléndioxy-5-metoxyfenyl)propán-2-amín"
+    ],
+    [
+     "+",
+     "2-(3-metoxyfenyl)-2-(etylamino)cyklohexanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4-Metylamfetamín, "
+    ],
+    [
+     "+",
+     "5-Metoxy - N,N-dialyltryptamín, 5-MeO-DALT, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(4-metylfenyl)-2-ami-nopropán"
+    ],
+    [
+     "+",
+     "N-[2-(5-metoxy-1H-indol-3-yl)etyl]-N-(prop-2-én-1-yl)prop-2-én-1-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4-Metylaminorex, "
+    ],
+    [
+     "+",
+     "2 – Metoxyetoxydifenidín, 2-MeO-difenidín, MDA, sass, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(±)-cis-5-fenyl-4-metyl-4,5-dihydrooxazol-2-amín"
+    ],
+    [
+     "+",
+     "1-(2H-1,3-benzodioxol-5-yl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Metylbenzodioxolylbutánamín, MBDB, "
+    ],
+    [
+     "+",
+     "3-Metoxyfencyklidín (3-MeO-PCP), "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(RS)-1-(1,3-benzodioxol-5-yl)-N-metylbután-2-amín"
+    ],
+    [
+     "+",
+     "1-[1-(3-metoxyfenyl) cyklohexyl]piperidín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "3,4-Metyléndioxymetamfetamín, MDMA, "
+    ],
+    [
+     "+",
+     "5-Metoxy-3,4-metyléndioxyamfetamín, MMDA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-metyl-1-(3,4-metyléndioxyfenyl)propán-2-amín"
+    ],
+    [
+     "+",
+     "1-(3,4-metyléndioxy-5-metoxyfenyl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Metyléndioxypyrovalerón, MDPV, "
+    ],
+    [
+     "+",
+     "4-Metylamfetamín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(RS)-1-(benzo/d//1,3/dioxol-5-yl)-2-(pyrolidín-1-yl) pentán-1-ón"
+    ],
+    [
+     "+",
+     "1-(4-metylfenyl)-2-ami-nopropán"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4-metyletkatinón (4-MEC), "
+    ],
+    [
+     "+",
+     "4-Metylaminorex, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-etylamino-1 -(4-metylfenyl)-1-propanón"
+    ],
+    [
+     "+",
+     "(±)-cis-5-fenyl-4-metyl-4,5-dihydrooxazol-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "2-metylmetkatinón (2-MMC), "
+    ],
+    [
+     "+",
+     "Metylbenzodioxolylbutánamín, MBDB, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(metylamino)-1-(2-metylfenyl)propán-1-ón"
+    ],
+    [
+     "+",
+     "(RS)-1-(1,3-benzodioxol-5-yl)-N-metylbután-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "3-metylmetkatinón (3-MMC), "
+    ],
+    [
+     "+",
+     "3,4-Metyléndioxymetamfetamín, MDMA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(3-metylfe- nyl)-2-(metylamino)propán-1-ón"
+    ],
+    [
+     "+",
+     "N-metyl-1-(3,4-metyléndioxyfenyl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Metylón, bk-MDMA, "
+    ],
+    [
+     "+",
+     "Metyléndioxypyrovalerón, MDPV, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(±)-2-metylamino-1-(3, 4-metyléndioxyfenyl)propán-1-ón"
+    ],
+    [
+     "+",
+     "(RS)-1-(benzo/d//1,3/dioxol-5-yl)-2-(pyrolidín-1-yl) pentán-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "MMB – FUBICA (AMB-FUBICA metylester, "
+    ],
+    [
+     "+",
+     "4-metyletkatinón (4-MEC), "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-[[1-[(4-fluórfenyl)metyl]-1H-indol-3-y1]karbony]-L-valín"
+    ],
+    [
+     "+",
+     "2-etylamino-1 -(4-metylfenyl)-1-propanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "5-MMPA, mefedrén, "
+    ],
+    [
+     "+",
+     "2-metylmetkatinón (2-MMC), "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N,α,5-trimetyl-2-tiofénetánamín"
+    ],
+    [
+     "+",
+     "2-(metylamino)-1-(2-metylfenyl)propán-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "4-MTA, "
+    ],
+    [
+     "+",
+     "3-metylmetkatinón (3-MMC), "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-[4(metylsulfanyl)fenyl]propán-2-amín"
+    ],
+    [
+     "+",
+     "1-(3-metylfe- nyl)-2-(metylamino)propán-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "MXPr, metoxpropamín, "
+    ],
+    [
+     "+",
+     "Metylón, bk-MDMA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-oxo-3'-metoxy-PCPr"
+    ],
+    [
+     "+",
+     "(±)-2-metylamino-1-(3, 4-metyléndioxyfenyl)propán-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "N-etylhexedrón, "
+    ],
+    [
+     "+",
+     "Mitragynín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(etylamín)-1fenylhexan-1-ón"
+    ],
+    [
+     "+",
+     "metylester kyseliny (αE,2S,3S,12bS)-3-etyl-1,2,3,4,6,7,12,12b-oktahydro-8-metoxy-α-(metoxymetylén)-indolo[2,3-a]chinolizín-2-octovej"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "N-Etyl MDA, "
+    ],
+    [
+     "+",
+     "MMB – FUBICA (AMB-FUBICA metylester, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-etyl-1-(3,4-metyléndioxyfenyl)propán-2-amín"
+    ],
+    [
+     "+",
+     "N-[[1-[(4-fluórfenyl)metyl]-1H-indol-3-y1]karbony]-L-valín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "N-etylnorpentylón, efylón, "
+    ],
+    [
+     "+",
+     "5-MMPA, mefedrén, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(2H-1,3-benzodioxol-5-yl)-2-(etylamino)pentán-1-ón"
+    ],
+    [
+     "+",
+     "N,α,5-trimetyl-2-tiofénetánamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "N-etylpentedrón, NEP, N-etyl-nor-pentedrón, "
+    ],
+    [
+     "+",
+     "4-MTA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(etylamíno)-1-fenyl-1-pentanón"
+    ],
+    [
+     "+",
+     "1-[4(metylsulfanyl)fenyl]propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "N-Hydroxy MDA, "
+    ],
+    [
+     "+",
+     "MXPr, metoxpropamín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-[1-(3,4-metyléndioxyfenyl)propán-2-yl]hydroxylamín"
+    ],
+    [
+     "+",
+     "2-oxo-3'-metoxy-PCPr"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "O-PCE, "
+    ],
+    [
+     "+",
+     "N-etylhexedrón, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-(etylamino)-2-fenylcyklohexán-1-ón"
+    ],
+    [
+     "+",
+     "2-(etylamín)-1fenylhexan-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Parahexyl, "
+    ],
+    [
+     "+",
+     "N-Etyl MDA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-hexyl-6,6,9-trimetyl-7,8,9,10-tetrahydro-6H-dibenzo[b,d] pyrán-1-ol"
+    ],
+    [
+     "+",
+     "N-etyl-1-(3,4-metyléndioxyfenyl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "para-Metoxyamfetamín, PMA, "
+    ],
+    [
+     "+",
+     "N-etylnorpentylón, efylón, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(4-metoxyfenyl)propán-2-amín"
+    ],
+    [
+     "+",
+     "1-(2H-1,3-benzodioxol-5-yl)-2-(etylamino)pentán-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "para-Metoxymetylamfetamín, PMMA, "
+    ],
+    [
+     "+",
+     "N-etylpentedrón, NEP, N-etyl-nor-pentedrón, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-metyl-1-(4-metoxyfenyl)propán-2-amín"
+    ],
+    [
+     "+",
+     "2-(etylamíno)-1-fenyl-1-pentanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "P-metyltioamfetamín alebo 4-metyltioamfetamín"
+    ],
+    [
+     "+",
+     "N-Hydroxy MDA, chemicky N-[1-(3,4-metyléndioxyfenyl)propán-2-yl]hydroxylamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Pentedrón, "
+    ],
+    [
+     "+",
+     "O-PCE, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-metylamino-1-fenyl-1-pentanón"
+    ],
+    [
+     "+",
+     "2-(etylamino)-2-fenylcyklohexán-1-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Psilocybín, "
+    ],
+    [
+     "+",
+     "Parahexyl, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-[2-(dimetylamino)etyl]-1H-indol-4-yl(dihydrogénfosfát)"
+    ],
+    [
+     "+",
+     "3-hexyl-6,6,9-trimetyl-7,8,9,10-tetrahydro-6H-dibenzo[b,d] pyrán-1-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Psilocín, "
+    ],
+    [
+     "+",
+     "para-Metoxyamfetamín, PMA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-[2-(dimetylamino)etyl]-1H-indol-4-ol"
+    ],
+    [
+     "+",
+     "1-(4-metoxyfenyl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Rolicyklidín, PHP, PCPY, "
+    ],
+    [
+     "+",
+     "para-Metoxymetylamfetamín, PMMA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(fenylcyklohexyl)pyrolidín"
+    ],
+    [
+     "+",
+     "N-metyl-1-(4-metoxyfenyl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "STP, DOM, chemicky 1-(2,5-dimetoxy-4-metylfenyl)propán-2-amín"
+    ],
+    [
+     "+",
+     "P-metyltioamfetamín alebo 4-metyltioamfetamín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Tenamfetamín, MDA, "
+    ],
+    [
+     "+",
+     "Pentedrón, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-(3,4-metyléndioxyfenyl)propán-2-amín"
+    ],
+    [
+     "+",
+     "2-metylamino-1-fenyl-1-pentanón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Tenocyklidín, TCP, "
+    ],
+    [
+     "+",
+     "Psilocybín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "1-[1-(2-tienyl)cyklohexyl]piperidín"
+    ],
+    [
+     "+",
+     "3-[2-(dimetylamino)etyl]-1H-indol-4-yl(dihydrogénfosfát)"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "THC, "
+    ],
+    [
+     "+",
+     "Psilocín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "tetrahydrokanabinoly, všetky stereoizoméry delta hor. index 6a(10a), delta hor. index 6a(7), delta hor. index 7, delta hor. index 8, delta hor. index 10, delta hor. index 9(11) a ich stereochemické varianty"
+    ],
+    [
+     "+",
+     "3-[2-(dimetylamino)etyl]-1H-indol-4-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "THCB, tetrahydrokanabutol, "
+    ],
+    [
+     "+",
+     "Rolicyklidín, PHP, PCPY, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-butyl-6a,7,8,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol alebo 3-butyl-6a,7,10,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol"
+    ],
+    [
+     "+",
+     "1-(fenylcyklohexyl)pyrolidín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "THCH, tetrahydrokanabihexol, "
+    ],
+    [
+     "+",
+     "STP, DOM, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-hexyl-6a,7,8,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol alebo 3-hexyl-6a,7,10,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol"
+    ],
+    [
+     "+",
+     "1-(2,5-dimetoxy-4-metylfenyl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "THCP, tetrahydrokanabiforol, "
+    ],
+    [
+     "+",
+     "Tenamfetamín, MDA, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-heptyl-6a,7,8,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol alebo 3-heptyl-6a,7,10,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol"
+    ],
+    [
+     "+",
+     "1-(3,4-metyléndioxyfenyl)propán-2-amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Trimetoxyamfetamín, TMA, "
+    ],
+    [
+     "+",
+     "Tenocyklidín, TCP, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(±)-1-(3,4,5-trimetoxyfenyl)propán-2-amín"
+    ],
+    [
+     "+",
+     "1-[1-(2-tienyl)cyklohexyl]piperidín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "TMA-2, "
+    ],
+    [
+     "+",
+     "THC, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2,4,5-trimetoxyamfetamín"
+    ],
+    [
+     "+",
+     "tetrahydrokanabinoly, všetky stereoizoméry delta hor. index 6a(10a), delta hor. index 6a(7), delta hor. index 7, delta hor. index 8, delta hor. index 10, delta hor. index 9(11) a ich stereochemické varianty"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "U-47700, "
+    ],
+    [
+     "+",
+     "THCB, tetrahydrokanabutol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3,4-dichlór-N-[ (1R, 2R) -2-(dimetylamino)cyklohexyl]-N-metylbenzamid"
+    ],
+    [
+     "+",
+     "3-butyl-6a,7,8,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol alebo 3-butyl-6a,7,10,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "UR-144, "
+    ],
+    [
+     "+",
+     "THCH, tetrahydrokanabihexol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(1-pentyl-1H-indol-3-yl)(2,2,3,3-tetrametylcyklopropyl)metanón"
+    ],
+    [
+     "+",
+     "3-hexyl-6a,7,8,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol alebo 3-hexyl-6a,7,10,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "XLR-11, 5-fluoro-UR-144, "
+    ],
+    [
+     "+",
+     "THCP, tetrahydrokanabiforol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "[1-(5-fluórpentyl)-1H-indol-3-yl](2,2,3,3-tetrametylcyklopropyl)metanón"
+    ],
+    [
+     "+",
+     "3-heptyl-6a,7,8,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol alebo 3-heptyl-6a,7,10,10a-tetrahydro-6,6,9-trimetyl-6H-dibenzo[b,d]pyrán-1-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Meklokvalón, "
+    ],
+    [
+     "+",
+     "Lisdexamfetamín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-(2-chlórfenyl)-2-metyl-3,4dihydrochinazolín-4-ón"
+    ],
+    [
+     "+",
+     "(2S)-2,6-diamino-N-[(2S)-1-fenyl-2-metylpropyl]hexanamid"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Metakvalón, "
+    ],
+    [
+     "+",
+     "Meklokvalón, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "2-metyl-3-(2-tolyl)-3,4-dihydrochinazolín-4-ón"
+    ],
+    [
+     "+",
+     "3-(2-chlórfenyl)-2-metyl-3,4dihydrochinazolín-4-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Metamfetamín, "
+    ],
+    [
+     "+",
+     "Metakvalón, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "N-metyl-(1-fenylpropán-2-yl)amín"
+    ],
+    [
+     "+",
+     "2-metyl-3-(2-tolyl)-3,4-dihydrochinazolín-4-ón"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Metamfetamín-racemát, "
+    ],
+    [
+     "+",
+     "Metamfetamín, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(±)-N-metyl-(1-fenylpropán-2-yl)amín"
+    ],
+    [
+     "+",
+     "N-metyl-(1-fenylpropán-2-yl)amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Metylfenidát, "
+    ],
+    [
+     "+",
+     "Metamfetamín-racemát, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "metyl-2-fenyl-2-(2-piperidyl)acetát"
+    ],
+    [
+     "+",
+     "(±)-N-metyl-(1-fenylpropán-2-yl)amín"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Sekobarbital, "
+    ],
+    [
+     "+",
+     "Metylfenidát, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "5-alyl-5-(pentán-2yl) hexahydropyrimidín-2,4,6-trión"
+    ],
+    [
+     "+",
+     "metyl-2-fenyl-2-(2-piperidyl)acetát"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "THC, delta-9-tetrahydrokanabinol, "
+    ],
+    [
+     "+",
+     "Sekobarbital, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "(-)-(6aR, 10aR)-6,6,9-trimetyl-3-pentyl-6a,7,8,10a-tetrahydro-6H-benzo/c/chromen-1-ol"
+    ],
+    [
+     "+",
+     "5-alyl-5-(pentán-2yl) hexahydropyrimidín-2,4,6-trión"
+    ]
+   ]
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Zipeprol, "
+    ],
+    [
+     "+",
+     "THC, delta-9-tetrahydrokanabinol, "
+    ],
+    [
+     "=",
+     "chemicky "
+    ],
+    [
+     "-",
+     "3-fenyl-1-[4-(2-fenyl-2-metoxyetyl)piperazín-1-yl]-4-oxapentán-2-ol"
+    ],
+    [
+     "+",
+     "(-)-(6aR, 10aR)-6,6,9-trimetyl-3-pentyl-6a,7,8,10a-tetrahydro-6H-benzo/c/chromen-1-ol"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 2 ods. 10",
+   "type": "added",
+   "text": "Expertíznou činnosťou je odborné skúmanie, identifikácia a analýza omamných a psychotropných látok vrátane vypracovania odborných záverov na účely výkonu štátnej správy, na kriminalistické účely alebo na forenzné účely."
+  },
+  {
+   "loc": "§ 5 ods. 3 písm. c)",
+   "type": "added",
+   "text": "administratívnych opatrení na zabránenie zneužitia omamných a psychotropných látok."
+  },
+  {
+   "loc": "§ 8 ods. 3 písm. c) bod 3",
+   "type": "added",
+   "text": "ústavu kontroly veterinárnych liečiv o splnení podmienok uvedených v § 5 ods. 3, ak ide o povolenie podľa § 9 ods. 1 písm. b) alebo písm. c), pri ktorých sa vyrába alebo distribuuje výlučne veterinárny liek,"
+  },
+  {
+   "loc": "§ 8 ods. 3 písm. j)",
+   "type": "added",
+   "text": "úradne osvedčenú kópiu dokladu preukazujúceho oprávnenie vykonávať expertíznu činnosť, ak žiada o vydanie povolenia na expertíznu činnosť."
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. c) bod 3",
+   "type": "added",
+   "text": "zoznam omamných a psychotropných látok, ktoré budú predmetom výskumu, výučby alebo expertíznej činnosti, vrátane ich názvu a zaradenia do skupiny podľa prílohy č. 1 a účelu ich použitia,"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. c) bod 4",
+   "type": "added",
+   "text": "požadované množstvo a formu omamných a psychotropných látok vrátane odôvodnenia ich použitia na výkon výskumu, výučby alebo expertíznej činnosti podľa § 26 ods. 1,"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. c) bod 5",
+   "type": "added",
+   "text": "metodiku zaobchádzania s omamnými a psychotropnými látkami, najmä podmienky ich príjmu, evidencie, testovania, uchovávania, bezpečnostných opatrení a spôsobu ich likvidácie,"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. c) bod 6",
+   "type": "added",
+   "text": "zmluvu s iným držiteľom povolenia na výskum, výučbu alebo expertíznu činnosť podľa tohto zákona, ak časť výskumu, výučby alebo expertíznej činnosti bude vykonávať iný držiteľ povolenia podľa § 9 ods. 1 písm. h) až j),"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. c) bod 7",
+   "type": "added",
+   "text": "harmonogram výskumu, výučby alebo expertíznej činnosti,"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. e)",
+   "type": "added",
+   "text": "výdaj omamných a psychotropných látok pre záchrannú zdravotnú službu je žiadateľ povinný doložiť štandardný operačný postup, ktorý obsahuje"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. e) bod 1",
+   "type": "added",
+   "text": "spôsob vytvorenia, schvaľovania a prideľovania určenej zásoby omamných a psychotropných látok pre jednotlivé ambulancie záchrannej zdravotnej služby na výjazdovej stanici, a to odborným zástupcom poskytovateľa záchrannej zdravotnej služby alebo ním poverenou osobou v rozsahu potrebnom na zabezpečenie výkonu služby,"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. e) bod 2",
+   "type": "added",
+   "text": "určenie zodpovednosti odborného zástupcu poskytovateľa záchrannej zdravotnej služby za zabezpečovanie, kontrolu, príjem, uchovávanie, výdaj, distribúciu v rámci organizačnej štruktúry poskytovateľa a spôsob zaobchádzania s omamnými a psychotropnými látkami,"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. e) bod 3",
+   "type": "added",
+   "text": "evidenciu príjmu, výdaja a spôsob uchovávania omamných a psychotropných látok podľa § 14 písm. h) pri distribúcii z centrálneho skladu poskytovateľa záchrannej zdravotnej služby na výjazdové stanice záchrannej zdravotnej služby,"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. e) bod 4",
+   "type": "added",
+   "text": "evidenciu príjmu, výdaja a spôsob uchovávania omamných a psychotropných látok podľa § 14 písm. h) na výjazdových staniciach záchrannej zdravotnej služby,"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. e) bod 5",
+   "type": "added",
+   "text": "spôsob uchovávania operatívnej disponibilnej zásoby omamných a psychotropných látok určenej na priamy výkon služby, ktorý výjazdová posádka preberá na začiatku služby a používa pri každom výjazde k pacientovi,"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. e) bod 6",
+   "type": "added",
+   "text": "postup pri preberaní, kontrole, evidencii a odovzdávaní operatívnej disponibilnej zásoby omamných a psychotropných látok medzi zdravotníckymi pracovníkmi výjazdovej posádky pri začatí a ukončení služby,"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. e) bod 7",
+   "type": "added",
+   "text": "určenie zodpovednosti zdravotníckeho pracovníka za priamu manipuláciu s omamnými a psychotropnými látkami počas výkonu služby,"
+  },
+  {
+   "loc": "§ 8 ods. 4 písm. e) bod 8",
+   "type": "added",
+   "text": "kontrolu a evidenciu spotreby omamných a psychotropných látok po ukončení služby zodpovedným zdravotníckym pracovníkom výjazdovej posádky."
+  },
+  {
+   "loc": "§ 9 ods. 1 písm. l)",
+   "type": "added",
+   "text": "nakladanie s odpadmi s obsahom omamných a psychotropných látok,"
+  },
+  {
+   "loc": "§ 9 ods. 1 písm. m)",
+   "type": "added",
+   "text": "spracovanie."
+  },
+  {
+   "loc": "§ 9 ods. 5",
+   "type": "added",
+   "text": "Vydanie povolenia podlieha správnemu poplatku podľa osobitného zákona."
+  },
+  {
+   "loc": "§ 25 ods. 3",
+   "type": "added",
+   "text": "Potvrdením podľa odseku 2 sa rozumie lekárske potvrdenie alebo kópia spracovaného lekárskeho predpisu potvrdená lekárňou, ktorá liek s obsahom omamných a psychotropných látok II. a III. skupiny vydala. Ak sú tieto doklady vyhotovené v inom ako slovenskom jazyku, českom jazyku alebo v anglickom jazyku, predkladajú sa s úradným prekladom do slovenského jazyka alebo do anglického jazyka."
+  },
+  {
+   "loc": "§ 38 ods. 3 písm. a)",
+   "type": "added",
+   "text": "oprávnené vstupovať na pozemky, do zariadení a objektov, v ktorých sa zaobchádza s omamnými a psychotropnými látkami, požadovať potrebnú súčinnosť s cieľom vykonávať kontroly, bezplatne odoberať vzorky omamných a psychotropných látok v množstve a rozsahu potrebnom na analýzu, požadovať informácie, údaje, vysvetlenia a podklady a nazerať do príslušných dokladov,"
+  },
+  {
+   "loc": "§ 38 ods. 3 písm. b)",
+   "type": "added",
+   "text": "povinné preukázať sa poverením na vykonanie kontroly."
+  },
+  {
+   "loc": "§ 39 ods. 9",
+   "type": "added",
+   "text": "Pokuty sú príjmom štátneho rozpočtu."
+  },
+  {
+   "loc": "§ 42be (nadpis)",
+   "type": "added",
+   "text": "Prechodné ustanovenia k úpravám účinným od 1. januára 2027"
+  },
+  {
+   "loc": "§ 42be ods. 1",
+   "type": "added",
+   "text": "Povolenie na výskum, výučbu alebo expertíznu činnosť s omamnými a psychotropnými látkami vydané podľa tohto zákona v znení účinnom do 31. decembra 2026 sa považuje za povolenie vydané podľa tohto zákona v znení účinnom od 1. januára 2027. Držiteľ povolenia podľa prvej vety je povinný do 30. júna 2027 doplniť údaje a doklady podľa § 8 ods. 4 písm. c) v znení účinnom od 1. januára 2027; inak povolenie stráca platnosť uplynutím tejto lehoty."
+  },
+  {
+   "loc": "§ 42be ods. 2",
+   "type": "added",
+   "text": "Povolenie na výdaj omamných a psychotropných látok pre poskytovateľov záchrannej zdravotnej služby vydané podľa tohto zákona v znení účinnom do 31. decembra 2026 sa považuje za povolenie vydané podľa tohto zákona v znení účinnom od 1. januára 2027. Držiteľ povolenia podľa prvej vety je povinný do 30. júna 2027 doplniť údaje a doklady podľa § 8 ods. 4 písm. e) v znení účinnom od 1. januára 2027; inak povolenie stráca platnosť uplynutím tejto lehoty."
+  },
+  {
+   "loc": "§ 43a ods. 2",
+   "type": "added",
+   "text": "Ustanovenia tohto zákona účinné od 1. januára 2027 boli prijaté v súlade s právne záväzným aktom Európskej únie v oblasti technických predpisov."
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "added",
+   "text": "Trimetoxyamfetamín, TMA, chemicky (±)-1-(3,4,5-trimetoxyfenyl)propán-2-amín"
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "added",
+   "text": "TMA-2, chemicky 2,4,5-trimetoxyamfetamín"
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "added",
+   "text": "U-47700, chemicky 3,4-dichlór-N-[ (1R, 2R) -2-(dimetylamino)cyklohexyl]-N-metylbenzamid"
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "added",
+   "text": "UR-144, chemicky (1-pentyl-1H-indol-3-yl)(2,2,3,3-tetrametylcyklopropyl)metanón"
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "added",
+   "text": "XLR-11, 5-fluoro-UR-144, chemicky [1-(5-fluórpentyl)-1H-indol-3-yl](2,2,3,3-tetrametylcyklopropyl)metanón"
+  },
+  {
+   "loc": "Príloha č. 1",
+   "type": "added",
+   "text": "Zipeprol, chemicky 3-fenyl-1-[4-(2-fenyl-2-metoxyetyl)piperazín-1-yl]-4-oxapentán-2-ol"
+  }
+ ]
+}

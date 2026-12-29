@@ -1,0 +1,91 @@
+{
+ "kind": "law_diff",
+ "law": "363/2011",
+ "law_name": "Act on Reimbursement of Medicines (zákon o kategorizácii a úhradách)",
+ "from": "2027-01-01",
+ "to": "2027-02-01",
+ "amended_by": "358/2026 Z. z.",
+ "amended_by_url": "https://static.slov-lex.sk/static/SK/ZZ/2026/358/20270201.html",
+ "old_url": "https://static.slov-lex.sk/static/SK/ZZ/2011/363/20270101.html",
+ "new_url": "https://static.slov-lex.sk/static/SK/ZZ/2011/363/20270201.html",
+ "changes": [
+  {
+   "loc": "§ 7c ods. 3 písm. e)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "dvaja členovia z najmenej štyroch kandidátov navrhnutých pacientskou "
+    ],
+    [
+     "-",
+     "organizáciou."
+    ],
+    [
+     "+",
+     "organizáciou a strešnou pacientskou organizáciou podľa osobitného predpisu."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 73 ods. 2 písm. g)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "členstvo v profesijných, "
+    ],
+    [
+     "-",
+     "odborných "
+    ],
+    [
+     "+",
+     "odborných, pacientskych "
+    ],
+    [
+     "=",
+     "alebo "
+    ],
+    [
+     "-",
+     "pacientských "
+    ],
+    [
+     "+",
+     "strešných pacientskych "
+    ],
+    [
+     "=",
+     "organizáciách, ktorých činnosť je financovaná výrobcami alebo dodávateľmi liekov, zdravotníckych pomôcok, dietetických potravín, ich distribútormi alebo ich záujmovými združeniami,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 91 ods. 3 písm. e)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "jeden člen z najmenej dvoch kandidátov navrhnutých "
+    ],
+    [
+     "-",
+     "neziskovou "
+    ],
+    [
+     "=",
+     "pacientskou organizáciou "
+    ],
+    [
+     "-",
+     "združujúcou pacientske organizácie,"
+    ],
+    [
+     "+",
+     "alebo strešnou pacientskou organizáciou,"
+    ]
+   ]
+  }
+ ]
+}

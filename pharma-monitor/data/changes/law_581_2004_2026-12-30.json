@@ -1,0 +1,35 @@
+{
+ "kind": "law_diff",
+ "law": "581/2004",
+ "law_name": "Act on Health Insurance Companies",
+ "from": "2026-11-01",
+ "to": "2026-12-30",
+ "amended_by": "358/2026 Z. z.",
+ "amended_by_url": "https://static.slov-lex.sk/static/SK/ZZ/2026/358/20261230.html",
+ "old_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/581/20261101.html",
+ "new_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/581/20261230.html",
+ "changes": [
+  {
+   "loc": "§ 86zp ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ustanovenia § 6 ods. 3 písm. c) a ods. 4 sa do 31. decembra "
+    ],
+    [
+     "-",
+     "2026 "
+    ],
+    [
+     "+",
+     "2028 "
+    ],
+    [
+     "=",
+     "neuplatňujú."
+    ]
+   ]
+  }
+ ]
+}

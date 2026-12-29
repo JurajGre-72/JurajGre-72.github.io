@@ -1,0 +1,1206 @@
+{
+ "kind": "law_diff",
+ "law": "577/2004",
+ "law_name": "Act on Scope of Healthcare Covered by Public Health Insurance",
+ "from": "2027-01-01",
+ "to": "2027-07-01",
+ "amended_by": "358/2026 Z. z.",
+ "amended_by_url": "https://static.slov-lex.sk/static/SK/ZZ/2026/358/20270701.html",
+ "old_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/577/20270101.html",
+ "new_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/577/20270701.html",
+ "changes": [
+  {
+   "loc": "§ 3 ods. 3",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Zdravotnými výkonmi podľa odseku 2 písm. b) sú zdravotné výkony, ktoré vedú k"
+    ],
+    [
+     "+",
+     "Súčasťou úhrady zdravotného výkonu, ktorý sa plne alebo čiastočne uhrádza na základe verejného zdravotného poistenia, je aj"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 3 písm. a)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "záchrane života,"
+    ],
+    [
+     "+",
+     "objednanie poistenca na vyšetrenie vrátane objednania na konkrétny čas,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 3 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "vyliečeniu choroby,"
+    ],
+    [
+     "+",
+     "vypísanie lekárskeho predpisu alebo vypísanie lekárskeho poukazu,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 3 písm. c)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "zabráneniu vzniku závažných zdravotných komplikácií,"
+    ],
+    [
+     "+",
+     "vypísanie odporúčania na poskytnutie špecializovanej ambulantnej starostlivosti alebo vypísanie odporúčania na poskytnutie ústavnej starostlivosti,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 3 písm. d)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "zabráneniu zhoršenia závažnosti choroby alebo jej prechodu do chronického štádia,"
+    ],
+    [
+     "+",
+     "vypísanie návrhu na kúpeľnú liečbu,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 3 písm. e)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "zmierneniu prejavov choroby,"
+    ],
+    [
+     "+",
+     "potvrdenie o návšteve lekára alebo potvrdenie o návšteve iného zdravotníckeho pracovníka."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 3 písm. f)",
+   "type": "removed",
+   "text": "účinnej prevencii vrátane podania očkovacej látky pri povinnom očkovaní."
+  },
+  {
+   "loc": "§ 3 ods. 4",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Súčasťou "
+    ],
+    [
+     "+",
+     "Zdravotné výkony v základnom prevedení poskytnuté v súvislosti so zubným kazom sa plne uhrádzajú na základe verejného "
+    ],
+    [
+     "=",
+     "zdravotného "
+    ],
+    [
+     "-",
+     "výkonu je aj"
+    ],
+    [
+     "+",
+     "poistenia len vtedy, ak poistenec absolvoval v predchádzajúcom kalendárnom roku preventívnu prehliadku u zubného lekára podľa prílohy č. 2."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 4 písm. a)",
+   "type": "removed",
+   "text": "objednanie poistenca na vyšetrenie vrátane objednania na konkrétny čas,"
+  },
+  {
+   "loc": "§ 3 ods. 4 písm. b)",
+   "type": "removed",
+   "text": "vypísanie lekárskeho predpisu alebo vypísanie lekárskeho poukazu,"
+  },
+  {
+   "loc": "§ 3 ods. 4 písm. c)",
+   "type": "removed",
+   "text": "vypísanie odporúčania na poskytnutie špecializovanej ambulantnej starostlivosti alebo vypísanie odporúčania na poskytnutie ústavnej starostlivosti,"
+  },
+  {
+   "loc": "§ 3 ods. 4 písm. d)",
+   "type": "removed",
+   "text": "vypísanie návrhu na kúpeľnú liečbu,"
+  },
+  {
+   "loc": "§ 3 ods. 4 písm. e)",
+   "type": "removed",
+   "text": "potvrdenie o návšteve lekára alebo potvrdenie o návšteve iného zdravotníckeho pracovníka."
+  },
+  {
+   "loc": "§ 3 ods. 5",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Zdravotné "
+    ],
+    [
+     "+",
+     "Ak poistenec vopred súhlasí s poskytnutím zubno-lekárskych výkonov alebo zubno-lekárskych výrobkov, ktoré sa neuhrádzajú na základe verejného zdravotného poistenia, zdravotná poisťovňa poskytnuté zubno-lekárske "
+    ],
+    [
+     "=",
+     "výkony "
+    ],
+    [
+     "+",
+     "alebo zubno-lekárske výrobky uhradí len "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "-",
+     "základnom prevedení poskytnuté v súvislosti so zubným kazom sa plne uhrádzajú "
+    ],
+    [
+     "+",
+     "rozsahu zubno-lekárskych výkonov a zubno-lekárskych výrobkov uhrádzaných "
+    ],
+    [
+     "=",
+     "na základe verejného zdravotného poistenia "
+    ],
+    [
+     "-",
+     "len vtedy, ak poistenec absolvoval v predchádzajúcom kalendárnom roku preventívnu prehliadku u zubného lekára podľa prílohy č. 2."
+    ],
+    [
+     "+",
+     "a rozdiel úhrady uhradí poistenec."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 6",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Ak "
+    ],
+    [
+     "+",
+     "Rozsah poskytnutých zdravotných výkonov podľa odseku 4, ich cenu a výšku spoluúčasti poistenca na úhrade zdravotnej starostlivosti (ďalej len „spoluúčasť poistenca“) je "
+    ],
+    [
+     "=",
+     "poistenec "
+    ],
+    [
+     "-",
+     "vopred súhlasí s poskytnutím zubno-lekárskych výkonov "
+    ],
+    [
+     "=",
+     "alebo "
+    ],
+    [
+     "-",
+     "zubno-lekárskych výrobkov, ktoré sa neuhrádzajú na základe verejného zdravotného poistenia, zdravotná poisťovňa poskytnuté zubno-lekárske výkony alebo zubno-lekárske výrobky uhradí len v rozsahu zubno-lekárskych výkonov a zubno-lekárskych výrobkov uhrádzaných na základe verejného zdravotného poistenia a rozdiel úhrady uhradí poistenec."
+    ],
+    [
+     "+",
+     "jeho zákonný zástupca povinný potvrdiť svojím podpisom ošetrujúcemu lekárovi bezprostredne po ich poskytnutí."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 7",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Rozsah poskytnutých zdravotných výkonov podľa odseku 5, ich cenu "
+    ],
+    [
+     "+",
+     "Na základe verejného zdravotného poistenia sa plne uhrádza povinné pravidelné očkovanie osôb, ktoré dosiahli určený vek, povinné očkovanie osôb, ktoré sú vystavené zvýšenému nebezpečenstvu vybraných nákaz, "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "-",
+     "výšku spoluúčasti "
+    ],
+    [
+     "+",
+     "povinné mimoriadne očkovanie v rozsahu určenom osobitným predpisom a potrebná kontrola zdravotného stavu "
+    ],
+    [
+     "=",
+     "poistenca "
+    ],
+    [
+     "-",
+     "na úhrade zdravotnej starostlivosti (ďalej len „spoluúčasť poistenca“) je poistenec alebo jeho zákonný zástupca povinný potvrdiť svojím podpisom ošetrujúcemu lekárovi bezprostredne po ich poskytnutí."
+    ],
+    [
+     "+",
+     "pred podaním očkovacej látky."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 8",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Na základe verejného zdravotného poistenia sa plne "
+    ],
+    [
+     "-",
+     "uhrádza povinné pravidelné očkovanie osôb, ktoré dosiahli určený vek, povinné očkovanie osôb, ktoré "
+    ],
+    [
+     "+",
+     "alebo čiastočne uhrádzajú alebo sa neuhrádzajú zdravotné výkony poskytnuté pri liečbe inej ako prioritnej choroby uvedenej v Zozname chorôb, pri ktorých sa zdravotné výkony plne alebo čiastočne uhrádzajú alebo sa neuhrádzajú na základe verejného zdravotného poistenia (ďalej len „zoznam chorôb”). Iné ako prioritné choroby "
+    ],
+    [
+     "=",
+     "sú "
+    ],
+    [
+     "-",
+     "vystavené zvýšenému nebezpečenstvu vybraných nákaz, "
+    ],
+    [
+     "+",
+     "choroby uvedené v osobitnom predpise okrem prioritných chorôb (príloha č. 3). Najmenej v jednej tretine chorôb uvedených v zozname chorôb sa zdravotné výkony plne uhrádzajú na základe verejného zdravotného poistenia, najviac v jednej šestine chorôb uvedených v zozname chorôb sa zdravotné výkony neuhrádzajú na základe verejného zdravotného poistenia "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "-",
+     "povinné mimoriadne očkovanie "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "-",
+     "rozsahu určenom osobitným predpisom a potrebná kontrola "
+    ],
+    [
+     "+",
+     "ostatných chorobách uvedených v zozname chorôb sa zdravotné výkony čiastočne uhrádzajú na základe verejného "
+    ],
+    [
+     "=",
+     "zdravotného "
+    ],
+    [
+     "-",
+     "stavu poistenca pred podaním očkovacej látky."
+    ],
+    [
+     "+",
+     "poistenia."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 9",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Na základe verejného zdravotného poistenia sa plne alebo čiastočne uhrádzajú alebo sa neuhrádzajú zdravotné výkony poskytnuté pri liečbe inej ako prioritnej choroby uvedenej v Zozname chorôb, pri ktorých sa zdravotné výkony plne alebo čiastočne uhrádzajú alebo sa neuhrádzajú na základe verejného zdravotného poistenia (ďalej len „zoznam chorôb”). Iné ako prioritné choroby sú choroby uvedené v osobitnom predpise okrem prioritných "
+    ],
+    [
+     "+",
+     "Zoznam "
+    ],
+    [
+     "=",
+     "chorôb "
+    ],
+    [
+     "-",
+     "(príloha č. 3). Najmenej v jednej tretine chorôb uvedených v zozname chorôb sa zdravotné výkony plne uhrádzajú na základe verejného zdravotného poistenia, najviac v jednej šestine chorôb uvedených v zozname chorôb sa zdravotné výkony neuhrádzajú na základe verejného zdravotného poistenia a v ostatných chorobách uvedených v zozname chorôb sa zdravotné výkony čiastočne uhrádzajú na základe verejného zdravotného poistenia."
+    ],
+    [
+     "+",
+     "vydáva vláda Slovenskej republiky nariadením."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 10",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Zoznam chorôb vydáva vláda Slovenskej republiky nariadením."
+    ],
+    [
+     "+",
+     "Na základe verejného zdravotného poistenia sa plne uhrádza zdravotná starostlivosť v súvislosti s utajeným pôrodom. Vykonanie úhrady zdravotnou poisťovňou sa uskutoční na základe vyhlásenia poskytovateľa zdravotnej starostlivosti, že žena, ktorá písomne požiadala o utajenie svojej osoby v súvislosti s pôrodom, je jej poistenkyňou."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 11",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Na základe verejného zdravotného poistenia sa plne uhrádza "
+    ],
+    [
+     "+",
+     "aj "
+    ],
+    [
+     "=",
+     "zdravotná starostlivosť v "
+    ],
+    [
+     "-",
+     "súvislosti s utajeným pôrodom. Vykonanie úhrady zdravotnou poisťovňou sa uskutoční na základe vyhlásenia poskytovateľa zdravotnej starostlivosti, že žena, ktorá písomne požiadala o utajenie svojej osoby "
+    ],
+    [
+     "+",
+     "rozsahu praxe pôrodnej asistencie podľa osobitného predpisu v domácom prostredí "
+    ],
+    [
+     "=",
+     "v súvislosti s "
+    ],
+    [
+     "-",
+     "pôrodom, "
+    ],
+    [
+     "+",
+     "psychofyzickou prípravou na pôrod v rozsahu dvoch návštev počas tehotenstva v čase od 20. týždňa tehotenstva, ako aj popôrodná zdravotná starostlivosť o ženu a novorodenca v domácom prostredí v počte dvoch návštev počas šiestich týždňov po pôrode, z čoho prvá návšteva sa má vykonať do 24 hodín po prepustení poistenkyne z ústavnej starostlivosti po pôrode do domáceho prostredia. Zdravotnú starostlivosť v domácom prostredí podľa prvej vety poskytuje pôrodná asistentka, ktorá poskytuje zdravotnú starostlivosť na základe licencie na výkon samostatnej zdravotníckej praxe a má uzatvorenú zmluvu o poskytovaní zdravotnej starostlivosti so zdravotnou poisťovňou, v ktorej "
+    ],
+    [
+     "=",
+     "je "
+    ],
+    [
+     "-",
+     "jej poistenkyňou."
+    ],
+    [
+     "+",
+     "poistenkyňa verejne zdravotne poistená podľa osobitného predpisu."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 12",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Na základe verejného zdravotného poistenia sa "
+    ],
+    [
+     "-",
+     "plne "
+    ],
+    [
+     "=",
+     "uhrádza "
+    ],
+    [
+     "-",
+     "aj "
+    ],
+    [
+     "+",
+     "neodkladná "
+    ],
+    [
+     "=",
+     "zdravotná "
+    ],
+    [
+     "-",
+     "starostlivosť "
+    ],
+    [
+     "+",
+     "starostlivosť, ktorá patrí do rozsahu zdravotnej starostlivosti uhrádzanej na základe verejného zdravotného poistenia v Slovenskej republike, poskytnutá pri náhlom ochorení alebo stave ohrozujúcom život, ku ktorému dôjde v cudzine okrem členských štátov Európskej únie alebo v zmluvnom štáte Dohody o Európskom hospodárskom priestore a vo Švajčiarskej konfederácii (ďalej len „členský štát“), "
+    ],
+    [
+     "=",
+     "v rozsahu "
+    ],
+    [
+     "-",
+     "praxe pôrodnej asistencie podľa osobitného predpisu v domácom prostredí v súvislosti s psychofyzickou prípravou na pôrod v rozsahu dvoch návštev počas tehotenstva v čase od 20. týždňa tehotenstva, ako aj popôrodná zdravotná starostlivosť o ženu a novorodenca v domácom prostredí v počte dvoch návštev počas šiestich týždňov po pôrode, z čoho prvá návšteva sa má vykonať do 24 hodín po prepustení poistenkyne z ústavnej starostlivosti po pôrode do domáceho prostredia. Zdravotnú starostlivosť v domácom prostredí podľa prvej vety poskytuje pôrodná asistentka, ktorá poskytuje zdravotnú starostlivosť na základe licencie na výkon samostatnej zdravotníckej praxe a má uzatvorenú zmluvu o poskytovaní zdravotnej starostlivosti so zdravotnou poisťovňou, v ktorej je poistenkyňa verejne zdravotne poistená "
+    ],
+    [
+     "=",
+     "podľa osobitného predpisu."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 13",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Na základe verejného zdravotného poistenia sa uhrádza "
+    ],
+    [
+     "-",
+     "neodkladná "
+    ],
+    [
+     "=",
+     "zdravotná "
+    ],
+    [
+     "-",
+     "starostlivosť, ktorá patrí do rozsahu zdravotnej starostlivosti uhrádzanej na základe verejného zdravotného poistenia "
+    ],
+    [
+     "+",
+     "starostlivosť poskytnutá "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "-",
+     "Slovenskej republike, poskytnutá pri náhlom ochorení alebo stave ohrozujúcom život, ku ktorému dôjde v cudzine okrem členských štátov Európskej únie alebo v zmluvnom "
+    ],
+    [
+     "+",
+     "inom členskom "
+    ],
+    [
+     "=",
+     "štáte "
+    ],
+    [
+     "-",
+     "Dohody o Európskom hospodárskom priestore a vo Švajčiarskej konfederácii (ďalej len „členský štát“), "
+    ],
+    [
+     "=",
+     "v rozsahu podľa "
+    ],
+    [
+     "-",
+     "osobitného predpisu."
+    ],
+    [
+     "+",
+     "osobitných predpisov za podmienok ustanovených osobitným predpisom."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 14",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Na základe verejného zdravotného poistenia sa "
+    ],
+    [
+     "-",
+     "uhrádza "
+    ],
+    [
+     "+",
+     "prepláca cezhraničná "
+    ],
+    [
+     "=",
+     "zdravotná "
+    ],
+    [
+     "-",
+     "starostlivosť "
+    ],
+    [
+     "+",
+     "starostlivosť, ktorá patrí do rozsahu zdravotnej starostlivosti uhrádzanej na základe verejného zdravotného poistenia v Slovenskej republike, "
+    ],
+    [
+     "=",
+     "poskytnutá v inom členskom štáte "
+    ],
+    [
+     "+",
+     "Európskej únie "
+    ],
+    [
+     "=",
+     "v rozsahu "
+    ],
+    [
+     "-",
+     "podľa osobitných predpisov "
+    ],
+    [
+     "+",
+     "a "
+    ],
+    [
+     "=",
+     "za podmienok ustanovených osobitným predpisom."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 15",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Na základe verejného zdravotného poistenia sa "
+    ],
+    [
+     "-",
+     "prepláca cezhraničná zdravotná starostlivosť, ktorá patrí do rozsahu zdravotnej starostlivosti uhrádzanej na základe verejného zdravotného poistenia "
+    ],
+    [
+     "+",
+     "uhrádza ošetrovateľská starostlivosť "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "-",
+     "Slovenskej republike, poskytnutá "
+    ],
+    [
+     "+",
+     "zariadení sociálnych služieb a "
+    ],
+    [
+     "=",
+     "v "
+    ],
+    [
+     "-",
+     "inom členskom štáte Európskej únie v rozsahu "
+    ],
+    [
+     "+",
+     "zariadení sociálnoprávnej ochrany detí "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "-",
+     "za podmienok ustanovených osobitným predpisom."
+    ],
+    [
+     "+",
+     "sociálnej kurately, ak majú so zdravotnou poisťovňou uzatvorenú zmluvu podľa osobitného predpisu; výšku paušálnej úhrady ustanovuje osobitný predpis."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 16",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Na "
+    ],
+    [
+     "+",
+     "Ak zdravotné výkony boli poskytnuté počas doplnkových ordinačných hodín alebo pri domácej starostlivosti na žiadosť osoby, neuhrádzajú sa na "
+    ],
+    [
+     "=",
+     "základe verejného zdravotného "
+    ],
+    [
+     "-",
+     "poistenia "
+    ],
+    [
+     "+",
+     "poistenia; to "
+    ],
+    [
+     "=",
+     "sa "
+    ],
+    [
+     "-",
+     "uhrádza ošetrovateľská starostlivosť v zariadení sociálnych služieb a v zariadení sociálnoprávnej ochrany detí a sociálnej kurately, ak majú so zdravotnou poisťovňou uzatvorenú zmluvu podľa osobitného predpisu; výšku paušálnej úhrady ustanovuje osobitný predpis."
+    ],
+    [
+     "+",
+     "nevzťahuje na zdravotné výkony neodkladnej zdravotnej starostlivosti."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 17",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Ak "
+    ],
+    [
+     "+",
+     "Na základe verejného zdravotného poistenia sa "
+    ],
+    [
+     "=",
+     "zdravotné výkony "
+    ],
+    [
+     "-",
+     "boli poskytnuté "
+    ],
+    [
+     "+",
+     "uhrádzajú podľa odsekov 2, 3, 8, 10 a 15 a § 7, ak ich indikoval "
+    ],
+    [
+     "=",
+     "počas doplnkových ordinačných hodín "
+    ],
+    [
+     "-",
+     "alebo pri domácej starostlivosti na žiadosť osoby, neuhrádzajú "
+    ],
+    [
+     "+",
+     "lekár poskytovateľa, ktorý má uzatvorenú zmluvu so zdravotnou poisťovňou podľa osobitného predpisu (ďalej len „zmluvný poskytovateľ“), a majú "
+    ],
+    [
+     "=",
+     "sa "
+    ],
+    [
+     "-",
+     "na základe verejného zdravotného poistenia; to sa nevzťahuje na zdravotné výkony neodkladnej zdravotnej starostlivosti."
+    ],
+    [
+     "+",
+     "vykonať u iného zmluvného poskytovateľa mimo doplnkových ordinačných hodín."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 18",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Na základe verejného zdravotného poistenia sa "
+    ],
+    [
+     "-",
+     "zdravotné výkony uhrádzajú podľa odsekov 2 až 4, 9, 11 a 16 a § 7, ak ich indikoval počas doplnkových ordinačných hodín lekár poskytovateľa, ktorý má uzatvorenú zmluvu so zdravotnou poisťovňou "
+    ],
+    [
+     "+",
+     "uhrádza preprava poistenca "
+    ],
+    [
+     "=",
+     "podľa osobitného predpisu "
+    ],
+    [
+     "-",
+     "(ďalej len „zmluvný poskytovateľ“), "
+    ],
+    [
+     "+",
+     "okrem úhrady spoluúčasti poistenca "
+    ],
+    [
+     "=",
+     "a "
+    ],
+    [
+     "-",
+     "majú sa vykonať u iného zmluvného "
+    ],
+    [
+     "+",
+     "jeho sprievodcu podľa osobitného predpisu za jeden kilometer jazdy. Ak poistenec nie je oslobodený od úhrady spoluúčasti za jeden kilometer jazdy ambulanciou dopravnej zdravotnej služby, výška úhrady spoluúčasti poistenca a jeho sprievodcu je 0,10 eura za jeden kilometer jazdy ambulanciou dopravnej zdravotnej služby za jednu osobu. Sprievodca poistenca, ktorý je zdravotníckym pracovníkom "
+    ],
+    [
+     "=",
+     "poskytovateľa "
+    ],
+    [
+     "-",
+     "mimo doplnkových ordinačných hodín."
+    ],
+    [
+     "+",
+     "zdravotnej starostlivosti, ktorý žiadal poskytovateľa ambulancie dopravnej zdravotnej služby o prepravu poistenca, je oslobodený od úhrady spoluúčasti za jeden kilometer jazdy. Oslobodený od úhrady spoluúčasti podľa druhej vety je poistenec,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 19",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Na základe "
+    ],
+    [
+     "+",
+     "Zdravotnícky pracovník, ktorého preváža ambulancia dopravnej zdravotnej služby na pokyn operačného strediska tiesňového volania záchrannej zdravotnej služby za účelom odberu biologického materiálu osobe na zistenie ochorenia COVID-19 spôsobeným koronavírusom SARS-CoV-2 počas výnimočného stavu, núdzového stavu alebo mimoriadnej situácie vyhlásenej v súvislosti s ohrozením "
+    ],
+    [
+     "=",
+     "verejného "
+    ],
+    [
+     "-",
+     "zdravotného poistenia sa uhrádza preprava poistenca podľa osobitného predpisu okrem úhrady spoluúčasti poistenca a jeho sprievodcu podľa osobitného predpisu za jeden kilometer jazdy. Ak poistenec nie "
+    ],
+    [
+     "+",
+     "zdravia II. stupňa z dôvodu ochorenia COVID-19 spôsobeným koronavírusom SARS-CoV-2 na území Slovenskej republiky (ďalej len „krízová situácia“), "
+    ],
+    [
+     "=",
+     "je oslobodený od úhrady spoluúčasti za jeden kilometer "
+    ],
+    [
+     "-",
+     "jazdy ambulanciou dopravnej zdravotnej služby, výška úhrady spoluúčasti poistenca a jeho sprievodcu je 0,10 eura za jeden kilometer jazdy ambulanciou dopravnej zdravotnej služby za jednu osobu. Sprievodca poistenca, ktorý je zdravotníckym pracovníkom poskytovateľa zdravotnej starostlivosti, ktorý žiadal poskytovateľa ambulancie dopravnej zdravotnej služby o prepravu poistenca, je oslobodený od úhrady spoluúčasti za jeden kilometer jazdy. Oslobodený od úhrady spoluúčasti podľa druhej vety je poistenec,"
+    ],
+    [
+     "+",
+     "jazdy."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 19 písm. a)",
+   "type": "removed",
+   "text": "ktorý je zaradený do chronického dialyzačného programu, do odberového programu alebo do transplantačného programu,"
+  },
+  {
+   "loc": "§ 3 ods. 19 písm. b)",
+   "type": "removed",
+   "text": "ktorému sa poskytuje onkologická liečba alebo kardiochirurgická liečba,"
+  },
+  {
+   "loc": "§ 3 ods. 19 písm. c)",
+   "type": "removed",
+   "text": "s ťažkým zdravotným postihnutím, ktorý je odkázaný na individuálnu prepravu osobným motorovým vozidlom,"
+  },
+  {
+   "loc": "§ 3 ods. 19 písm. d)",
+   "type": "removed",
+   "text": "ktorému sa poskytuje pri ústavnej starostlivosti preprava medzi zdravotníckymi zariadeniami ústavnej starostlivosti objednaná poskytovateľom,"
+  },
+  {
+   "loc": "§ 3 ods. 19 písm. e)",
+   "type": "removed",
+   "text": "ktorý je nositeľom ocenenia najmenej zlatej Janského plakety,"
+  },
+  {
+   "loc": "§ 3 ods. 19 písm. f)",
+   "type": "removed",
+   "text": "ktorý je dieťaťom, pre ktoré sa vykonávajú opatrenia pobytovou formou na základe rozhodnutia súdu, alebo ktorý je dieťaťom, o ktoré sa osobne stará iná fyzická osoba na základe rozhodnutia súdu,"
+  },
+  {
+   "loc": "§ 3 ods. 19 písm. g)",
+   "type": "removed",
+   "text": "ktorému sa poskytuje sociálna služba v zariadení pre seniorov, zariadení opatrovateľskej služby, domove sociálnych služieb alebo špecializovanom zariadení,"
+  },
+  {
+   "loc": "§ 3 ods. 19 písm. h)",
+   "type": "removed",
+   "text": "ktorému sa poskytuje sociálna služba krízovej intervencie."
+  },
+  {
+   "loc": "§ 3 ods. 20",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Zdravotnícky "
+    ],
+    [
+     "-",
+     "pracovník, "
+    ],
+    [
+     "+",
+     "pracovník vykonávajúci činnosti súvisiace s odberom ľudského orgánu určeného na transplantáciu, "
+    ],
+    [
+     "=",
+     "ktorého preváža ambulancia dopravnej zdravotnej "
+    ],
+    [
+     "-",
+     "služby na pokyn operačného strediska tiesňového volania záchrannej zdravotnej služby za účelom odberu biologického materiálu osobe na zistenie ochorenia COVID-19 spôsobeným koronavírusom SARS-CoV-2 počas výnimočného stavu, núdzového stavu alebo mimoriadnej situácie vyhlásenej v súvislosti s ohrozením verejného zdravia II. stupňa z dôvodu ochorenia COVID-19 spôsobeným koronavírusom SARS-CoV-2 na území Slovenskej republiky (ďalej len „krízová situácia“), "
+    ],
+    [
+     "+",
+     "služby, "
+    ],
+    [
+     "=",
+     "je oslobodený od úhrady spoluúčasti za jeden kilometer jazdy."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 21",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Zdravotnícky pracovník vykonávajúci činnosti súvisiace s odberom ľudského orgánu určeného na transplantáciu, ktorého preváža ambulancia dopravnej zdravotnej služby, je oslobodený od úhrady spoluúčasti za jeden kilometer jazdy."
+    ],
+    [
+     "+",
+     "Na základe verejného zdravotného poistenia sa plne uhrádza očkovanie poistenca vakcínou proti ochoreniu COVID-19, kontrola zdravotného stavu poistenca pred podaním očkovacej látky a kontrola zdravotného stavu poistenca po podaní očkovacej látky."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 22",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Na základe verejného zdravotného poistenia sa plne uhrádza "
+    ],
+    [
+     "-",
+     "očkovanie poistenca vakcínou proti ochoreniu COVID-19, kontrola zdravotného stavu poistenca pred podaním očkovacej látky a kontrola zdravotného stavu poistenca "
+    ],
+    [
+     "+",
+     "aj zdravotná starostlivosť v rozsahu ošetrovateľskej praxe poskytovanej sestrou, ktorá poskytuje špecializovanú ošetrovateľskú starostlivosť v špecializačnom odbore ošetrovateľská starostlivosť v pediatrii, v špecializačnom odbore intenzívna ošetrovateľská starostlivosť v neonatológii alebo v špecializačnom odbore intenzívna ošetrovateľská starostlivosť v pediatrii alebo sestrou s pokročilou praxou na neonatologickom pracovisku alebo pediatrickom oddelení ústavnej zdravotnej starostlivosti alebo v špecializačnom odbore ošetrovateľská starostlivosť v komunite, v domácom prostredí alebo v inom prirodzenom prostredí v súvislosti so zdravotnou starostlivosťou v rozsahu štyri návštevy dieťaťa s potrebou poskytovania ošetrovateľskej starostlivosti počas šiestich týždňov "
+    ],
+    [
+     "=",
+     "po "
+    ],
+    [
+     "-",
+     "podaní očkovacej látky."
+    ],
+    [
+     "+",
+     "prepustení z ústavnej zdravotnej starostlivosti. Zdravotnú starostlivosť v domácom prostredí alebo v inom prirodzenom prostredí dieťaťa podľa prvej vety poskytuje poskytovateľ zdravotnej starostlivosti s povolením na prevádzkovanie zdravotníckeho zariadenia agentúra domácej ošetrovateľskej starostlivosti, ktorý má uzatvorenú zmluvu o poskytovaní zdravotnej starostlivosti so zdravotnou poisťovňou."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 23",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Na základe verejného zdravotného poistenia sa "
+    ],
+    [
+     "-",
+     "plne uhrádza aj zdravotná starostlivosť "
+    ],
+    [
+     "+",
+     "uhrádzajú zdravotné výkony poskytované formou telemedicíny "
+    ],
+    [
+     "=",
+     "v rozsahu "
+    ],
+    [
+     "-",
+     "ošetrovateľskej praxe poskytovanej sestrou, ktorá poskytuje špecializovanú ošetrovateľskú starostlivosť v špecializačnom odbore ošetrovateľská starostlivosť v pediatrii, v špecializačnom odbore intenzívna ošetrovateľská starostlivosť v neonatológii alebo v špecializačnom odbore intenzívna ošetrovateľská starostlivosť v pediatrii alebo sestrou s pokročilou praxou na neonatologickom pracovisku alebo pediatrickom oddelení ústavnej zdravotnej starostlivosti alebo v špecializačnom odbore ošetrovateľská starostlivosť v komunite, v domácom prostredí alebo v inom prirodzenom prostredí v súvislosti so zdravotnou starostlivosťou v rozsahu štyri návštevy dieťaťa s potrebou poskytovania ošetrovateľskej starostlivosti počas šiestich týždňov po prepustení z ústavnej zdravotnej starostlivosti. Zdravotnú starostlivosť v domácom prostredí alebo v inom prirodzenom prostredí dieťaťa podľa prvej vety poskytuje poskytovateľ zdravotnej starostlivosti s povolením na prevádzkovanie zdravotníckeho zariadenia agentúra domácej ošetrovateľskej starostlivosti, ktorý má uzatvorenú zmluvu o poskytovaní zdravotnej starostlivosti so zdravotnou poisťovňou."
+    ],
+    [
+     "+",
+     "ustanovenom osobitným predpisom."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 24",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Na základe verejného zdravotného poistenia sa "
+    ],
+    [
+     "+",
+     "plne "
+    ],
+    [
+     "=",
+     "uhrádzajú zdravotné "
+    ],
+    [
+     "+",
+     "výkony, ktoré sú potrebné na účely odberu ľudských orgánov, ľudských tkanív, ľudských buniek po určení smrti lekárom alebo konzíliom, alebo "
+    ],
+    [
+     "=",
+     "výkony "
+    ],
+    [
+     "-",
+     "poskytované formou telemedicíny v rozsahu ustanovenom osobitným predpisom."
+    ],
+    [
+     "+",
+     "vedúce k pôrodu, ak ide o tehotnú ženu, ktorá zomrela."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 25",
+   "type": "removed",
+   "text": "Na základe verejného zdravotného poistenia sa plne uhrádzajú zdravotné výkony, ktoré sú potrebné na účely odberu ľudských orgánov, ľudských tkanív, ľudských buniek po určení smrti lekárom alebo konzíliom, alebo výkony vedúce k pôrodu, ak ide o tehotnú ženu, ktorá zomrela."
+  },
+  {
+   "loc": "§ 10a",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Vláda Slovenskej republiky v zozname chorôb podľa § 3 ods. "
+    ],
+    [
+     "-",
+     "10 "
+    ],
+    [
+     "+",
+     "9 "
+    ],
+    [
+     "=",
+     "ustanoví pre každú chorobu"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 42 ods. 2",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Nezmluvným poskytovateľom podľa odseku 1 je poskytovateľ, s ktorým nemá zdravotná poisťovňa uzatvorenú zmluvu "
+    ],
+    [
+     "-",
+     "podľa osobitného predpisu."
+    ],
+    [
+     "+",
+     "o poskytovaní zdravotnej starostlivosti."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 42 ods. 5",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Ak zdravotný výkon nie je zaradený v zozname zdravotných "
+    ],
+    [
+     "-",
+     "výkonov podľa osobitného predpisu, možno "
+    ],
+    [
+     "+",
+     "výkonov, zdravotná poisťovňa "
+    ],
+    [
+     "=",
+     "ho "
+    ],
+    [
+     "+",
+     "môže "
+    ],
+    [
+     "=",
+     "plne alebo čiastočne uhradiť "
+    ],
+    [
+     "-",
+     "poistencovi "
+    ],
+    [
+     "+",
+     "z verejného zdravotného poistenia, ak pred uzatvorením zmluvy o poskytovaní zdravotnej starostlivosti, ktorej súčasťou je tento zdravotný výkon, oznámila ministerstvu zámer uhradiť zdravotný výkon, pridelila mu číselný kód (ďalej len „dočasný zdravotný výkon“) a ministerstvo do 15 dní odo dňa doručenia zámeru nedoručilo zdravotnej poisťovni odôvodnený nesúhlas so zámerom. Zmluvu o poskytovaní zdravotnej starostlivosti, ktorej súčasťou je dočasný zdravotný výkon, môže zdravotná poisťovňa uzatvoriť "
+    ],
+    [
+     "=",
+     "až "
+    ],
+    [
+     "-",
+     "potom, čo bol odborne posúdený Komisiou pre zdravotné výkony a zverejnený v číselníku zdravotných výkonov spôsobom "
+    ],
+    [
+     "+",
+     "po uplynutí lehoty "
+    ],
+    [
+     "=",
+     "podľa "
+    ],
+    [
+     "-",
+     "osobitného predpisu a po predchádzajúcom súhlase revízneho lekára zdravotnej poisťovne."
+    ],
+    [
+     "+",
+     "prvej vety."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 42 ods. 6",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Zdravotnú starostlivosť "
+    ],
+    [
+     "+",
+     "Oznámenie zámeru uhradiť zdravotný výkon obsahuje číselný kód dočasného zdravotného výkonu, náležitosti podľa osobitného predpisu a odôvodnenie postupu "
+    ],
+    [
+     "=",
+     "podľa odseku "
+    ],
+    [
+     "-",
+     "5, "
+    ],
+    [
+     "+",
+     "5. Zdravotná poisťovňa je povinná viesť a zverejňovať "
+    ],
+    [
+     "=",
+     "na "
+    ],
+    [
+     "-",
+     "ktorú dal predchádzajúci súhlas revízny lekár zdravotnej poisťovne,34) uhrádza zdravotná poisťovňa."
+    ],
+    [
+     "+",
+     "svojom webovom sídle zoznam dočasných zdravotných výkonov s údajmi podľa prvej vety."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 3 ods. 18 písm. a)",
+   "type": "added",
+   "text": "ktorý je zaradený do chronického dialyzačného programu, do odberového programu alebo do transplantačného programu,"
+  },
+  {
+   "loc": "§ 3 ods. 18 písm. b)",
+   "type": "added",
+   "text": "ktorému sa poskytuje onkologická liečba alebo kardiochirurgická liečba,"
+  },
+  {
+   "loc": "§ 3 ods. 18 písm. c)",
+   "type": "added",
+   "text": "s ťažkým zdravotným postihnutím, ktorý je odkázaný na individuálnu prepravu osobným motorovým vozidlom,"
+  },
+  {
+   "loc": "§ 3 ods. 18 písm. d)",
+   "type": "added",
+   "text": "ktorému sa poskytuje pri ústavnej starostlivosti preprava medzi zdravotníckymi zariadeniami ústavnej starostlivosti objednaná poskytovateľom,"
+  },
+  {
+   "loc": "§ 3 ods. 18 písm. e)",
+   "type": "added",
+   "text": "ktorý je nositeľom ocenenia najmenej zlatej Janského plakety,"
+  },
+  {
+   "loc": "§ 3 ods. 18 písm. f)",
+   "type": "added",
+   "text": "ktorý je dieťaťom, pre ktoré sa vykonávajú opatrenia pobytovou formou na základe rozhodnutia súdu, alebo ktorý je dieťaťom, o ktoré sa osobne stará iná fyzická osoba na základe rozhodnutia súdu,"
+  },
+  {
+   "loc": "§ 3 ods. 18 písm. g)",
+   "type": "added",
+   "text": "ktorému sa poskytuje sociálna služba v zariadení pre seniorov, zariadení opatrovateľskej služby, domove sociálnych služieb alebo špecializovanom zariadení,"
+  },
+  {
+   "loc": "§ 3 ods. 18 písm. h)",
+   "type": "added",
+   "text": "ktorému sa poskytuje sociálna služba krízovej intervencie."
+  },
+  {
+   "loc": "§ 42 ods. 7",
+   "type": "added",
+   "text": "Zdravotná poisťovňa je povinná podať ministerstvu úplný návrh na zaradenie dočasného zdravotného výkonu do zoznamu zdravotných výkonov najneskôr do troch rokov odo dňa oznámenia podľa odseku 5."
+  },
+  {
+   "loc": "§ 42 ods. 8",
+   "type": "added",
+   "text": "Ak ministerstvo po vyhodnotení návrhu na zaradenie dočasného zdravotného výkonu podľa odseku 7 zdravotný výkon do zoznamu zdravotných výkonov zaradí, zdravotná poisťovňa ho môže uhrádzať z verejného zdravotného poistenia, do dňa nadobudnutia účinnosti zoznamu zdravotných výkonov, v ktorom je zaradený."
+  },
+  {
+   "loc": "§ 42 ods. 9",
+   "type": "added",
+   "text": "Ak ministerstvo po vyhodnotení návrhu na zaradenie dočasného zdravotného výkonu podľa odseku 7 zdravotný výkon do zoznamu zdravotných výkonov nezaradí alebo ak zdravotná poisťovňa nepodala návrh v lehote podľa odseku 7, zdravotná poisťovňa je povinná dočasný zdravotný výkon vyradiť zo zoznamu dočasných zdravotných výkonov a jeho úhradu z verejného zdravotného poistenia ukončiť do 30 dní odo dňa doručenia vyhodnotenia návrhu alebo odo dňa uplynutia lehoty podľa odseku 7. Postupy podľa odsekov 5 až 7 nemôže zdravotná poisťovňa pri tom istom zdravotnom výkone použiť opakovane."
+  },
+  {
+   "loc": "§ 42 ods. 10",
+   "type": "added",
+   "text": "Ak ministerstvo počas lehoty podľa odseku 7 zaradí do zoznamu zdravotných výkonov iný zdravotný výkon, ktorý je s dočasným zdravotným výkonom obsahovo zhodný alebo obdobný, zdravotná poisťovňa je povinná dočasný zdravotný výkon vyradiť zo zoznamu dočasných zdravotných výkonov a jeho úhradu z verejného zdravotného poistenia ukončiť najneskôr do 30 dní odo dňa nadobudnutia účinnosti zoznamu zdravotných výkonov, v ktorom je tento zdravotný výkon zaradený."
+  }
+ ]
+}

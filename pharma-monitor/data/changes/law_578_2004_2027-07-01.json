@@ -1,0 +1,81 @@
+{
+ "kind": "law_diff",
+ "law": "578/2004",
+ "law_name": "Act on Healthcare Providers",
+ "from": "2027-01-01",
+ "to": "2027-07-01",
+ "amended_by": "358/2026 Z. z.",
+ "amended_by_url": "https://static.slov-lex.sk/static/SK/ZZ/2026/358/20270701.html",
+ "old_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/578/20270101.html",
+ "new_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/578/20270701.html",
+ "changes": [
+  {
+   "loc": "§ 79 ods. 1 písm. za)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "ak ide o zdravotnícke zariadenie, v ktorom sa poskytuje ambulantná zdravotná starostlivosť, umiestniť na viditeľnom mieste ordinačné hodiny schválené a potvrdené samosprávnym krajom a doplnkové ordinačné hodiny schválené a potvrdené samosprávnym krajom, ak sú určené, a označiť doplnkové ordinačné hodiny nápisom „DOPLNKOVÉ ORDINAČNÉ HODINY“ a schválené ordinačné hodiny a doplnkové ordinačné hodiny "
+    ],
+    [
+     "-",
+     "dodržiavať; "
+    ],
+    [
+     "+",
+     "dodržiavať, pričom mimo schválených ordinačných hodín je poskytovateľ oprávnený poskytovať zdravotnú starostlivosť formou telemedicíny; "
+    ],
+    [
+     "=",
+     "povinnosť dodržiavať doplnkové ordinačné hodiny neplatí v čase, v ktorom poskytovateľ nemá objednaných pacientov,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 79 ods. 1 písm. cb)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "poskytovať národnému centru v elektronickej podobe podľa štandardov zdravotníckej informatiky údaje do registra potvrdení podľa osobitného predpisu, aktualizovať ich a na žiadosť osoby vyhotoviť odpis z registra "
+    ],
+    [
+     "-",
+     "potvrdení."
+    ],
+    [
+     "+",
+     "potvrdení,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 82 ods. 1 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "v § 79 ods. 1 písm. i), j), o), q), r), v), y), zb), zf) až zj), zm), zu) až zy), af), ag), ai), be) až bh), "
+    ],
+    [
+     "+",
+     "cc) a cd), "
+    ],
+    [
+     "=",
+     "ods. 2 písm. a) až c), ods. 4 písm. a) a b), ods. 13 písm. a) až d), f) až h), j), k) a n), ods. 14 písm. a), c), e) a f), ods. 15 až 18 a § 79b až do 3 319 eur,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 79 ods. 1 písm. cc)",
+   "type": "added",
+   "text": "dodržiavať zoznam zdravotných výkonov pri poskytovaní zdravotnej starostlivosti a pri vykazovaní zdravotnej starostlivosti, ak ide o poskytovateľa ambulantnej zdravotnej starostlivosti,"
+  },
+  {
+   "loc": "§ 79 ods. 1 písm. cd)",
+   "type": "added",
+   "text": "vykazovať zdravotnej poisťovni pacienta, ktorému bola poskytnutá zdravotná starostlivosť uhrádzaná z verejného zdravotného poistenia, údaje podľa osobitného predpisu osobitne za zdravotnú starostlivosť poskytnutú počas ordinačných hodín a osobitne za zdravotnú starostlivosť poskytnutú počas doplnkových ordinačných hodín, ak ide o poskytovateľa ambulantnej zdravotnej starostlivosti."
+  }
+ ]
+}

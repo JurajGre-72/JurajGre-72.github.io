@@ -1,0 +1,184 @@
+{
+ "kind": "law_diff",
+ "law": "577/2004",
+ "law_name": "Act on Scope of Healthcare Covered by Public Health Insurance",
+ "from": "2026-12-31",
+ "to": "2027-01-01",
+ "amended_by": "358/2026 Z. z.",
+ "amended_by_url": "https://static.slov-lex.sk/static/SK/ZZ/2026/358/20270101.html",
+ "old_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/577/20261231.html",
+ "new_url": "https://static.slov-lex.sk/static/SK/ZZ/2004/577/20270101.html",
+ "changes": [
+  {
+   "loc": "§ 2b (nadpis)",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Skríning "
+    ],
+    [
+     "+",
+     "Organizovaný skríning "
+    ],
+    [
+     "=",
+     "onkologických "
+    ],
+    [
+     "-",
+     "chorôb"
+    ],
+    [
+     "+",
+     "chorôb a včasná detekcia rakoviny prsníka"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 2b ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "-",
+     "Na základe "
+    ],
+    [
+     "+",
+     "Z "
+    ],
+    [
+     "=",
+     "verejného zdravotného poistenia sa plne "
+    ],
+    [
+     "-",
+     "uhrádza "
+    ],
+    [
+     "+",
+     "uhrádzajú včasná detekcia rakoviny prsníka a organizovaný "
+    ],
+    [
+     "=",
+     "skríning "
+    ],
+    [
+     "-",
+     "rakoviny"
+    ],
+    [
+     "+",
+     "týchto onkologických chorôb:"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 2b ods. 1 písm. a)",
+   "type": "changed",
+   "diff": [
+    [
+     "+",
+     "rakovina "
+    ],
+    [
+     "=",
+     "hrubého čreva a konečníka,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 2b ods. 1 písm. b)",
+   "type": "changed",
+   "diff": [
+    [
+     "+",
+     "rakovina "
+    ],
+    [
+     "=",
+     "krčka maternice,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 2b ods. 1 písm. c)",
+   "type": "changed",
+   "diff": [
+    [
+     "+",
+     "rakovina "
+    ],
+    [
+     "=",
+     "pľúc,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 2b ods. 1 písm. d)",
+   "type": "changed",
+   "diff": [
+    [
+     "+",
+     "rakovina "
+    ],
+    [
+     "=",
+     "prostaty,"
+    ]
+   ]
+  },
+  {
+   "loc": "§ 2b ods. 1 písm. e)",
+   "type": "changed",
+   "diff": [
+    [
+     "+",
+     "rakovina "
+    ],
+    [
+     "=",
+     "prsníka."
+    ]
+   ]
+  },
+  {
+   "loc": "§ 2b ods. 2",
+   "type": "removed",
+   "text": "Ministerstvo zdravotníctva Slovenskej republiky (ďalej len „ministerstvo“) vydá všeobecne záväzný právny predpis, ktorý ustanoví podrobnosti o"
+  },
+  {
+   "loc": "§ 2b ods. 2 písm. a)",
+   "type": "removed",
+   "text": "organizácii, obsahu, rozsahu, kritériách na výber cieľovej populácie oprávnenej na skríning, metodike pozývania na skríning, kritériách na druhy skríningových testov, intervale vykonávania skríningu, vykazovaní zdravotných výkonov a kódov diagnóz pre zdravotníckych pracovníkov, vykazovaní zdravotných výkonov a kódov diagnóz pre zariadenia ambulantnej starostlivosti a laboratóriá, ktoré vykonávajú skríning, vykazovaní zdravotných výkonov a kódov diagnóz na účel výpočtu výkonnostných indikátorov skríningových programov, manažmente pozitívnych prípadov zo skríningu a vyhodnocovaní skríningu onkologických chorôb podľa odseku 1,"
+  },
+  {
+   "loc": "§ 2b ods. 2 písm. b)",
+   "type": "removed",
+   "text": "požiadavkách a kritériách kvality na pracoviská, na ktorých sa vykonáva skríning onkologických chorôb, na pracovníkov, ktorí vykonávajú výkony v súvislosti so skríningom onkologických chorôb, a na laboratóriá, ktoré diagnostikujú vzorky zo skríningu onkologických chorôb."
+  },
+  {
+   "loc": "§ 9 ods. 1",
+   "type": "changed",
+   "diff": [
+    [
+     "=",
+     "Zaradenie choroby do zoznamu chorôb, zmenu zaradenia choroby v zozname chorôb a vyradenie choroby zo zoznamu chorôb určuje vláda Slovenskej republiky na návrh "
+    ],
+    [
+     "-",
+     "ministerstva "
+    ],
+    [
+     "+",
+     "Ministerstva zdravotníctva Slovenskej republiky (ďalej len „ministerstvo“) "
+    ],
+    [
+     "=",
+     "kategorizáciou chorôb."
+    ]
+   ]
+  }
+ ]
+}
